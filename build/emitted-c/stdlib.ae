@@ -30,7 +30,6 @@ import std.cryptography.blake2
 import std.cryptography.blake3
 import std.cryptography.chacha20poly1305
 import std.cryptography.ct
-import std.cryptography.des3
 import std.cryptography.drbg
 import std.cryptography.dstu7564
 import std.cryptography.ecc
@@ -42,9 +41,6 @@ import std.cryptography.haraka512
 import std.cryptography.hkdf
 import std.cryptography.hmac
 import std.cryptography.isap
-import std.cryptography.md2
-import std.cryptography.md4
-import std.cryptography.md5
 import std.cryptography.mlkem
 import std.cryptography.p256
 import std.cryptography.p384
@@ -52,14 +48,9 @@ import std.cryptography.p521
 import std.cryptography.pbkdf2
 import std.cryptography.pem
 import std.cryptography.photon_beetle
-import std.cryptography.ripemd128
-import std.cryptography.ripemd160
-import std.cryptography.ripemd256
-import std.cryptography.ripemd320
 import std.cryptography.rsa
 import std.cryptography.scrypt
 import std.cryptography.secp256k1
-import std.cryptography.sha1
 import std.cryptography.sha2
 import std.cryptography.sha3
 import std.cryptography.shield
@@ -67,7 +58,6 @@ import std.cryptography.skein
 import std.cryptography.sm3
 import std.cryptography.sm4
 import std.cryptography.sparkle
-import std.cryptography.tiger
 import std.cryptography.tls13_cert
 import std.cryptography.tls13_client
 import std.cryptography.tls13_hs
@@ -75,7 +65,6 @@ import std.cryptography.tls13_kdf
 import std.cryptography.tls13_ks
 import std.cryptography.tls13_record
 import std.cryptography.tls13_server
-import std.cryptography.whirlpool
 import std.cryptography.x25519
 import std.cryptography.x448
 import std.cryptography.xoodyak
