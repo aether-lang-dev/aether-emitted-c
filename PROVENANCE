@@ -1,8 +1,8 @@
 Aether emitted C
 
-source:    https://github.com/aether-lang-dev/aether at 45c993d7ef55f17b8bcc98d3738b49ebf40b2d95
-compiler:  Aether Compiler v0.954.0
-sha256:    482c0d4cb0158e015917cb54482de074e3c3da80412fb4286d112988ad8ba0ce  aetherc
+source:    https://github.com/aether-lang-dev/aether at 26b61e7815e3beba3ab9a001bf7cb98eabde09d0
+compiler:  Aether Compiler v0.955.0
+sha256:    bcc58a33c20ca173bfd5bb37f17b9573a6b1ea712fc595645e36ef0c5cfae27f  aetherc
 
 Made by scripts/emit-c-corpus.sh in that checkout, which ran:
 

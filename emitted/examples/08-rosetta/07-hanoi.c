@@ -31,6 +31,15 @@ extern void aether_exec_reraise(void);
 #    define AETHER_MAYBE_UNUSED
 #  endif
 #endif
+#ifndef AETHER_ALWAYS_INLINE
+#  if defined(__GNUC__) || defined(__clang__)
+#    define AETHER_ALWAYS_INLINE inline __attribute__((always_inline))
+#  elif defined(_MSC_VER)
+#    define AETHER_ALWAYS_INLINE __forceinline
+#  else
+#    define AETHER_ALWAYS_INLINE inline
+#  endif
+#endif
 #ifndef AETHER_RT_DATA
 #define AETHER_RT_DATA
 #define AETHER_RT_DATA_PRESENT(s) 1
