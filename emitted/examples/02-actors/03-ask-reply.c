@@ -1206,7 +1206,7 @@ Store* store = spawn_Store(-1);
 #line 62 "examples/02-actors/03-ask-reply.ae"
 { const char* _ae_new = (const char*)(
 #if AETHER_GCC_COMPAT
-({ void* _ask_to = (void*)(store); Get _msg = { ._message_id = 1, .key = ((const char*)&_ae_slit_0460dfad9060b275) }; _msg.key = _aether_msg_str(_msg.key, 0); if (!_ask_to) (void)(_aether_msg_release_Get(&_msg)); void* _ask_r = scheduler_ask_message_status((ActorBase*)_aether_send_target(_ask_to, "null_actor_ask: ask to a null actor reference at " "examples/02-actors/03-ask-reply.ae" ":62:12"), &_msg, sizeof(Get), 5000, NULL); const char* _ask_val = _ask_r ? ((Found*)_ask_r)->value : NULL; if (_ask_r) { ((Found*)_ask_r)->value = NULL; _aether_msg_release_Found((Found*)_ask_r); } free(_ask_r); _ask_val; })
+({ void* _ask_to = (void*)(store); Get _msg = { ._message_id = 1, .key = ((const char*)&_ae_slit_0460dfad9060b275) }; _msg.key = _aether_msg_str(_msg.key, 0); if (!_ask_to) (void)(_aether_msg_release_Get(&_msg)); void* _ask_r = scheduler_ask_message_status((ActorBase*)_aether_send_target(_ask_to, "null_actor_ask: ask to a null actor reference at " "examples/02-actors/03-ask-reply.ae" ":62:12"), &_msg, sizeof(Get), 5000, NULL); const char* _ask_val = _ask_r ? ((Found*)_ask_r)->value : (const char*){0}; if (_ask_r) { ((Found*)_ask_r)->value = (const char*){0}; _aether_msg_release_Found((Found*)_ask_r); } free(_ask_r); _ask_val; })
 #else
 _AE_SEQ_OPEN _AE_SEQ_LET(_ae_at3) (void*)(store) _AE_SEQ_NEXT _AE_SEQ_LET(_ae_am4) (Get){ ._message_id = 1, .key = _aether_msg_str(((const char*)&_ae_slit_0460dfad9060b275), 0) } _AE_SEQ_NEXT (_ae_at3 ? (void)0 : (void)(_aether_msg_release_Get(&_ae_am4))) _AE_SEQ_NEXT (*(const char**)_aether_ask_helper((ActorBase*)_aether_send_target(_ae_at3, "null_actor_ask: ask to a null actor reference at " "examples/02-actors/03-ask-reply.ae" ":62:12"), &_ae_am4, sizeof(Get), 5000, offsetof(Found, value), sizeof(const char*), (void (*)(void*))_aether_msg_release_Found, (void*)&(const char*){0}, NULL)) _AE_SEQ_CLOSE
 #endif
@@ -1214,7 +1214,7 @@ _AE_SEQ_OPEN _AE_SEQ_LET(_ae_at3) (void*)(store) _AE_SEQ_NEXT _AE_SEQ_LET(_ae_am
 #line 63 "examples/02-actors/03-ask-reply.ae"
 { const char* _ae_new = (const char*)(
 #if AETHER_GCC_COMPAT
-({ void* _ask_to = (void*)(store); Get _msg = { ._message_id = 1, .key = ((const char*)&_ae_slit_43163887e446729d) }; _msg.key = _aether_msg_str(_msg.key, 0); if (!_ask_to) (void)(_aether_msg_release_Get(&_msg)); void* _ask_r = scheduler_ask_message_status((ActorBase*)_aether_send_target(_ask_to, "null_actor_ask: ask to a null actor reference at " "examples/02-actors/03-ask-reply.ae" ":63:15"), &_msg, sizeof(Get), 5000, NULL); const char* _ask_val = _ask_r ? ((Found*)_ask_r)->value : NULL; if (_ask_r) { ((Found*)_ask_r)->value = NULL; _aether_msg_release_Found((Found*)_ask_r); } free(_ask_r); _ask_val; })
+({ void* _ask_to = (void*)(store); Get _msg = { ._message_id = 1, .key = ((const char*)&_ae_slit_43163887e446729d) }; _msg.key = _aether_msg_str(_msg.key, 0); if (!_ask_to) (void)(_aether_msg_release_Get(&_msg)); void* _ask_r = scheduler_ask_message_status((ActorBase*)_aether_send_target(_ask_to, "null_actor_ask: ask to a null actor reference at " "examples/02-actors/03-ask-reply.ae" ":63:15"), &_msg, sizeof(Get), 5000, NULL); const char* _ask_val = _ask_r ? ((Found*)_ask_r)->value : (const char*){0}; if (_ask_r) { ((Found*)_ask_r)->value = (const char*){0}; _aether_msg_release_Found((Found*)_ask_r); } free(_ask_r); _ask_val; })
 #else
 _AE_SEQ_OPEN _AE_SEQ_LET(_ae_at5) (void*)(store) _AE_SEQ_NEXT _AE_SEQ_LET(_ae_am6) (Get){ ._message_id = 1, .key = _aether_msg_str(((const char*)&_ae_slit_43163887e446729d), 0) } _AE_SEQ_NEXT (_ae_at5 ? (void)0 : (void)(_aether_msg_release_Get(&_ae_am6))) _AE_SEQ_NEXT (*(const char**)_aether_ask_helper((ActorBase*)_aether_send_target(_ae_at5, "null_actor_ask: ask to a null actor reference at " "examples/02-actors/03-ask-reply.ae" ":63:15"), &_ae_am6, sizeof(Get), 5000, offsetof(Found, value), sizeof(const char*), (void (*)(void*))_aether_msg_release_Found, (void*)&(const char*){0}, NULL)) _AE_SEQ_CLOSE
 #endif
@@ -1222,7 +1222,7 @@ _AE_SEQ_OPEN _AE_SEQ_LET(_ae_at5) (void*)(store) _AE_SEQ_NEXT _AE_SEQ_LET(_ae_am
 #line 64 "examples/02-actors/03-ask-reply.ae"
 int n = 
 #if AETHER_GCC_COMPAT
-({ void* _ask_to = (void*)(store); Count _msg = { ._message_id = 2 }; void* _ask_r = scheduler_ask_message_status((ActorBase*)_aether_send_target(_ask_to, "null_actor_ask: ask to a null actor reference at " "examples/02-actors/03-ask-reply.ae" ":64:9"), &_msg, sizeof(Count), 5000, NULL); int _ask_val = _ask_r ? *(int*)_ask_r : 0; free(_ask_r); _ask_val; })
+({ void* _ask_to = (void*)(store); Count _msg = { ._message_id = 2 }; void* _ask_r = scheduler_ask_message_status((ActorBase*)_aether_send_target(_ask_to, "null_actor_ask: ask to a null actor reference at " "examples/02-actors/03-ask-reply.ae" ":64:9"), &_msg, sizeof(Count), 5000, NULL); int _ask_val = _ask_r ? *(int*)_ask_r : (int){0}; free(_ask_r); _ask_val; })
 #else
 _AE_SEQ_OPEN _AE_SEQ_LET(_ae_at7) (void*)(store) _AE_SEQ_NEXT (*(int*)_aether_ask_helper((ActorBase*)_aether_send_target(_ae_at7, "null_actor_ask: ask to a null actor reference at " "examples/02-actors/03-ask-reply.ae" ":64:9"), &(Count){ ._message_id = 2 }, sizeof(Count), 5000, 0, sizeof(int), NULL, (void*)&(int){0}, NULL)) _AE_SEQ_CLOSE
 #endif

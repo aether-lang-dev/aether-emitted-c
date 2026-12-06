@@ -1399,7 +1399,7 @@ int i = 0;
 #line 118 "examples/07-applications/02-chat-room.ae"
 { const char* _ae_new = (const char*)(
 #if AETHER_GCC_COMPAT
-({ void* _ask_to = (void*)(people[aether_array_index((int64_t)(i), 3, "examples/07-applications/02-chat-room.ae", 118)]); Transcript _msg = { ._message_id = 4 }; void* _ask_r = scheduler_ask_message_status((ActorBase*)_aether_send_target(_ask_to, "null_actor_ask: ask to a null actor reference at " "examples/07-applications/02-chat-room.ae" ":118:22"), &_msg, sizeof(Transcript), 5000, NULL); const char* _ask_val = _ask_r ? *(const char**)_ask_r : NULL; free(_ask_r); _ask_val; })
+({ void* _ask_to = (void*)(people[aether_array_index((int64_t)(i), 3, "examples/07-applications/02-chat-room.ae", 118)]); Transcript _msg = { ._message_id = 4 }; void* _ask_r = scheduler_ask_message_status((ActorBase*)_aether_send_target(_ask_to, "null_actor_ask: ask to a null actor reference at " "examples/07-applications/02-chat-room.ae" ":118:22"), &_msg, sizeof(Transcript), 5000, NULL); const char* _ask_val = _ask_r ? *(const char**)_ask_r : (const char*){0}; free(_ask_r); _ask_val; })
 #else
 _AE_SEQ_OPEN _AE_SEQ_LET(_ae_at0) (void*)(people[aether_array_index((int64_t)(i), 3, "examples/07-applications/02-chat-room.ae", 118)]) _AE_SEQ_NEXT (*(const char**)_aether_ask_helper((ActorBase*)_aether_send_target(_ae_at0, "null_actor_ask: ask to a null actor reference at " "examples/07-applications/02-chat-room.ae" ":118:22"), &(Transcript){ ._message_id = 4 }, sizeof(Transcript), 5000, 0, sizeof(const char*), NULL, (void*)&(const char*){0}, NULL)) _AE_SEQ_CLOSE
 #endif

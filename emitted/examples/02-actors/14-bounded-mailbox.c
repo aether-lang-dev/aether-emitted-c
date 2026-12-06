@@ -1152,7 +1152,7 @@ scheduler_wait();
 #line 55 "examples/02-actors/14-bounded-mailbox.ae"
 int after_burst = 
 #if AETHER_GCC_COMPAT
-({ void* _ask_to = (void*)(ingest); Count _msg = { ._message_id = 3 }; void* _ask_r = scheduler_ask_message_status((ActorBase*)_aether_send_target(_ask_to, "null_actor_ask: ask to a null actor reference at " "examples/02-actors/14-bounded-mailbox.ae" ":55:23"), &_msg, sizeof(Count), 5000, NULL); int _ask_val = _ask_r ? *(int*)_ask_r : 0; free(_ask_r); _ask_val; })
+({ void* _ask_to = (void*)(ingest); Count _msg = { ._message_id = 3 }; void* _ask_r = scheduler_ask_message_status((ActorBase*)_aether_send_target(_ask_to, "null_actor_ask: ask to a null actor reference at " "examples/02-actors/14-bounded-mailbox.ae" ":55:23"), &_msg, sizeof(Count), 5000, NULL); int _ask_val = _ask_r ? *(int*)_ask_r : (int){0}; free(_ask_r); _ask_val; })
 #else
 _AE_SEQ_OPEN _AE_SEQ_LET(_ae_at0) (void*)(ingest) _AE_SEQ_NEXT (*(int*)_aether_ask_helper((ActorBase*)_aether_send_target(_ae_at0, "null_actor_ask: ask to a null actor reference at " "examples/02-actors/14-bounded-mailbox.ae" ":55:23"), &(Count){ ._message_id = 3 }, sizeof(Count), 5000, 0, sizeof(int), NULL, (void*)&(int){0}, NULL)) _AE_SEQ_CLOSE
 #endif
@@ -1166,7 +1166,7 @@ scheduler_wait();
 #line 62 "examples/02-actors/14-bounded-mailbox.ae"
 int after_flood = 
 #if AETHER_GCC_COMPAT
-({ void* _ask_to = (void*)(ingest); Count _msg = { ._message_id = 3 }; void* _ask_r = scheduler_ask_message_status((ActorBase*)_aether_send_target(_ask_to, "null_actor_ask: ask to a null actor reference at " "examples/02-actors/14-bounded-mailbox.ae" ":62:23"), &_msg, sizeof(Count), 5000, NULL); int _ask_val = _ask_r ? *(int*)_ask_r : 0; free(_ask_r); _ask_val; })
+({ void* _ask_to = (void*)(ingest); Count _msg = { ._message_id = 3 }; void* _ask_r = scheduler_ask_message_status((ActorBase*)_aether_send_target(_ask_to, "null_actor_ask: ask to a null actor reference at " "examples/02-actors/14-bounded-mailbox.ae" ":62:23"), &_msg, sizeof(Count), 5000, NULL); int _ask_val = _ask_r ? *(int*)_ask_r : (int){0}; free(_ask_r); _ask_val; })
 #else
 _AE_SEQ_OPEN _AE_SEQ_LET(_ae_at1) (void*)(ingest) _AE_SEQ_NEXT (*(int*)_aether_ask_helper((ActorBase*)_aether_send_target(_ae_at1, "null_actor_ask: ask to a null actor reference at " "examples/02-actors/14-bounded-mailbox.ae" ":62:23"), &(Count){ ._message_id = 3 }, sizeof(Count), 5000, 0, sizeof(int), NULL, (void*)&(int){0}, NULL)) _AE_SEQ_CLOSE
 #endif
