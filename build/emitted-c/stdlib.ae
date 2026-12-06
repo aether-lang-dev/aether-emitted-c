@@ -41,6 +41,7 @@ import std.cryptography.haraka512
 import std.cryptography.hkdf
 import std.cryptography.hmac
 import std.cryptography.isap
+import std.cryptography.mldsa
 import std.cryptography.mlkem
 import std.cryptography.p256
 import std.cryptography.p384

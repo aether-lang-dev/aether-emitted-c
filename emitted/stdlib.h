@@ -422,6 +422,8 @@ void aether_std_cryptography_hmac__free_ctx(AetherValue* ctx);
 AetherValue* aether_std_cryptography_isap__final_bytes(AetherValue* ctx);
 const void* aether_std_cryptography_isap__final_hex(AetherValue* ctx);
 void aether_std_cryptography_isap__free_ctx(AetherValue* ctx);
+int32_t aether_std_cryptography_mldsa__mldsa_pk_bytes(int32_t level);
+int32_t aether_std_cryptography_mldsa__mldsa_sig_bytes(int32_t level);
 int32_t aether_std_cryptography_mlkem__mlkem_ek_bytes(int32_t k);
 int32_t aether_std_cryptography_mlkem__mlkem_dk_bytes(int32_t k);
 int32_t aether_std_cryptography_mlkem__mlkem_ct_bytes(int32_t k);
