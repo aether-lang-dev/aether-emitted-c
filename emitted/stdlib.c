@@ -2264,6 +2264,16 @@ static const char _ae_slit_4077e88a3b394d61_bytes[] = "unknown sha3 variant";
 static const _AeStaticStr _ae_slit_4077e88a3b394d61 = { 0xAE57C0DEu, 0x7FFFFFFF, 20, 21, (char*)_ae_slit_4077e88a3b394d61_bytes };
 static const char _ae_slit_6e451cd686d4ead7_bytes[] = "sha3.update: the `data` slice has no bound (.len -1); give it one, as `(p as byte[])[0..n]`";
 static const _AeStaticStr _ae_slit_6e451cd686d4ead7 = { 0xAE57C0DEu, 0x7FFFFFFF, 91, 92, (char*)_ae_slit_6e451cd686d4ead7_bytes };
+static const char _ae_slit_ba8d3c121f39f975_bytes[] = "sha3.update: this context is being read with xof_read; absorbing is over";
+static const _AeStaticStr _ae_slit_ba8d3c121f39f975 = { 0xAE57C0DEu, 0x7FFFFFFF, 72, 73, (char*)_ae_slit_ba8d3c121f39f975_bytes };
+static const char _ae_slit_32ced67fb2b40920_bytes[] = "sha3.final_bytes: this context is being read with xof_read; free it with free_ctx";
+static const _AeStaticStr _ae_slit_32ced67fb2b40920 = { 0xAE57C0DEu, 0x7FFFFFFF, 81, 82, (char*)_ae_slit_32ced67fb2b40920_bytes };
+static const char _ae_slit_a9f3b9ba4e85a0e6_bytes[] = "sha3.final_hex: this context is being read with xof_read; free it with free_ctx";
+static const _AeStaticStr _ae_slit_a9f3b9ba4e85a0e6 = { 0xAE57C0DEu, 0x7FFFFFFF, 79, 80, (char*)_ae_slit_a9f3b9ba4e85a0e6_bytes };
+static const char _ae_slit_d9eff81612020437_bytes[] = "sha3.xof_read: only a shake128 / shake256 context can be read as a stream";
+static const _AeStaticStr _ae_slit_d9eff81612020437 = { 0xAE57C0DEu, 0x7FFFFFFF, 73, 74, (char*)_ae_slit_d9eff81612020437_bytes };
+static const char _ae_slit_37a2b8f560dec702_bytes[] = "sha3.xof_read: a negative length";
+static const _AeStaticStr _ae_slit_37a2b8f560dec702 = { 0xAE57C0DEu, 0x7FFFFFFF, 32, 33, (char*)_ae_slit_37a2b8f560dec702_bytes };
 static const char _ae_slit_5ada9a66c303ed30_bytes[] = "sha3.oneshot_hex: the `data` slice has no bound (.len -1); give it one, as `(p as byte[])[0..n]`";
 static const _AeStaticStr _ae_slit_5ada9a66c303ed30 = { 0xAE57C0DEu, 0x7FFFFFFF, 96, 97, (char*)_ae_slit_5ada9a66c303ed30_bytes };
 static const char _ae_slit_2e3e3ac6bb71111a_bytes[] = "sha3.oneshot_bytes: the `data` slice has no bound (.len -1); give it one, as `(p as byte[])[0..n]`";
@@ -6113,6 +6123,8 @@ typedef struct sha3_Sha3Ctx {
     int out_len;
     int pad;
     int is_shake;
+    int squeezing;
+    int sq_off;
 } sha3_Sha3Ctx;
 
 typedef struct Shielded {
@@ -11776,6 +11788,7 @@ static inline AETHER_MAYBE_UNUSED void sha3_wipe_ctx_free(void*);
 static inline AETHER_MAYBE_UNUSED void sha3_free_ctx(void*);
 static inline AETHER_MAYBE_UNUSED void* sha3_final_bytes(void*, int);
 static AETHER_MAYBE_UNUSED const char* sha3_final_hex(void*, int);
+static AETHER_MAYBE_UNUSED void* sha3_xof_read(void*, int);
 static inline AETHER_MAYBE_UNUSED const char* sha3_oneshot_hex(const char*, AetherSlice);
 static inline AETHER_MAYBE_UNUSED void* sha3_oneshot_bytes(const char*, AetherSlice);
 static inline AETHER_MAYBE_UNUSED const char* sha3_sha3_224_hex(AetherSlice);
@@ -77782,9 +77795,9 @@ sha2_update(ctx, data);
     /* deferred */ aether_unwind_forget((const void*)&err); aether_heap_str_free(err); err = NULL;
 }
 
-#line 86 "std/cryptography/sha3/module.ae"
+#line 99 "std/cryptography/sha3/module.ae"
 static AETHER_MAYBE_UNUSED void sha3_keccak_f(sha3_Sha3Ctx* c) {
-#line 87 "std/cryptography/sha3/module.ae"
+#line 100 "std/cryptography/sha3/module.ae"
 int rnd = 0;
 _AE_C11_ONLY(int64_t _eo283;)     int x = 0;
     int64_t v = 0;
@@ -77806,57 +77819,33 @@ _AE_C11_ONLY(int64_t _eo283;)     int x = 0;
 while (rnd < 24) {
         if (AETHER_RT_DATA_PRESENT(aether_caps_armed) && atomic_load_explicit(&aether_caps_armed, memory_order_relaxed) && aether_exec_poll()) { __aether_abort_call(); break; }
         {
-#line 90 "std/cryptography/sha3/module.ae"
-x = 0;
-while (x < 5) {
-                if (AETHER_RT_DATA_PRESENT(aether_caps_armed) && atomic_load_explicit(&aether_caps_armed, memory_order_relaxed) && aether_exec_poll()) { __aether_abort_call(); break; }
-                {
-#line 92 "std/cryptography/sha3/module.ae"
-v = (c->s[aether_array_index((int64_t)(x), 25, "std/cryptography/sha3/module.ae", 92)] ^ c->s[aether_array_index((int64_t)((x + 5)), 25, "std/cryptography/sha3/module.ae", 93)] ^ c->s[aether_array_index((int64_t)((x + 10)), 25, "std/cryptography/sha3/module.ae", 94)] ^ c->s[aether_array_index((int64_t)((x + 15)), 25, "std/cryptography/sha3/module.ae", 95)] ^ c->s[aether_array_index((int64_t)((x + 20)), 25, "std/cryptography/sha3/module.ae", 96)]);
-#line 97 "std/cryptography/sha3/module.ae"
-(c->cc[aether_array_index((int64_t)(x), 5, "std/cryptography/sha3/module.ae", 97)] = v);
-#line 98 "std/cryptography/sha3/module.ae"
-x = (x + 1);
-                }
-            }
-#line 100 "std/cryptography/sha3/module.ae"
-x = 0;
-while (x < 5) {
-                if (AETHER_RT_DATA_PRESENT(aether_caps_armed) && atomic_load_explicit(&aether_caps_armed, memory_order_relaxed) && aether_exec_poll()) { __aether_abort_call(); break; }
-                {
-#line 102 "std/cryptography/sha3/module.ae"
-xm1 = ((x + 4) % 5);
 #line 103 "std/cryptography/sha3/module.ae"
-xp1 = ((x + 1) % 5);
-#line 104 "std/cryptography/sha3/module.ae"
-d = _AE_SEQ_OPEN _AE_SEQ_LET(_eo283) (c->cc[aether_array_index((int64_t)(xm1), 5, "std/cryptography/sha3/module.ae", 104)]) _AE_SEQ_NEXT (_eo283 ^ bits_rotl64(c->cc[aether_array_index((int64_t)(xp1), 5, "std/cryptography/sha3/module.ae", 105)], 1)) _AE_SEQ_CLOSE;
-#line 106 "std/cryptography/sha3/module.ae"
-(c->dd[aether_array_index((int64_t)(x), 5, "std/cryptography/sha3/module.ae", 106)] = d);
-#line 107 "std/cryptography/sha3/module.ae"
-x = (x + 1);
-                }
-            }
-#line 109 "std/cryptography/sha3/module.ae"
 x = 0;
 while (x < 5) {
                 if (AETHER_RT_DATA_PRESENT(aether_caps_armed) && atomic_load_explicit(&aether_caps_armed, memory_order_relaxed) && aether_exec_poll()) { __aether_abort_call(); break; }
                 {
+#line 105 "std/cryptography/sha3/module.ae"
+v = (c->s[aether_array_index((int64_t)(x), 25, "std/cryptography/sha3/module.ae", 105)] ^ c->s[aether_array_index((int64_t)((x + 5)), 25, "std/cryptography/sha3/module.ae", 106)] ^ c->s[aether_array_index((int64_t)((x + 10)), 25, "std/cryptography/sha3/module.ae", 107)] ^ c->s[aether_array_index((int64_t)((x + 15)), 25, "std/cryptography/sha3/module.ae", 108)] ^ c->s[aether_array_index((int64_t)((x + 20)), 25, "std/cryptography/sha3/module.ae", 109)]);
+#line 110 "std/cryptography/sha3/module.ae"
+(c->cc[aether_array_index((int64_t)(x), 5, "std/cryptography/sha3/module.ae", 110)] = v);
 #line 111 "std/cryptography/sha3/module.ae"
-d = c->dd[aether_array_index((int64_t)(x), 5, "std/cryptography/sha3/module.ae", 111)];
-#line 112 "std/cryptography/sha3/module.ae"
-y = 0;
-while (y < 5) {
-                        if (AETHER_RT_DATA_PRESENT(aether_caps_armed) && atomic_load_explicit(&aether_caps_armed, memory_order_relaxed) && aether_exec_poll()) { __aether_abort_call(); break; }
-                        {
-#line 114 "std/cryptography/sha3/module.ae"
-idx = (x + (5 * y));
+x = (x + 1);
+                }
+            }
+#line 113 "std/cryptography/sha3/module.ae"
+x = 0;
+while (x < 5) {
+                if (AETHER_RT_DATA_PRESENT(aether_caps_armed) && atomic_load_explicit(&aether_caps_armed, memory_order_relaxed) && aether_exec_poll()) { __aether_abort_call(); break; }
+                {
 #line 115 "std/cryptography/sha3/module.ae"
-(c->s[aether_array_index((int64_t)(idx), 25, "std/cryptography/sha3/module.ae", 115)] = (c->s[aether_array_index((int64_t)(idx), 25, "std/cryptography/sha3/module.ae", 115)] ^ d));
+xm1 = ((x + 4) % 5);
 #line 116 "std/cryptography/sha3/module.ae"
-y = (y + 1);
-                        }
-                    }
-#line 118 "std/cryptography/sha3/module.ae"
+xp1 = ((x + 1) % 5);
+#line 117 "std/cryptography/sha3/module.ae"
+d = _AE_SEQ_OPEN _AE_SEQ_LET(_eo283) (c->cc[aether_array_index((int64_t)(xm1), 5, "std/cryptography/sha3/module.ae", 117)]) _AE_SEQ_NEXT (_eo283 ^ bits_rotl64(c->cc[aether_array_index((int64_t)(xp1), 5, "std/cryptography/sha3/module.ae", 118)], 1)) _AE_SEQ_CLOSE;
+#line 119 "std/cryptography/sha3/module.ae"
+(c->dd[aether_array_index((int64_t)(x), 5, "std/cryptography/sha3/module.ae", 119)] = d);
+#line 120 "std/cryptography/sha3/module.ae"
 x = (x + 1);
                 }
             }
@@ -77866,399 +77855,441 @@ while (x < 5) {
                 if (AETHER_RT_DATA_PRESENT(aether_caps_armed) && atomic_load_explicit(&aether_caps_armed, memory_order_relaxed) && aether_exec_poll()) { __aether_abort_call(); break; }
                 {
 #line 124 "std/cryptography/sha3/module.ae"
+d = c->dd[aether_array_index((int64_t)(x), 5, "std/cryptography/sha3/module.ae", 124)];
+#line 125 "std/cryptography/sha3/module.ae"
 y = 0;
 while (y < 5) {
                         if (AETHER_RT_DATA_PRESENT(aether_caps_armed) && atomic_load_explicit(&aether_caps_armed, memory_order_relaxed) && aether_exec_poll()) { __aether_abort_call(); break; }
                         {
-#line 126 "std/cryptography/sha3/module.ae"
-src = (x + (5 * y));
 #line 127 "std/cryptography/sha3/module.ae"
-lane = c->s[aether_array_index((int64_t)(src), 25, "std/cryptography/sha3/module.ae", 127)];
+idx = (x + (5 * y));
 #line 128 "std/cryptography/sha3/module.ae"
-n = ae_const_sha3_RHO[aether_array_index((int64_t)(src), 25, "std/cryptography/sha3/module.ae", 128)];
+(c->s[aether_array_index((int64_t)(idx), 25, "std/cryptography/sha3/module.ae", 128)] = (c->s[aether_array_index((int64_t)(idx), 25, "std/cryptography/sha3/module.ae", 128)] ^ d));
 #line 129 "std/cryptography/sha3/module.ae"
-rotated = bits_rotl64(lane, n);
-#line 130 "std/cryptography/sha3/module.ae"
-nx = y;
-#line 131 "std/cryptography/sha3/module.ae"
-ny = (((2 * x) + (3 * y)) % 5);
-#line 132 "std/cryptography/sha3/module.ae"
-dst = (nx + (5 * ny));
-#line 133 "std/cryptography/sha3/module.ae"
-(c->bb[aether_array_index((int64_t)(dst), 25, "std/cryptography/sha3/module.ae", 133)] = rotated);
-#line 134 "std/cryptography/sha3/module.ae"
 y = (y + 1);
                         }
                     }
-#line 136 "std/cryptography/sha3/module.ae"
+#line 131 "std/cryptography/sha3/module.ae"
 x = (x + 1);
                 }
             }
+#line 135 "std/cryptography/sha3/module.ae"
+x = 0;
+while (x < 5) {
+                if (AETHER_RT_DATA_PRESENT(aether_caps_armed) && atomic_load_explicit(&aether_caps_armed, memory_order_relaxed) && aether_exec_poll()) { __aether_abort_call(); break; }
+                {
+#line 137 "std/cryptography/sha3/module.ae"
+y = 0;
+while (y < 5) {
+                        if (AETHER_RT_DATA_PRESENT(aether_caps_armed) && atomic_load_explicit(&aether_caps_armed, memory_order_relaxed) && aether_exec_poll()) { __aether_abort_call(); break; }
+                        {
+#line 139 "std/cryptography/sha3/module.ae"
+src = (x + (5 * y));
 #line 140 "std/cryptography/sha3/module.ae"
+lane = c->s[aether_array_index((int64_t)(src), 25, "std/cryptography/sha3/module.ae", 140)];
+#line 141 "std/cryptography/sha3/module.ae"
+n = ae_const_sha3_RHO[aether_array_index((int64_t)(src), 25, "std/cryptography/sha3/module.ae", 141)];
+#line 142 "std/cryptography/sha3/module.ae"
+rotated = bits_rotl64(lane, n);
+#line 143 "std/cryptography/sha3/module.ae"
+nx = y;
+#line 144 "std/cryptography/sha3/module.ae"
+ny = (((2 * x) + (3 * y)) % 5);
+#line 145 "std/cryptography/sha3/module.ae"
+dst = (nx + (5 * ny));
+#line 146 "std/cryptography/sha3/module.ae"
+(c->bb[aether_array_index((int64_t)(dst), 25, "std/cryptography/sha3/module.ae", 146)] = rotated);
+#line 147 "std/cryptography/sha3/module.ae"
+y = (y + 1);
+                        }
+                    }
+#line 149 "std/cryptography/sha3/module.ae"
+x = (x + 1);
+                }
+            }
+#line 153 "std/cryptography/sha3/module.ae"
 y = 0;
 while (y < 5) {
                 if (AETHER_RT_DATA_PRESENT(aether_caps_armed) && atomic_load_explicit(&aether_caps_armed, memory_order_relaxed) && aether_exec_poll()) { __aether_abort_call(); break; }
                 {
-#line 142 "std/cryptography/sha3/module.ae"
+#line 155 "std/cryptography/sha3/module.ae"
 x = 0;
 while (x < 5) {
                         if (AETHER_RT_DATA_PRESENT(aether_caps_armed) && atomic_load_explicit(&aether_caps_armed, memory_order_relaxed) && aether_exec_poll()) { __aether_abort_call(); break; }
                         {
-#line 144 "std/cryptography/sha3/module.ae"
-b0 = c->bb[aether_array_index((int64_t)((x + (5 * y))), 25, "std/cryptography/sha3/module.ae", 144)];
-#line 145 "std/cryptography/sha3/module.ae"
-b1 = c->bb[aether_array_index((int64_t)((((x + 1) % 5) + (5 * y))), 25, "std/cryptography/sha3/module.ae", 145)];
-#line 146 "std/cryptography/sha3/module.ae"
-b2 = c->bb[aether_array_index((int64_t)((((x + 2) % 5) + (5 * y))), 25, "std/cryptography/sha3/module.ae", 146)];
-#line 147 "std/cryptography/sha3/module.ae"
-(c->s[aether_array_index((int64_t)((x + (5 * y))), 25, "std/cryptography/sha3/module.ae", 147)] = (b0 ^ ((~(b1)) & b2)));
-#line 148 "std/cryptography/sha3/module.ae"
+#line 157 "std/cryptography/sha3/module.ae"
+b0 = c->bb[aether_array_index((int64_t)((x + (5 * y))), 25, "std/cryptography/sha3/module.ae", 157)];
+#line 158 "std/cryptography/sha3/module.ae"
+b1 = c->bb[aether_array_index((int64_t)((((x + 1) % 5) + (5 * y))), 25, "std/cryptography/sha3/module.ae", 158)];
+#line 159 "std/cryptography/sha3/module.ae"
+b2 = c->bb[aether_array_index((int64_t)((((x + 2) % 5) + (5 * y))), 25, "std/cryptography/sha3/module.ae", 159)];
+#line 160 "std/cryptography/sha3/module.ae"
+(c->s[aether_array_index((int64_t)((x + (5 * y))), 25, "std/cryptography/sha3/module.ae", 160)] = (b0 ^ ((~(b1)) & b2)));
+#line 161 "std/cryptography/sha3/module.ae"
 x = (x + 1);
                         }
                     }
-#line 150 "std/cryptography/sha3/module.ae"
+#line 163 "std/cryptography/sha3/module.ae"
 y = (y + 1);
                 }
             }
-#line 154 "std/cryptography/sha3/module.ae"
-(c->s[0] = (c->s[0] ^ ae_const_sha3_RC_K[aether_array_index((int64_t)(rnd), 24, "std/cryptography/sha3/module.ae", 154)]));
-#line 156 "std/cryptography/sha3/module.ae"
+#line 167 "std/cryptography/sha3/module.ae"
+(c->s[0] = (c->s[0] ^ ae_const_sha3_RC_K[aether_array_index((int64_t)(rnd), 24, "std/cryptography/sha3/module.ae", 167)]));
+#line 169 "std/cryptography/sha3/module.ae"
 rnd = (rnd + 1);
         }
     }
 }
 
-#line 166 "std/cryptography/sha3/module.ae"
+#line 179 "std/cryptography/sha3/module.ae"
 static inline AETHER_MAYBE_UNUSED int64_t sha3_shl64(int64_t v, int n) {
-#line 167 "std/cryptography/sha3/module.ae"
+#line 180 "std/cryptography/sha3/module.ae"
     {
         int64_t _builder_ret = ((int64_t)(((uint64_t)(v)) << ((n) & 63)));
         return _builder_ret;
     }
 }
 
-#line 172 "std/cryptography/sha3/module.ae"
+#line 185 "std/cryptography/sha3/module.ae"
 static AETHER_MAYBE_UNUSED void sha3_absorb_block(sha3_Sha3Ctx* c, void* src, int off, int n) {
-#line 173 "std/cryptography/sha3/module.ae"
+#line 186 "std/cryptography/sha3/module.ae"
 int lanes = (n / 8);
-#line 174 "std/cryptography/sha3/module.ae"
+#line 187 "std/cryptography/sha3/module.ae"
 int li = 0;
     int base = 0;
     int64_t lane = 0;
 while (li < lanes) {
         if (AETHER_RT_DATA_PRESENT(aether_caps_armed) && atomic_load_explicit(&aether_caps_armed, memory_order_relaxed) && aether_exec_poll()) { __aether_abort_call(); break; }
         {
-#line 176 "std/cryptography/sha3/module.ae"
+#line 189 "std/cryptography/sha3/module.ae"
 base = (off + (li * 8));
-#line 177 "std/cryptography/sha3/module.ae"
+#line 190 "std/cryptography/sha3/module.ae"
 lane = bytes_get_le64(src, base);
-#line 178 "std/cryptography/sha3/module.ae"
-(c->s[aether_array_index((int64_t)(li), 25, "std/cryptography/sha3/module.ae", 178)] = (c->s[aether_array_index((int64_t)(li), 25, "std/cryptography/sha3/module.ae", 178)] ^ lane));
-#line 179 "std/cryptography/sha3/module.ae"
+#line 191 "std/cryptography/sha3/module.ae"
+(c->s[aether_array_index((int64_t)(li), 25, "std/cryptography/sha3/module.ae", 191)] = (c->s[aether_array_index((int64_t)(li), 25, "std/cryptography/sha3/module.ae", 191)] ^ lane));
+#line 192 "std/cryptography/sha3/module.ae"
 li = (li + 1);
         }
     }
-#line 181 "std/cryptography/sha3/module.ae"
+#line 194 "std/cryptography/sha3/module.ae"
 sha3_keccak_f(c);
 }
 
-#line 186 "std/cryptography/sha3/module.ae"
+#line 199 "std/cryptography/sha3/module.ae"
 static inline AETHER_MAYBE_UNUSED void sha3_absorb_buffer(sha3_Sha3Ctx* c) {
-#line 187 "std/cryptography/sha3/module.ae"
+#line 200 "std/cryptography/sha3/module.ae"
 sha3_absorb_block(c, c->buf, 0, c->rate);
-#line 188 "std/cryptography/sha3/module.ae"
+#line 201 "std/cryptography/sha3/module.ae"
 (c->buf_len = 0);
 }
 
-#line 191 "std/cryptography/sha3/module.ae"
+#line 204 "std/cryptography/sha3/module.ae"
 static inline AETHER_MAYBE_UNUSED void sha3_feed_byte(sha3_Sha3Ctx* c, int b) {
-#line 192 "std/cryptography/sha3/module.ae"
+#line 205 "std/cryptography/sha3/module.ae"
 bytes_set(c->buf, c->buf_len, (b & 255));
-#line 193 "std/cryptography/sha3/module.ae"
+#line 206 "std/cryptography/sha3/module.ae"
 (c->buf_len = (c->buf_len + 1));
-#line 194 "std/cryptography/sha3/module.ae"
+#line 207 "std/cryptography/sha3/module.ae"
 if (c->buf_len == c->rate) {
         {
-#line 195 "std/cryptography/sha3/module.ae"
+#line 208 "std/cryptography/sha3/module.ae"
 sha3_absorb_buffer(c);
         }
     }
 }
 
-#line 201 "std/cryptography/sha3/module.ae"
+#line 214 "std/cryptography/sha3/module.ae"
 static AETHER_MAYBE_UNUSED int sha3_config_variant(sha3_Sha3Ctx* c, const char* variant) {
-#line 202 "std/cryptography/sha3/module.ae"
+#line 215 "std/cryptography/sha3/module.ae"
 if (string_equals(variant, ((const char*)&_ae_slit_da1dd279ed0ad3b3))) {
         {
-#line 203 "std/cryptography/sha3/module.ae"
+#line 216 "std/cryptography/sha3/module.ae"
 (c->rate = 144);
-#line 204 "std/cryptography/sha3/module.ae"
+#line 217 "std/cryptography/sha3/module.ae"
 (c->out_len = 28);
-#line 205 "std/cryptography/sha3/module.ae"
+#line 218 "std/cryptography/sha3/module.ae"
 (c->pad = 0x06);
-#line 206 "std/cryptography/sha3/module.ae"
+#line 219 "std/cryptography/sha3/module.ae"
 (c->is_shake = 0);
-#line 207 "std/cryptography/sha3/module.ae"
+#line 220 "std/cryptography/sha3/module.ae"
             {
                 int _builder_ret = 1;
                 return _builder_ret;
             }
         }
     }
-#line 209 "std/cryptography/sha3/module.ae"
+#line 222 "std/cryptography/sha3/module.ae"
 if (string_equals(variant, ((const char*)&_ae_slit_da065279ecf71b52))) {
         {
-#line 210 "std/cryptography/sha3/module.ae"
+#line 223 "std/cryptography/sha3/module.ae"
 (c->rate = 136);
-#line 211 "std/cryptography/sha3/module.ae"
+#line 224 "std/cryptography/sha3/module.ae"
 (c->out_len = 32);
-#line 212 "std/cryptography/sha3/module.ae"
+#line 225 "std/cryptography/sha3/module.ae"
 (c->pad = 0x06);
-#line 213 "std/cryptography/sha3/module.ae"
+#line 226 "std/cryptography/sha3/module.ae"
 (c->is_shake = 0);
-#line 214 "std/cryptography/sha3/module.ae"
+#line 227 "std/cryptography/sha3/module.ae"
             {
                 int _builder_ret = 1;
                 return _builder_ret;
             }
         }
     }
-#line 216 "std/cryptography/sha3/module.ae"
+#line 229 "std/cryptography/sha3/module.ae"
 if (string_equals(variant, ((const char*)&_ae_slit_d11c3b79e7d82f9e))) {
         {
-#line 217 "std/cryptography/sha3/module.ae"
+#line 230 "std/cryptography/sha3/module.ae"
 (c->rate = 104);
-#line 218 "std/cryptography/sha3/module.ae"
+#line 231 "std/cryptography/sha3/module.ae"
 (c->out_len = 48);
-#line 219 "std/cryptography/sha3/module.ae"
+#line 232 "std/cryptography/sha3/module.ae"
 (c->pad = 0x06);
-#line 220 "std/cryptography/sha3/module.ae"
+#line 233 "std/cryptography/sha3/module.ae"
 (c->is_shake = 0);
-#line 221 "std/cryptography/sha3/module.ae"
+#line 234 "std/cryptography/sha3/module.ae"
             {
                 int _builder_ret = 1;
                 return _builder_ret;
             }
         }
     }
-#line 223 "std/cryptography/sha3/module.ae"
+#line 236 "std/cryptography/sha3/module.ae"
 if (string_equals(variant, ((const char*)&_ae_slit_9c9eb179c9f76963))) {
         {
-#line 224 "std/cryptography/sha3/module.ae"
+#line 237 "std/cryptography/sha3/module.ae"
 (c->rate = 72);
-#line 225 "std/cryptography/sha3/module.ae"
+#line 238 "std/cryptography/sha3/module.ae"
 (c->out_len = 64);
-#line 226 "std/cryptography/sha3/module.ae"
+#line 239 "std/cryptography/sha3/module.ae"
 (c->pad = 0x06);
-#line 227 "std/cryptography/sha3/module.ae"
+#line 240 "std/cryptography/sha3/module.ae"
 (c->is_shake = 0);
-#line 228 "std/cryptography/sha3/module.ae"
+#line 241 "std/cryptography/sha3/module.ae"
             {
                 int _builder_ret = 1;
                 return _builder_ret;
             }
         }
     }
-#line 230 "std/cryptography/sha3/module.ae"
+#line 243 "std/cryptography/sha3/module.ae"
 if (string_equals(variant, ((const char*)&_ae_slit_61aa2937096a7d66))) {
         {
-#line 231 "std/cryptography/sha3/module.ae"
+#line 244 "std/cryptography/sha3/module.ae"
 (c->rate = 168);
-#line 232 "std/cryptography/sha3/module.ae"
+#line 245 "std/cryptography/sha3/module.ae"
 (c->out_len = 0);
-#line 233 "std/cryptography/sha3/module.ae"
+#line 246 "std/cryptography/sha3/module.ae"
 (c->pad = 0x1f);
-#line 234 "std/cryptography/sha3/module.ae"
+#line 247 "std/cryptography/sha3/module.ae"
 (c->is_shake = 1);
-#line 235 "std/cryptography/sha3/module.ae"
+#line 248 "std/cryptography/sha3/module.ae"
             {
                 int _builder_ret = 1;
                 return _builder_ret;
             }
         }
     }
-#line 237 "std/cryptography/sha3/module.ae"
+#line 250 "std/cryptography/sha3/module.ae"
 if (string_equals(variant, ((const char*)&_ae_slit_7c689e3718c79212))) {
         {
-#line 238 "std/cryptography/sha3/module.ae"
+#line 251 "std/cryptography/sha3/module.ae"
 (c->rate = 136);
-#line 239 "std/cryptography/sha3/module.ae"
+#line 252 "std/cryptography/sha3/module.ae"
 (c->out_len = 0);
-#line 240 "std/cryptography/sha3/module.ae"
+#line 253 "std/cryptography/sha3/module.ae"
 (c->pad = 0x1f);
-#line 241 "std/cryptography/sha3/module.ae"
+#line 254 "std/cryptography/sha3/module.ae"
 (c->is_shake = 1);
-#line 242 "std/cryptography/sha3/module.ae"
+#line 255 "std/cryptography/sha3/module.ae"
             {
                 int _builder_ret = 1;
                 return _builder_ret;
             }
         }
     }
-#line 244 "std/cryptography/sha3/module.ae"
+#line 257 "std/cryptography/sha3/module.ae"
     {
         int _builder_ret = 0;
         return _builder_ret;
     }
 }
 
-#line 247 "std/cryptography/sha3/module.ae"
+#line 260 "std/cryptography/sha3/module.ae"
 static AETHER_MAYBE_UNUSED _tuple_ptr_string sha3_new(const char* variant) {
-#line 248 "std/cryptography/sha3/module.ae"
+#line 261 "std/cryptography/sha3/module.ae"
 sha3_Sha3Ctx* ctx = ((sha3_Sha3Ctx*)(_aether_alloc_or_null((size_t)(((int)sizeof(struct sha3_Sha3Ctx))))));
-#line 249 "std/cryptography/sha3/module.ae"
+#line 262 "std/cryptography/sha3/module.ae"
 if (ctx == NULL) {
         {
-#line 250 "std/cryptography/sha3/module.ae"
+#line 263 "std/cryptography/sha3/module.ae"
             {
                 _tuple_ptr_string _builder_ret = (_tuple_ptr_string){NULL, ((const char*)&_ae_slit_b9e086e32551d9d4)};
                 return _builder_ret;
             }
         }
     }
-#line 252 "std/cryptography/sha3/module.ae"
+#line 265 "std/cryptography/sha3/module.ae"
 (ctx->buf = bytes_new(168));
-#line 253 "std/cryptography/sha3/module.ae"
+#line 266 "std/cryptography/sha3/module.ae"
 (ctx->buf_len = 0);
-#line 254 "std/cryptography/sha3/module.ae"
+#line 267 "std/cryptography/sha3/module.ae"
+(ctx->squeezing = 0);
+#line 268 "std/cryptography/sha3/module.ae"
+(ctx->sq_off = 0);
+#line 269 "std/cryptography/sha3/module.ae"
 int ok = sha3_config_variant(ctx, variant);
-#line 255 "std/cryptography/sha3/module.ae"
+#line 270 "std/cryptography/sha3/module.ae"
 if (ok == 0) {
         {
-#line 256 "std/cryptography/sha3/module.ae"
+#line 271 "std/cryptography/sha3/module.ae"
 bytes_wipe_free(ctx->buf);
-#line 257 "std/cryptography/sha3/module.ae"
+#line 272 "std/cryptography/sha3/module.ae"
 mem_wipe(ctx, ((int)sizeof(struct sha3_Sha3Ctx)));
-#line 258 "std/cryptography/sha3/module.ae"
+#line 273 "std/cryptography/sha3/module.ae"
 free((void*)ctx);
-#line 259 "std/cryptography/sha3/module.ae"
+#line 274 "std/cryptography/sha3/module.ae"
             {
                 _tuple_ptr_string _builder_ret = (_tuple_ptr_string){NULL, ((const char*)&_ae_slit_4077e88a3b394d61)};
                 return _builder_ret;
             }
         }
     }
-#line 261 "std/cryptography/sha3/module.ae"
+#line 276 "std/cryptography/sha3/module.ae"
 int i = 0;
 while (i < 25) {
         if (AETHER_RT_DATA_PRESENT(aether_caps_armed) && atomic_load_explicit(&aether_caps_armed, memory_order_relaxed) && aether_exec_poll()) { __aether_abort_call(); break; }
         {
-#line 263 "std/cryptography/sha3/module.ae"
-(ctx->s[aether_array_index((int64_t)(i), 25, "std/cryptography/sha3/module.ae", 263)] = 0);
-#line 264 "std/cryptography/sha3/module.ae"
+#line 278 "std/cryptography/sha3/module.ae"
+(ctx->s[aether_array_index((int64_t)(i), 25, "std/cryptography/sha3/module.ae", 278)] = 0);
+#line 279 "std/cryptography/sha3/module.ae"
 i = (i + 1);
         }
     }
-#line 266 "std/cryptography/sha3/module.ae"
+#line 281 "std/cryptography/sha3/module.ae"
     {
         _tuple_ptr_string _builder_ret = (_tuple_ptr_string){ctx, ((const char*)&_ae_slit_cbf29ce484222325)};
         return _builder_ret;
     }
 }
 
-#line 269 "std/cryptography/sha3/module.ae"
+#line 284 "std/cryptography/sha3/module.ae"
 static AETHER_MAYBE_UNUSED void sha3_update__aether_view(void* ctx, AetherSlice data) {
-#line 270 "std/cryptography/sha3/module.ae"
+#line 285 "std/cryptography/sha3/module.ae"
 if ((aether_slice_len_int(data)) < 0) {
         {
             aether_panic_capture_stack();
             aether_panic(((const char*)&_ae_slit_6e451cd686d4ead7));
         }
     }
-#line 271 "std/cryptography/sha3/module.ae"
+#line 286 "std/cryptography/sha3/module.ae"
 int length = (aether_slice_len_int(data));
-#line 272 "std/cryptography/sha3/module.ae"
+#line 287 "std/cryptography/sha3/module.ae"
 sha3_Sha3Ctx* c = ((sha3_Sha3Ctx*)(ctx));
-#line 273 "std/cryptography/sha3/module.ae"
+#line 288 "std/cryptography/sha3/module.ae"
+if (c->squeezing == 1) {
+        {
+            aether_panic_capture_stack();
+            aether_panic(((const char*)&_ae_slit_ba8d3c121f39f975));
+        }
+    }
+#line 289 "std/cryptography/sha3/module.ae"
 if (length <= 0) {
         {
-#line 274 "std/cryptography/sha3/module.ae"
+#line 290 "std/cryptography/sha3/module.ae"
             return;
         }
     }
-#line 276 "std/cryptography/sha3/module.ae"
+#line 292 "std/cryptography/sha3/module.ae"
 int i = 0;
     unsigned char b = 0;
 while (i < length) {
         if (AETHER_RT_DATA_PRESENT(aether_caps_armed) && atomic_load_explicit(&aether_caps_armed, memory_order_relaxed) && aether_exec_poll()) { __aether_abort_call(); break; }
         {
-#line 278 "std/cryptography/sha3/module.ae"
+#line 294 "std/cryptography/sha3/module.ae"
 b = (*(unsigned char*)aether_slice_view_at(data, (int64_t)(i), sizeof(unsigned char)));
-#line 279 "std/cryptography/sha3/module.ae"
+#line 295 "std/cryptography/sha3/module.ae"
 sha3_feed_byte(c, (b & 255));
-#line 280 "std/cryptography/sha3/module.ae"
+#line 296 "std/cryptography/sha3/module.ae"
 i = (i + 1);
         }
     }
 }
 
-#line 269 "std/cryptography/sha3/module.ae"
+#line 284 "std/cryptography/sha3/module.ae"
 static AETHER_MAYBE_UNUSED void sha3_update(void* ctx, AetherSlice data) {
     if (data.len == AETHER_SLICE_UNBOUNDED) { sha3_update__aether_view(ctx, data); return; }
-#line 270 "std/cryptography/sha3/module.ae"
+#line 285 "std/cryptography/sha3/module.ae"
 if ((aether_slice_len_int(data)) < 0) {
         {
             aether_panic_capture_stack();
             aether_panic(((const char*)&_ae_slit_6e451cd686d4ead7));
         }
     }
-#line 271 "std/cryptography/sha3/module.ae"
+#line 286 "std/cryptography/sha3/module.ae"
 int length = (aether_slice_len_int(data));
-#line 272 "std/cryptography/sha3/module.ae"
+#line 287 "std/cryptography/sha3/module.ae"
 sha3_Sha3Ctx* c = ((sha3_Sha3Ctx*)(ctx));
-#line 273 "std/cryptography/sha3/module.ae"
+#line 288 "std/cryptography/sha3/module.ae"
+if (c->squeezing == 1) {
+        {
+            aether_panic_capture_stack();
+            aether_panic(((const char*)&_ae_slit_ba8d3c121f39f975));
+        }
+    }
+#line 289 "std/cryptography/sha3/module.ae"
 if (length <= 0) {
         {
-#line 274 "std/cryptography/sha3/module.ae"
+#line 290 "std/cryptography/sha3/module.ae"
             return;
         }
     }
-#line 276 "std/cryptography/sha3/module.ae"
+#line 292 "std/cryptography/sha3/module.ae"
 int i = 0;
     unsigned char b = 0;
 while (i < length) {
         if (AETHER_RT_DATA_PRESENT(aether_caps_armed) && atomic_load_explicit(&aether_caps_armed, memory_order_relaxed) && aether_exec_poll()) { __aether_abort_call(); break; }
         {
-#line 278 "std/cryptography/sha3/module.ae"
-b = (*(unsigned char*)aether_slice_at(data, (int64_t)(i), sizeof(unsigned char), "std/cryptography/sha3/module.ae", 278));
-#line 279 "std/cryptography/sha3/module.ae"
+#line 294 "std/cryptography/sha3/module.ae"
+b = (*(unsigned char*)aether_slice_at(data, (int64_t)(i), sizeof(unsigned char), "std/cryptography/sha3/module.ae", 294));
+#line 295 "std/cryptography/sha3/module.ae"
 sha3_feed_byte(c, (b & 255));
-#line 280 "std/cryptography/sha3/module.ae"
+#line 296 "std/cryptography/sha3/module.ae"
 i = (i + 1);
         }
     }
 }
 
-#line 286 "std/cryptography/sha3/module.ae"
+#line 302 "std/cryptography/sha3/module.ae"
 static AETHER_MAYBE_UNUSED void sha3_do_pad(sha3_Sha3Ctx* c) {
-#line 288 "std/cryptography/sha3/module.ae"
+#line 304 "std/cryptography/sha3/module.ae"
 bytes_set(c->buf, c->buf_len, (c->pad & 255));
-#line 290 "std/cryptography/sha3/module.ae"
+#line 306 "std/cryptography/sha3/module.ae"
 int j = (c->buf_len + 1);
 while (j < c->rate) {
         if (AETHER_RT_DATA_PRESENT(aether_caps_armed) && atomic_load_explicit(&aether_caps_armed, memory_order_relaxed) && aether_exec_poll()) { __aether_abort_call(); break; }
         {
-#line 292 "std/cryptography/sha3/module.ae"
+#line 308 "std/cryptography/sha3/module.ae"
 bytes_set(c->buf, j, 0);
-#line 293 "std/cryptography/sha3/module.ae"
+#line 309 "std/cryptography/sha3/module.ae"
 j = (j + 1);
         }
     }
-#line 296 "std/cryptography/sha3/module.ae"
+#line 312 "std/cryptography/sha3/module.ae"
 int last = bytes_get(c->buf, (c->rate - 1));
-#line 297 "std/cryptography/sha3/module.ae"
+#line 313 "std/cryptography/sha3/module.ae"
 bytes_set(c->buf, (c->rate - 1), (last | 0x80));
-#line 298 "std/cryptography/sha3/module.ae"
+#line 314 "std/cryptography/sha3/module.ae"
 sha3_absorb_block(c, c->buf, 0, c->rate);
-#line 299 "std/cryptography/sha3/module.ae"
+#line 315 "std/cryptography/sha3/module.ae"
 (c->buf_len = 0);
 }
 
-#line 303 "std/cryptography/sha3/module.ae"
+#line 319 "std/cryptography/sha3/module.ae"
 static AETHER_MAYBE_UNUSED void* sha3_squeeze(sha3_Sha3Ctx* c, int n) {
-#line 304 "std/cryptography/sha3/module.ae"
+#line 320 "std/cryptography/sha3/module.ae"
 void* out = bytes_new(n);
-#line 305 "std/cryptography/sha3/module.ae"
+#line 321 "std/cryptography/sha3/module.ae"
 int produced = 0;
     int avail = 0;
     int li = 0;
@@ -78270,154 +78301,168 @@ int produced = 0;
 while (produced < n) {
         if (AETHER_RT_DATA_PRESENT(aether_caps_armed) && atomic_load_explicit(&aether_caps_armed, memory_order_relaxed) && aether_exec_poll()) { __aether_abort_call(); break; }
         {
-#line 308 "std/cryptography/sha3/module.ae"
+#line 324 "std/cryptography/sha3/module.ae"
 avail = c->rate;
-#line 309 "std/cryptography/sha3/module.ae"
+#line 325 "std/cryptography/sha3/module.ae"
 if ((n - produced) < avail) {
                 {
-#line 310 "std/cryptography/sha3/module.ae"
+#line 326 "std/cryptography/sha3/module.ae"
 avail = (n - produced);
                 }
             }
-#line 312 "std/cryptography/sha3/module.ae"
+#line 328 "std/cryptography/sha3/module.ae"
 li = 0;
 while ((li * 8) < avail) {
                 if (AETHER_RT_DATA_PRESENT(aether_caps_armed) && atomic_load_explicit(&aether_caps_armed, memory_order_relaxed) && aether_exec_poll()) { __aether_abort_call(); break; }
                 {
-#line 314 "std/cryptography/sha3/module.ae"
-lane = c->s[aether_array_index((int64_t)(li), 25, "std/cryptography/sha3/module.ae", 314)];
-#line 315 "std/cryptography/sha3/module.ae"
+#line 330 "std/cryptography/sha3/module.ae"
+lane = c->s[aether_array_index((int64_t)(li), 25, "std/cryptography/sha3/module.ae", 330)];
+#line 331 "std/cryptography/sha3/module.ae"
 base = (li * 8);
-#line 316 "std/cryptography/sha3/module.ae"
+#line 332 "std/cryptography/sha3/module.ae"
 k = 0;
 while (k < 8) {
                         if (AETHER_RT_DATA_PRESENT(aether_caps_armed) && atomic_load_explicit(&aether_caps_armed, memory_order_relaxed) && aether_exec_poll()) { __aether_abort_call(); break; }
                         {
-#line 318 "std/cryptography/sha3/module.ae"
+#line 334 "std/cryptography/sha3/module.ae"
 pos = (base + k);
-#line 319 "std/cryptography/sha3/module.ae"
+#line 335 "std/cryptography/sha3/module.ae"
 if (pos < avail) {
                                 {
-#line 320 "std/cryptography/sha3/module.ae"
+#line 336 "std/cryptography/sha3/module.ae"
 b = (bits_lsr64(lane, (8 * k)) & (int64_t)255);
-#line 321 "std/cryptography/sha3/module.ae"
+#line 337 "std/cryptography/sha3/module.ae"
 bytes_set(out, (produced + pos), b);
                                 }
                             }
-#line 323 "std/cryptography/sha3/module.ae"
+#line 339 "std/cryptography/sha3/module.ae"
 k = (k + 1);
                         }
                     }
-#line 325 "std/cryptography/sha3/module.ae"
+#line 341 "std/cryptography/sha3/module.ae"
 li = (li + 1);
                 }
             }
-#line 327 "std/cryptography/sha3/module.ae"
+#line 343 "std/cryptography/sha3/module.ae"
 produced = (produced + avail);
-#line 328 "std/cryptography/sha3/module.ae"
+#line 344 "std/cryptography/sha3/module.ae"
 if (produced < n) {
                 {
-#line 329 "std/cryptography/sha3/module.ae"
+#line 345 "std/cryptography/sha3/module.ae"
 sha3_keccak_f(c);
                 }
             }
         }
     }
-#line 332 "std/cryptography/sha3/module.ae"
+#line 348 "std/cryptography/sha3/module.ae"
     {
         void* _builder_ret = out;
         return _builder_ret;
     }
 }
 
-#line 335 "std/cryptography/sha3/module.ae"
+#line 351 "std/cryptography/sha3/module.ae"
 static inline AETHER_MAYBE_UNUSED void sha3_free_internals(sha3_Sha3Ctx* c) {
-#line 336 "std/cryptography/sha3/module.ae"
+#line 352 "std/cryptography/sha3/module.ae"
 if (c->buf != NULL) {
         {
-#line 337 "std/cryptography/sha3/module.ae"
+#line 353 "std/cryptography/sha3/module.ae"
 bytes_wipe_free(c->buf);
-#line 338 "std/cryptography/sha3/module.ae"
+#line 354 "std/cryptography/sha3/module.ae"
 (c->buf = NULL);
         }
     }
 }
 
-#line 346 "std/cryptography/sha3/module.ae"
+#line 362 "std/cryptography/sha3/module.ae"
 static inline AETHER_MAYBE_UNUSED void sha3_wipe_ctx_free(void* ctx) {
-#line 347 "std/cryptography/sha3/module.ae"
+#line 363 "std/cryptography/sha3/module.ae"
 sha3_Sha3Ctx* c = ((sha3_Sha3Ctx*)(ctx));
-#line 348 "std/cryptography/sha3/module.ae"
+#line 364 "std/cryptography/sha3/module.ae"
 sha3_free_internals(c);
-#line 349 "std/cryptography/sha3/module.ae"
+#line 365 "std/cryptography/sha3/module.ae"
 mem_wipe(ctx, ((int)sizeof(struct sha3_Sha3Ctx)));
-#line 350 "std/cryptography/sha3/module.ae"
+#line 366 "std/cryptography/sha3/module.ae"
 free((void*)ctx);
 }
 
-#line 356 "std/cryptography/sha3/module.ae"
+#line 372 "std/cryptography/sha3/module.ae"
 static inline AETHER_MAYBE_UNUSED void sha3_free_ctx(void* ctx) {
-#line 357 "std/cryptography/sha3/module.ae"
+#line 373 "std/cryptography/sha3/module.ae"
 if (ctx == NULL) {
         {
-#line 358 "std/cryptography/sha3/module.ae"
+#line 374 "std/cryptography/sha3/module.ae"
             return;
         }
     }
-#line 360 "std/cryptography/sha3/module.ae"
+#line 376 "std/cryptography/sha3/module.ae"
 sha3_wipe_ctx_free(ctx);
 }
 
-#line 366 "std/cryptography/sha3/module.ae"
+#line 382 "std/cryptography/sha3/module.ae"
 static inline AETHER_MAYBE_UNUSED void* sha3_final_bytes(void* ctx, int out_len) {
-#line 367 "std/cryptography/sha3/module.ae"
+#line 383 "std/cryptography/sha3/module.ae"
 sha3_Sha3Ctx* c = ((sha3_Sha3Ctx*)(ctx));
-#line 368 "std/cryptography/sha3/module.ae"
+#line 384 "std/cryptography/sha3/module.ae"
+if (c->squeezing == 1) {
+        {
+            aether_panic_capture_stack();
+            aether_panic(((const char*)&_ae_slit_32ced67fb2b40920));
+        }
+    }
+#line 385 "std/cryptography/sha3/module.ae"
 int n = c->out_len;
-#line 369 "std/cryptography/sha3/module.ae"
+#line 386 "std/cryptography/sha3/module.ae"
 if (c->is_shake == 1) {
         {
-#line 370 "std/cryptography/sha3/module.ae"
+#line 387 "std/cryptography/sha3/module.ae"
 n = out_len;
         }
     }
-#line 372 "std/cryptography/sha3/module.ae"
+#line 389 "std/cryptography/sha3/module.ae"
 sha3_do_pad(c);
-#line 377 "std/cryptography/sha3/module.ae"
+#line 394 "std/cryptography/sha3/module.ae"
 void* out = sha3_squeeze(c, n);
-#line 378 "std/cryptography/sha3/module.ae"
+#line 395 "std/cryptography/sha3/module.ae"
 bytes_set_length(out, n);
-#line 379 "std/cryptography/sha3/module.ae"
+#line 396 "std/cryptography/sha3/module.ae"
 sha3_wipe_ctx_free(ctx);
-#line 380 "std/cryptography/sha3/module.ae"
+#line 397 "std/cryptography/sha3/module.ae"
     {
         void* _builder_ret = out;
         return _builder_ret;
     }
 }
 
-#line 385 "std/cryptography/sha3/module.ae"
+#line 402 "std/cryptography/sha3/module.ae"
 static AETHER_MAYBE_UNUSED const char* sha3_final_hex(void* ctx, int out_len) {
     const char* s = NULL;
     aether_unwind_track_str_place((const void*)&s, NULL);
-#line 386 "std/cryptography/sha3/module.ae"
+#line 403 "std/cryptography/sha3/module.ae"
 sha3_Sha3Ctx* c = ((sha3_Sha3Ctx*)(ctx));
-#line 387 "std/cryptography/sha3/module.ae"
+#line 404 "std/cryptography/sha3/module.ae"
+if (c->squeezing == 1) {
+        {
+            aether_panic_capture_stack();
+            aether_panic(((const char*)&_ae_slit_a9f3b9ba4e85a0e6));
+        }
+    }
+#line 405 "std/cryptography/sha3/module.ae"
 int n = c->out_len;
-#line 388 "std/cryptography/sha3/module.ae"
+#line 406 "std/cryptography/sha3/module.ae"
 if (c->is_shake == 1) {
         {
-#line 389 "std/cryptography/sha3/module.ae"
+#line 407 "std/cryptography/sha3/module.ae"
 n = out_len;
         }
     }
-#line 391 "std/cryptography/sha3/module.ae"
+#line 409 "std/cryptography/sha3/module.ae"
 sha3_do_pad(c);
-#line 392 "std/cryptography/sha3/module.ae"
+#line 410 "std/cryptography/sha3/module.ae"
 void* out = sha3_squeeze(c, n);
-#line 393 "std/cryptography/sha3/module.ae"
+#line 411 "std/cryptography/sha3/module.ae"
 void* hexbuf = bytes_new((n * 2));
-#line 394 "std/cryptography/sha3/module.ae"
+#line 412 "std/cryptography/sha3/module.ae"
 int i = 0;
     int b = 0;
     int hi = 0;
@@ -78427,46 +78472,46 @@ int i = 0;
 while (i < n) {
         if (AETHER_RT_DATA_PRESENT(aether_caps_armed) && atomic_load_explicit(&aether_caps_armed, memory_order_relaxed) && aether_exec_poll()) { __aether_abort_call(); break; }
         {
-#line 396 "std/cryptography/sha3/module.ae"
+#line 414 "std/cryptography/sha3/module.ae"
 b = bytes_get(out, i);
-#line 397 "std/cryptography/sha3/module.ae"
+#line 415 "std/cryptography/sha3/module.ae"
 hi = ((b >> 4) & 15);
-#line 398 "std/cryptography/sha3/module.ae"
+#line 416 "std/cryptography/sha3/module.ae"
 lo = (b & 15);
-#line 399 "std/cryptography/sha3/module.ae"
+#line 417 "std/cryptography/sha3/module.ae"
 c_hi = (48 + hi);
-#line 400 "std/cryptography/sha3/module.ae"
+#line 418 "std/cryptography/sha3/module.ae"
 if (hi >= 10) {
                 {
-#line 401 "std/cryptography/sha3/module.ae"
+#line 419 "std/cryptography/sha3/module.ae"
 c_hi = (87 + hi);
                 }
             }
-#line 403 "std/cryptography/sha3/module.ae"
+#line 421 "std/cryptography/sha3/module.ae"
 c_lo = (48 + lo);
-#line 404 "std/cryptography/sha3/module.ae"
+#line 422 "std/cryptography/sha3/module.ae"
 if (lo >= 10) {
                 {
-#line 405 "std/cryptography/sha3/module.ae"
+#line 423 "std/cryptography/sha3/module.ae"
 c_lo = (87 + lo);
                 }
             }
-#line 407 "std/cryptography/sha3/module.ae"
+#line 425 "std/cryptography/sha3/module.ae"
 bytes_set(hexbuf, (i * 2), c_hi);
-#line 408 "std/cryptography/sha3/module.ae"
+#line 426 "std/cryptography/sha3/module.ae"
 bytes_set(hexbuf, ((i * 2) + 1), c_lo);
-#line 409 "std/cryptography/sha3/module.ae"
+#line 427 "std/cryptography/sha3/module.ae"
 i = (i + 1);
         }
     }
-#line 411 "std/cryptography/sha3/module.ae"
+#line 429 "std/cryptography/sha3/module.ae"
 bytes_wipe_free(out);
-#line 412 "std/cryptography/sha3/module.ae"
+#line 430 "std/cryptography/sha3/module.ae"
 { const char* _ae_new = (const char*)(bytes_finish(hexbuf, (n * 2))); const char* _tmp_old = s; s = _ae_new; aether_heap_str_free(_tmp_old); }
-#line 413 "std/cryptography/sha3/module.ae"
+#line 431 "std/cryptography/sha3/module.ae"
 sha3_wipe_ctx_free(ctx);
 const char* _ae_mv279; 
-#line 414 "std/cryptography/sha3/module.ae"
+#line 432 "std/cryptography/sha3/module.ae"
     {
         const char* _builder_ret = (_ae_mv279 = s, s = NULL, _ae_mv279);
         /* deferred */ aether_unwind_forget((const void*)&s); aether_heap_str_free(s); s = NULL;
@@ -78475,25 +78520,93 @@ const char* _ae_mv279;
     /* deferred */ aether_unwind_forget((const void*)&s); aether_heap_str_free(s); s = NULL;
 }
 
-#line 419 "std/cryptography/sha3/module.ae"
+#line 442 "std/cryptography/sha3/module.ae"
+static AETHER_MAYBE_UNUSED void* sha3_xof_read(void* ctx, int n) {
+#line 443 "std/cryptography/sha3/module.ae"
+sha3_Sha3Ctx* c = ((sha3_Sha3Ctx*)(ctx));
+#line 444 "std/cryptography/sha3/module.ae"
+if (c->is_shake != 1) {
+        {
+            aether_panic_capture_stack();
+            aether_panic(((const char*)&_ae_slit_d9eff81612020437));
+        }
+    }
+#line 445 "std/cryptography/sha3/module.ae"
+if (n < 0) {
+        {
+            aether_panic_capture_stack();
+            aether_panic(((const char*)&_ae_slit_37a2b8f560dec702));
+        }
+    }
+#line 446 "std/cryptography/sha3/module.ae"
+if (c->squeezing == 0) {
+        {
+#line 447 "std/cryptography/sha3/module.ae"
+sha3_do_pad(c);
+#line 448 "std/cryptography/sha3/module.ae"
+(c->squeezing = 1);
+#line 449 "std/cryptography/sha3/module.ae"
+(c->sq_off = 0);
+        }
+    }
+#line 451 "std/cryptography/sha3/module.ae"
+void* out = bytes_new(n);
+#line 452 "std/cryptography/sha3/module.ae"
+int i = 0;
+    int64_t lane = 0;
+    int64_t b = 0;
+while (i < n) {
+        if (AETHER_RT_DATA_PRESENT(aether_caps_armed) && atomic_load_explicit(&aether_caps_armed, memory_order_relaxed) && aether_exec_poll()) { __aether_abort_call(); break; }
+        {
+#line 454 "std/cryptography/sha3/module.ae"
+if (c->sq_off == c->rate) {
+                {
+#line 455 "std/cryptography/sha3/module.ae"
+sha3_keccak_f(c);
+#line 456 "std/cryptography/sha3/module.ae"
+(c->sq_off = 0);
+                }
+            }
+#line 458 "std/cryptography/sha3/module.ae"
+lane = c->s[aether_array_index((int64_t)((c->sq_off / 8)), 25, "std/cryptography/sha3/module.ae", 458)];
+#line 459 "std/cryptography/sha3/module.ae"
+b = (bits_lsr64(lane, (8 * (c->sq_off % 8))) & (int64_t)255);
+#line 460 "std/cryptography/sha3/module.ae"
+bytes_set(out, i, b);
+#line 461 "std/cryptography/sha3/module.ae"
+(c->sq_off = (c->sq_off + 1));
+#line 462 "std/cryptography/sha3/module.ae"
+i = (i + 1);
+        }
+    }
+#line 464 "std/cryptography/sha3/module.ae"
+bytes_set_length(out, n);
+#line 465 "std/cryptography/sha3/module.ae"
+    {
+        void* _builder_ret = out;
+        return _builder_ret;
+    }
+}
+
+#line 470 "std/cryptography/sha3/module.ae"
 static inline AETHER_MAYBE_UNUSED const char* sha3_oneshot_hex(const char* variant, AetherSlice data) {
     const char* err = NULL;
     aether_unwind_track_str_place((const void*)&err, NULL);
-#line 420 "std/cryptography/sha3/module.ae"
+#line 471 "std/cryptography/sha3/module.ae"
 if ((aether_slice_len_int(data)) < 0) {
         {
             aether_panic_capture_stack();
             aether_panic(((const char*)&_ae_slit_5ada9a66c303ed30));
         }
     }
-#line 421 "std/cryptography/sha3/module.ae"
+#line 472 "std/cryptography/sha3/module.ae"
     _tuple_ptr_string _tup167 = sha3_new(variant);
     void* ctx = _tup167._0;
     { const char* _tmp_old = err; err = _tup167._1; aether_heap_str_free(_tmp_old); }
-#line 422 "std/cryptography/sha3/module.ae"
+#line 473 "std/cryptography/sha3/module.ae"
 if (!string_equals(err, ((const char*)&_ae_slit_cbf29ce484222325))) {
         {
-#line 423 "std/cryptography/sha3/module.ae"
+#line 474 "std/cryptography/sha3/module.ae"
             {
                 const char* _builder_ret = ((const char*)&_ae_slit_cbf29ce484222325);
                 /* deferred */ aether_unwind_forget((const void*)&err); aether_heap_str_free(err); err = NULL;
@@ -78501,9 +78614,9 @@ if (!string_equals(err, ((const char*)&_ae_slit_cbf29ce484222325))) {
             }
         }
     }
-#line 425 "std/cryptography/sha3/module.ae"
+#line 476 "std/cryptography/sha3/module.ae"
 sha3_update(ctx, data);
-#line 426 "std/cryptography/sha3/module.ae"
+#line 477 "std/cryptography/sha3/module.ae"
     {
         const char* _builder_ret = (const char*)(sha3_final_hex(ctx, 0));
         /* deferred */ aether_unwind_forget((const void*)&err); aether_heap_str_free(err); err = NULL;
@@ -78512,25 +78625,25 @@ sha3_update(ctx, data);
     /* deferred */ aether_unwind_forget((const void*)&err); aether_heap_str_free(err); err = NULL;
 }
 
-#line 428 "std/cryptography/sha3/module.ae"
+#line 479 "std/cryptography/sha3/module.ae"
 static inline AETHER_MAYBE_UNUSED void* sha3_oneshot_bytes(const char* variant, AetherSlice data) {
     const char* err = NULL;
     aether_unwind_track_str_place((const void*)&err, NULL);
-#line 429 "std/cryptography/sha3/module.ae"
+#line 480 "std/cryptography/sha3/module.ae"
 if ((aether_slice_len_int(data)) < 0) {
         {
             aether_panic_capture_stack();
             aether_panic(((const char*)&_ae_slit_2e3e3ac6bb71111a));
         }
     }
-#line 430 "std/cryptography/sha3/module.ae"
+#line 481 "std/cryptography/sha3/module.ae"
     _tuple_ptr_string _tup168 = sha3_new(variant);
     void* ctx = _tup168._0;
     { const char* _tmp_old = err; err = _tup168._1; aether_heap_str_free(_tmp_old); }
-#line 431 "std/cryptography/sha3/module.ae"
+#line 482 "std/cryptography/sha3/module.ae"
 if (!string_equals(err, ((const char*)&_ae_slit_cbf29ce484222325))) {
         {
-#line 432 "std/cryptography/sha3/module.ae"
+#line 483 "std/cryptography/sha3/module.ae"
             {
                 void* _builder_ret = NULL;
                 /* deferred */ aether_unwind_forget((const void*)&err); aether_heap_str_free(err); err = NULL;
@@ -78538,9 +78651,9 @@ if (!string_equals(err, ((const char*)&_ae_slit_cbf29ce484222325))) {
             }
         }
     }
-#line 434 "std/cryptography/sha3/module.ae"
+#line 485 "std/cryptography/sha3/module.ae"
 sha3_update(ctx, data);
-#line 435 "std/cryptography/sha3/module.ae"
+#line 486 "std/cryptography/sha3/module.ae"
     {
         void* _builder_ret = sha3_final_bytes(ctx, 0);
         /* deferred */ aether_unwind_forget((const void*)&err); aether_heap_str_free(err); err = NULL;
@@ -78549,153 +78662,153 @@ sha3_update(ctx, data);
     /* deferred */ aether_unwind_forget((const void*)&err); aether_heap_str_free(err); err = NULL;
 }
 
-#line 438 "std/cryptography/sha3/module.ae"
+#line 489 "std/cryptography/sha3/module.ae"
 static inline AETHER_MAYBE_UNUSED const char* sha3_sha3_224_hex(AetherSlice data) {
-#line 439 "std/cryptography/sha3/module.ae"
+#line 490 "std/cryptography/sha3/module.ae"
 if ((aether_slice_len_int(data)) < 0) {
         {
             aether_panic_capture_stack();
             aether_panic(((const char*)&_ae_slit_4c02b4c56ad9fec4));
         }
     }
-#line 440 "std/cryptography/sha3/module.ae"
+#line 491 "std/cryptography/sha3/module.ae"
     {
         const char* _builder_ret = (const char*)(sha3_oneshot_hex(((const char*)&_ae_slit_da1dd279ed0ad3b3), data));
         return _builder_ret;
     }
 }
 
-#line 442 "std/cryptography/sha3/module.ae"
+#line 493 "std/cryptography/sha3/module.ae"
 static inline AETHER_MAYBE_UNUSED void* sha3_sha3_224_bytes(AetherSlice data) {
-#line 443 "std/cryptography/sha3/module.ae"
+#line 494 "std/cryptography/sha3/module.ae"
 if ((aether_slice_len_int(data)) < 0) {
         {
             aether_panic_capture_stack();
             aether_panic(((const char*)&_ae_slit_10baadf3e4dfc066));
         }
     }
-#line 444 "std/cryptography/sha3/module.ae"
+#line 495 "std/cryptography/sha3/module.ae"
     {
         void* _builder_ret = sha3_oneshot_bytes(((const char*)&_ae_slit_da1dd279ed0ad3b3), data);
         return _builder_ret;
     }
 }
 
-#line 446 "std/cryptography/sha3/module.ae"
+#line 497 "std/cryptography/sha3/module.ae"
 static inline AETHER_MAYBE_UNUSED const char* sha3_sha3_256_hex(AetherSlice data) {
-#line 447 "std/cryptography/sha3/module.ae"
+#line 498 "std/cryptography/sha3/module.ae"
 if ((aether_slice_len_int(data)) < 0) {
         {
             aether_panic_capture_stack();
             aether_panic(((const char*)&_ae_slit_d99a54722bb9b755));
         }
     }
-#line 448 "std/cryptography/sha3/module.ae"
+#line 499 "std/cryptography/sha3/module.ae"
     {
         const char* _builder_ret = (const char*)(sha3_oneshot_hex(((const char*)&_ae_slit_da065279ecf71b52), data));
         return _builder_ret;
     }
 }
 
-#line 450 "std/cryptography/sha3/module.ae"
+#line 501 "std/cryptography/sha3/module.ae"
 static inline AETHER_MAYBE_UNUSED void* sha3_sha3_256_bytes(AetherSlice data) {
-#line 451 "std/cryptography/sha3/module.ae"
+#line 502 "std/cryptography/sha3/module.ae"
 if ((aether_slice_len_int(data)) < 0) {
         {
             aether_panic_capture_stack();
             aether_panic(((const char*)&_ae_slit_7e75025894b587d3));
         }
     }
-#line 452 "std/cryptography/sha3/module.ae"
+#line 503 "std/cryptography/sha3/module.ae"
     {
         void* _builder_ret = sha3_oneshot_bytes(((const char*)&_ae_slit_da065279ecf71b52), data);
         return _builder_ret;
     }
 }
 
-#line 454 "std/cryptography/sha3/module.ae"
+#line 505 "std/cryptography/sha3/module.ae"
 static inline AETHER_MAYBE_UNUSED const char* sha3_sha3_384_hex(AetherSlice data) {
-#line 455 "std/cryptography/sha3/module.ae"
+#line 506 "std/cryptography/sha3/module.ae"
 if ((aether_slice_len_int(data)) < 0) {
         {
             aether_panic_capture_stack();
             aether_panic(((const char*)&_ae_slit_f2eff8978d7cabc5));
         }
     }
-#line 456 "std/cryptography/sha3/module.ae"
+#line 507 "std/cryptography/sha3/module.ae"
     {
         const char* _builder_ret = (const char*)(sha3_oneshot_hex(((const char*)&_ae_slit_d11c3b79e7d82f9e), data));
         return _builder_ret;
     }
 }
 
-#line 458 "std/cryptography/sha3/module.ae"
+#line 509 "std/cryptography/sha3/module.ae"
 static inline AETHER_MAYBE_UNUSED void* sha3_sha3_384_bytes(AetherSlice data) {
-#line 459 "std/cryptography/sha3/module.ae"
+#line 510 "std/cryptography/sha3/module.ae"
 if ((aether_slice_len_int(data)) < 0) {
         {
             aether_panic_capture_stack();
             aether_panic(((const char*)&_ae_slit_8da6a116313e3183));
         }
     }
-#line 460 "std/cryptography/sha3/module.ae"
+#line 511 "std/cryptography/sha3/module.ae"
     {
         void* _builder_ret = sha3_oneshot_bytes(((const char*)&_ae_slit_d11c3b79e7d82f9e), data);
         return _builder_ret;
     }
 }
 
-#line 462 "std/cryptography/sha3/module.ae"
+#line 513 "std/cryptography/sha3/module.ae"
 static inline AETHER_MAYBE_UNUSED const char* sha3_sha3_512_hex(AetherSlice data) {
-#line 463 "std/cryptography/sha3/module.ae"
+#line 514 "std/cryptography/sha3/module.ae"
 if ((aether_slice_len_int(data)) < 0) {
         {
             aether_panic_capture_stack();
             aether_panic(((const char*)&_ae_slit_df5620261fa22064));
         }
     }
-#line 464 "std/cryptography/sha3/module.ae"
+#line 515 "std/cryptography/sha3/module.ae"
     {
         const char* _builder_ret = (const char*)(sha3_oneshot_hex(((const char*)&_ae_slit_9c9eb179c9f76963), data));
         return _builder_ret;
     }
 }
 
-#line 466 "std/cryptography/sha3/module.ae"
+#line 517 "std/cryptography/sha3/module.ae"
 static inline AETHER_MAYBE_UNUSED void* sha3_sha3_512_bytes(AetherSlice data) {
-#line 467 "std/cryptography/sha3/module.ae"
+#line 518 "std/cryptography/sha3/module.ae"
 if ((aether_slice_len_int(data)) < 0) {
         {
             aether_panic_capture_stack();
             aether_panic(((const char*)&_ae_slit_b44d437484a7db06));
         }
     }
-#line 468 "std/cryptography/sha3/module.ae"
+#line 519 "std/cryptography/sha3/module.ae"
     {
         void* _builder_ret = sha3_oneshot_bytes(((const char*)&_ae_slit_9c9eb179c9f76963), data);
         return _builder_ret;
     }
 }
 
-#line 473 "std/cryptography/sha3/module.ae"
+#line 524 "std/cryptography/sha3/module.ae"
 static inline AETHER_MAYBE_UNUSED const char* sha3_shake_hex(const char* variant, AetherSlice data, int out_len) {
     const char* err = NULL;
     aether_unwind_track_str_place((const void*)&err, NULL);
-#line 474 "std/cryptography/sha3/module.ae"
+#line 525 "std/cryptography/sha3/module.ae"
 if ((aether_slice_len_int(data)) < 0) {
         {
             aether_panic_capture_stack();
             aether_panic(((const char*)&_ae_slit_52b30cb2b073422e));
         }
     }
-#line 475 "std/cryptography/sha3/module.ae"
+#line 526 "std/cryptography/sha3/module.ae"
     _tuple_ptr_string _tup169 = sha3_new(variant);
     void* ctx = _tup169._0;
     { const char* _tmp_old = err; err = _tup169._1; aether_heap_str_free(_tmp_old); }
-#line 476 "std/cryptography/sha3/module.ae"
+#line 527 "std/cryptography/sha3/module.ae"
 if (!string_equals(err, ((const char*)&_ae_slit_cbf29ce484222325))) {
         {
-#line 477 "std/cryptography/sha3/module.ae"
+#line 528 "std/cryptography/sha3/module.ae"
             {
                 const char* _builder_ret = ((const char*)&_ae_slit_cbf29ce484222325);
                 /* deferred */ aether_unwind_forget((const void*)&err); aether_heap_str_free(err); err = NULL;
@@ -78703,9 +78816,9 @@ if (!string_equals(err, ((const char*)&_ae_slit_cbf29ce484222325))) {
             }
         }
     }
-#line 479 "std/cryptography/sha3/module.ae"
+#line 530 "std/cryptography/sha3/module.ae"
 sha3_update(ctx, data);
-#line 480 "std/cryptography/sha3/module.ae"
+#line 531 "std/cryptography/sha3/module.ae"
     {
         const char* _builder_ret = (const char*)(sha3_final_hex(ctx, out_len));
         /* deferred */ aether_unwind_forget((const void*)&err); aether_heap_str_free(err); err = NULL;
@@ -78714,25 +78827,25 @@ sha3_update(ctx, data);
     /* deferred */ aether_unwind_forget((const void*)&err); aether_heap_str_free(err); err = NULL;
 }
 
-#line 482 "std/cryptography/sha3/module.ae"
+#line 533 "std/cryptography/sha3/module.ae"
 static inline AETHER_MAYBE_UNUSED void* sha3_shake_bytes(const char* variant, AetherSlice data, int out_len) {
     const char* err = NULL;
     aether_unwind_track_str_place((const void*)&err, NULL);
-#line 483 "std/cryptography/sha3/module.ae"
+#line 534 "std/cryptography/sha3/module.ae"
 if ((aether_slice_len_int(data)) < 0) {
         {
             aether_panic_capture_stack();
             aether_panic(((const char*)&_ae_slit_5da9ccf0099d8100));
         }
     }
-#line 484 "std/cryptography/sha3/module.ae"
+#line 535 "std/cryptography/sha3/module.ae"
     _tuple_ptr_string _tup170 = sha3_new(variant);
     void* ctx = _tup170._0;
     { const char* _tmp_old = err; err = _tup170._1; aether_heap_str_free(_tmp_old); }
-#line 485 "std/cryptography/sha3/module.ae"
+#line 536 "std/cryptography/sha3/module.ae"
 if (!string_equals(err, ((const char*)&_ae_slit_cbf29ce484222325))) {
         {
-#line 486 "std/cryptography/sha3/module.ae"
+#line 537 "std/cryptography/sha3/module.ae"
             {
                 void* _builder_ret = NULL;
                 /* deferred */ aether_unwind_forget((const void*)&err); aether_heap_str_free(err); err = NULL;
@@ -78740,9 +78853,9 @@ if (!string_equals(err, ((const char*)&_ae_slit_cbf29ce484222325))) {
             }
         }
     }
-#line 488 "std/cryptography/sha3/module.ae"
+#line 539 "std/cryptography/sha3/module.ae"
 sha3_update(ctx, data);
-#line 489 "std/cryptography/sha3/module.ae"
+#line 540 "std/cryptography/sha3/module.ae"
     {
         void* _builder_ret = sha3_final_bytes(ctx, out_len);
         /* deferred */ aether_unwind_forget((const void*)&err); aether_heap_str_free(err); err = NULL;
@@ -78751,64 +78864,64 @@ sha3_update(ctx, data);
     /* deferred */ aether_unwind_forget((const void*)&err); aether_heap_str_free(err); err = NULL;
 }
 
-#line 492 "std/cryptography/sha3/module.ae"
+#line 543 "std/cryptography/sha3/module.ae"
 static inline AETHER_MAYBE_UNUSED const char* sha3_shake128_hex(AetherSlice data, int out_len) {
-#line 493 "std/cryptography/sha3/module.ae"
+#line 544 "std/cryptography/sha3/module.ae"
 if ((aether_slice_len_int(data)) < 0) {
         {
             aether_panic_capture_stack();
             aether_panic(((const char*)&_ae_slit_dde7a9d7d21ef1f3));
         }
     }
-#line 494 "std/cryptography/sha3/module.ae"
+#line 545 "std/cryptography/sha3/module.ae"
     {
         const char* _builder_ret = (const char*)(sha3_shake_hex(((const char*)&_ae_slit_61aa2937096a7d66), data, out_len));
         return _builder_ret;
     }
 }
 
-#line 496 "std/cryptography/sha3/module.ae"
+#line 547 "std/cryptography/sha3/module.ae"
 static inline AETHER_MAYBE_UNUSED void* sha3_shake128_bytes(AetherSlice data, int out_len) {
-#line 497 "std/cryptography/sha3/module.ae"
+#line 548 "std/cryptography/sha3/module.ae"
 if ((aether_slice_len_int(data)) < 0) {
         {
             aether_panic_capture_stack();
             aether_panic(((const char*)&_ae_slit_3f70d9fba9009ea1));
         }
     }
-#line 498 "std/cryptography/sha3/module.ae"
+#line 549 "std/cryptography/sha3/module.ae"
     {
         void* _builder_ret = sha3_shake_bytes(((const char*)&_ae_slit_61aa2937096a7d66), data, out_len);
         return _builder_ret;
     }
 }
 
-#line 500 "std/cryptography/sha3/module.ae"
+#line 551 "std/cryptography/sha3/module.ae"
 static inline AETHER_MAYBE_UNUSED const char* sha3_shake256_hex(AetherSlice data, int out_len) {
-#line 501 "std/cryptography/sha3/module.ae"
+#line 552 "std/cryptography/sha3/module.ae"
 if ((aether_slice_len_int(data)) < 0) {
         {
             aether_panic_capture_stack();
             aether_panic(((const char*)&_ae_slit_324a286a0f6e8d23));
         }
     }
-#line 502 "std/cryptography/sha3/module.ae"
+#line 553 "std/cryptography/sha3/module.ae"
     {
         const char* _builder_ret = (const char*)(sha3_shake_hex(((const char*)&_ae_slit_7c689e3718c79212), data, out_len));
         return _builder_ret;
     }
 }
 
-#line 504 "std/cryptography/sha3/module.ae"
+#line 555 "std/cryptography/sha3/module.ae"
 static inline AETHER_MAYBE_UNUSED void* sha3_shake256_bytes(AetherSlice data, int out_len) {
-#line 505 "std/cryptography/sha3/module.ae"
+#line 556 "std/cryptography/sha3/module.ae"
 if ((aether_slice_len_int(data)) < 0) {
         {
             aether_panic_capture_stack();
             aether_panic(((const char*)&_ae_slit_d786ebbba5509091));
         }
     }
-#line 506 "std/cryptography/sha3/module.ae"
+#line 557 "std/cryptography/sha3/module.ae"
     {
         void* _builder_ret = sha3_shake_bytes(((const char*)&_ae_slit_7c689e3718c79212), data, out_len);
         return _builder_ret;
@@ -196414,8 +196527,8 @@ AETHER_WEAK_DEF int aether_std_outcome(void) { return aether_last_outcome(); }
 AETHER_WEAK_DEF const char* aether_std_outcome_text(void) { return aether_last_outcome_text(); }
 
 #include "aether_abi.h"
-#if !defined(AETHER_RUNTIME_ABI_REV) || AETHER_VERSION_NUM != 969000 || AETHER_RUNTIME_ABI_REV != 8
-#error "this C was generated by aetherc 0.969.0 (runtime ABI 0.969.0/abi8), and is compiled against the runtime headers of another Aether: generate it again with that Aether's aetherc"
+#if !defined(AETHER_RUNTIME_ABI_REV) || AETHER_VERSION_NUM != 970000 || AETHER_RUNTIME_ABI_REV != 8
+#error "this C was generated by aetherc 0.970.0 (runtime ABI 0.970.0/abi8), and is compiled against the runtime headers of another Aether: generate it again with that Aether's aetherc"
 #endif
 extern void aether_exec_note_outcome(int outcome, const char* text);
 static _Atomic int _aether_lib_abi = 0;   /* 0 not yet asked, 1 the same, 2 another */
@@ -199954,6 +200067,15 @@ const void* aether_std_cryptography_sha3__final_hex(AetherValue* ctx, int32_t ou
     if (aether_exec_leave_outcome() != 0) {
         string_release((const char*)_aether_r);
         return (const void*){0};
+    }
+    return _aether_r;
+}
+AetherValue* aether_std_cryptography_sha3__xof_read(AetherValue* ctx, int32_t n) {
+    AETHER_LIB_ABI_GUARD(return (AetherValue*){0});
+    AETHER_EXEC_STUB_ENTER(return (AetherValue*){0});
+    AetherValue* _aether_r = sha3_xof_read(ctx, n);
+    if (aether_exec_leave_outcome() != 0) {
+        return (AetherValue*){0};
     }
     return _aether_r;
 }
@@ -210449,9 +210571,10 @@ static const struct _AetherLibFn _aether_lib_fns[] = {
     { "final_bytes", "aether_std_cryptography_sha2__final_bytes", "(ptr) -> ptr", "std/cryptography/sha2/module.ae", 548 },
     { "final_hex", "aether_std_cryptography_sha2__final_hex", "(ptr) -> string", "std/cryptography/sha2/module.ae", 558 },
     { "free_ctx", "aether_std_cryptography_sha2__free_ctx", "(ptr) -> void", "std/cryptography/sha2/module.ae", 607 },
-    { "free_ctx", "aether_std_cryptography_sha3__free_ctx", "(ptr) -> void", "std/cryptography/sha3/module.ae", 356 },
-    { "final_bytes", "aether_std_cryptography_sha3__final_bytes", "(ptr, int) -> ptr", "std/cryptography/sha3/module.ae", 366 },
-    { "final_hex", "aether_std_cryptography_sha3__final_hex", "(ptr, int) -> string", "std/cryptography/sha3/module.ae", 385 },
+    { "free_ctx", "aether_std_cryptography_sha3__free_ctx", "(ptr) -> void", "std/cryptography/sha3/module.ae", 372 },
+    { "final_bytes", "aether_std_cryptography_sha3__final_bytes", "(ptr, int) -> ptr", "std/cryptography/sha3/module.ae", 382 },
+    { "final_hex", "aether_std_cryptography_sha3__final_hex", "(ptr, int) -> string", "std/cryptography/sha3/module.ae", 402 },
+    { "xof_read", "aether_std_cryptography_sha3__xof_read", "(ptr, int) -> ptr", "std/cryptography/sha3/module.ae", 442 },
     { "free", "aether_std_cryptography_shield__free", "(ptr) -> void", "std/cryptography/shield/module.ae", 119 },
     { "final_bytes", "aether_std_cryptography_skein__final_bytes", "(ptr) -> ptr", "std/cryptography/skein/module.ae", 392 },
     { "final_hex", "aether_std_cryptography_skein__final_hex", "(ptr) -> string", "std/cryptography/skein/module.ae", 407 },
@@ -212364,6 +212487,8 @@ static const struct _AetherLibField _aether_lib_fields_38[] = {
     { "out_len", "int", "" },
     { "pad", "int", "" },
     { "is_shake", "int", "" },
+    { "squeezing", "int", "" },
+    { "sq_off", "int", "" },
 };
 static const struct _AetherLibField _aether_lib_fields_39[] = {
     { "prekey", "ptr", "" },
@@ -213272,7 +213397,7 @@ static const struct _AetherLibStruct _aether_lib_structs[] = {
     { "rsa_RsaKey", "", 4, _aether_lib_fields_35, "std/cryptography/rsa/module.ae", 76 },
     { "rsa_RsaMont", "", 6, _aether_lib_fields_36, "std/cryptography/rsa/module.ae", 286 },
     { "sha2_Sha2Ctx", "", 16, _aether_lib_fields_37, "std/cryptography/sha2/module.ae", 52 },
-    { "sha3_Sha3Ctx", "", 10, _aether_lib_fields_38, "std/cryptography/sha3/module.ae", 71 },
+    { "sha3_Sha3Ctx", "", 12, _aether_lib_fields_38, "std/cryptography/sha3/module.ae", 82 },
     { "Shielded", "", 2, _aether_lib_fields_39, "std/cryptography/shield/module.ae", 49 },
     { "skein_SkeinCtx", "", 11, _aether_lib_fields_40, "std/cryptography/skein/module.ae", 71 },
     { "sm3_Sm3Ctx", "", 13, _aether_lib_fields_41, "std/cryptography/sm3/module.ae", 61 },
@@ -213799,6 +213924,7 @@ static const char* const _aether_lib_src_sigs[] = {
     "(ctx: ptr) -> void",
     "(ctx: ptr, out_len: int) -> ptr",
     "(ctx: ptr, out_len: int) -> string",
+    "(ctx: ptr, n: int) -> ptr",
     "(handle: ptr) -> void",
     "(ctx: ptr) -> ptr",
     "(ctx: ptr) -> string",
@@ -215390,6 +215516,7 @@ static const char* const _aether_lib_fn_modules[] = {
     "std.cryptography.sha3",
     "std.cryptography.sha3",
     "std.cryptography.sha3",
+    "std.cryptography.sha3",
     "std.cryptography.shield",
     "std.cryptography.skein",
     "std.cryptography.skein",
@@ -216953,7 +217080,7 @@ static const char* const _aether_lib_closure_modules[] = {
 };
 
 static const struct _AetherLibMeta _aether_lib_meta = {
-    "1.11", "0.969.0", "build/emitted-c/stdlib.ae", 1588, _aether_lib_fns, 4, _aether_lib_closures, 386, _aether_lib_consts, 138, _aether_lib_structs, _aether_lib_src_sigs, _aether_lib_fn_modules, _aether_lib_const_modules, NULL, _aether_lib_closure_modules, 1, NULL, "aether_std_string_release", "aether_std_outcome",
+    "1.11", "0.970.0", "build/emitted-c/stdlib.ae", 1589, _aether_lib_fns, 4, _aether_lib_closures, 386, _aether_lib_consts, 138, _aether_lib_structs, _aether_lib_src_sigs, _aether_lib_fn_modules, _aether_lib_const_modules, NULL, _aether_lib_closure_modules, 1, NULL, "aether_std_string_release", "aether_std_outcome",
     1, AETHER_RUNTIME_ABI_ID, "outcome_check,string_release,actors"
 #if defined(__ELF__)
     ",own_runtime"

@@ -460,6 +460,7 @@ void aether_std_cryptography_sha2__free_ctx(AetherValue* ctx);
 void aether_std_cryptography_sha3__free_ctx(AetherValue* ctx);
 AetherValue* aether_std_cryptography_sha3__final_bytes(AetherValue* ctx, int32_t out_len);
 const void* aether_std_cryptography_sha3__final_hex(AetherValue* ctx, int32_t out_len);
+AetherValue* aether_std_cryptography_sha3__xof_read(AetherValue* ctx, int32_t n);
 void aether_std_cryptography_shield__free(AetherValue* handle);
 AetherValue* aether_std_cryptography_skein__final_bytes(AetherValue* ctx);
 const void* aether_std_cryptography_skein__final_hex(AetherValue* ctx);
