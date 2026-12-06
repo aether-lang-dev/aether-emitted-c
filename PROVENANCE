@@ -1,0 +1,28 @@
+Aether emitted C
+
+source:    https://github.com/aether-lang-dev/aether at b4df3c297a2230f9abb3dd5ea395650ecaf5763a
+compiler:  Aether Compiler v0.952.0
+sha256:    bcfcea10e78880d177f630c4f0fe5ed31e8c6bae6485f1199bf8c0d69d679da1  aetherc
+
+Made by scripts/emit-c-corpus.sh in that checkout, which ran:
+
+  AETHER_HOME=<checkout> aetherc --target-os=linux --target-arch=x86_64 --file-prefix-map=<checkout>/= \
+      --emit=csrc --with=fs,net,os,extern --lib-package=std \
+      --emit-catalog-header=emitted/stdlib.h --emit-catalog-json=emitted/stdlib.catalog.json \
+      build/emitted-c/stdlib.ae emitted/stdlib.c
+  AETHER_HOME=<checkout> aetherc --target-os=linux --target-arch=x86_64 --file-prefix-map=<checkout>/= \
+      examples/<path>.ae emitted/examples/<path>.c        (each example)
+
+To regenerate: check out the tag, download that release's aetherc, and run
+  sh scripts/emit-c-corpus.sh <aetherc> <new directory>
+then compare the tree with this one, which should be byte-identical.
+
+To compile the generated C here (gcc or clang):
+
+  cc -c -fwrapv -Iinclude -Iruntime -Iruntime/actors -Iruntime/config -Iruntime/memory -Iruntime/sandbox -Iruntime/scheduler -Iruntime/utils -Istd/actors -Istd/alloc -Istd/audio -Istd/bits -Istd/brotli -Istd/bytes -Istd/bytes/cursor -Istd/capsicum -Istd/casper -Istd/collections -Istd/config -Istd/cryptography -Istd/cryptography/aes -Istd/dl -Istd/fs -Istd/http/middleware -Istd/http/proxy -Istd/http/script_gateway -Istd/http/server/h2 -Istd/intmap -Istd/io -Istd/json -Istd/log -Istd/lzf -Istd/math -Istd/mem -Istd/net -Istd/os -Istd/posix/regex -Istd/posix/regex/freebsd -Istd/quote -Istd/regex/pcre2 -Istd/snapshot -Istd/strbuilder -Istd/string -Istd/sync -Istd/tar -Istd/tracking -Istd/udp -Istd/unicode -Istd/unicode/utf8proc -Istd/worker -Istd/xml -Istd/yaml -Istd/yaml/libfyaml/include -Istd/yaml/libfyaml/include/libfyaml -Istd/yaml/libfyaml/src -Istd/yaml/libfyaml_compat/mach -Istd/zlib -Istd/zstd  \
+      emitted/stdlib.c
+
+Examples left out (they need their directory's own build):
+  examples/06-tooling/03-project/src/main.ae
+  examples/06-tooling/04-lib-path/main.ae
+  examples/06-tooling/05-ae-help/broken.ae
