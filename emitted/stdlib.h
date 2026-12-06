@@ -774,6 +774,7 @@ const void* aether_std_http__server_set_tls(AetherValue* server, const char* cer
 const void* aether_std_http__server_set_tls_pem(AetherValue* server, const char* cert_pem, const char* key_pem);
 const void* aether_std_http__server_set_tls_backend(AetherValue* server, const char* backend);
 const void* aether_std_http__server_set_h2(AetherValue* server, int32_t max_concurrent_streams);
+const void* aether_std_http__server_allow_h2_older_nghttp2(AetherValue* server);
 const void* aether_std_http__server_set_h2_concurrent_dispatch(AetherValue* server, int32_t worker_count);
 const void* aether_std_http__server_set_multi_accept(AetherValue* server, int32_t on);
 const void* aether_std_http__server_set_keepalive(AetherValue* server, int32_t enabled, int32_t max_requests, int64_t idle_timeout);
