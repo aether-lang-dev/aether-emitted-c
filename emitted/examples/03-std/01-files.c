@@ -1168,6 +1168,9 @@ void fs_watch_close(void*);
 const char* string_concat(const char*, const char*);
 
 // Extern C function: aether_string_length_inline (@c_import, header owns the prototype)
+// Extern C function: aether_string_raw_ptr
+void* aether_string_raw_ptr(void*);
+
 // Extern C function: aether_string_char_at_inline (@c_import, header owns the prototype)
 // Extern C function: string_substring
 const char* string_substring(const char*, int, int);
@@ -1859,18 +1862,18 @@ static void _ae_defer_2(const void* _p);
 // Import: std.sort
 // Import: std.string
 // Import: std.strbuilder
-#line 493 "std/fs/module.ae"
+#line 494 "std/fs/module.ae"
 static inline AETHER_MAYBE_UNUSED _tuple_string_string fs_read(const char* path) {
     const char* content = NULL;
     const char* content_copy = NULL;
     aether_unwind_track_str_place((const void*)&content, NULL);
     aether_unwind_track_str_place((const void*)&content_copy, NULL);
-#line 498 "std/fs/module.ae"
-void* handle = file_open_raw(aether_string_data(path), "rb");
 #line 499 "std/fs/module.ae"
+void* handle = file_open_raw(aether_string_data(path), "rb");
+#line 500 "std/fs/module.ae"
 if ((intptr_t)handle == 0) {
         {
-#line 503 "std/fs/module.ae"
+#line 504 "std/fs/module.ae"
             {
                 _tuple_string_string _builder_ret = (_tuple_string_string){((const char*)&_ae_slit_cbf29ce484222325), aether_uniform_heap_str((const char*)(fs_error_message(aether_string_data(path), "cannot open file")), 0)};
                 /* deferred */ aether_unwind_forget((const void*)&content_copy); aether_heap_str_free(content_copy); content_copy = NULL;
@@ -1879,14 +1882,14 @@ if ((intptr_t)handle == 0) {
             }
         }
     }
-#line 505 "std/fs/module.ae"
-{ const char* _ae_new = (const char*)(aether_string_adopt(file_read_all_raw(handle))); const char* _tmp_old = content; content = _ae_new; aether_heap_str_free(_tmp_old); }
 #line 506 "std/fs/module.ae"
+{ const char* _ae_new = (const char*)(aether_string_adopt(file_read_all_raw(handle))); const char* _tmp_old = content; content = _ae_new; aether_heap_str_free(_tmp_old); }
+#line 507 "std/fs/module.ae"
 if (content == 0) {
         {
-#line 507 "std/fs/module.ae"
-file_close_raw(handle);
 #line 508 "std/fs/module.ae"
+file_close_raw(handle);
+#line 509 "std/fs/module.ae"
             {
                 _tuple_string_string _builder_ret = (_tuple_string_string){((const char*)&_ae_slit_cbf29ce484222325), aether_uniform_heap_str((const char*)(fs_error_message(aether_string_data(path), "cannot read file")), 0)};
                 /* deferred */ aether_unwind_forget((const void*)&content_copy); aether_heap_str_free(content_copy); content_copy = NULL;
@@ -1895,12 +1898,12 @@ file_close_raw(handle);
             }
         }
     }
-#line 510 "std/fs/module.ae"
-{ const char* _ae_new = (const char*)(aether_string_adopt(string_concat(content, ((const char*)&_ae_slit_cbf29ce484222325)))); const char* _tmp_old = content_copy; content_copy = _ae_new; aether_heap_str_free(_tmp_old); }
 #line 511 "std/fs/module.ae"
+{ const char* _ae_new = (const char*)(aether_string_adopt(string_concat(content, ((const char*)&_ae_slit_cbf29ce484222325)))); const char* _tmp_old = content_copy; content_copy = _ae_new; aether_heap_str_free(_tmp_old); }
+#line 512 "std/fs/module.ae"
 file_close_raw(handle);
 const char* _ae_mv0; 
-#line 512 "std/fs/module.ae"
+#line 513 "std/fs/module.ae"
     {
         _tuple_string_string _builder_ret = (_tuple_string_string){(_ae_mv0 = content_copy, content_copy = NULL, _ae_mv0), ((const char*)&_ae_slit_cbf29ce484222325)};
         /* deferred */ aether_unwind_forget((const void*)&content_copy); aether_heap_str_free(content_copy); content_copy = NULL;
@@ -1911,16 +1914,16 @@ const char* _ae_mv0;
     /* deferred */ aether_unwind_forget((const void*)&content); aether_heap_str_free(content); content = NULL;
 }
 
-#line 517 "std/fs/module.ae"
+#line 518 "std/fs/module.ae"
 static inline AETHER_MAYBE_UNUSED const char* fs_write(const char* path, const char* content) {
     const char* err = NULL;
     aether_unwind_track_str_place((const void*)&err, NULL);
-#line 522 "std/fs/module.ae"
-void* handle = file_open_raw(aether_string_data(path), "wb");
 #line 523 "std/fs/module.ae"
+void* handle = file_open_raw(aether_string_data(path), "wb");
+#line 524 "std/fs/module.ae"
 if ((intptr_t)handle == 0) {
         {
-#line 524 "std/fs/module.ae"
+#line 525 "std/fs/module.ae"
             {
                 const char* _builder_ret = aether_uniform_heap_str((const char*)(fs_error_message(aether_string_data(path), "cannot open file for writing")), 0);
                 /* deferred */ aether_unwind_forget((const void*)&err); aether_heap_str_free(err); err = NULL;
@@ -1928,19 +1931,19 @@ if ((intptr_t)handle == 0) {
             }
         }
     }
-#line 526 "std/fs/module.ae"
-int length = aether_string_length_inline(content);
 #line 527 "std/fs/module.ae"
+int length = aether_string_length_inline(content);
+#line 528 "std/fs/module.ae"
 int ok = file_write_raw(handle, aether_string_data(content), length);
 const char* _ae_mv1; 
-#line 528 "std/fs/module.ae"
+#line 529 "std/fs/module.ae"
 if (ok == 0) {
         {
-#line 529 "std/fs/module.ae"
-{ const char* _ae_new = aether_uniform_heap_str((const char*)(fs_error_message(aether_string_data(path), "write failed")), 0); const char* _tmp_old = err; err = _ae_new; aether_heap_str_free(_tmp_old); }
 #line 530 "std/fs/module.ae"
-file_close_raw(handle);
+{ const char* _ae_new = aether_uniform_heap_str((const char*)(fs_error_message(aether_string_data(path), "write failed")), 0); const char* _tmp_old = err; err = _ae_new; aether_heap_str_free(_tmp_old); }
 #line 531 "std/fs/module.ae"
+file_close_raw(handle);
+#line 532 "std/fs/module.ae"
             {
                 const char* _builder_ret = (_ae_mv1 = err, err = NULL, _ae_mv1);
                 /* deferred */ aether_unwind_forget((const void*)&err); aether_heap_str_free(err); err = NULL;
@@ -1948,12 +1951,12 @@ file_close_raw(handle);
             }
         }
     }
-#line 533 "std/fs/module.ae"
-int closed = file_close_raw(handle);
 #line 534 "std/fs/module.ae"
+int closed = file_close_raw(handle);
+#line 535 "std/fs/module.ae"
 if (closed < 0) {
         {
-#line 535 "std/fs/module.ae"
+#line 536 "std/fs/module.ae"
             {
                 const char* _builder_ret = aether_uniform_heap_str((const char*)(fs_error_message(aether_string_data(path), "close failed: buffered data was not written")), 0);
                 /* deferred */ aether_unwind_forget((const void*)&err); aether_heap_str_free(err); err = NULL;
@@ -1961,7 +1964,7 @@ if (closed < 0) {
             }
         }
     }
-#line 537 "std/fs/module.ae"
+#line 538 "std/fs/module.ae"
     {
         const char* _builder_ret = ((const char*)&_ae_slit_cbf29ce484222325);
         /* deferred */ aether_unwind_forget((const void*)&err); aether_heap_str_free(err); err = NULL;
@@ -1970,149 +1973,149 @@ if (closed < 0) {
     /* deferred */ aether_unwind_forget((const void*)&err); aether_heap_str_free(err); err = NULL;
 }
 
-#line 541 "std/fs/module.ae"
-static inline AETHER_MAYBE_UNUSED const char* fs_delete(const char* path) {
 #line 542 "std/fs/module.ae"
-int ok = file_delete_raw(aether_string_data(path));
+static inline AETHER_MAYBE_UNUSED const char* fs_delete(const char* path) {
 #line 543 "std/fs/module.ae"
+int ok = file_delete_raw(aether_string_data(path));
+#line 544 "std/fs/module.ae"
 if (ok == 0) {
         {
-#line 544 "std/fs/module.ae"
+#line 545 "std/fs/module.ae"
             {
                 const char* _builder_ret = ((const char*)&_ae_slit_a4bd59cabf640345);
                 return _builder_ret;
             }
         }
     }
-#line 546 "std/fs/module.ae"
+#line 547 "std/fs/module.ae"
     {
         const char* _builder_ret = ((const char*)&_ae_slit_cbf29ce484222325);
         return _builder_ret;
     }
 }
 
-#line 556 "std/fs/module.ae"
-static inline AETHER_MAYBE_UNUSED _tuple_int64_t_string fs_size(const char* path) {
 #line 557 "std/fs/module.ae"
-int64_t s = file_size_raw(aether_string_data(path));
+static inline AETHER_MAYBE_UNUSED _tuple_int64_t_string fs_size(const char* path) {
 #line 558 "std/fs/module.ae"
+int64_t s = file_size_raw(aether_string_data(path));
+#line 559 "std/fs/module.ae"
 if (s >= 0) {
         {
-#line 559 "std/fs/module.ae"
+#line 560 "std/fs/module.ae"
             {
                 _tuple_int64_t_string _builder_ret = (_tuple_int64_t_string){s, ((const char*)&_ae_slit_cbf29ce484222325)};
                 return _builder_ret;
             }
         }
     }
-#line 561 "std/fs/module.ae"
+#line 562 "std/fs/module.ae"
     {
         _tuple_int64_t_string _builder_ret = (_tuple_int64_t_string){0, ((const char*)&_ae_slit_9240ae7b839c09aa)};
         return _builder_ret;
     }
 }
 
-#line 584 "std/fs/module.ae"
-static inline AETHER_MAYBE_UNUSED int fs_exists(const char* path) {
 #line 585 "std/fs/module.ae"
+static inline AETHER_MAYBE_UNUSED int fs_exists(const char* path) {
+#line 586 "std/fs/module.ae"
     {
         int _builder_ret = fs_path_exists(aether_string_data(path));
         return _builder_ret;
     }
 }
 
-#line 612 "std/fs/module.ae"
-static inline AETHER_MAYBE_UNUSED const char* fs_delete_dir(const char* path) {
 #line 613 "std/fs/module.ae"
-int ok = dir_delete_raw(aether_string_data(path));
+static inline AETHER_MAYBE_UNUSED const char* fs_delete_dir(const char* path) {
 #line 614 "std/fs/module.ae"
+int ok = dir_delete_raw(aether_string_data(path));
+#line 615 "std/fs/module.ae"
 if (ok == 0) {
         {
-#line 615 "std/fs/module.ae"
+#line 616 "std/fs/module.ae"
             {
                 const char* _builder_ret = ((const char*)&_ae_slit_1c37595465e15fea);
                 return _builder_ret;
             }
         }
     }
-#line 617 "std/fs/module.ae"
+#line 618 "std/fs/module.ae"
     {
         const char* _builder_ret = ((const char*)&_ae_slit_cbf29ce484222325);
         return _builder_ret;
     }
 }
 
-#line 623 "std/fs/module.ae"
-static inline AETHER_MAYBE_UNUSED const char* fs_mkdir_p(const char* path) {
 #line 624 "std/fs/module.ae"
-int ok = fs_mkdir_p_raw(aether_string_data(path));
+static inline AETHER_MAYBE_UNUSED const char* fs_mkdir_p(const char* path) {
 #line 625 "std/fs/module.ae"
+int ok = fs_mkdir_p_raw(aether_string_data(path));
+#line 626 "std/fs/module.ae"
 if (ok == 0) {
         {
-#line 626 "std/fs/module.ae"
+#line 627 "std/fs/module.ae"
             {
                 const char* _builder_ret = ((const char*)&_ae_slit_5625bf653f99eb4a);
                 return _builder_ret;
             }
         }
     }
-#line 628 "std/fs/module.ae"
+#line 629 "std/fs/module.ae"
     {
         const char* _builder_ret = ((const char*)&_ae_slit_cbf29ce484222325);
         return _builder_ret;
     }
 }
 
-#line 676 "std/fs/module.ae"
-static inline AETHER_MAYBE_UNUSED const char* fs_temp_parent(const char* dir) {
 #line 677 "std/fs/module.ae"
+static inline AETHER_MAYBE_UNUSED const char* fs_temp_parent(const char* dir) {
+#line 678 "std/fs/module.ae"
 if (string_equals(dir, ((const char*)&_ae_slit_cbf29ce484222325))) {
         {
-#line 678 "std/fs/module.ae"
+#line 679 "std/fs/module.ae"
             {
                 const char* _builder_ret = (const char*)(aether_string_adopt(os_temp_dir_raw()));
                 return _builder_ret;
             }
         }
     }
-#line 680 "std/fs/module.ae"
+#line 681 "std/fs/module.ae"
     {
         const char* _builder_ret = aether_uniform_heap_str((const char*)(dir), 0);
         return _builder_ret;
     }
 }
 
-#line 683 "std/fs/module.ae"
-static inline AETHER_MAYBE_UNUSED const char* fs_temp_prefix(const char* prefix) {
 #line 684 "std/fs/module.ae"
+static inline AETHER_MAYBE_UNUSED const char* fs_temp_prefix(const char* prefix) {
+#line 685 "std/fs/module.ae"
 if (string_equals(prefix, ((const char*)&_ae_slit_cbf29ce484222325))) {
         {
-#line 685 "std/fs/module.ae"
+#line 686 "std/fs/module.ae"
             {
                 const char* _builder_ret = ((const char*)&_ae_slit_089c3f07b5458feb);
                 return _builder_ret;
             }
         }
     }
-#line 687 "std/fs/module.ae"
+#line 688 "std/fs/module.ae"
     {
         const char* _builder_ret = aether_uniform_heap_str((const char*)(prefix), 0);
         return _builder_ret;
     }
 }
 
-#line 694 "std/fs/module.ae"
+#line 695 "std/fs/module.ae"
 static inline AETHER_MAYBE_UNUSED _tuple_string_string fs_make_temp_dir(const char* dir, const char* prefix) {
     const char* parent = NULL;
     const char* p = NULL;
     aether_unwind_track_str_place((const void*)&parent, NULL);
     aether_unwind_track_str_place((const void*)&p, NULL);
-#line 695 "std/fs/module.ae"
+#line 696 "std/fs/module.ae"
 { const char* _ae_new = (const char*)(fs_temp_parent(dir)); const char* _tmp_old = parent; parent = _ae_new; aether_heap_str_free(_tmp_old); }
 char* _ad_0; int _ad_0_j; const char* _ad_r2; 
-#line 696 "std/fs/module.ae"
+#line 697 "std/fs/module.ae"
 { const char* _ae_new = (const char*)((_ad_0 = (char*)(fs_temp_prefix(prefix)), _ad_0_j = aether_unwind_track_str_place((const void*)&_ad_0, NULL), _ad_r2 = aether_string_adopt(fs_make_temp_dir_raw(aether_string_data(parent), aether_string_data(_ad_0))), aether_unwind_forget_tok(_ad_0_j, (const void*)&_ad_0), aether_heap_str_free(_ad_0), _ad_r2)); const char* _tmp_old = p; p = _ae_new; aether_heap_str_free(_tmp_old); }
-#line 700 "std/fs/module.ae"
+#line 701 "std/fs/module.ae"
 if (p == NULL) {
         {
             {
@@ -2123,7 +2126,7 @@ if (p == NULL) {
             }
         }
     }
-#line 701 "std/fs/module.ae"
+#line 702 "std/fs/module.ae"
     {
         _tuple_string_string _builder_ret = (_tuple_string_string){aether_uniform_heap_str((const char*)(p), 0), ((const char*)&_ae_slit_cbf29ce484222325)};
         /* deferred */ aether_unwind_forget((const void*)&p); aether_heap_str_free(p); p = NULL;
@@ -2134,80 +2137,80 @@ if (p == NULL) {
     /* deferred */ aether_unwind_forget((const void*)&parent); aether_heap_str_free(parent); parent = NULL;
 }
 
-#line 722 "std/fs/module.ae"
+#line 723 "std/fs/module.ae"
 static inline AETHER_MAYBE_UNUSED _tuple_int_int_string fs_unlink(const char* path) {
 _tuple_int_int_string _ae_ct3; 
-#line 723 "std/fs/module.ae"
+#line 724 "std/fs/module.ae"
     {
         _tuple_int_int_string _builder_ret = (_ae_ct3 = fs_unlink_raw(aether_string_data(path)), _ae_ct3._2 = aether_uniform_heap_str(_ae_ct3._2, 0), _ae_ct3);
         return _builder_ret;
     }
 }
 
-#line 790 "std/fs/module.ae"
-static inline AETHER_MAYBE_UNUSED _tuple_int_string fs_walk(const char* path, _AeClosure cb) {
 #line 791 "std/fs/module.ae"
-int n = fs_walk_raw(aether_string_data(path), _aether_box_closure_in(&(_AeClosureBox){ .tag = 0 }, cb));
+static inline AETHER_MAYBE_UNUSED _tuple_int_string fs_walk(const char* path, _AeClosure cb) {
 #line 792 "std/fs/module.ae"
+int n = fs_walk_raw(aether_string_data(path), _aether_box_closure_in(&(_AeClosureBox){ .tag = 0 }, cb));
+#line 793 "std/fs/module.ae"
 if (n < 0) {
         {
-#line 793 "std/fs/module.ae"
+#line 794 "std/fs/module.ae"
             {
                 _tuple_int_string _builder_ret = (_tuple_int_string){0, ((const char*)&_ae_slit_a3d80a4b5c55b696)};
                 return _builder_ret;
             }
         }
     }
-#line 795 "std/fs/module.ae"
+#line 796 "std/fs/module.ae"
     {
         _tuple_int_string _builder_ret = (_tuple_int_string){n, ((const char*)&_ae_slit_cbf29ce484222325)};
         return _builder_ret;
     }
 }
 
-#line 914 "std/fs/module.ae"
-static inline AETHER_MAYBE_UNUSED _tuple_int_int64_t_int64_t_string fs_file_stat(const char* path) {
 #line 915 "std/fs/module.ae"
-int ok = fs_try_stat(aether_string_data(path));
+static inline AETHER_MAYBE_UNUSED _tuple_int_int64_t_int64_t_string fs_file_stat(const char* path) {
 #line 916 "std/fs/module.ae"
-int kind = fs_get_stat_kind();
+int ok = fs_try_stat(aether_string_data(path));
 #line 917 "std/fs/module.ae"
-int64_t size = fs_get_stat_size();
+int kind = fs_get_stat_kind();
 #line 918 "std/fs/module.ae"
-int64_t mtime = fs_get_stat_mtime();
+int64_t size = fs_get_stat_size();
 #line 919 "std/fs/module.ae"
+int64_t mtime = fs_get_stat_mtime();
+#line 920 "std/fs/module.ae"
 if (ok != 0) {
         {
-#line 920 "std/fs/module.ae"
+#line 921 "std/fs/module.ae"
             {
                 _tuple_int_int64_t_int64_t_string _builder_ret = (_tuple_int_int64_t_int64_t_string){kind, size, mtime, ((const char*)&_ae_slit_cbf29ce484222325)};
                 return _builder_ret;
             }
         }
     }
-#line 922 "std/fs/module.ae"
+#line 923 "std/fs/module.ae"
     {
         _tuple_int_int64_t_int64_t_string _builder_ret = (_tuple_int_int64_t_int64_t_string){0, 0, 0, ((const char*)&_ae_slit_6df5d3096916e8fb)};
         return _builder_ret;
     }
 }
 
-#line 1123 "std/fs/module.ae"
+#line 1142 "std/fs/module.ae"
 static inline AETHER_MAYBE_UNUSED const char* fs_join_clean(const char* a, const char* b) {
-#line 1124 "std/fs/module.ae"
+#line 1143 "std/fs/module.ae"
 if (aether_string_length_inline(a) == 0) {
         {
-#line 1125 "std/fs/module.ae"
+#line 1144 "std/fs/module.ae"
             {
                 const char* _builder_ret = (const char*)(aether_string_adopt(path_clean(aether_string_data(b))));
                 return _builder_ret;
             }
         }
     }
-#line 1127 "std/fs/module.ae"
+#line 1146 "std/fs/module.ae"
 if (aether_string_length_inline(b) == 0) {
         {
-#line 1128 "std/fs/module.ae"
+#line 1147 "std/fs/module.ae"
             {
                 const char* _builder_ret = (const char*)(aether_string_adopt(path_clean(aether_string_data(a))));
                 return _builder_ret;
@@ -2215,30 +2218,30 @@ if (aether_string_length_inline(b) == 0) {
         }
     }
 char* _ad_1; int _ad_1_j; const char* _ad_r4; 
-#line 1130 "std/fs/module.ae"
+#line 1149 "std/fs/module.ae"
     {
         const char* _builder_ret = (const char*)((_ad_1 = (char*)(aether_string_adopt(path_join(aether_string_data(a), aether_string_data(b)))), _ad_1_j = aether_unwind_track_str_place((const void*)&_ad_1, NULL), _ad_r4 = aether_string_adopt(path_clean(aether_string_data(_ad_1))), aether_unwind_forget_tok(_ad_1_j, (const void*)&_ad_1), aether_heap_str_free(_ad_1), _ad_r4));
         return _builder_ret;
     }
 }
 
-#line 1193 "std/fs/module.ae"
+#line 1212 "std/fs/module.ae"
 static inline AETHER_MAYBE_UNUSED const char* fs_rel(const char* base, const char* target) {
-#line 1194 "std/fs/module.ae"
+#line 1213 "std/fs/module.ae"
     {
         const char* _builder_ret = (const char*)(aether_string_adopt(path_rel(aether_string_data(base), aether_string_data(target))));
         return _builder_ret;
     }
 }
 
-#line 1559 "std/fs/module.ae"
+#line 1578 "std/fs/module.ae"
 static inline AETHER_MAYBE_UNUSED int fs__is_dot_entry(const char* name) {
-#line 1560 "std/fs/module.ae"
+#line 1579 "std/fs/module.ae"
 int n = aether_string_length_inline(name);
-#line 1561 "std/fs/module.ae"
+#line 1580 "std/fs/module.ae"
 if (n == 1) {
         {
-#line 1562 "std/fs/module.ae"
+#line 1581 "std/fs/module.ae"
 if (aether_string_char_at_inline(name, 0) == 46) {
                 {
                     {
@@ -2249,13 +2252,13 @@ if (aether_string_char_at_inline(name, 0) == 46) {
             }
         }
     }
-#line 1564 "std/fs/module.ae"
+#line 1583 "std/fs/module.ae"
 if (n == 2) {
         {
-#line 1565 "std/fs/module.ae"
+#line 1584 "std/fs/module.ae"
 if (aether_string_char_at_inline(name, 0) == 46) {
                 {
-#line 1566 "std/fs/module.ae"
+#line 1585 "std/fs/module.ae"
 if (aether_string_char_at_inline(name, 1) == 46) {
                         {
                             {
@@ -2268,14 +2271,14 @@ if (aether_string_char_at_inline(name, 1) == 46) {
             }
         }
     }
-#line 1569 "std/fs/module.ae"
+#line 1588 "std/fs/module.ae"
     {
         int _builder_ret = 0;
         return _builder_ret;
     }
 }
 
-#line 1575 "std/fs/module.ae"
+#line 1594 "std/fs/module.ae"
 static AETHER_MAYBE_UNUSED const char* fs_remove_tree(const char* path) {
     const char* msg = NULL;
     const char* serr = NULL;
@@ -2288,15 +2291,15 @@ static AETHER_MAYBE_UNUSED const char* fs_remove_tree(const char* path) {
     aether_unwind_track_str_place((const void*)&child, NULL);
     aether_unwind_track_str_place((const void*)&cerr, NULL);
 const char* _ae_mv5; 
-#line 1586 "std/fs/module.ae"
+#line 1605 "std/fs/module.ae"
 if (fs_is_symlink(aether_string_data(path)) == 1) {
         {
-#line 1587 "std/fs/module.ae"
+#line 1606 "std/fs/module.ae"
             _tuple_int_int_string _tup0 = fs_unlink(path);
             int _ok = _tup0._0; (void)_ok;
             int _kind = _tup0._1; (void)_kind;
             { const char* _tmp_old = msg; msg = _tup0._2; aether_heap_str_free(_tmp_old); }
-#line 1588 "std/fs/module.ae"
+#line 1607 "std/fs/module.ae"
             {
                 const char* _builder_ret = (_ae_mv5 = msg, msg = NULL, _ae_mv5);
                 /* deferred */ aether_unwind_forget((const void*)&cerr); aether_heap_str_free(cerr); cerr = NULL;
@@ -2308,7 +2311,7 @@ if (fs_is_symlink(aether_string_data(path)) == 1) {
             }
         }
     }
-#line 1591 "std/fs/module.ae"
+#line 1610 "std/fs/module.ae"
 if (fs_path_exists(aether_string_data(path)) == 0) {
         {
             {
@@ -2322,19 +2325,19 @@ if (fs_path_exists(aether_string_data(path)) == 0) {
             }
         }
     }
-#line 1593 "std/fs/module.ae"
+#line 1612 "std/fs/module.ae"
     _tuple_int_int64_t_int64_t_string _tup1 = fs_file_stat(path);
     int k = _tup1._0;
     int64_t _s = _tup1._1; (void)_s;
     int64_t _m = _tup1._2; (void)_m;
     { const char* _tmp_old = serr; serr = _tup1._3; aether_heap_str_free(_tmp_old); }
-#line 1594 "std/fs/module.ae"
+#line 1613 "std/fs/module.ae"
 if (aether_string_length_inline(serr) == 0) {
         {
-#line 1595 "std/fs/module.ae"
+#line 1614 "std/fs/module.ae"
 if (k != ae_const_fs_STAT_KIND_DIR) {
                 {
-#line 1596 "std/fs/module.ae"
+#line 1615 "std/fs/module.ae"
                     {
                         const char* _builder_ret = (const char*)(fs_delete(path));
                         /* deferred */ aether_unwind_forget((const void*)&cerr); aether_heap_str_free(cerr); cerr = NULL;
@@ -2348,9 +2351,9 @@ if (k != ae_const_fs_STAT_KIND_DIR) {
             }
         }
     }
-#line 1601 "std/fs/module.ae"
+#line 1620 "std/fs/module.ae"
 void* lst = dir_list_raw(aether_string_data(path));
-#line 1602 "std/fs/module.ae"
+#line 1621 "std/fs/module.ae"
 if (lst == NULL) {
         {
             {
@@ -2364,41 +2367,41 @@ if (lst == NULL) {
             }
         }
     }
-#line 1603 "std/fs/module.ae"
+#line 1622 "std/fs/module.ae"
 if (lst != NULL) {
         {
-#line 1604 "std/fs/module.ae"
+#line 1623 "std/fs/module.ae"
 int cnt = dir_list_count(lst);
-#line 1605 "std/fs/module.ae"
+#line 1624 "std/fs/module.ae"
 int i = 0;
 while (i < cnt) {
                 {
-#line 1607 "std/fs/module.ae"
+#line 1626 "std/fs/module.ae"
 { const char* _ae_new = aether_uniform_heap_str((const char*)(dir_list_get(lst, i)), 0); const char* _tmp_old = name; name = _ae_new; aether_heap_str_free(_tmp_old); }
-#line 1608 "std/fs/module.ae"
+#line 1627 "std/fs/module.ae"
 i = (i + 1);
-#line 1609 "std/fs/module.ae"
+#line 1628 "std/fs/module.ae"
 if (aether_string_length_inline(name) == 0) {
                         {
                             continue;
                         }
                     }
-#line 1610 "std/fs/module.ae"
+#line 1629 "std/fs/module.ae"
 if (fs__is_dot_entry(name) == 1) {
                         {
                             continue;
                         }
                     }
-#line 1611 "std/fs/module.ae"
+#line 1630 "std/fs/module.ae"
 { const char* _ae_new = (const char*)(aether_string_adopt(path_join(aether_string_data(path), aether_string_data(name)))); const char* _tmp_old = child; child = _ae_new; aether_heap_str_free(_tmp_old); }
-#line 1612 "std/fs/module.ae"
+#line 1631 "std/fs/module.ae"
 { const char* _ae_new = (const char*)(fs_remove_tree(child)); const char* _tmp_old = cerr; cerr = _ae_new; aether_heap_str_free(_tmp_old); }
-#line 1613 "std/fs/module.ae"
+#line 1632 "std/fs/module.ae"
 if (aether_string_length_inline(cerr) > 0) {
                         {
-#line 1614 "std/fs/module.ae"
+#line 1633 "std/fs/module.ae"
 dir_list_free(lst);
-#line 1615 "std/fs/module.ae"
+#line 1634 "std/fs/module.ae"
                             {
                                 const char* _builder_ret = aether_uniform_heap_str((const char*)(cerr), 0);
                                 /* deferred */ aether_unwind_forget((const void*)&cerr); aether_heap_str_free(cerr); cerr = NULL;
@@ -2412,11 +2415,11 @@ dir_list_free(lst);
                     }
                 }
             }
-#line 1618 "std/fs/module.ae"
+#line 1637 "std/fs/module.ae"
 dir_list_free(lst);
         }
     }
-#line 1620 "std/fs/module.ae"
+#line 1639 "std/fs/module.ae"
     {
         const char* _builder_ret = (const char*)(fs_delete_dir(path));
         /* deferred */ aether_unwind_forget((const void*)&cerr); aether_heap_str_free(cerr); cerr = NULL;
