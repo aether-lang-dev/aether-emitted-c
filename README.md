@@ -41,6 +41,39 @@ To see what one release changed in the compiler's output:
 git diff v0.952.0 v0.953.0
 ```
 
+## Bots and scanners
+
+What runs over this repository, and what is planned but not yet connected
+([aether#3890](https://github.com/aether-lang-dev/aether/issues/3890) has the
+plan). A tag holds about 320 `.c` files, some 595,000 lines (43 MB checked
+out). Times are rough, measured December 2026 on GitHub's standard hosted
+runners.
+
+### Connected
+
+| What | When it runs | What it does, and where it reports | Rough time |
+|---|---|---|---|
+| Aether's release workflow (the `aether-emitted-c-publisher` GitHub App) | Each Aether release | Builds the corpus twice, in two directories, and refuses unless they are byte-identical and the standard library's C compiles; then commits and tags. The only writer here: rulesets let no one else update `main` or a `v*` tag. | About 1 minute a tag (50-61 s for the sixteen tags v0.952.0 to v0.972.0) |
+| CodeQL (GitHub code scanning, default setup, C/C++) | Each push to `main`, so each release, and weekly | Alerts in this repository's Security tab. An alert closes itself when a later tag's scan no longer finds it. | About 7.5 minutes a scan (7m21s for v0.972.0, which raised 51 alerts) |
+
+### Not connected yet
+
+| What | How it would run | Where it would report |
+|---|---|---|
+| cppcheck, clang `scan-build` | A workflow here, every tag | SARIF uploads, as Security-tab alerts beside CodeQL's |
+| CBMC | Weekly or on demand, over chosen modules (cryptography; the runtime's allocator and string code) | SARIF uploads; it can run for hours |
+| ASan / UBSan runs of the examples | A workflow here, every tag | Failed workflow runs |
+| Coverity Scan | A `cov-build` capture uploaded once a tag | Coverity's dashboard and email |
+| OSS-Fuzz | Fuzz harnesses, if at all | ClusterFuzz |
+| Issue and pull-request handling | A template saying the C is generated, a bot that labels reports, and a release step that closes pull requests once their Aether fix ships | This repository's issues and pull requests |
+
+The scans are planned for a daily check at 10:17 UTC, Aether's quietest hour,
+running only when a new tag is unscanned and at most two jobs at a time.
+Until then the pull-request closing described above is done by hand.
+
+Outside bots and people that scan C repositories are welcome: please report
+what they find as an issue here.
+
 ## Reading the generated C
 
 The generated C reads well one function at a time, but most of each file is
