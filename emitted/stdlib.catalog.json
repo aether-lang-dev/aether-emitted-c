@@ -1,9 +1,9 @@
 {
   "schema_version": "1.11",
-  "aether_version": "0.958.0",
+  "aether_version": "0.959.0",
   "primary_source": "build/emitted-c/stdlib.ae",
   "host_abi": 1,
-  "runtime_abi": "0.958.0/abi8",
+  "runtime_abi": "0.959.0/abi8",
   "requires": ["outcome_check", "string_release", "actors", "own_runtime"],
   "actors": true,
   "outcome": "aether_std_outcome",
