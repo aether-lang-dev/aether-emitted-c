@@ -688,16 +688,85 @@ void aether_console_init(void);
 
 
 // Forward declarations
-const char* get_ticker(const char*);
+int kill_trade(int64_t);
+
+// Extern C function: notify
+int notify(const char*, int64_t);
+
+// Extern C function: describe
+void describe(void*, const char*);
+
+// Extern C function: input
+void input(void*, const char*, const char*);
+
+// Extern C function: event
+void event(void*, const char*, const char*);
+
+// Extern C function: bindings
+void bindings(void*);
+
+// Extern C function: java
+void java(void*, const char*, const char*);
+
+// Extern C function: python
+void python(void*, const char*);
+
+// Extern C function: ruby
+void ruby(void*, const char*);
+
+// Extern C function: go
+void go(void*, const char*);
+
+// Extern C function: manifest_get
+void* manifest_get(void);
+
+// Extern C function: manifest_clear
+void manifest_clear(void);
+
+// Extern C function: aether_caller_identity
+const char* aether_caller_identity(void);
+
+// Extern C function: aether_caller_attribute
+const char* aether_caller_attribute(const char*);
+
+// Extern C function: aether_caller_deadline_ms
+int64_t aether_caller_deadline_ms(void);
+
+// Extern C function: aether_last_outcome
+int aether_last_outcome(void);
+
+// Extern C function: aether_last_outcome_text
+const char* aether_last_outcome_text(void);
+
+// Extern C function: aether_exec_account_make
+void* aether_exec_account_make(int64_t, int64_t, int, void*);
+
+// Extern C function: aether_exec_account_free
+void aether_exec_account_free(void*);
+
+// Extern C function: aether_exec_use
+int aether_exec_use(void*, void*);
+
+// Extern C function: aether_account_here
+void* aether_account_here(void);
+
+// Extern C function: aether_exec_account_used
+int64_t aether_exec_account_used(void*);
+
+// Extern C function: aether_exec_account_tripped
+int aether_exec_account_tripped(void*);
 
 
-#line 6 "examples/04-interop/06-java-host/aether/getTicker.ae"
-const char* get_ticker(const char* symbol) {
-#line 7 "examples/04-interop/06-java-host/aether/getTicker.ae"
-_aether_interp_print("[ae] get_ticker symbol=%s\n", (const void*)(symbol));
-#line 8 "examples/04-interop/06-java-host/aether/getTicker.ae"
+// Import: std.host
+#line 7 "examples/04-interop/05-java-host/aether/killTrade.ae"
+int kill_trade(int64_t trade_id) {
+#line 8 "examples/04-interop/05-java-host/aether/killTrade.ae"
+_aether_interp_print("[ae] kill_trade trade_id=%lld\n", (long long)trade_id);
+#line 9 "examples/04-interop/05-java-host/aether/killTrade.ae"
+notify("TradeKilled", trade_id);
+#line 10 "examples/04-interop/05-java-host/aether/killTrade.ae"
     {
-        const char* _builder_ret = aether_uniform_heap_str((const char*)(symbol), 0);
+        int _builder_ret = 1;
         return _builder_ret;
     }
 }

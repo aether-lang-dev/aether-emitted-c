@@ -758,37 +758,37 @@ int aether_exec_account_tripped(void*);
 
 
 // Import: std.host
-#line 13 "examples/04-interop/06-java-host/aether/placeTrade.ae"
+#line 13 "examples/04-interop/05-java-host/aether/placeTrade.ae"
 int place_trade(int64_t order_id, int amount, int ticker_known) {
-#line 14 "examples/04-interop/06-java-host/aether/placeTrade.ae"
+#line 14 "examples/04-interop/05-java-host/aether/placeTrade.ae"
 _aether_interp_print("[ae] place_trade order_id=%lld amount=%d\n", (long long)order_id, (int)amount);
-#line 15 "examples/04-interop/06-java-host/aether/placeTrade.ae"
+#line 15 "examples/04-interop/05-java-host/aether/placeTrade.ae"
 if ((amount < 0) || (amount > 100000)) {
         {
-#line 16 "examples/04-interop/06-java-host/aether/placeTrade.ae"
+#line 16 "examples/04-interop/05-java-host/aether/placeTrade.ae"
 notify("OrderRejected", order_id);
-#line 17 "examples/04-interop/06-java-host/aether/placeTrade.ae"
+#line 17 "examples/04-interop/05-java-host/aether/placeTrade.ae"
             {
                 int _builder_ret = 0;
                 return _builder_ret;
             }
         }
     }
-#line 19 "examples/04-interop/06-java-host/aether/placeTrade.ae"
+#line 19 "examples/04-interop/05-java-host/aether/placeTrade.ae"
 if (ticker_known == 0) {
         {
-#line 20 "examples/04-interop/06-java-host/aether/placeTrade.ae"
+#line 20 "examples/04-interop/05-java-host/aether/placeTrade.ae"
 notify("UnknownTicker", order_id);
-#line 21 "examples/04-interop/06-java-host/aether/placeTrade.ae"
+#line 21 "examples/04-interop/05-java-host/aether/placeTrade.ae"
             {
                 int _builder_ret = 0;
                 return _builder_ret;
             }
         }
     }
-#line 23 "examples/04-interop/06-java-host/aether/placeTrade.ae"
+#line 23 "examples/04-interop/05-java-host/aether/placeTrade.ae"
 notify("OrderPlaced", order_id);
-#line 24 "examples/04-interop/06-java-host/aether/placeTrade.ae"
+#line 24 "examples/04-interop/05-java-host/aether/placeTrade.ae"
     {
         int _builder_ret = 1;
         return _builder_ret;

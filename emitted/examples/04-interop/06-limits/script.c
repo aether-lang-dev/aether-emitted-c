@@ -1,3 +1,4 @@
+// aether-include: std/string
 #if defined(__MINGW32__) && !defined(__USE_MINGW_ANSI_STDIO)
 #define __USE_MINGW_ANSI_STDIO 1
 #endif
@@ -62,6 +63,7 @@ static inline AETHER_MAYBE_UNUSED void* (_aether_alloc_or_null)(size_t size) {
 }
 #include "aether_slice.h"
 #include "aether_stringseq.h"
+#include "aether_string_inline.h"
 #ifdef _WIN32
 #define AETHER_THREAD_TYPES_ONLY 1
 #ifndef WIN32_LEAN_AND_MEAN
@@ -687,104 +689,317 @@ void aether_console_init(void);
 #endif
 
 
+/* The program's string literals: static, pinned AetherStrings. */
+typedef struct { unsigned int magic; int ref_count; size_t length; size_t capacity; char* data; } _AeStaticStr;
+static const char _ae_slit_cbf29ce484222325_bytes[] = "";
+static const _AeStaticStr _ae_slit_cbf29ce484222325 = { 0xAE57C0DEu, 0x7FFFFFFF, 0, 1, (char*)_ae_slit_cbf29ce484222325_bytes };
+static const char _ae_slit_2e373913e5ad677d_bytes[] = "0123456789abcdef";
+static const _AeStaticStr _ae_slit_2e373913e5ad677d = { 0xAE57C0DEu, 0x7FFFFFFF, 16, 17, (char*)_ae_slit_2e373913e5ad677d_bytes };
 // Forward declarations
-void abi(void);
+int spin(void);
+int grow(int);
 
-// Extern C function: notify
-int notify(const char*, int64_t);
+// Extern C function: string_new
+const char* string_new(const char*);
 
-// Extern C function: describe
-void describe(void*, const char*);
+// Extern C function: string_from_cstr
+const char* string_from_cstr(const char*);
 
-// Extern C function: input
-void input(void*, const char*, const char*);
+// Extern C function: string_from_literal
+const char* string_from_literal(const char*);
 
-// Extern C function: event
-void event(void*, const char*, const char*);
+// Extern C function: string_new_with_length
+const char* string_new_with_length(void*, size_t);
 
-// Extern C function: bindings
-void bindings(void*);
+// Extern C function: string_empty
+const char* string_empty(void);
 
-// Extern C function: java
-void java(void*, const char*, const char*);
+// Extern C function: string_retain
+void string_retain(const char*);
 
-// Extern C function: python
-void python(void*, const char*);
+// Extern C function: string_release
+void string_release(const char*);
 
-// Extern C function: ruby
-void ruby(void*, const char*);
+// Extern C function: string_free
+void string_free(const char*);
 
-// Extern C function: go
-void go(void*, const char*);
+// Extern C function: string_concat
+const char* string_concat(const char*, const char*);
 
-// Extern C function: manifest_get
-void* manifest_get(void);
+// Extern C function: string_concat_wrapped
+const char* string_concat_wrapped(const char*, const char*);
 
-// Extern C function: manifest_clear
-void manifest_clear(void);
+// Extern C function: aether_string_length_inline (@c_import, header owns the prototype)
+// Extern C function: aether_string_char_at_inline (@c_import, header owns the prototype)
+// Extern C function: string_equals
+int string_equals(const char*, const char*);
 
-// Extern C function: aether_caller_identity
-const char* aether_caller_identity(void);
+// Extern C function: string_compare
+int string_compare(const char*, const char*);
 
-// Extern C function: aether_caller_attribute
-const char* aether_caller_attribute(const char*);
+// Extern C function: string_starts_with
+int string_starts_with(const char*, const char*);
 
-// Extern C function: aether_caller_deadline_ms
-int64_t aether_caller_deadline_ms(void);
+// Extern C function: string_ends_with
+int string_ends_with(const char*, const char*);
 
-// Extern C function: aether_last_outcome
-int aether_last_outcome(void);
+// Extern C function: string_contains
+int string_contains(const char*, const char*);
 
-// Extern C function: aether_last_outcome_text
-const char* aether_last_outcome_text(void);
+// Extern C function: string_index_of
+int string_index_of(const char*, const char*);
 
-// Extern C function: aether_exec_account_make
-void* aether_exec_account_make(int64_t, int64_t, int, void*);
+// Extern C function: string_index_of_from
+int string_index_of_from(const char*, const char*, int);
 
-// Extern C function: aether_exec_account_free
-void aether_exec_account_free(void*);
+// Extern C function: string_replace
+const char* string_replace(const char*, const char*, const char*);
 
-// Extern C function: aether_exec_use
-int aether_exec_use(void*, void*);
+// Extern C function: string_replace_all
+const char* string_replace_all(const char*, const char*, const char*);
 
-// Extern C function: aether_account_here
-void* aether_account_here(void);
+// Extern C function: string_substring
+const char* string_substring(const char*, int, int);
 
-// Extern C function: aether_exec_account_used
-int64_t aether_exec_account_used(void*);
+// Extern C function: string_substring_n
+const char* string_substring_n(const char*, int, int, int);
 
-// Extern C function: aether_exec_account_tripped
-int aether_exec_account_tripped(void*);
+// Extern C function: string_length_n
+int string_length_n(const char*, int);
+
+// Extern C function: string_char_at_n
+int string_char_at_n(const char*, int, int);
+
+// Extern C function: string_index_of_from_n
+int string_index_of_from_n(const char*, int, const char*, int);
+
+// Extern C function: string_from_char
+const char* string_from_char(int);
+
+// Extern C function: string_to_upper
+const char* string_to_upper(const char*);
+
+// Extern C function: string_to_lower
+const char* string_to_lower(const char*);
+
+// Extern C function: string_trim
+const char* string_trim(const char*);
+
+// Extern C function: string_split
+void* string_split(const char*, const char*);
+
+// Extern C function: string_array_size
+int string_array_size(void*);
+
+// Extern C function: string_array_get
+const char* string_array_get(void*, int);
+
+// Extern C function: string_array_free
+void string_array_free(void*);
+
+// Extern C function: string_split_to_seq
+StringSeq* string_split_to_seq(const char*, const char*);
+
+// Extern C function: string_join
+const char* string_join(StringSeq*, const char*);
+
+// Extern C function: string_seq_empty
+StringSeq* string_seq_empty(void);
+
+// Extern C function: string_seq_cons_adopt
+StringSeq* string_seq_cons_adopt(const char*, StringSeq*);
+
+// Extern C function: string_seq_head
+const char* string_seq_head(StringSeq*);
+
+// Extern C function: string_seq_tail
+StringSeq* string_seq_tail(StringSeq*);
+
+// Extern C function: string_seq_is_empty
+int string_seq_is_empty(StringSeq*);
+
+// Extern C function: string_seq_length
+int string_seq_length(StringSeq*);
+
+// Extern C function: string_seq_retain
+StringSeq* string_seq_retain(StringSeq*);
+
+// Extern C function: string_seq_free
+void string_seq_free(StringSeq*);
+
+// Extern C function: string_seq_from_array
+StringSeq* string_seq_from_array(void*, int);
+
+// Extern C function: string_seq_to_array
+void* string_seq_to_array(StringSeq*);
+
+// Extern C function: string_seq_reverse
+StringSeq* string_seq_reverse(StringSeq*);
+
+// Extern C function: string_seq_concat
+StringSeq* string_seq_concat(StringSeq*, StringSeq*);
+
+// Extern C function: string_seq_join
+const char* string_seq_join(StringSeq*, const char*);
+
+// Extern C function: string_seq_take
+StringSeq* string_seq_take(StringSeq*, int);
+
+// Extern C function: string_seq_drop
+StringSeq* string_seq_drop(StringSeq*, int);
+
+// Extern C function: string_seq_each
+void string_seq_each(StringSeq*, void*);
+
+// Extern C function: string_seq_map
+StringSeq* string_seq_map(StringSeq*, void*);
+
+// Extern C function: string_seq_filter
+StringSeq* string_seq_filter(StringSeq*, void*);
+
+// Extern C function: string_seq_reduce
+void* string_seq_reduce(StringSeq*, void*, void*);
+
+// Extern C function: string_seq_zip_each
+void string_seq_zip_each(StringSeq*, StringSeq*, void*);
+
+// Extern C function: string_to_cstr
+const char* string_to_cstr(const char*);
+
+// Extern C function: string_from_int
+const char* string_from_int(int);
+
+// Extern C function: string_from_long
+const char* string_from_long(int64_t);
+
+// Extern C function: string_from_float
+const char* string_from_float(double);
+
+// Extern C function: string_from_double
+const char* string_from_double(double);
+
+// Extern C function: string_from_int_radix
+const char* string_from_int_radix(int64_t, int);
+
+// Extern C function: string_pad_start
+const char* string_pad_start(const char*, int, int);
+
+// Extern C function: string_pad_end
+const char* string_pad_end(const char*, int, int);
+
+// Extern C function: string_to_int_raw
+int string_to_int_raw(const char*, void*);
+
+// Extern C function: string_to_long_raw
+int string_to_long_raw(const char*, void*);
+
+// Extern C function: string_to_float_raw
+int string_to_float_raw(const char*, void*);
+
+// Extern C function: string_to_f32_raw
+int string_to_f32_raw(const char*, void*);
+
+// Extern C function: string_to_double_raw
+int string_to_double_raw(const char*, void*);
+
+// Extern C function: string_to_int_radix_raw
+int string_to_int_radix_raw(const char*, int, void*);
+
+// Extern C function: string_try_int
+int string_try_int(const char*);
+
+// Extern C function: string_get_int
+int string_get_int(const char*);
+
+// Extern C function: string_try_long
+int string_try_long(const char*);
+
+// Extern C function: string_get_long
+int64_t string_get_long(const char*);
+
+// Extern C function: string_try_float
+int string_try_float(const char*);
+
+// Extern C function: string_get_float
+double string_get_float(const char*);
+
+// Extern C function: string_try_f32
+int string_try_f32(const char*);
+
+// Extern C function: string_get_f32
+float string_get_f32(const char*);
+
+// Extern C function: string_try_double
+int string_try_double(const char*);
+
+// Extern C function: string_get_double
+double string_get_double(const char*);
+
+// Extern C function: string_try_int_radix
+int string_try_int_radix(const char*, int);
+
+// Extern C function: string_get_int_radix
+int64_t string_get_int_radix(const char*, int);
+
+// Extern C function: string_format_list
+const char* string_format_list(const char*, void*);
+
+// Extern C function: string_glob_match_raw
+int string_glob_match_raw(const char*, const char*, int);
+
+// Extern C function: aether_string_raw_ptr
+void* aether_string_raw_ptr(void*);
+
+// Extern C function: aether_string_keep
+void* aether_string_keep(const char*);
+
+// Extern C function: aether_string_release_kept
+void aether_string_release_kept(void*);
+
+// Extern C function: aether_string_is_string
+int aether_string_is_string(void*);
+
+// Extern C function: aether_string_length_inline (@c_import, header owns the prototype)
+// Extern C function: aether_string_char_at_inline (@c_import, header owns the prototype)
+// Extern C function: string_seq_cons_adopt
+StringSeq* string_seq_cons_adopt(const char*, StringSeq*);
 
 
-// Import: std.host
-#line 17 "examples/04-interop/06-java-host/aether/manifest.ae"
-void abi(void) {
-#line 18 "examples/04-interop/06-java-host/aether/manifest.ae"
-describe(_aether_ctx_get(), "trading");
-    _aether_ctx_push((void*)0);
-    {
-        int _ae_ctxd0 = _aether_ctx_depth - 1; aether_unwind_track((const void*)&_ae_ctxd0, _aether_ctx_unwind_at);
-#line 22 "examples/04-interop/06-java-host/aether/manifest.ae"
-input(_aether_ctx_get(), "max_order", "int");
-#line 26 "examples/04-interop/06-java-host/aether/manifest.ae"
-event(_aether_ctx_get(), "OrderPlaced", "int64");
-#line 27 "examples/04-interop/06-java-host/aether/manifest.ae"
-event(_aether_ctx_get(), "OrderRejected", "int64");
-#line 28 "examples/04-interop/06-java-host/aether/manifest.ae"
-event(_aether_ctx_get(), "TradeKilled", "int64");
-#line 29 "examples/04-interop/06-java-host/aether/manifest.ae"
-event(_aether_ctx_get(), "UnknownTicker", "int64");
-#line 32 "examples/04-interop/06-java-host/aether/manifest.ae"
-bindings(_aether_ctx_get());
-        _aether_ctx_push((void*)0);
+// Import: std.string
+#line 28 "examples/04-interop/06-limits/script.ae"
+int spin(void) {
+#line 29 "examples/04-interop/06-limits/script.ae"
+int n = 0;
+while (true) {
         {
-            int _ae_ctxd1 = _aether_ctx_depth - 1; aether_unwind_track((const void*)&_ae_ctxd1, _aether_ctx_unwind_at);
-#line 33 "examples/04-interop/06-java-host/aether/manifest.ae"
-java(_aether_ctx_get(), "com.example.trading", "Trading");
-            aether_unwind_forget((const void*)&_ae_ctxd1); _aether_ctx_pop();
+#line 31 "examples/04-interop/06-limits/script.ae"
+n = (n + 1);
         }
-        aether_unwind_forget((const void*)&_ae_ctxd0); _aether_ctx_pop();
     }
+}
+
+#line 36 "examples/04-interop/06-limits/script.ae"
+int grow(int n) {
+    const char* s = NULL;
+    aether_unwind_track_str_place((const void*)&s, NULL);
+#line 37 "examples/04-interop/06-limits/script.ae"
+{ const char* _ae_new = ((const char*)&_ae_slit_cbf29ce484222325); const char* _tmp_old = s; s = _ae_new; aether_heap_str_free(_tmp_old); }
+#line 38 "examples/04-interop/06-limits/script.ae"
+    {
+int i = 0;
+        for (; (i < n); (++(i))) {
+            {
+#line 39 "examples/04-interop/06-limits/script.ae"
+{ const char* _ae_new = (const char*)(aether_string_adopt(string_concat(s, ((const char*)&_ae_slit_2e373913e5ad677d)))); const char* _tmp_old = s; s = _ae_new; aether_heap_str_free(_tmp_old); }
+            }
+        }
+    }
+#line 41 "examples/04-interop/06-limits/script.ae"
+    {
+        int _builder_ret = aether_string_length_inline(s);
+        /* deferred */ aether_unwind_forget((const void*)&s); aether_heap_str_free(s); s = NULL;
+        return _builder_ret;
+    }
+    /* deferred */ aether_unwind_forget((const void*)&s); aether_heap_str_free(s); s = NULL;
 }
 

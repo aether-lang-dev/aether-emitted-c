@@ -761,6 +761,18 @@ double math_log10(double);
 // Extern C function: math_exp
 double math_exp(double);
 
+// Extern C function: math_erf
+double math_erf(double);
+
+// Extern C function: math_erfc
+double math_erfc(double);
+
+// Extern C function: math_tgamma
+double math_tgamma(double);
+
+// Extern C function: math_lgamma
+double math_lgamma(double);
+
 // Extern C function: aether_math_sqrt_f32_inline (@c_import, header owns the prototype)
 // Extern C function: aether_math_abs_f32_inline (@c_import, header owns the prototype)
 // Extern C function: aether_math_min_f32_inline (@c_import, header owns the prototype)

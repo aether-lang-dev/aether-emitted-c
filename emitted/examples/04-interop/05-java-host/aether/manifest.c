@@ -688,7 +688,7 @@ void aether_console_init(void);
 
 
 // Forward declarations
-int kill_trade(int64_t);
+void abi(void);
 
 // Extern C function: notify
 int notify(const char*, int64_t);
@@ -758,16 +758,33 @@ int aether_exec_account_tripped(void*);
 
 
 // Import: std.host
-#line 7 "examples/04-interop/06-java-host/aether/killTrade.ae"
-int kill_trade(int64_t trade_id) {
-#line 8 "examples/04-interop/06-java-host/aether/killTrade.ae"
-_aether_interp_print("[ae] kill_trade trade_id=%lld\n", (long long)trade_id);
-#line 9 "examples/04-interop/06-java-host/aether/killTrade.ae"
-notify("TradeKilled", trade_id);
-#line 10 "examples/04-interop/06-java-host/aether/killTrade.ae"
+#line 17 "examples/04-interop/05-java-host/aether/manifest.ae"
+void abi(void) {
+#line 18 "examples/04-interop/05-java-host/aether/manifest.ae"
+describe(_aether_ctx_get(), "trading");
+    _aether_ctx_push((void*)0);
     {
-        int _builder_ret = 1;
-        return _builder_ret;
+        int _ae_ctxd0 = _aether_ctx_depth - 1; aether_unwind_track((const void*)&_ae_ctxd0, _aether_ctx_unwind_at);
+#line 22 "examples/04-interop/05-java-host/aether/manifest.ae"
+input(_aether_ctx_get(), "max_order", "int");
+#line 26 "examples/04-interop/05-java-host/aether/manifest.ae"
+event(_aether_ctx_get(), "OrderPlaced", "int64");
+#line 27 "examples/04-interop/05-java-host/aether/manifest.ae"
+event(_aether_ctx_get(), "OrderRejected", "int64");
+#line 28 "examples/04-interop/05-java-host/aether/manifest.ae"
+event(_aether_ctx_get(), "TradeKilled", "int64");
+#line 29 "examples/04-interop/05-java-host/aether/manifest.ae"
+event(_aether_ctx_get(), "UnknownTicker", "int64");
+#line 32 "examples/04-interop/05-java-host/aether/manifest.ae"
+bindings(_aether_ctx_get());
+        _aether_ctx_push((void*)0);
+        {
+            int _ae_ctxd1 = _aether_ctx_depth - 1; aether_unwind_track((const void*)&_ae_ctxd1, _aether_ctx_unwind_at);
+#line 33 "examples/04-interop/05-java-host/aether/manifest.ae"
+java(_aether_ctx_get(), "com.example.trading", "Trading");
+            aether_unwind_forget((const void*)&_ae_ctxd1); _aether_ctx_pop();
+        }
+        aether_unwind_forget((const void*)&_ae_ctxd0); _aether_ctx_pop();
     }
 }
 
