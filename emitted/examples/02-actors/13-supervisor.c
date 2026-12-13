@@ -931,6 +931,7 @@ static inline AETHER_MAYBE_UNUSED void actors_trap_exits(int);
 static inline AETHER_MAYBE_UNUSED int actors_rebirth_begin(void*);
 static inline AETHER_MAYBE_UNUSED int actors_rebirth_end(void*);
 static inline AETHER_MAYBE_UNUSED supervise_SuperviseSpec* supervise_spec_new(void);
+static inline AETHER_MAYBE_UNUSED void supervise_spec_free(void*);
 static AETHER_MAYBE_UNUSED Supervisor* supervise_start(const char*, int, int, void*);
 static inline AETHER_MAYBE_UNUSED void supervise_child(void*, const char*, _AeClosure);
 static inline AETHER_MAYBE_UNUSED void supervise_add_child(void*, const char*, _AeClosure, const char*);
@@ -2076,6 +2077,12 @@ supervise_SuperviseSpec* s = ((supervise_SuperviseSpec*)_aether_alloc(sizeof(sup
     }
 }
 
+#line 250 "std/supervise/module.ae"
+static inline AETHER_MAYBE_UNUSED void supervise_spec_free(void* p) {
+#line 251 "std/supervise/module.ae"
+_aether_heap_free_supervise_SuperviseSpec(((supervise_SuperviseSpec*)(p)));
+}
+
 #line 258 "std/supervise/module.ae"
 static AETHER_MAYBE_UNUSED Supervisor* supervise_start(const char* strategy, int max_restarts, int within_secs, void* _builder) {
 #line 260 "std/supervise/module.ae"
@@ -2354,8 +2361,12 @@ void* _bcfg0; _AeClosure _ad_3; int _ad_3_j; _AE_C11_ONLY(void* _ae_at0;)     {
         _aether_ctx_push(_bcfg0);
         {
             int _ae_ctxd0 = _aether_ctx_depth - 1; aether_unwind_track((const void*)&_ae_ctxd0, _aether_ctx_unwind_at);
+            void* _ae_cfg_own0 = _bcfg0;
+            _aether_ctx_own(_bcfg0, supervise_spec_free);
 #line 50 "examples/02-actors/13-supervisor.ae"
 (_ad_3 = (_AeClosure){ .fn = (void(*)(void))_closure_fn_0, .env = NULL }, _ad_3_j = aether_unwind_track((const void*)&_ad_3, _aether_closure_drop_unwind), supervise_child(_aether_ctx_get(), ((const char*)&_ae_slit_2ea3a3998f4333ad), _ad_3), aether_unwind_forget_tok(_ad_3_j, (const void*)&_ad_3), _aether_closure_env_release(_ad_3.env));
+            _ae_cfg_own0 = NULL;
+            if (_ae_cfg_own0) supervise_spec_free(_ae_cfg_own0);
             aether_unwind_forget((const void*)&_ae_ctxd0); _aether_ctx_pop();
         }
 #line 49 "examples/02-actors/13-supervisor.ae"
