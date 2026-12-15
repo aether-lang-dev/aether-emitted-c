@@ -1420,6 +1420,7 @@ void aether_std_spec__assert_true(int32_t condition, const char* msg);
 void aether_std_spec__assert_false(int32_t condition, const char* msg);
 void aether_std_spec__assert_eq(int32_t actual, int32_t expected, const char* msg);
 void aether_std_spec__assert_eq_long(int64_t actual, int64_t expected, const char* msg);
+void aether_std_spec__assert_near(double actual, double expected, double tolerance, const char* msg);
 void aether_std_spec__assert_str_eq(const char* actual, const char* expected, const char* msg);
 void aether_std_spec__assert_str_eq_diff(const char* actual, const char* expected, const char* msg);
 void aether_std_spec__assert_not_eq(int32_t actual, int32_t expected, const char* msg);
@@ -1450,6 +1451,12 @@ void aether_std_spec__expect_elapsed_under(int64_t elapsed_ns, int64_t budget, c
  * Aether importer declares (struct layouts are in the catalog's
  * struct records); it is not in this header. */
 /* aether_std_spec__to_be_falsy passes a struct or a closure by value, which only an
+ * Aether importer declares (struct layouts are in the catalog's
+ * struct records); it is not in this header. */
+/* aether_std_spec__expect_float passes a struct or a closure by value, which only an
+ * Aether importer declares (struct layouts are in the catalog's
+ * struct records); it is not in this header. */
+/* aether_std_spec__to_be_near passes a struct or a closure by value, which only an
  * Aether importer declares (struct layouts are in the catalog's
  * struct records); it is not in this header. */
 /* aether_std_spec__to_equal_str passes a struct or a closure by value, which only an
