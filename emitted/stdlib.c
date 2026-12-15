@@ -57340,18 +57340,18 @@ bytes_set(buf, (ms + 1 + j), (*(unsigned char*)aether_slice_view_at(provided_dat
 j = (j + 1);
         }
     }
-_AE_C11_ONLY(std_cryptography_drbg__DrbgCtx* _ae_fo191;) const char* _eo165 = NULL; int _eo165_own = 0; _AE_C11_ONLY(AetherSlice _eo166;) char* _ad_111 = NULL; AetherSlice _ad_112; int _ad_112_j; AetherSlice _ad_113; int _ad_113_j; void* _ad_r192; 
+_AE_C11_ONLY(std_cryptography_drbg__DrbgCtx* _ae_fo191;) const char* _eo165 = NULL; int _eo165_own = 0; AetherSlice _eo166 = {0}; int _eo166_j = 0; char* _ad_111 = NULL; AetherSlice _ad_112; int _ad_112_j; AetherSlice _ad_113; int _ad_113_j; void* _ad_r192; 
 #line 91 "std/cryptography/drbg/module.ae"
-void* new_k = _AE_SEQ_OPEN _AE_SEQ_LET(_ae_fo191) ctx _AE_SEQ_NEXT aether_unwind_track_str_place((const void*)&_eo165, (const void*)&_eo165_own), _eo165_own ? aether_heap_str_free(_eo165) : (void)0, _eo165 = aether_uniform_heap_str(_ae_fo191->algo, 0), _eo165_own = 1 _AE_SEQ_NEXT _AE_SEQ_LET(_eo166) (aether_slice_sub(bytes_view(ctx->k), (int64_t)(0), (int64_t)(ms), sizeof(unsigned char), "std/cryptography/drbg/module.ae", 91)) _AE_SEQ_NEXT (aether_unwind_track_str_place((const void*)&_ad_111, NULL), aether_heap_str_free(_ad_111), _ad_111 = (char*)(aether_uniform_heap_str((const char*)(_eo165), 0)), _ad_112 = _eo166, _ad_112_j = aether_slice_journal((const void*)&_ad_112, _ad_112, aether_slice_release_at), _ad_113 = aether_slice_sub(bytes_view(buf), (int64_t)(0), (int64_t)((ms + 1 + pd_len)), sizeof(unsigned char), "std/cryptography/drbg/module.ae", 91), _ad_113_j = aether_slice_journal((const void*)&_ad_113, _ad_113, aether_slice_release_at), _ad_r192 = hmac_hmac_bytes(_eo165, _eo166, _ad_113), aether_unwind_forget_tok(_ad_112_j, (const void*)&_ad_112), aether_slice_release_at((const void*)&_ad_112), aether_unwind_forget_tok(_ad_113_j, (const void*)&_ad_113), aether_slice_release_at((const void*)&_ad_113), _ad_r192) _AE_SEQ_CLOSE;
+void* new_k = _AE_SEQ_OPEN _AE_SEQ_LET(_ae_fo191) ctx _AE_SEQ_NEXT aether_unwind_track_str_place((const void*)&_eo165, (const void*)&_eo165_own), _eo165_own ? aether_heap_str_free(_eo165) : (void)0, _eo165 = aether_uniform_heap_str(_ae_fo191->algo, 0), _eo165_own = 1 _AE_SEQ_NEXT (aether_unwind_forget_tok(_eo166_j, (const void*)&_eo166), aether_slice_release(&_eo166), _eo166 = (aether_slice_copy(aether_slice_sub(bytes_view(ctx->k), (int64_t)(0), (int64_t)(ms), sizeof(unsigned char), "std/cryptography/drbg/module.ae", 91))), _eo166_j = aether_slice_journal((const void*)&_eo166, _eo166, aether_slice_release_at), _eo166) _AE_SEQ_NEXT (aether_unwind_track_str_place((const void*)&_ad_111, NULL), aether_heap_str_free(_ad_111), _ad_111 = (char*)(aether_uniform_heap_str((const char*)(_eo165), 0)), _ad_112 = _eo166, _ad_112_j = aether_slice_journal((const void*)&_ad_112, _ad_112, aether_slice_release_at), _ad_113 = aether_slice_sub(bytes_view(buf), (int64_t)(0), (int64_t)((ms + 1 + pd_len)), sizeof(unsigned char), "std/cryptography/drbg/module.ae", 91), _ad_113_j = aether_slice_journal((const void*)&_ad_113, _ad_113, aether_slice_release_at), _ad_r192 = hmac_hmac_bytes(_eo165, _eo166, _ad_113), aether_unwind_forget_tok(_ad_112_j, (const void*)&_ad_112), aether_slice_release_at((const void*)&_ad_112), aether_unwind_forget_tok(_ad_113_j, (const void*)&_ad_113), aether_slice_release_at((const void*)&_ad_113), _ad_r192) _AE_SEQ_CLOSE;
 #line 92 "std/cryptography/drbg/module.ae"
 bytes_wipe_free(buf);
 #line 93 "std/cryptography/drbg/module.ae"
 bytes_wipe_free(ctx->k);
 #line 94 "std/cryptography/drbg/module.ae"
 (ctx->k = new_k);
-_AE_C11_ONLY(std_cryptography_drbg__DrbgCtx* _ae_fo193;) const char* _eo167 = NULL; int _eo167_own = 0; _AE_C11_ONLY(AetherSlice _eo168;) char* _ad_114 = NULL; AetherSlice _ad_115; int _ad_115_j; AetherSlice _ad_116; int _ad_116_j; void* _ad_r194; 
+_AE_C11_ONLY(std_cryptography_drbg__DrbgCtx* _ae_fo193;) const char* _eo167 = NULL; int _eo167_own = 0; AetherSlice _eo168 = {0}; int _eo168_j = 0; char* _ad_114 = NULL; AetherSlice _ad_115; int _ad_115_j; AetherSlice _ad_116; int _ad_116_j; void* _ad_r194; 
 #line 97 "std/cryptography/drbg/module.ae"
-void* new_v = _AE_SEQ_OPEN _AE_SEQ_LET(_ae_fo193) ctx _AE_SEQ_NEXT aether_unwind_track_str_place((const void*)&_eo167, (const void*)&_eo167_own), _eo167_own ? aether_heap_str_free(_eo167) : (void)0, _eo167 = aether_uniform_heap_str(_ae_fo193->algo, 0), _eo167_own = 1 _AE_SEQ_NEXT _AE_SEQ_LET(_eo168) (aether_slice_sub(bytes_view(ctx->k), (int64_t)(0), (int64_t)(ms), sizeof(unsigned char), "std/cryptography/drbg/module.ae", 97)) _AE_SEQ_NEXT (aether_unwind_track_str_place((const void*)&_ad_114, NULL), aether_heap_str_free(_ad_114), _ad_114 = (char*)(aether_uniform_heap_str((const char*)(_eo167), 0)), _ad_115 = _eo168, _ad_115_j = aether_slice_journal((const void*)&_ad_115, _ad_115, aether_slice_release_at), _ad_116 = aether_slice_sub(bytes_view(ctx->v), (int64_t)(0), (int64_t)(ms), sizeof(unsigned char), "std/cryptography/drbg/module.ae", 97), _ad_116_j = aether_slice_journal((const void*)&_ad_116, _ad_116, aether_slice_release_at), _ad_r194 = hmac_hmac_bytes(_eo167, _eo168, _ad_116), aether_unwind_forget_tok(_ad_115_j, (const void*)&_ad_115), aether_slice_release_at((const void*)&_ad_115), aether_unwind_forget_tok(_ad_116_j, (const void*)&_ad_116), aether_slice_release_at((const void*)&_ad_116), _ad_r194) _AE_SEQ_CLOSE;
+void* new_v = _AE_SEQ_OPEN _AE_SEQ_LET(_ae_fo193) ctx _AE_SEQ_NEXT aether_unwind_track_str_place((const void*)&_eo167, (const void*)&_eo167_own), _eo167_own ? aether_heap_str_free(_eo167) : (void)0, _eo167 = aether_uniform_heap_str(_ae_fo193->algo, 0), _eo167_own = 1 _AE_SEQ_NEXT (aether_unwind_forget_tok(_eo168_j, (const void*)&_eo168), aether_slice_release(&_eo168), _eo168 = (aether_slice_copy(aether_slice_sub(bytes_view(ctx->k), (int64_t)(0), (int64_t)(ms), sizeof(unsigned char), "std/cryptography/drbg/module.ae", 97))), _eo168_j = aether_slice_journal((const void*)&_eo168, _eo168, aether_slice_release_at), _eo168) _AE_SEQ_NEXT (aether_unwind_track_str_place((const void*)&_ad_114, NULL), aether_heap_str_free(_ad_114), _ad_114 = (char*)(aether_uniform_heap_str((const char*)(_eo167), 0)), _ad_115 = _eo168, _ad_115_j = aether_slice_journal((const void*)&_ad_115, _ad_115, aether_slice_release_at), _ad_116 = aether_slice_sub(bytes_view(ctx->v), (int64_t)(0), (int64_t)(ms), sizeof(unsigned char), "std/cryptography/drbg/module.ae", 97), _ad_116_j = aether_slice_journal((const void*)&_ad_116, _ad_116, aether_slice_release_at), _ad_r194 = hmac_hmac_bytes(_eo167, _eo168, _ad_116), aether_unwind_forget_tok(_ad_115_j, (const void*)&_ad_115), aether_slice_release_at((const void*)&_ad_115), aether_unwind_forget_tok(_ad_116_j, (const void*)&_ad_116), aether_slice_release_at((const void*)&_ad_116), _ad_r194) _AE_SEQ_CLOSE;
 #line 98 "std/cryptography/drbg/module.ae"
 bytes_wipe_free(ctx->v);
 #line 99 "std/cryptography/drbg/module.ae"
@@ -57361,8 +57361,10 @@ if (pd_len <= 0) {
         {
 #line 102 "std/cryptography/drbg/module.ae"
             /* deferred */ aether_unwind_forget((const void*)&_ad_114); aether_heap_str_free(_ad_114); _ad_114 = NULL;
+            /* deferred */ aether_unwind_forget_tok(_eo168_j, (const void*)&_eo168); _eo168_j = 0; aether_slice_release(&_eo168);
             /* deferred */ aether_unwind_forget((const void*)&_eo167); if (_eo167_own) aether_heap_str_free((void*)_eo167); _eo167_own = 0;
             /* deferred */ aether_unwind_forget((const void*)&_ad_111); aether_heap_str_free(_ad_111); _ad_111 = NULL;
+            /* deferred */ aether_unwind_forget_tok(_eo166_j, (const void*)&_eo166); _eo166_j = 0; aether_slice_release(&_eo166);
             /* deferred */ aether_unwind_forget((const void*)&_eo165); if (_eo165_own) aether_heap_str_free((void*)_eo165); _eo165_own = 0;
             return;
         }
@@ -57393,29 +57395,33 @@ bytes_set(buf2, (ms + 1 + j), (*(unsigned char*)aether_slice_view_at(provided_da
 j = (j + 1);
         }
     }
-_AE_C11_ONLY(std_cryptography_drbg__DrbgCtx* _ae_fo195;) const char* _eo169 = NULL; int _eo169_own = 0; _AE_C11_ONLY(AetherSlice _eo170;) char* _ad_117 = NULL; AetherSlice _ad_118; int _ad_118_j; AetherSlice _ad_119; int _ad_119_j; void* _ad_r196; 
+_AE_C11_ONLY(std_cryptography_drbg__DrbgCtx* _ae_fo195;) const char* _eo169 = NULL; int _eo169_own = 0; AetherSlice _eo170 = {0}; int _eo170_j = 0; char* _ad_117 = NULL; AetherSlice _ad_118; int _ad_118_j; AetherSlice _ad_119; int _ad_119_j; void* _ad_r196; 
 #line 118 "std/cryptography/drbg/module.ae"
-void* new_k2 = _AE_SEQ_OPEN _AE_SEQ_LET(_ae_fo195) ctx _AE_SEQ_NEXT aether_unwind_track_str_place((const void*)&_eo169, (const void*)&_eo169_own), _eo169_own ? aether_heap_str_free(_eo169) : (void)0, _eo169 = aether_uniform_heap_str(_ae_fo195->algo, 0), _eo169_own = 1 _AE_SEQ_NEXT _AE_SEQ_LET(_eo170) (aether_slice_sub(bytes_view(ctx->k), (int64_t)(0), (int64_t)(ms), sizeof(unsigned char), "std/cryptography/drbg/module.ae", 118)) _AE_SEQ_NEXT (aether_unwind_track_str_place((const void*)&_ad_117, NULL), aether_heap_str_free(_ad_117), _ad_117 = (char*)(aether_uniform_heap_str((const char*)(_eo169), 0)), _ad_118 = _eo170, _ad_118_j = aether_slice_journal((const void*)&_ad_118, _ad_118, aether_slice_release_at), _ad_119 = aether_slice_sub(bytes_view(buf2), (int64_t)(0), (int64_t)((ms + 1 + pd_len)), sizeof(unsigned char), "std/cryptography/drbg/module.ae", 118), _ad_119_j = aether_slice_journal((const void*)&_ad_119, _ad_119, aether_slice_release_at), _ad_r196 = hmac_hmac_bytes(_eo169, _eo170, _ad_119), aether_unwind_forget_tok(_ad_118_j, (const void*)&_ad_118), aether_slice_release_at((const void*)&_ad_118), aether_unwind_forget_tok(_ad_119_j, (const void*)&_ad_119), aether_slice_release_at((const void*)&_ad_119), _ad_r196) _AE_SEQ_CLOSE;
+void* new_k2 = _AE_SEQ_OPEN _AE_SEQ_LET(_ae_fo195) ctx _AE_SEQ_NEXT aether_unwind_track_str_place((const void*)&_eo169, (const void*)&_eo169_own), _eo169_own ? aether_heap_str_free(_eo169) : (void)0, _eo169 = aether_uniform_heap_str(_ae_fo195->algo, 0), _eo169_own = 1 _AE_SEQ_NEXT (aether_unwind_forget_tok(_eo170_j, (const void*)&_eo170), aether_slice_release(&_eo170), _eo170 = (aether_slice_copy(aether_slice_sub(bytes_view(ctx->k), (int64_t)(0), (int64_t)(ms), sizeof(unsigned char), "std/cryptography/drbg/module.ae", 118))), _eo170_j = aether_slice_journal((const void*)&_eo170, _eo170, aether_slice_release_at), _eo170) _AE_SEQ_NEXT (aether_unwind_track_str_place((const void*)&_ad_117, NULL), aether_heap_str_free(_ad_117), _ad_117 = (char*)(aether_uniform_heap_str((const char*)(_eo169), 0)), _ad_118 = _eo170, _ad_118_j = aether_slice_journal((const void*)&_ad_118, _ad_118, aether_slice_release_at), _ad_119 = aether_slice_sub(bytes_view(buf2), (int64_t)(0), (int64_t)((ms + 1 + pd_len)), sizeof(unsigned char), "std/cryptography/drbg/module.ae", 118), _ad_119_j = aether_slice_journal((const void*)&_ad_119, _ad_119, aether_slice_release_at), _ad_r196 = hmac_hmac_bytes(_eo169, _eo170, _ad_119), aether_unwind_forget_tok(_ad_118_j, (const void*)&_ad_118), aether_slice_release_at((const void*)&_ad_118), aether_unwind_forget_tok(_ad_119_j, (const void*)&_ad_119), aether_slice_release_at((const void*)&_ad_119), _ad_r196) _AE_SEQ_CLOSE;
 #line 119 "std/cryptography/drbg/module.ae"
 bytes_wipe_free(buf2);
 #line 120 "std/cryptography/drbg/module.ae"
 bytes_wipe_free(ctx->k);
 #line 121 "std/cryptography/drbg/module.ae"
 (ctx->k = new_k2);
-_AE_C11_ONLY(std_cryptography_drbg__DrbgCtx* _ae_fo197;) const char* _eo171 = NULL; int _eo171_own = 0; _AE_C11_ONLY(AetherSlice _eo172;) char* _ad_120 = NULL; AetherSlice _ad_121; int _ad_121_j; AetherSlice _ad_122; int _ad_122_j; void* _ad_r198; 
+_AE_C11_ONLY(std_cryptography_drbg__DrbgCtx* _ae_fo197;) const char* _eo171 = NULL; int _eo171_own = 0; AetherSlice _eo172 = {0}; int _eo172_j = 0; char* _ad_120 = NULL; AetherSlice _ad_121; int _ad_121_j; AetherSlice _ad_122; int _ad_122_j; void* _ad_r198; 
 #line 124 "std/cryptography/drbg/module.ae"
-void* new_v2 = _AE_SEQ_OPEN _AE_SEQ_LET(_ae_fo197) ctx _AE_SEQ_NEXT aether_unwind_track_str_place((const void*)&_eo171, (const void*)&_eo171_own), _eo171_own ? aether_heap_str_free(_eo171) : (void)0, _eo171 = aether_uniform_heap_str(_ae_fo197->algo, 0), _eo171_own = 1 _AE_SEQ_NEXT _AE_SEQ_LET(_eo172) (aether_slice_sub(bytes_view(ctx->k), (int64_t)(0), (int64_t)(ms), sizeof(unsigned char), "std/cryptography/drbg/module.ae", 124)) _AE_SEQ_NEXT (aether_unwind_track_str_place((const void*)&_ad_120, NULL), aether_heap_str_free(_ad_120), _ad_120 = (char*)(aether_uniform_heap_str((const char*)(_eo171), 0)), _ad_121 = _eo172, _ad_121_j = aether_slice_journal((const void*)&_ad_121, _ad_121, aether_slice_release_at), _ad_122 = aether_slice_sub(bytes_view(ctx->v), (int64_t)(0), (int64_t)(ms), sizeof(unsigned char), "std/cryptography/drbg/module.ae", 124), _ad_122_j = aether_slice_journal((const void*)&_ad_122, _ad_122, aether_slice_release_at), _ad_r198 = hmac_hmac_bytes(_eo171, _eo172, _ad_122), aether_unwind_forget_tok(_ad_121_j, (const void*)&_ad_121), aether_slice_release_at((const void*)&_ad_121), aether_unwind_forget_tok(_ad_122_j, (const void*)&_ad_122), aether_slice_release_at((const void*)&_ad_122), _ad_r198) _AE_SEQ_CLOSE;
+void* new_v2 = _AE_SEQ_OPEN _AE_SEQ_LET(_ae_fo197) ctx _AE_SEQ_NEXT aether_unwind_track_str_place((const void*)&_eo171, (const void*)&_eo171_own), _eo171_own ? aether_heap_str_free(_eo171) : (void)0, _eo171 = aether_uniform_heap_str(_ae_fo197->algo, 0), _eo171_own = 1 _AE_SEQ_NEXT (aether_unwind_forget_tok(_eo172_j, (const void*)&_eo172), aether_slice_release(&_eo172), _eo172 = (aether_slice_copy(aether_slice_sub(bytes_view(ctx->k), (int64_t)(0), (int64_t)(ms), sizeof(unsigned char), "std/cryptography/drbg/module.ae", 124))), _eo172_j = aether_slice_journal((const void*)&_eo172, _eo172, aether_slice_release_at), _eo172) _AE_SEQ_NEXT (aether_unwind_track_str_place((const void*)&_ad_120, NULL), aether_heap_str_free(_ad_120), _ad_120 = (char*)(aether_uniform_heap_str((const char*)(_eo171), 0)), _ad_121 = _eo172, _ad_121_j = aether_slice_journal((const void*)&_ad_121, _ad_121, aether_slice_release_at), _ad_122 = aether_slice_sub(bytes_view(ctx->v), (int64_t)(0), (int64_t)(ms), sizeof(unsigned char), "std/cryptography/drbg/module.ae", 124), _ad_122_j = aether_slice_journal((const void*)&_ad_122, _ad_122, aether_slice_release_at), _ad_r198 = hmac_hmac_bytes(_eo171, _eo172, _ad_122), aether_unwind_forget_tok(_ad_121_j, (const void*)&_ad_121), aether_slice_release_at((const void*)&_ad_121), aether_unwind_forget_tok(_ad_122_j, (const void*)&_ad_122), aether_slice_release_at((const void*)&_ad_122), _ad_r198) _AE_SEQ_CLOSE;
 #line 125 "std/cryptography/drbg/module.ae"
 bytes_wipe_free(ctx->v);
 #line 126 "std/cryptography/drbg/module.ae"
 (ctx->v = new_v2);
     /* deferred */ aether_unwind_forget((const void*)&_ad_120); aether_heap_str_free(_ad_120); _ad_120 = NULL;
+    /* deferred */ aether_unwind_forget_tok(_eo172_j, (const void*)&_eo172); _eo172_j = 0; aether_slice_release(&_eo172);
     /* deferred */ aether_unwind_forget((const void*)&_eo171); if (_eo171_own) aether_heap_str_free((void*)_eo171); _eo171_own = 0;
     /* deferred */ aether_unwind_forget((const void*)&_ad_117); aether_heap_str_free(_ad_117); _ad_117 = NULL;
+    /* deferred */ aether_unwind_forget_tok(_eo170_j, (const void*)&_eo170); _eo170_j = 0; aether_slice_release(&_eo170);
     /* deferred */ aether_unwind_forget((const void*)&_eo169); if (_eo169_own) aether_heap_str_free((void*)_eo169); _eo169_own = 0;
     /* deferred */ aether_unwind_forget((const void*)&_ad_114); aether_heap_str_free(_ad_114); _ad_114 = NULL;
+    /* deferred */ aether_unwind_forget_tok(_eo168_j, (const void*)&_eo168); _eo168_j = 0; aether_slice_release(&_eo168);
     /* deferred */ aether_unwind_forget((const void*)&_eo167); if (_eo167_own) aether_heap_str_free((void*)_eo167); _eo167_own = 0;
     /* deferred */ aether_unwind_forget((const void*)&_ad_111); aether_heap_str_free(_ad_111); _ad_111 = NULL;
+    /* deferred */ aether_unwind_forget_tok(_eo166_j, (const void*)&_eo166); _eo166_j = 0; aether_slice_release(&_eo166);
     /* deferred */ aether_unwind_forget((const void*)&_eo165); if (_eo165_own) aether_heap_str_free((void*)_eo165); _eo165_own = 0;
 }
 
@@ -57459,18 +57465,18 @@ bytes_set(buf, (ms + 1 + j), (*(unsigned char*)aether_slice_at(provided_data, (i
 j = (j + 1);
         }
     }
-_AE_C11_ONLY(std_cryptography_drbg__DrbgCtx* _ae_fo199;) const char* _eo173 = NULL; int _eo173_own = 0; _AE_C11_ONLY(AetherSlice _eo174;) char* _ad_123 = NULL; AetherSlice _ad_124; int _ad_124_j; AetherSlice _ad_125; int _ad_125_j; void* _ad_r200; 
+_AE_C11_ONLY(std_cryptography_drbg__DrbgCtx* _ae_fo199;) const char* _eo173 = NULL; int _eo173_own = 0; AetherSlice _eo174 = {0}; int _eo174_j = 0; char* _ad_123 = NULL; AetherSlice _ad_124; int _ad_124_j; AetherSlice _ad_125; int _ad_125_j; void* _ad_r200; 
 #line 91 "std/cryptography/drbg/module.ae"
-void* new_k = _AE_SEQ_OPEN _AE_SEQ_LET(_ae_fo199) ctx _AE_SEQ_NEXT aether_unwind_track_str_place((const void*)&_eo173, (const void*)&_eo173_own), _eo173_own ? aether_heap_str_free(_eo173) : (void)0, _eo173 = aether_uniform_heap_str(_ae_fo199->algo, 0), _eo173_own = 1 _AE_SEQ_NEXT _AE_SEQ_LET(_eo174) (aether_slice_sub(bytes_view(ctx->k), (int64_t)(0), (int64_t)(ms), sizeof(unsigned char), "std/cryptography/drbg/module.ae", 91)) _AE_SEQ_NEXT (aether_unwind_track_str_place((const void*)&_ad_123, NULL), aether_heap_str_free(_ad_123), _ad_123 = (char*)(aether_uniform_heap_str((const char*)(_eo173), 0)), _ad_124 = _eo174, _ad_124_j = aether_slice_journal((const void*)&_ad_124, _ad_124, aether_slice_release_at), _ad_125 = aether_slice_sub(bytes_view(buf), (int64_t)(0), (int64_t)((ms + 1 + pd_len)), sizeof(unsigned char), "std/cryptography/drbg/module.ae", 91), _ad_125_j = aether_slice_journal((const void*)&_ad_125, _ad_125, aether_slice_release_at), _ad_r200 = hmac_hmac_bytes(_eo173, _eo174, _ad_125), aether_unwind_forget_tok(_ad_124_j, (const void*)&_ad_124), aether_slice_release_at((const void*)&_ad_124), aether_unwind_forget_tok(_ad_125_j, (const void*)&_ad_125), aether_slice_release_at((const void*)&_ad_125), _ad_r200) _AE_SEQ_CLOSE;
+void* new_k = _AE_SEQ_OPEN _AE_SEQ_LET(_ae_fo199) ctx _AE_SEQ_NEXT aether_unwind_track_str_place((const void*)&_eo173, (const void*)&_eo173_own), _eo173_own ? aether_heap_str_free(_eo173) : (void)0, _eo173 = aether_uniform_heap_str(_ae_fo199->algo, 0), _eo173_own = 1 _AE_SEQ_NEXT (aether_unwind_forget_tok(_eo174_j, (const void*)&_eo174), aether_slice_release(&_eo174), _eo174 = (aether_slice_copy(aether_slice_sub(bytes_view(ctx->k), (int64_t)(0), (int64_t)(ms), sizeof(unsigned char), "std/cryptography/drbg/module.ae", 91))), _eo174_j = aether_slice_journal((const void*)&_eo174, _eo174, aether_slice_release_at), _eo174) _AE_SEQ_NEXT (aether_unwind_track_str_place((const void*)&_ad_123, NULL), aether_heap_str_free(_ad_123), _ad_123 = (char*)(aether_uniform_heap_str((const char*)(_eo173), 0)), _ad_124 = _eo174, _ad_124_j = aether_slice_journal((const void*)&_ad_124, _ad_124, aether_slice_release_at), _ad_125 = aether_slice_sub(bytes_view(buf), (int64_t)(0), (int64_t)((ms + 1 + pd_len)), sizeof(unsigned char), "std/cryptography/drbg/module.ae", 91), _ad_125_j = aether_slice_journal((const void*)&_ad_125, _ad_125, aether_slice_release_at), _ad_r200 = hmac_hmac_bytes(_eo173, _eo174, _ad_125), aether_unwind_forget_tok(_ad_124_j, (const void*)&_ad_124), aether_slice_release_at((const void*)&_ad_124), aether_unwind_forget_tok(_ad_125_j, (const void*)&_ad_125), aether_slice_release_at((const void*)&_ad_125), _ad_r200) _AE_SEQ_CLOSE;
 #line 92 "std/cryptography/drbg/module.ae"
 bytes_wipe_free(buf);
 #line 93 "std/cryptography/drbg/module.ae"
 bytes_wipe_free(ctx->k);
 #line 94 "std/cryptography/drbg/module.ae"
 (ctx->k = new_k);
-_AE_C11_ONLY(std_cryptography_drbg__DrbgCtx* _ae_fo201;) const char* _eo175 = NULL; int _eo175_own = 0; _AE_C11_ONLY(AetherSlice _eo176;) char* _ad_126 = NULL; AetherSlice _ad_127; int _ad_127_j; AetherSlice _ad_128; int _ad_128_j; void* _ad_r202; 
+_AE_C11_ONLY(std_cryptography_drbg__DrbgCtx* _ae_fo201;) const char* _eo175 = NULL; int _eo175_own = 0; AetherSlice _eo176 = {0}; int _eo176_j = 0; char* _ad_126 = NULL; AetherSlice _ad_127; int _ad_127_j; AetherSlice _ad_128; int _ad_128_j; void* _ad_r202; 
 #line 97 "std/cryptography/drbg/module.ae"
-void* new_v = _AE_SEQ_OPEN _AE_SEQ_LET(_ae_fo201) ctx _AE_SEQ_NEXT aether_unwind_track_str_place((const void*)&_eo175, (const void*)&_eo175_own), _eo175_own ? aether_heap_str_free(_eo175) : (void)0, _eo175 = aether_uniform_heap_str(_ae_fo201->algo, 0), _eo175_own = 1 _AE_SEQ_NEXT _AE_SEQ_LET(_eo176) (aether_slice_sub(bytes_view(ctx->k), (int64_t)(0), (int64_t)(ms), sizeof(unsigned char), "std/cryptography/drbg/module.ae", 97)) _AE_SEQ_NEXT (aether_unwind_track_str_place((const void*)&_ad_126, NULL), aether_heap_str_free(_ad_126), _ad_126 = (char*)(aether_uniform_heap_str((const char*)(_eo175), 0)), _ad_127 = _eo176, _ad_127_j = aether_slice_journal((const void*)&_ad_127, _ad_127, aether_slice_release_at), _ad_128 = aether_slice_sub(bytes_view(ctx->v), (int64_t)(0), (int64_t)(ms), sizeof(unsigned char), "std/cryptography/drbg/module.ae", 97), _ad_128_j = aether_slice_journal((const void*)&_ad_128, _ad_128, aether_slice_release_at), _ad_r202 = hmac_hmac_bytes(_eo175, _eo176, _ad_128), aether_unwind_forget_tok(_ad_127_j, (const void*)&_ad_127), aether_slice_release_at((const void*)&_ad_127), aether_unwind_forget_tok(_ad_128_j, (const void*)&_ad_128), aether_slice_release_at((const void*)&_ad_128), _ad_r202) _AE_SEQ_CLOSE;
+void* new_v = _AE_SEQ_OPEN _AE_SEQ_LET(_ae_fo201) ctx _AE_SEQ_NEXT aether_unwind_track_str_place((const void*)&_eo175, (const void*)&_eo175_own), _eo175_own ? aether_heap_str_free(_eo175) : (void)0, _eo175 = aether_uniform_heap_str(_ae_fo201->algo, 0), _eo175_own = 1 _AE_SEQ_NEXT (aether_unwind_forget_tok(_eo176_j, (const void*)&_eo176), aether_slice_release(&_eo176), _eo176 = (aether_slice_copy(aether_slice_sub(bytes_view(ctx->k), (int64_t)(0), (int64_t)(ms), sizeof(unsigned char), "std/cryptography/drbg/module.ae", 97))), _eo176_j = aether_slice_journal((const void*)&_eo176, _eo176, aether_slice_release_at), _eo176) _AE_SEQ_NEXT (aether_unwind_track_str_place((const void*)&_ad_126, NULL), aether_heap_str_free(_ad_126), _ad_126 = (char*)(aether_uniform_heap_str((const char*)(_eo175), 0)), _ad_127 = _eo176, _ad_127_j = aether_slice_journal((const void*)&_ad_127, _ad_127, aether_slice_release_at), _ad_128 = aether_slice_sub(bytes_view(ctx->v), (int64_t)(0), (int64_t)(ms), sizeof(unsigned char), "std/cryptography/drbg/module.ae", 97), _ad_128_j = aether_slice_journal((const void*)&_ad_128, _ad_128, aether_slice_release_at), _ad_r202 = hmac_hmac_bytes(_eo175, _eo176, _ad_128), aether_unwind_forget_tok(_ad_127_j, (const void*)&_ad_127), aether_slice_release_at((const void*)&_ad_127), aether_unwind_forget_tok(_ad_128_j, (const void*)&_ad_128), aether_slice_release_at((const void*)&_ad_128), _ad_r202) _AE_SEQ_CLOSE;
 #line 98 "std/cryptography/drbg/module.ae"
 bytes_wipe_free(ctx->v);
 #line 99 "std/cryptography/drbg/module.ae"
@@ -57480,8 +57486,10 @@ if (pd_len <= 0) {
         {
 #line 102 "std/cryptography/drbg/module.ae"
             /* deferred */ aether_unwind_forget((const void*)&_ad_126); aether_heap_str_free(_ad_126); _ad_126 = NULL;
+            /* deferred */ aether_unwind_forget_tok(_eo176_j, (const void*)&_eo176); _eo176_j = 0; aether_slice_release(&_eo176);
             /* deferred */ aether_unwind_forget((const void*)&_eo175); if (_eo175_own) aether_heap_str_free((void*)_eo175); _eo175_own = 0;
             /* deferred */ aether_unwind_forget((const void*)&_ad_123); aether_heap_str_free(_ad_123); _ad_123 = NULL;
+            /* deferred */ aether_unwind_forget_tok(_eo174_j, (const void*)&_eo174); _eo174_j = 0; aether_slice_release(&_eo174);
             /* deferred */ aether_unwind_forget((const void*)&_eo173); if (_eo173_own) aether_heap_str_free((void*)_eo173); _eo173_own = 0;
             return;
         }
@@ -57512,29 +57520,33 @@ bytes_set(buf2, (ms + 1 + j), (*(unsigned char*)aether_slice_at(provided_data, (
 j = (j + 1);
         }
     }
-_AE_C11_ONLY(std_cryptography_drbg__DrbgCtx* _ae_fo203;) const char* _eo177 = NULL; int _eo177_own = 0; _AE_C11_ONLY(AetherSlice _eo178;) char* _ad_129 = NULL; AetherSlice _ad_130; int _ad_130_j; AetherSlice _ad_131; int _ad_131_j; void* _ad_r204; 
+_AE_C11_ONLY(std_cryptography_drbg__DrbgCtx* _ae_fo203;) const char* _eo177 = NULL; int _eo177_own = 0; AetherSlice _eo178 = {0}; int _eo178_j = 0; char* _ad_129 = NULL; AetherSlice _ad_130; int _ad_130_j; AetherSlice _ad_131; int _ad_131_j; void* _ad_r204; 
 #line 118 "std/cryptography/drbg/module.ae"
-void* new_k2 = _AE_SEQ_OPEN _AE_SEQ_LET(_ae_fo203) ctx _AE_SEQ_NEXT aether_unwind_track_str_place((const void*)&_eo177, (const void*)&_eo177_own), _eo177_own ? aether_heap_str_free(_eo177) : (void)0, _eo177 = aether_uniform_heap_str(_ae_fo203->algo, 0), _eo177_own = 1 _AE_SEQ_NEXT _AE_SEQ_LET(_eo178) (aether_slice_sub(bytes_view(ctx->k), (int64_t)(0), (int64_t)(ms), sizeof(unsigned char), "std/cryptography/drbg/module.ae", 118)) _AE_SEQ_NEXT (aether_unwind_track_str_place((const void*)&_ad_129, NULL), aether_heap_str_free(_ad_129), _ad_129 = (char*)(aether_uniform_heap_str((const char*)(_eo177), 0)), _ad_130 = _eo178, _ad_130_j = aether_slice_journal((const void*)&_ad_130, _ad_130, aether_slice_release_at), _ad_131 = aether_slice_sub(bytes_view(buf2), (int64_t)(0), (int64_t)((ms + 1 + pd_len)), sizeof(unsigned char), "std/cryptography/drbg/module.ae", 118), _ad_131_j = aether_slice_journal((const void*)&_ad_131, _ad_131, aether_slice_release_at), _ad_r204 = hmac_hmac_bytes(_eo177, _eo178, _ad_131), aether_unwind_forget_tok(_ad_130_j, (const void*)&_ad_130), aether_slice_release_at((const void*)&_ad_130), aether_unwind_forget_tok(_ad_131_j, (const void*)&_ad_131), aether_slice_release_at((const void*)&_ad_131), _ad_r204) _AE_SEQ_CLOSE;
+void* new_k2 = _AE_SEQ_OPEN _AE_SEQ_LET(_ae_fo203) ctx _AE_SEQ_NEXT aether_unwind_track_str_place((const void*)&_eo177, (const void*)&_eo177_own), _eo177_own ? aether_heap_str_free(_eo177) : (void)0, _eo177 = aether_uniform_heap_str(_ae_fo203->algo, 0), _eo177_own = 1 _AE_SEQ_NEXT (aether_unwind_forget_tok(_eo178_j, (const void*)&_eo178), aether_slice_release(&_eo178), _eo178 = (aether_slice_copy(aether_slice_sub(bytes_view(ctx->k), (int64_t)(0), (int64_t)(ms), sizeof(unsigned char), "std/cryptography/drbg/module.ae", 118))), _eo178_j = aether_slice_journal((const void*)&_eo178, _eo178, aether_slice_release_at), _eo178) _AE_SEQ_NEXT (aether_unwind_track_str_place((const void*)&_ad_129, NULL), aether_heap_str_free(_ad_129), _ad_129 = (char*)(aether_uniform_heap_str((const char*)(_eo177), 0)), _ad_130 = _eo178, _ad_130_j = aether_slice_journal((const void*)&_ad_130, _ad_130, aether_slice_release_at), _ad_131 = aether_slice_sub(bytes_view(buf2), (int64_t)(0), (int64_t)((ms + 1 + pd_len)), sizeof(unsigned char), "std/cryptography/drbg/module.ae", 118), _ad_131_j = aether_slice_journal((const void*)&_ad_131, _ad_131, aether_slice_release_at), _ad_r204 = hmac_hmac_bytes(_eo177, _eo178, _ad_131), aether_unwind_forget_tok(_ad_130_j, (const void*)&_ad_130), aether_slice_release_at((const void*)&_ad_130), aether_unwind_forget_tok(_ad_131_j, (const void*)&_ad_131), aether_slice_release_at((const void*)&_ad_131), _ad_r204) _AE_SEQ_CLOSE;
 #line 119 "std/cryptography/drbg/module.ae"
 bytes_wipe_free(buf2);
 #line 120 "std/cryptography/drbg/module.ae"
 bytes_wipe_free(ctx->k);
 #line 121 "std/cryptography/drbg/module.ae"
 (ctx->k = new_k2);
-_AE_C11_ONLY(std_cryptography_drbg__DrbgCtx* _ae_fo205;) const char* _eo179 = NULL; int _eo179_own = 0; _AE_C11_ONLY(AetherSlice _eo180;) char* _ad_132 = NULL; AetherSlice _ad_133; int _ad_133_j; AetherSlice _ad_134; int _ad_134_j; void* _ad_r206; 
+_AE_C11_ONLY(std_cryptography_drbg__DrbgCtx* _ae_fo205;) const char* _eo179 = NULL; int _eo179_own = 0; AetherSlice _eo180 = {0}; int _eo180_j = 0; char* _ad_132 = NULL; AetherSlice _ad_133; int _ad_133_j; AetherSlice _ad_134; int _ad_134_j; void* _ad_r206; 
 #line 124 "std/cryptography/drbg/module.ae"
-void* new_v2 = _AE_SEQ_OPEN _AE_SEQ_LET(_ae_fo205) ctx _AE_SEQ_NEXT aether_unwind_track_str_place((const void*)&_eo179, (const void*)&_eo179_own), _eo179_own ? aether_heap_str_free(_eo179) : (void)0, _eo179 = aether_uniform_heap_str(_ae_fo205->algo, 0), _eo179_own = 1 _AE_SEQ_NEXT _AE_SEQ_LET(_eo180) (aether_slice_sub(bytes_view(ctx->k), (int64_t)(0), (int64_t)(ms), sizeof(unsigned char), "std/cryptography/drbg/module.ae", 124)) _AE_SEQ_NEXT (aether_unwind_track_str_place((const void*)&_ad_132, NULL), aether_heap_str_free(_ad_132), _ad_132 = (char*)(aether_uniform_heap_str((const char*)(_eo179), 0)), _ad_133 = _eo180, _ad_133_j = aether_slice_journal((const void*)&_ad_133, _ad_133, aether_slice_release_at), _ad_134 = aether_slice_sub(bytes_view(ctx->v), (int64_t)(0), (int64_t)(ms), sizeof(unsigned char), "std/cryptography/drbg/module.ae", 124), _ad_134_j = aether_slice_journal((const void*)&_ad_134, _ad_134, aether_slice_release_at), _ad_r206 = hmac_hmac_bytes(_eo179, _eo180, _ad_134), aether_unwind_forget_tok(_ad_133_j, (const void*)&_ad_133), aether_slice_release_at((const void*)&_ad_133), aether_unwind_forget_tok(_ad_134_j, (const void*)&_ad_134), aether_slice_release_at((const void*)&_ad_134), _ad_r206) _AE_SEQ_CLOSE;
+void* new_v2 = _AE_SEQ_OPEN _AE_SEQ_LET(_ae_fo205) ctx _AE_SEQ_NEXT aether_unwind_track_str_place((const void*)&_eo179, (const void*)&_eo179_own), _eo179_own ? aether_heap_str_free(_eo179) : (void)0, _eo179 = aether_uniform_heap_str(_ae_fo205->algo, 0), _eo179_own = 1 _AE_SEQ_NEXT (aether_unwind_forget_tok(_eo180_j, (const void*)&_eo180), aether_slice_release(&_eo180), _eo180 = (aether_slice_copy(aether_slice_sub(bytes_view(ctx->k), (int64_t)(0), (int64_t)(ms), sizeof(unsigned char), "std/cryptography/drbg/module.ae", 124))), _eo180_j = aether_slice_journal((const void*)&_eo180, _eo180, aether_slice_release_at), _eo180) _AE_SEQ_NEXT (aether_unwind_track_str_place((const void*)&_ad_132, NULL), aether_heap_str_free(_ad_132), _ad_132 = (char*)(aether_uniform_heap_str((const char*)(_eo179), 0)), _ad_133 = _eo180, _ad_133_j = aether_slice_journal((const void*)&_ad_133, _ad_133, aether_slice_release_at), _ad_134 = aether_slice_sub(bytes_view(ctx->v), (int64_t)(0), (int64_t)(ms), sizeof(unsigned char), "std/cryptography/drbg/module.ae", 124), _ad_134_j = aether_slice_journal((const void*)&_ad_134, _ad_134, aether_slice_release_at), _ad_r206 = hmac_hmac_bytes(_eo179, _eo180, _ad_134), aether_unwind_forget_tok(_ad_133_j, (const void*)&_ad_133), aether_slice_release_at((const void*)&_ad_133), aether_unwind_forget_tok(_ad_134_j, (const void*)&_ad_134), aether_slice_release_at((const void*)&_ad_134), _ad_r206) _AE_SEQ_CLOSE;
 #line 125 "std/cryptography/drbg/module.ae"
 bytes_wipe_free(ctx->v);
 #line 126 "std/cryptography/drbg/module.ae"
 (ctx->v = new_v2);
     /* deferred */ aether_unwind_forget((const void*)&_ad_132); aether_heap_str_free(_ad_132); _ad_132 = NULL;
+    /* deferred */ aether_unwind_forget_tok(_eo180_j, (const void*)&_eo180); _eo180_j = 0; aether_slice_release(&_eo180);
     /* deferred */ aether_unwind_forget((const void*)&_eo179); if (_eo179_own) aether_heap_str_free((void*)_eo179); _eo179_own = 0;
     /* deferred */ aether_unwind_forget((const void*)&_ad_129); aether_heap_str_free(_ad_129); _ad_129 = NULL;
+    /* deferred */ aether_unwind_forget_tok(_eo178_j, (const void*)&_eo178); _eo178_j = 0; aether_slice_release(&_eo178);
     /* deferred */ aether_unwind_forget((const void*)&_eo177); if (_eo177_own) aether_heap_str_free((void*)_eo177); _eo177_own = 0;
     /* deferred */ aether_unwind_forget((const void*)&_ad_126); aether_heap_str_free(_ad_126); _ad_126 = NULL;
+    /* deferred */ aether_unwind_forget_tok(_eo176_j, (const void*)&_eo176); _eo176_j = 0; aether_slice_release(&_eo176);
     /* deferred */ aether_unwind_forget((const void*)&_eo175); if (_eo175_own) aether_heap_str_free((void*)_eo175); _eo175_own = 0;
     /* deferred */ aether_unwind_forget((const void*)&_ad_123); aether_heap_str_free(_ad_123); _ad_123 = NULL;
+    /* deferred */ aether_unwind_forget_tok(_eo174_j, (const void*)&_eo174); _eo174_j = 0; aether_slice_release(&_eo174);
     /* deferred */ aether_unwind_forget((const void*)&_eo173); if (_eo173_own) aether_heap_str_free((void*)_eo173); _eo173_own = 0;
 }
 
@@ -57805,7 +57817,7 @@ drbg_update(c, addl);
 void* out = bytes_new(num_bytes);
 #line 216 "std/cryptography/drbg/module.ae"
 int produced = 0;
-_AE_C11_ONLY(std_cryptography_drbg__DrbgCtx* _ae_fo207;) const char* _eo181 = NULL; int _eo181_own = 0; _AE_C11_ONLY(AetherSlice _eo182;) char* _ad_137 = NULL; AetherSlice _ad_138; int _ad_138_j; AetherSlice _ad_139; int _ad_139_j; void* _ad_r208;     void* new_v = NULL;
+_AE_C11_ONLY(std_cryptography_drbg__DrbgCtx* _ae_fo207;) const char* _eo181 = NULL; int _eo181_own = 0; AetherSlice _eo182 = {0}; int _eo182_j = 0; char* _ad_137 = NULL; AetherSlice _ad_138; int _ad_138_j; AetherSlice _ad_139; int _ad_139_j; void* _ad_r208;     void* new_v = NULL;
     int remaining = 0;
     int take = 0;
     int i = 0;
@@ -57813,7 +57825,7 @@ while (produced < num_bytes) {
         if (AETHER_RT_DATA_PRESENT(aether_caps_armed) && atomic_load_explicit(&aether_caps_armed, memory_order_relaxed) && aether_exec_poll()) { __aether_abort_call(); break; }
         {
 #line 219 "std/cryptography/drbg/module.ae"
-new_v = _AE_SEQ_OPEN _AE_SEQ_LET(_ae_fo207) c _AE_SEQ_NEXT aether_unwind_track_str_place((const void*)&_eo181, (const void*)&_eo181_own), _eo181_own ? aether_heap_str_free(_eo181) : (void)0, _eo181 = aether_uniform_heap_str(_ae_fo207->algo, 0), _eo181_own = 1 _AE_SEQ_NEXT _AE_SEQ_LET(_eo182) (aether_slice_sub(bytes_view(c->k), (int64_t)(0), (int64_t)(ms), sizeof(unsigned char), "std/cryptography/drbg/module.ae", 219)) _AE_SEQ_NEXT (aether_unwind_track_str_place((const void*)&_ad_137, NULL), aether_heap_str_free(_ad_137), _ad_137 = (char*)(aether_uniform_heap_str((const char*)(_eo181), 0)), _ad_138 = _eo182, _ad_138_j = aether_slice_journal((const void*)&_ad_138, _ad_138, aether_slice_release_at), _ad_139 = aether_slice_sub(bytes_view(c->v), (int64_t)(0), (int64_t)(ms), sizeof(unsigned char), "std/cryptography/drbg/module.ae", 219), _ad_139_j = aether_slice_journal((const void*)&_ad_139, _ad_139, aether_slice_release_at), _ad_r208 = hmac_hmac_bytes(_eo181, _eo182, _ad_139), aether_unwind_forget_tok(_ad_138_j, (const void*)&_ad_138), aether_slice_release_at((const void*)&_ad_138), aether_unwind_forget_tok(_ad_139_j, (const void*)&_ad_139), aether_slice_release_at((const void*)&_ad_139), _ad_r208) _AE_SEQ_CLOSE;
+new_v = _AE_SEQ_OPEN _AE_SEQ_LET(_ae_fo207) c _AE_SEQ_NEXT aether_unwind_track_str_place((const void*)&_eo181, (const void*)&_eo181_own), _eo181_own ? aether_heap_str_free(_eo181) : (void)0, _eo181 = aether_uniform_heap_str(_ae_fo207->algo, 0), _eo181_own = 1 _AE_SEQ_NEXT (aether_unwind_forget_tok(_eo182_j, (const void*)&_eo182), aether_slice_release(&_eo182), _eo182 = (aether_slice_copy(aether_slice_sub(bytes_view(c->k), (int64_t)(0), (int64_t)(ms), sizeof(unsigned char), "std/cryptography/drbg/module.ae", 219))), _eo182_j = aether_slice_journal((const void*)&_eo182, _eo182, aether_slice_release_at), _eo182) _AE_SEQ_NEXT (aether_unwind_track_str_place((const void*)&_ad_137, NULL), aether_heap_str_free(_ad_137), _ad_137 = (char*)(aether_uniform_heap_str((const char*)(_eo181), 0)), _ad_138 = _eo182, _ad_138_j = aether_slice_journal((const void*)&_ad_138, _ad_138, aether_slice_release_at), _ad_139 = aether_slice_sub(bytes_view(c->v), (int64_t)(0), (int64_t)(ms), sizeof(unsigned char), "std/cryptography/drbg/module.ae", 219), _ad_139_j = aether_slice_journal((const void*)&_ad_139, _ad_139, aether_slice_release_at), _ad_r208 = hmac_hmac_bytes(_eo181, _eo182, _ad_139), aether_unwind_forget_tok(_ad_138_j, (const void*)&_ad_138), aether_slice_release_at((const void*)&_ad_138), aether_unwind_forget_tok(_ad_139_j, (const void*)&_ad_139), aether_slice_release_at((const void*)&_ad_139), _ad_r208) _AE_SEQ_CLOSE;
 #line 220 "std/cryptography/drbg/module.ae"
 bytes_wipe_free(c->v);
 #line 221 "std/cryptography/drbg/module.ae"
@@ -57843,6 +57855,7 @@ i = (i + 1);
 #line 233 "std/cryptography/drbg/module.ae"
 produced = (produced + take);
             /* deferred */ aether_unwind_forget((const void*)&_ad_137); aether_heap_str_free(_ad_137); _ad_137 = NULL;
+            /* deferred */ aether_unwind_forget_tok(_eo182_j, (const void*)&_eo182); _eo182_j = 0; aether_slice_release(&_eo182);
             /* deferred */ aether_unwind_forget((const void*)&_eo181); if (_eo181_own) aether_heap_str_free((void*)_eo181); _eo181_own = 0;
         }
     }
@@ -75580,18 +75593,20 @@ if ((string_equals(err, ((const char*)&_ae_slit_cbf29ce484222325)) == 1) && (str
     }
 #line 190 "std/cryptography/rsa/module.ae"
 void* k = NULL;
-_AE_C11_ONLY(AetherSlice _eo251;) _AE_C11_ONLY(AetherSlice _eo252;) AetherSlice _ad_185; int _ad_185_j; AetherSlice _ad_186; int _ad_186_j; AetherSlice _ad_187; int _ad_187_j; void* _ad_r261; 
+AetherSlice _eo251 = {0}; int _eo251_j = 0; AetherSlice _eo252 = {0}; int _eo252_j = 0; AetherSlice _ad_185; int _ad_185_j; AetherSlice _ad_186; int _ad_186_j; AetherSlice _ad_187; int _ad_187_j; void* _ad_r261; 
 #line 191 "std/cryptography/rsa/module.ae"
 if (string_equals(err, ((const char*)&_ae_slit_cbf29ce484222325)) == 1) {
         {
 #line 194 "std/cryptography/rsa/module.ae"
-k = _AE_SEQ_OPEN _AE_SEQ_LET(_eo251) (aether_slice_sub(bytes_view(nb), (int64_t)(0), (int64_t)(bytes_length(nb)), sizeof(unsigned char), "std/cryptography/rsa/module.ae", 194)) _AE_SEQ_NEXT _AE_SEQ_LET(_eo252) (aether_slice_sub(bytes_view(eb), (int64_t)(0), (int64_t)(bytes_length(eb)), sizeof(unsigned char), "std/cryptography/rsa/module.ae", 194)) _AE_SEQ_NEXT (_ad_185 = _eo251, _ad_185_j = aether_slice_journal((const void*)&_ad_185, _ad_185, aether_slice_release_at), _ad_186 = _eo252, _ad_186_j = aether_slice_journal((const void*)&_ad_186, _ad_186, aether_slice_release_at), _ad_187 = aether_slice_sub(bytes_view(db), (int64_t)(0), (int64_t)(bytes_length(db)), sizeof(unsigned char), "std/cryptography/rsa/module.ae", 194), _ad_187_j = aether_slice_journal((const void*)&_ad_187, _ad_187, aether_slice_release_at), _ad_r261 = rsa_key_from_bytes(_eo251, _eo252, _ad_187), aether_unwind_forget_tok(_ad_185_j, (const void*)&_ad_185), aether_slice_release_at((const void*)&_ad_185), aether_unwind_forget_tok(_ad_186_j, (const void*)&_ad_186), aether_slice_release_at((const void*)&_ad_186), aether_unwind_forget_tok(_ad_187_j, (const void*)&_ad_187), aether_slice_release_at((const void*)&_ad_187), _ad_r261) _AE_SEQ_CLOSE;
+k = _AE_SEQ_OPEN (aether_unwind_forget_tok(_eo251_j, (const void*)&_eo251), aether_slice_release(&_eo251), _eo251 = (aether_slice_copy(aether_slice_sub(bytes_view(nb), (int64_t)(0), (int64_t)(bytes_length(nb)), sizeof(unsigned char), "std/cryptography/rsa/module.ae", 194))), _eo251_j = aether_slice_journal((const void*)&_eo251, _eo251, aether_slice_release_at), _eo251) _AE_SEQ_NEXT (aether_unwind_forget_tok(_eo252_j, (const void*)&_eo252), aether_slice_release(&_eo252), _eo252 = (aether_slice_copy(aether_slice_sub(bytes_view(eb), (int64_t)(0), (int64_t)(bytes_length(eb)), sizeof(unsigned char), "std/cryptography/rsa/module.ae", 194))), _eo252_j = aether_slice_journal((const void*)&_eo252, _eo252, aether_slice_release_at), _eo252) _AE_SEQ_NEXT (_ad_185 = _eo251, _ad_185_j = aether_slice_journal((const void*)&_ad_185, _ad_185, aether_slice_release_at), _ad_186 = _eo252, _ad_186_j = aether_slice_journal((const void*)&_ad_186, _ad_186, aether_slice_release_at), _ad_187 = aether_slice_sub(bytes_view(db), (int64_t)(0), (int64_t)(bytes_length(db)), sizeof(unsigned char), "std/cryptography/rsa/module.ae", 194), _ad_187_j = aether_slice_journal((const void*)&_ad_187, _ad_187, aether_slice_release_at), _ad_r261 = rsa_key_from_bytes(_eo251, _eo252, _ad_187), aether_unwind_forget_tok(_ad_185_j, (const void*)&_ad_185), aether_slice_release_at((const void*)&_ad_185), aether_unwind_forget_tok(_ad_186_j, (const void*)&_ad_186), aether_slice_release_at((const void*)&_ad_186), aether_unwind_forget_tok(_ad_187_j, (const void*)&_ad_187), aether_slice_release_at((const void*)&_ad_187), _ad_r261) _AE_SEQ_CLOSE;
 #line 195 "std/cryptography/rsa/module.ae"
 if (k == NULL) {
                 {
 { const char* _ae_new = ((const char*)&_ae_slit_e7d8817f93282f10); const char* _tmp_old = err; err = _ae_new; aether_heap_str_free(_tmp_old); }
                 }
             }
+            /* deferred */ aether_unwind_forget_tok(_eo252_j, (const void*)&_eo252); _eo252_j = 0; aether_slice_release(&_eo252);
+            /* deferred */ aether_unwind_forget_tok(_eo251_j, (const void*)&_eo251); _eo251_j = 0; aether_slice_release(&_eo251);
         }
     }
 #line 197 "std/cryptography/rsa/module.ae"
@@ -81199,9 +81214,9 @@ bytes_wipe_free(secret);
             }
         }
     }
-_AE_C11_ONLY(AetherSlice _eo286;) AetherSlice _ad_214; int _ad_214_j; AetherSlice _ad_215; int _ad_215_j; void* _ad_r282; 
+AetherSlice _eo286 = {0}; int _eo286_j = 0; AetherSlice _ad_214; int _ad_214_j; AetherSlice _ad_215; int _ad_215_j; void* _ad_r282; 
 #line 89 "std/cryptography/shield/module.ae"
-void* sealed = _AE_SEQ_OPEN _AE_SEQ_LET(_eo286) (aether_slice_sub(bytes_view(prekey), (int64_t)(0), (int64_t)(0), sizeof(unsigned char), "std/cryptography/shield/module.ae", 89)) _AE_SEQ_NEXT (_ad_214 = _eo286, _ad_214_j = aether_slice_journal((const void*)&_ad_214, _ad_214, aether_slice_release_at), _ad_215 = bytes_view(secret), _ad_215_j = aether_slice_journal((const void*)&_ad_215, _ad_215, aether_slice_release_at), _ad_r282 = chacha20poly1305_aead_seal(key, nonce, _eo286, _ad_215), aether_unwind_forget_tok(_ad_214_j, (const void*)&_ad_214), aether_slice_release_at((const void*)&_ad_214), aether_unwind_forget_tok(_ad_215_j, (const void*)&_ad_215), aether_slice_release_at((const void*)&_ad_215), _ad_r282) _AE_SEQ_CLOSE;
+void* sealed = _AE_SEQ_OPEN (aether_unwind_forget_tok(_eo286_j, (const void*)&_eo286), aether_slice_release(&_eo286), _eo286 = (aether_slice_copy(aether_slice_sub(bytes_view(prekey), (int64_t)(0), (int64_t)(0), sizeof(unsigned char), "std/cryptography/shield/module.ae", 89))), _eo286_j = aether_slice_journal((const void*)&_eo286, _eo286, aether_slice_release_at), _eo286) _AE_SEQ_NEXT (_ad_214 = _eo286, _ad_214_j = aether_slice_journal((const void*)&_ad_214, _ad_214, aether_slice_release_at), _ad_215 = bytes_view(secret), _ad_215_j = aether_slice_journal((const void*)&_ad_215, _ad_215, aether_slice_release_at), _ad_r282 = chacha20poly1305_aead_seal(key, nonce, _eo286, _ad_215), aether_unwind_forget_tok(_ad_214_j, (const void*)&_ad_214), aether_slice_release_at((const void*)&_ad_214), aether_unwind_forget_tok(_ad_215_j, (const void*)&_ad_215), aether_slice_release_at((const void*)&_ad_215), _ad_r282) _AE_SEQ_CLOSE;
 #line 90 "std/cryptography/shield/module.ae"
 bytes_wipe_free(key);
 #line 91 "std/cryptography/shield/module.ae"
@@ -81217,9 +81232,11 @@ std_cryptography_shield__Shielded* h = ((std_cryptography_shield__Shielded*)_aet
 #line 96 "std/cryptography/shield/module.ae"
     {
         _tuple_ptr_string _builder_ret = (_tuple_ptr_string){((void*)(h)), ((const char*)&_ae_slit_cbf29ce484222325)};
+        /* deferred */ aether_unwind_forget_tok(_eo286_j, (const void*)&_eo286); _eo286_j = 0; aether_slice_release(&_eo286);
         /* deferred */ aether_unwind_forget((const void*)&rerr); aether_heap_str_free(rerr); rerr = NULL;
         return _builder_ret;
     }
+    /* deferred */ aether_unwind_forget_tok(_eo286_j, (const void*)&_eo286); _eo286_j = 0; aether_slice_release(&_eo286);
     /* deferred */ aether_unwind_forget((const void*)&rerr); aether_heap_str_free(rerr); rerr = NULL;
 }
 
@@ -81253,9 +81270,9 @@ if (key == NULL) {
             }
         }
     }
-_AE_C11_ONLY(AetherSlice _eo287;) AetherSlice _ad_216; int _ad_216_j; AetherSlice _ad_217; int _ad_217_j; _tuple_ptr_string _ad_r283; 
+AetherSlice _eo287 = {0}; int _eo287_j = 0; AetherSlice _ad_216; int _ad_216_j; AetherSlice _ad_217; int _ad_217_j; _tuple_ptr_string _ad_r283; 
 #line 108 "std/cryptography/shield/module.ae"
-    _tuple_ptr_string _tup186 = _AE_SEQ_OPEN _AE_SEQ_LET(_eo287) (aether_slice_sub(bytes_view(h->prekey), (int64_t)(0), (int64_t)(0), sizeof(unsigned char), "std/cryptography/shield/module.ae", 108)) _AE_SEQ_NEXT (_ad_216 = _eo287, _ad_216_j = aether_slice_journal((const void*)&_ad_216, _ad_216, aether_slice_release_at), _ad_217 = bytes_view(h->sealed), _ad_217_j = aether_slice_journal((const void*)&_ad_217, _ad_217, aether_slice_release_at), _ad_r283 = chacha20poly1305_aead_open(key, nonce, _eo287, _ad_217), aether_unwind_forget_tok(_ad_216_j, (const void*)&_ad_216), aether_slice_release_at((const void*)&_ad_216), aether_unwind_forget_tok(_ad_217_j, (const void*)&_ad_217), aether_slice_release_at((const void*)&_ad_217), _ad_r283) _AE_SEQ_CLOSE;
+    _tuple_ptr_string _tup186 = _AE_SEQ_OPEN (aether_unwind_forget_tok(_eo287_j, (const void*)&_eo287), aether_slice_release(&_eo287), _eo287 = (aether_slice_copy(aether_slice_sub(bytes_view(h->prekey), (int64_t)(0), (int64_t)(0), sizeof(unsigned char), "std/cryptography/shield/module.ae", 108))), _eo287_j = aether_slice_journal((const void*)&_eo287, _eo287, aether_slice_release_at), _eo287) _AE_SEQ_NEXT (_ad_216 = _eo287, _ad_216_j = aether_slice_journal((const void*)&_ad_216, _ad_216, aether_slice_release_at), _ad_217 = bytes_view(h->sealed), _ad_217_j = aether_slice_journal((const void*)&_ad_217, _ad_217, aether_slice_release_at), _ad_r283 = chacha20poly1305_aead_open(key, nonce, _eo287, _ad_217), aether_unwind_forget_tok(_ad_216_j, (const void*)&_ad_216), aether_slice_release_at((const void*)&_ad_216), aether_unwind_forget_tok(_ad_217_j, (const void*)&_ad_217), aether_slice_release_at((const void*)&_ad_217), _ad_r283) _AE_SEQ_CLOSE;
     void* secret = _tup186._0;
     { const char* _tmp_old = oerr; oerr = _tup186._1; aether_heap_str_free(_tmp_old); }
 #line 109 "std/cryptography/shield/module.ae"
@@ -81274,6 +81291,7 @@ bytes_wipe_free(secret);
 #line 113 "std/cryptography/shield/module.ae"
             {
                 _tuple_ptr_string _builder_ret = (_tuple_ptr_string){NULL, (const char*)(_aether_interp("the shielded secret changed in memory (%s): it is not used", (const void*)(oerr)))};
+                /* deferred */ aether_unwind_forget_tok(_eo287_j, (const void*)&_eo287); _eo287_j = 0; aether_slice_release(&_eo287);
                 /* deferred */ aether_unwind_forget((const void*)&oerr); aether_heap_str_free(oerr); oerr = NULL;
                 return _builder_ret;
             }
@@ -81282,9 +81300,11 @@ bytes_wipe_free(secret);
 #line 115 "std/cryptography/shield/module.ae"
     {
         _tuple_ptr_string _builder_ret = (_tuple_ptr_string){secret, ((const char*)&_ae_slit_cbf29ce484222325)};
+        /* deferred */ aether_unwind_forget_tok(_eo287_j, (const void*)&_eo287); _eo287_j = 0; aether_slice_release(&_eo287);
         /* deferred */ aether_unwind_forget((const void*)&oerr); aether_heap_str_free(oerr); oerr = NULL;
         return _builder_ret;
     }
+    /* deferred */ aether_unwind_forget_tok(_eo287_j, (const void*)&_eo287); _eo287_j = 0; aether_slice_release(&_eo287);
     /* deferred */ aether_unwind_forget((const void*)&oerr); aether_heap_str_free(oerr); oerr = NULL;
 }
 
@@ -88351,51 +88371,59 @@ if ((out->issuer == NULL) || (out->subject == NULL)) {
             return;
         }
     }
-_AE_C11_ONLY(AetherSlice _eo310;) AetherSlice _ad_231; int _ad_231_j; AetherSlice _ad_232; int _ad_232_j; int _ad_r299; 
+AetherSlice _eo310 = {0}; int _eo310_j = 0; AetherSlice _ad_231; int _ad_231_j; AetherSlice _ad_232; int _ad_232_j; int _ad_r299; 
 #line 1353 "std/cryptography/tls13_cert/module.ae"
-if (_AE_SEQ_OPEN _AE_SEQ_LET(_eo310) (aether_slice_sub(bytes_view(out->issuer), (int64_t)(0), (int64_t)(out->issuer_len), sizeof(unsigned char), "std/cryptography/tls13_cert/module.ae", 1353)) _AE_SEQ_NEXT (_ad_231 = _eo310, _ad_231_j = aether_slice_journal((const void*)&_ad_231, _ad_231, aether_slice_release_at), _ad_232 = aether_slice_sub(bytes_view(out->subject), (int64_t)(0), (int64_t)(out->subject_len), sizeof(unsigned char), "std/cryptography/tls13_cert/module.ae", 1353), _ad_232_j = aether_slice_journal((const void*)&_ad_232, _ad_232, aether_slice_release_at), _ad_r299 = tls13_cert_dn_equal(_eo310, _ad_232), aether_unwind_forget_tok(_ad_231_j, (const void*)&_ad_231), aether_slice_release_at((const void*)&_ad_231), aether_unwind_forget_tok(_ad_232_j, (const void*)&_ad_232), aether_slice_release_at((const void*)&_ad_232), _ad_r299) _AE_SEQ_CLOSE != 1) {
+if (_AE_SEQ_OPEN (aether_unwind_forget_tok(_eo310_j, (const void*)&_eo310), aether_slice_release(&_eo310), _eo310 = (aether_slice_copy(aether_slice_sub(bytes_view(out->issuer), (int64_t)(0), (int64_t)(out->issuer_len), sizeof(unsigned char), "std/cryptography/tls13_cert/module.ae", 1353))), _eo310_j = aether_slice_journal((const void*)&_eo310, _eo310, aether_slice_release_at), _eo310) _AE_SEQ_NEXT (_ad_231 = _eo310, _ad_231_j = aether_slice_journal((const void*)&_ad_231, _ad_231, aether_slice_release_at), _ad_232 = aether_slice_sub(bytes_view(out->subject), (int64_t)(0), (int64_t)(out->subject_len), sizeof(unsigned char), "std/cryptography/tls13_cert/module.ae", 1353), _ad_232_j = aether_slice_journal((const void*)&_ad_232, _ad_232, aether_slice_release_at), _ad_r299 = tls13_cert_dn_equal(_eo310, _ad_232), aether_unwind_forget_tok(_ad_231_j, (const void*)&_ad_231), aether_slice_release_at((const void*)&_ad_231), aether_unwind_forget_tok(_ad_232_j, (const void*)&_ad_232), aether_slice_release_at((const void*)&_ad_232), _ad_r299) _AE_SEQ_CLOSE != 1) {
         {
+            /* deferred */ aether_unwind_forget_tok(_eo310_j, (const void*)&_eo310); _eo310_j = 0; aether_slice_release(&_eo310);
             return;
         }
     }
 #line 1354 "std/cryptography/tls13_cert/module.ae"
 if ((out->aki_keyid != NULL) && (out->ski != NULL) && (tls13_cert_bytes_same(out->aki_keyid, out->ski) == 0)) {
         {
+            /* deferred */ aether_unwind_forget_tok(_eo310_j, (const void*)&_eo310); _eo310_j = 0; aether_slice_release(&_eo310);
             return;
         }
     }
 #line 1355 "std/cryptography/tls13_cert/module.ae"
 if ((out->aki_serial != NULL) && ((out->serial == NULL) || (tls13_cert_bytes_same(out->aki_serial, out->serial) == 0))) {
         {
+            /* deferred */ aether_unwind_forget_tok(_eo310_j, (const void*)&_eo310); _eo310_j = 0; aether_slice_release(&_eo310);
             return;
         }
     }
 #line 1356 "std/cryptography/tls13_cert/module.ae"
 if ((out->aki_issuer != NULL) && (tls13_cert_bytes_same(out->aki_issuer, out->issuer) == 0)) {
         {
+            /* deferred */ aether_unwind_forget_tok(_eo310_j, (const void*)&_eo310); _eo310_j = 0; aether_slice_release(&_eo310);
             return;
         }
     }
 #line 1357 "std/cryptography/tls13_cert/module.ae"
 if ((tls13_cert_oid_has_prefix(out->sig_alg_oid, ((const char*)&_ae_slit_c1885bd76f7b5d1d)) == 1) && (tls13_cert_oid_is(out->spki_algo_oid, ((const char*)&_ae_slit_56113b126e9f51c4)) != 1)) {
         {
+            /* deferred */ aether_unwind_forget_tok(_eo310_j, (const void*)&_eo310); _eo310_j = 0; aether_slice_release(&_eo310);
             return;
         }
     }
 #line 1358 "std/cryptography/tls13_cert/module.ae"
 if ((tls13_cert_oid_has_prefix(out->sig_alg_oid, ((const char*)&_ae_slit_0fd5e9f4d494f1e4)) == 1) && (tls13_cert_oid_is(out->spki_algo_oid, ((const char*)&_ae_slit_4982f6051bb24b31)) != 1)) {
         {
+            /* deferred */ aether_unwind_forget_tok(_eo310_j, (const void*)&_eo310); _eo310_j = 0; aether_slice_release(&_eo310);
             return;
         }
     }
 #line 1359 "std/cryptography/tls13_cert/module.ae"
 if ((tls13_cert_oid_is(out->sig_alg_oid, ((const char*)&_ae_slit_f36821f14ff8652f)) == 1) && (tls13_cert_oid_is(out->spki_algo_oid, ((const char*)&_ae_slit_f36821f14ff8652f)) != 1)) {
         {
+            /* deferred */ aether_unwind_forget_tok(_eo310_j, (const void*)&_eo310); _eo310_j = 0; aether_slice_release(&_eo310);
             return;
         }
     }
 #line 1360 "std/cryptography/tls13_cert/module.ae"
 (out->ext_bits = (out->ext_bits | ae_const_tls13_cert_EXT_SELF_SIGNED));
+    /* deferred */ aether_unwind_forget_tok(_eo310_j, (const void*)&_eo310); _eo310_j = 0; aether_slice_release(&_eo310);
 }
 
 #line 1364 "std/cryptography/tls13_cert/module.ae"
@@ -92078,12 +92106,14 @@ free((void*)d);
     }
 #line 2504 "std/cryptography/tls13_cert/module.ae"
 int result = 0;
-_AE_C11_ONLY(AetherSlice _eo314;) _AE_C11_ONLY(AetherSlice _eo315;) _AE_C11_ONLY(void* _eo316;) AetherSlice _ad_235; int _ad_235_j; AetherSlice _ad_236; int _ad_236_j; AetherSlice _ad_237; int _ad_237_j; int _ad_r303; 
+AetherSlice _eo314 = {0}; int _eo314_j = 0; AetherSlice _eo315 = {0}; int _eo315_j = 0; _AE_C11_ONLY(void* _eo316;) AetherSlice _ad_235; int _ad_235_j; AetherSlice _ad_236; int _ad_236_j; AetherSlice _ad_237; int _ad_237_j; int _ad_r303; 
 #line 2505 "std/cryptography/tls13_cert/module.ae"
 if ((have_delegated == 1) || (responder == issuer)) {
         {
 #line 2506 "std/cryptography/tls13_cert/module.ae"
-result = _AE_SEQ_OPEN _AE_SEQ_LET(_eo314) (aether_slice_sub(bytes_view(tbs), (int64_t)(0), (int64_t)(tbs_full_len), sizeof(unsigned char), "std/cryptography/tls13_cert/module.ae", 2506)) _AE_SEQ_NEXT _AE_SEQ_LET(_eo315) (aether_slice_sub(bytes_view(sig), (int64_t)(0), (int64_t)(sig_len), sizeof(unsigned char), "std/cryptography/tls13_cert/module.ae", 2506)) _AE_SEQ_NEXT _AE_SEQ_LET(_eo316) (responder->spki_algo_oid) _AE_SEQ_NEXT (_ad_235 = _eo314, _ad_235_j = aether_slice_journal((const void*)&_ad_235, _ad_235, aether_slice_release_at), _ad_236 = _eo315, _ad_236_j = aether_slice_journal((const void*)&_ad_236, _ad_236, aether_slice_release_at), _ad_237 = aether_slice_sub(bytes_view(responder->spki_key), (int64_t)(0), (int64_t)(responder->spki_key_len), sizeof(unsigned char), "std/cryptography/tls13_cert/module.ae", 2506), _ad_237_j = aether_slice_journal((const void*)&_ad_237, _ad_237, aether_slice_release_at), _ad_r303 = tls13_cert_verify_sig_over_bytes(_eo314, sig_alg_oid, _eo315, _eo316, _ad_237), aether_unwind_forget_tok(_ad_235_j, (const void*)&_ad_235), aether_slice_release_at((const void*)&_ad_235), aether_unwind_forget_tok(_ad_236_j, (const void*)&_ad_236), aether_slice_release_at((const void*)&_ad_236), aether_unwind_forget_tok(_ad_237_j, (const void*)&_ad_237), aether_slice_release_at((const void*)&_ad_237), _ad_r303) _AE_SEQ_CLOSE;
+result = _AE_SEQ_OPEN (aether_unwind_forget_tok(_eo314_j, (const void*)&_eo314), aether_slice_release(&_eo314), _eo314 = (aether_slice_copy(aether_slice_sub(bytes_view(tbs), (int64_t)(0), (int64_t)(tbs_full_len), sizeof(unsigned char), "std/cryptography/tls13_cert/module.ae", 2506))), _eo314_j = aether_slice_journal((const void*)&_eo314, _eo314, aether_slice_release_at), _eo314) _AE_SEQ_NEXT (aether_unwind_forget_tok(_eo315_j, (const void*)&_eo315), aether_slice_release(&_eo315), _eo315 = (aether_slice_copy(aether_slice_sub(bytes_view(sig), (int64_t)(0), (int64_t)(sig_len), sizeof(unsigned char), "std/cryptography/tls13_cert/module.ae", 2506))), _eo315_j = aether_slice_journal((const void*)&_eo315, _eo315, aether_slice_release_at), _eo315) _AE_SEQ_NEXT _AE_SEQ_LET(_eo316) (responder->spki_algo_oid) _AE_SEQ_NEXT (_ad_235 = _eo314, _ad_235_j = aether_slice_journal((const void*)&_ad_235, _ad_235, aether_slice_release_at), _ad_236 = _eo315, _ad_236_j = aether_slice_journal((const void*)&_ad_236, _ad_236, aether_slice_release_at), _ad_237 = aether_slice_sub(bytes_view(responder->spki_key), (int64_t)(0), (int64_t)(responder->spki_key_len), sizeof(unsigned char), "std/cryptography/tls13_cert/module.ae", 2506), _ad_237_j = aether_slice_journal((const void*)&_ad_237, _ad_237, aether_slice_release_at), _ad_r303 = tls13_cert_verify_sig_over_bytes(_eo314, sig_alg_oid, _eo315, _eo316, _ad_237), aether_unwind_forget_tok(_ad_235_j, (const void*)&_ad_235), aether_slice_release_at((const void*)&_ad_235), aether_unwind_forget_tok(_ad_236_j, (const void*)&_ad_236), aether_slice_release_at((const void*)&_ad_236), aether_unwind_forget_tok(_ad_237_j, (const void*)&_ad_237), aether_slice_release_at((const void*)&_ad_237), _ad_r303) _AE_SEQ_CLOSE;
+            /* deferred */ aether_unwind_forget_tok(_eo315_j, (const void*)&_eo315); _eo315_j = 0; aether_slice_release(&_eo315);
+            /* deferred */ aether_unwind_forget_tok(_eo314_j, (const void*)&_eo314); _eo314_j = 0; aether_slice_release(&_eo314);
         }
     }
 #line 2509 "std/cryptography/tls13_cert/module.ae"
@@ -92772,12 +92802,16 @@ if (leaf->signature == NULL) {
             }
         }
     }
-_AE_C11_ONLY(AetherSlice _eo318;) _AE_C11_ONLY(void* _eo319;) _AE_C11_ONLY(AetherSlice _eo320;) _AE_C11_ONLY(void* _eo321;) AetherSlice _ad_239; int _ad_239_j; AetherSlice _ad_240; int _ad_240_j; AetherSlice _ad_241; int _ad_241_j; int _ad_r305; 
+AetherSlice _eo318 = {0}; int _eo318_j = 0; _AE_C11_ONLY(void* _eo319;) AetherSlice _eo320 = {0}; int _eo320_j = 0; _AE_C11_ONLY(void* _eo321;) AetherSlice _ad_239; int _ad_239_j; AetherSlice _ad_240; int _ad_240_j; AetherSlice _ad_241; int _ad_241_j; int _ad_r305; 
 #line 2713 "std/cryptography/tls13_cert/module.ae"
     {
-        int _builder_ret = _AE_SEQ_OPEN _AE_SEQ_LET(_eo318) (aether_slice_sub(bytes_view(leaf->tbs), (int64_t)(0), (int64_t)(leaf->tbs_len), sizeof(unsigned char), "std/cryptography/tls13_cert/module.ae", 2713)) _AE_SEQ_NEXT _AE_SEQ_LET(_eo319) (leaf->sig_alg_oid) _AE_SEQ_NEXT _AE_SEQ_LET(_eo320) (aether_slice_sub(bytes_view(leaf->signature), (int64_t)(0), (int64_t)(leaf->signature_len), sizeof(unsigned char), "std/cryptography/tls13_cert/module.ae", 2713)) _AE_SEQ_NEXT _AE_SEQ_LET(_eo321) (issuer->spki_algo_oid) _AE_SEQ_NEXT (_ad_239 = _eo318, _ad_239_j = aether_slice_journal((const void*)&_ad_239, _ad_239, aether_slice_release_at), _ad_240 = _eo320, _ad_240_j = aether_slice_journal((const void*)&_ad_240, _ad_240, aether_slice_release_at), _ad_241 = aether_slice_sub(bytes_view(issuer->spki_key), (int64_t)(0), (int64_t)(issuer->spki_key_len), sizeof(unsigned char), "std/cryptography/tls13_cert/module.ae", 2713), _ad_241_j = aether_slice_journal((const void*)&_ad_241, _ad_241, aether_slice_release_at), _ad_r305 = tls13_cert_verify_sig_over_bytes(_eo318, _eo319, _eo320, _eo321, _ad_241), aether_unwind_forget_tok(_ad_239_j, (const void*)&_ad_239), aether_slice_release_at((const void*)&_ad_239), aether_unwind_forget_tok(_ad_240_j, (const void*)&_ad_240), aether_slice_release_at((const void*)&_ad_240), aether_unwind_forget_tok(_ad_241_j, (const void*)&_ad_241), aether_slice_release_at((const void*)&_ad_241), _ad_r305) _AE_SEQ_CLOSE;
+        int _builder_ret = _AE_SEQ_OPEN (aether_unwind_forget_tok(_eo318_j, (const void*)&_eo318), aether_slice_release(&_eo318), _eo318 = (aether_slice_copy(aether_slice_sub(bytes_view(leaf->tbs), (int64_t)(0), (int64_t)(leaf->tbs_len), sizeof(unsigned char), "std/cryptography/tls13_cert/module.ae", 2713))), _eo318_j = aether_slice_journal((const void*)&_eo318, _eo318, aether_slice_release_at), _eo318) _AE_SEQ_NEXT _AE_SEQ_LET(_eo319) (leaf->sig_alg_oid) _AE_SEQ_NEXT (aether_unwind_forget_tok(_eo320_j, (const void*)&_eo320), aether_slice_release(&_eo320), _eo320 = (aether_slice_copy(aether_slice_sub(bytes_view(leaf->signature), (int64_t)(0), (int64_t)(leaf->signature_len), sizeof(unsigned char), "std/cryptography/tls13_cert/module.ae", 2713))), _eo320_j = aether_slice_journal((const void*)&_eo320, _eo320, aether_slice_release_at), _eo320) _AE_SEQ_NEXT _AE_SEQ_LET(_eo321) (issuer->spki_algo_oid) _AE_SEQ_NEXT (_ad_239 = _eo318, _ad_239_j = aether_slice_journal((const void*)&_ad_239, _ad_239, aether_slice_release_at), _ad_240 = _eo320, _ad_240_j = aether_slice_journal((const void*)&_ad_240, _ad_240, aether_slice_release_at), _ad_241 = aether_slice_sub(bytes_view(issuer->spki_key), (int64_t)(0), (int64_t)(issuer->spki_key_len), sizeof(unsigned char), "std/cryptography/tls13_cert/module.ae", 2713), _ad_241_j = aether_slice_journal((const void*)&_ad_241, _ad_241, aether_slice_release_at), _ad_r305 = tls13_cert_verify_sig_over_bytes(_eo318, _eo319, _eo320, _eo321, _ad_241), aether_unwind_forget_tok(_ad_239_j, (const void*)&_ad_239), aether_slice_release_at((const void*)&_ad_239), aether_unwind_forget_tok(_ad_240_j, (const void*)&_ad_240), aether_slice_release_at((const void*)&_ad_240), aether_unwind_forget_tok(_ad_241_j, (const void*)&_ad_241), aether_slice_release_at((const void*)&_ad_241), _ad_r305) _AE_SEQ_CLOSE;
+        /* deferred */ aether_unwind_forget_tok(_eo320_j, (const void*)&_eo320); _eo320_j = 0; aether_slice_release(&_eo320);
+        /* deferred */ aether_unwind_forget_tok(_eo318_j, (const void*)&_eo318); _eo318_j = 0; aether_slice_release(&_eo318);
         return _builder_ret;
     }
+    /* deferred */ aether_unwind_forget_tok(_eo320_j, (const void*)&_eo320); _eo320_j = 0; aether_slice_release(&_eo320);
+    /* deferred */ aether_unwind_forget_tok(_eo318_j, (const void*)&_eo318); _eo318_j = 0; aether_slice_release(&_eo318);
 }
 
 #line 2729 "std/cryptography/tls13_cert/module.ae"
@@ -93269,7 +93303,7 @@ if (n == 0) {
     }
 #line 2849 "std/cryptography/tls13_cert/module.ae"
 int i = 0;
-_AE_C11_ONLY(AetherSlice _eo322;) AetherSlice _ad_242; int _ad_242_j; AetherSlice _ad_243; int _ad_243_j; int _ad_r306;     std_cryptography_tls13_cert__LeafCert* a = NULL;
+AetherSlice _eo322 = {0}; int _eo322_j = 0; AetherSlice _ad_242; int _ad_242_j; AetherSlice _ad_243; int _ad_243_j; int _ad_r306;     std_cryptography_tls13_cert__LeafCert* a = NULL;
 while (i < n) {
         if (AETHER_RT_DATA_PRESENT(aether_caps_armed) && atomic_load_explicit(&aether_caps_armed, memory_order_relaxed) && aether_exec_poll()) { __aether_abort_call(); break; }
         {
@@ -93279,7 +93313,7 @@ a = ((std_cryptography_tls13_cert__LeafCert*)(list_at(anchors, i)));
 if (a != NULL) {
                 {
 #line 2853 "std/cryptography/tls13_cert/module.ae"
-if (_AE_SEQ_OPEN _AE_SEQ_LET(_eo322) (aether_slice_sub(bytes_view(leaf->issuer), (int64_t)(0), (int64_t)(leaf->issuer_len), sizeof(unsigned char), "std/cryptography/tls13_cert/module.ae", 2853)) _AE_SEQ_NEXT (_ad_242 = _eo322, _ad_242_j = aether_slice_journal((const void*)&_ad_242, _ad_242, aether_slice_release_at), _ad_243 = aether_slice_sub(bytes_view(a->subject), (int64_t)(0), (int64_t)(a->subject_len), sizeof(unsigned char), "std/cryptography/tls13_cert/module.ae", 2853), _ad_243_j = aether_slice_journal((const void*)&_ad_243, _ad_243, aether_slice_release_at), _ad_r306 = tls13_cert_dn_equal(_eo322, _ad_243), aether_unwind_forget_tok(_ad_242_j, (const void*)&_ad_242), aether_slice_release_at((const void*)&_ad_242), aether_unwind_forget_tok(_ad_243_j, (const void*)&_ad_243), aether_slice_release_at((const void*)&_ad_243), _ad_r306) _AE_SEQ_CLOSE == 1) {
+if (_AE_SEQ_OPEN (aether_unwind_forget_tok(_eo322_j, (const void*)&_eo322), aether_slice_release(&_eo322), _eo322 = (aether_slice_copy(aether_slice_sub(bytes_view(leaf->issuer), (int64_t)(0), (int64_t)(leaf->issuer_len), sizeof(unsigned char), "std/cryptography/tls13_cert/module.ae", 2853))), _eo322_j = aether_slice_journal((const void*)&_eo322, _eo322, aether_slice_release_at), _eo322) _AE_SEQ_NEXT (_ad_242 = _eo322, _ad_242_j = aether_slice_journal((const void*)&_ad_242, _ad_242, aether_slice_release_at), _ad_243 = aether_slice_sub(bytes_view(a->subject), (int64_t)(0), (int64_t)(a->subject_len), sizeof(unsigned char), "std/cryptography/tls13_cert/module.ae", 2853), _ad_243_j = aether_slice_journal((const void*)&_ad_243, _ad_243, aether_slice_release_at), _ad_r306 = tls13_cert_dn_equal(_eo322, _ad_243), aether_unwind_forget_tok(_ad_242_j, (const void*)&_ad_242), aether_slice_release_at((const void*)&_ad_242), aether_unwind_forget_tok(_ad_243_j, (const void*)&_ad_243), aether_slice_release_at((const void*)&_ad_243), _ad_r306) _AE_SEQ_CLOSE == 1) {
                         {
 #line 2854 "std/cryptography/tls13_cert/module.ae"
 if (tls13_cert_verify_cert_signature(leaf, a) == 1) {
@@ -93287,12 +93321,14 @@ if (tls13_cert_verify_cert_signature(leaf, a) == 1) {
 #line 2855 "std/cryptography/tls13_cert/module.ae"
                                     {
                                         const char* _builder_ret = ((const char*)&_ae_slit_cbf29ce484222325);
+                                        /* deferred */ aether_unwind_forget_tok(_eo322_j, (const void*)&_eo322); _eo322_j = 0; aether_slice_release(&_eo322);
                                         return _builder_ret;
                                     }
                                 }
                             }
                         }
                     }
+                    /* deferred */ aether_unwind_forget_tok(_eo322_j, (const void*)&_eo322); _eo322_j = 0; aether_slice_release(&_eo322);
                 }
             }
 #line 2859 "std/cryptography/tls13_cert/module.ae"
@@ -93682,22 +93718,25 @@ if (tls13_cert_cert_time_ok(ca, at) == 0) {
 
 #line 3052 "std/cryptography/tls13_cert/module.ae"
 static inline AETHER_MAYBE_UNUSED int tls13_cert_is_self_issued(std_cryptography_tls13_cert__LeafCert* c) {
-_AE_C11_ONLY(AetherSlice _eo323;) AetherSlice _ad_244; int _ad_244_j; AetherSlice _ad_245; int _ad_245_j; int _ad_r307; 
+AetherSlice _eo323 = {0}; int _eo323_j = 0; AetherSlice _ad_244; int _ad_244_j; AetherSlice _ad_245; int _ad_245_j; int _ad_r307; 
 #line 3053 "std/cryptography/tls13_cert/module.ae"
     {
-        int _builder_ret = _AE_SEQ_OPEN _AE_SEQ_LET(_eo323) (aether_slice_sub(bytes_view(c->issuer), (int64_t)(0), (int64_t)(c->issuer_len), sizeof(unsigned char), "std/cryptography/tls13_cert/module.ae", 3053)) _AE_SEQ_NEXT (_ad_244 = _eo323, _ad_244_j = aether_slice_journal((const void*)&_ad_244, _ad_244, aether_slice_release_at), _ad_245 = aether_slice_sub(bytes_view(c->subject), (int64_t)(0), (int64_t)(c->subject_len), sizeof(unsigned char), "std/cryptography/tls13_cert/module.ae", 3053), _ad_245_j = aether_slice_journal((const void*)&_ad_245, _ad_245, aether_slice_release_at), _ad_r307 = tls13_cert_dn_equal(_eo323, _ad_245), aether_unwind_forget_tok(_ad_244_j, (const void*)&_ad_244), aether_slice_release_at((const void*)&_ad_244), aether_unwind_forget_tok(_ad_245_j, (const void*)&_ad_245), aether_slice_release_at((const void*)&_ad_245), _ad_r307) _AE_SEQ_CLOSE;
+        int _builder_ret = _AE_SEQ_OPEN (aether_unwind_forget_tok(_eo323_j, (const void*)&_eo323), aether_slice_release(&_eo323), _eo323 = (aether_slice_copy(aether_slice_sub(bytes_view(c->issuer), (int64_t)(0), (int64_t)(c->issuer_len), sizeof(unsigned char), "std/cryptography/tls13_cert/module.ae", 3053))), _eo323_j = aether_slice_journal((const void*)&_eo323, _eo323, aether_slice_release_at), _eo323) _AE_SEQ_NEXT (_ad_244 = _eo323, _ad_244_j = aether_slice_journal((const void*)&_ad_244, _ad_244, aether_slice_release_at), _ad_245 = aether_slice_sub(bytes_view(c->subject), (int64_t)(0), (int64_t)(c->subject_len), sizeof(unsigned char), "std/cryptography/tls13_cert/module.ae", 3053), _ad_245_j = aether_slice_journal((const void*)&_ad_245, _ad_245, aether_slice_release_at), _ad_r307 = tls13_cert_dn_equal(_eo323, _ad_245), aether_unwind_forget_tok(_ad_244_j, (const void*)&_ad_244), aether_slice_release_at((const void*)&_ad_244), aether_unwind_forget_tok(_ad_245_j, (const void*)&_ad_245), aether_slice_release_at((const void*)&_ad_245), _ad_r307) _AE_SEQ_CLOSE;
+        /* deferred */ aether_unwind_forget_tok(_eo323_j, (const void*)&_eo323); _eo323_j = 0; aether_slice_release(&_eo323);
         return _builder_ret;
     }
+    /* deferred */ aether_unwind_forget_tok(_eo323_j, (const void*)&_eo323); _eo323_j = 0; aether_slice_release(&_eo323);
 }
 
 #line 3056 "std/cryptography/tls13_cert/module.ae"
 static inline AETHER_MAYBE_UNUSED int tls13_cert_issued_by(std_cryptography_tls13_cert__ChainCtx* cx, std_cryptography_tls13_cert__LeafCert* child, std_cryptography_tls13_cert__LeafCert* parent) {
-_AE_C11_ONLY(AetherSlice _eo324;) AetherSlice _ad_246; int _ad_246_j; AetherSlice _ad_247; int _ad_247_j; int _ad_r308; 
+AetherSlice _eo324 = {0}; int _eo324_j = 0; AetherSlice _ad_246; int _ad_246_j; AetherSlice _ad_247; int _ad_247_j; int _ad_r308; 
 #line 3057 "std/cryptography/tls13_cert/module.ae"
-if (_AE_SEQ_OPEN _AE_SEQ_LET(_eo324) (aether_slice_sub(bytes_view(child->issuer), (int64_t)(0), (int64_t)(child->issuer_len), sizeof(unsigned char), "std/cryptography/tls13_cert/module.ae", 3057)) _AE_SEQ_NEXT (_ad_246 = _eo324, _ad_246_j = aether_slice_journal((const void*)&_ad_246, _ad_246, aether_slice_release_at), _ad_247 = aether_slice_sub(bytes_view(parent->subject), (int64_t)(0), (int64_t)(parent->subject_len), sizeof(unsigned char), "std/cryptography/tls13_cert/module.ae", 3057), _ad_247_j = aether_slice_journal((const void*)&_ad_247, _ad_247, aether_slice_release_at), _ad_r308 = tls13_cert_dn_equal(_eo324, _ad_247), aether_unwind_forget_tok(_ad_246_j, (const void*)&_ad_246), aether_slice_release_at((const void*)&_ad_246), aether_unwind_forget_tok(_ad_247_j, (const void*)&_ad_247), aether_slice_release_at((const void*)&_ad_247), _ad_r308) _AE_SEQ_CLOSE != 1) {
+if (_AE_SEQ_OPEN (aether_unwind_forget_tok(_eo324_j, (const void*)&_eo324), aether_slice_release(&_eo324), _eo324 = (aether_slice_copy(aether_slice_sub(bytes_view(child->issuer), (int64_t)(0), (int64_t)(child->issuer_len), sizeof(unsigned char), "std/cryptography/tls13_cert/module.ae", 3057))), _eo324_j = aether_slice_journal((const void*)&_eo324, _eo324, aether_slice_release_at), _eo324) _AE_SEQ_NEXT (_ad_246 = _eo324, _ad_246_j = aether_slice_journal((const void*)&_ad_246, _ad_246, aether_slice_release_at), _ad_247 = aether_slice_sub(bytes_view(parent->subject), (int64_t)(0), (int64_t)(parent->subject_len), sizeof(unsigned char), "std/cryptography/tls13_cert/module.ae", 3057), _ad_247_j = aether_slice_journal((const void*)&_ad_247, _ad_247, aether_slice_release_at), _ad_r308 = tls13_cert_dn_equal(_eo324, _ad_247), aether_unwind_forget_tok(_ad_246_j, (const void*)&_ad_246), aether_slice_release_at((const void*)&_ad_246), aether_unwind_forget_tok(_ad_247_j, (const void*)&_ad_247), aether_slice_release_at((const void*)&_ad_247), _ad_r308) _AE_SEQ_CLOSE != 1) {
         {
             {
                 int _builder_ret = 0;
+                /* deferred */ aether_unwind_forget_tok(_eo324_j, (const void*)&_eo324); _eo324_j = 0; aether_slice_release(&_eo324);
                 return _builder_ret;
             }
         }
@@ -93710,6 +93749,7 @@ if (cx->budget <= 0) {
 #line 3060 "std/cryptography/tls13_cert/module.ae"
             {
                 int _builder_ret = 0;
+                /* deferred */ aether_unwind_forget_tok(_eo324_j, (const void*)&_eo324); _eo324_j = 0; aether_slice_release(&_eo324);
                 return _builder_ret;
             }
         }
@@ -93719,8 +93759,10 @@ if (cx->budget <= 0) {
 #line 3063 "std/cryptography/tls13_cert/module.ae"
     {
         int _builder_ret = tls13_cert_verify_cert_signature(child, parent);
+        /* deferred */ aether_unwind_forget_tok(_eo324_j, (const void*)&_eo324); _eo324_j = 0; aether_slice_release(&_eo324);
         return _builder_ret;
     }
+    /* deferred */ aether_unwind_forget_tok(_eo324_j, (const void*)&_eo324); _eo324_j = 0; aether_slice_release(&_eo324);
 }
 
 #line 3067 "std/cryptography/tls13_cert/module.ae"
@@ -94706,7 +94748,7 @@ static AETHER_MAYBE_UNUSED int tls13_cert_chain_dfs(std_cryptography_tls13_cert_
 int na = list_size(cx->anchors);
 #line 3374 "std/cryptography/tls13_cert/module.ae"
 int i = 0;
-_AE_C11_ONLY(AetherSlice _eo331;) AetherSlice _ad_248; int _ad_248_j; AetherSlice _ad_249; int _ad_249_j; int _ad_r309;     std_cryptography_tls13_cert__LeafCert* a = NULL;
+AetherSlice _eo331 = {0}; int _eo331_j = 0; AetherSlice _ad_248; int _ad_248_j; AetherSlice _ad_249; int _ad_249_j; int _ad_r309;     std_cryptography_tls13_cert__LeafCert* a = NULL;
     int root = 0;
 while (i < na) {
         if (AETHER_RT_DATA_PRESENT(aether_caps_armed) && atomic_load_explicit(&aether_caps_armed, memory_order_relaxed) && aether_exec_poll()) { __aether_abort_call(); break; }
@@ -94725,12 +94767,13 @@ root = 1;
 if ((a != NULL) && (root == 0) && (cx->partial == 0)) {
                 {
 #line 3384 "std/cryptography/tls13_cert/module.ae"
-if (_AE_SEQ_OPEN _AE_SEQ_LET(_eo331) (aether_slice_sub(bytes_view(cert->issuer), (int64_t)(0), (int64_t)(cert->issuer_len), sizeof(unsigned char), "std/cryptography/tls13_cert/module.ae", 3384)) _AE_SEQ_NEXT (_ad_248 = _eo331, _ad_248_j = aether_slice_journal((const void*)&_ad_248, _ad_248, aether_slice_release_at), _ad_249 = aether_slice_sub(bytes_view(a->subject), (int64_t)(0), (int64_t)(a->subject_len), sizeof(unsigned char), "std/cryptography/tls13_cert/module.ae", 3384), _ad_249_j = aether_slice_journal((const void*)&_ad_249, _ad_249, aether_slice_release_at), _ad_r309 = tls13_cert_dn_equal(_eo331, _ad_249), aether_unwind_forget_tok(_ad_248_j, (const void*)&_ad_248), aether_slice_release_at((const void*)&_ad_248), aether_unwind_forget_tok(_ad_249_j, (const void*)&_ad_249), aether_slice_release_at((const void*)&_ad_249), _ad_r309) _AE_SEQ_CLOSE == 1) {
+if (_AE_SEQ_OPEN (aether_unwind_forget_tok(_eo331_j, (const void*)&_eo331), aether_slice_release(&_eo331), _eo331 = (aether_slice_copy(aether_slice_sub(bytes_view(cert->issuer), (int64_t)(0), (int64_t)(cert->issuer_len), sizeof(unsigned char), "std/cryptography/tls13_cert/module.ae", 3384))), _eo331_j = aether_slice_journal((const void*)&_eo331, _eo331, aether_slice_release_at), _eo331) _AE_SEQ_NEXT (_ad_248 = _eo331, _ad_248_j = aether_slice_journal((const void*)&_ad_248, _ad_248, aether_slice_release_at), _ad_249 = aether_slice_sub(bytes_view(a->subject), (int64_t)(0), (int64_t)(a->subject_len), sizeof(unsigned char), "std/cryptography/tls13_cert/module.ae", 3384), _ad_249_j = aether_slice_journal((const void*)&_ad_249, _ad_249, aether_slice_release_at), _ad_r309 = tls13_cert_dn_equal(_eo331, _ad_249), aether_unwind_forget_tok(_ad_248_j, (const void*)&_ad_248), aether_slice_release_at((const void*)&_ad_248), aether_unwind_forget_tok(_ad_249_j, (const void*)&_ad_249), aether_slice_release_at((const void*)&_ad_249), _ad_r309) _AE_SEQ_CLOSE == 1) {
                         {
 #line 3385 "std/cryptography/tls13_cert/module.ae"
 tls13_cert_chain_note(cx, ae_const_tls13_cert_CHAIN_ANCHOR_NOT_ROOT);
                         }
                     }
+                    /* deferred */ aether_unwind_forget_tok(_eo331_j, (const void*)&_eo331); _eo331_j = 0; aether_slice_release(&_eo331);
                 }
 #line 3387 "std/cryptography/tls13_cert/module.ae"
             } else {
@@ -94780,7 +94823,7 @@ if (cx->intermediates == NULL) {
 int ni = list_size(cx->intermediates);
 #line 3401 "std/cryptography/tls13_cert/module.ae"
 int j = 0;
-_AE_C11_ONLY(AetherSlice _eo332;) AetherSlice _ad_250; int _ad_250_j; AetherSlice _ad_251; int _ad_251_j; int _ad_r310;     std_cryptography_tls13_cert__LeafCert* m = NULL;
+AetherSlice _eo332 = {0}; int _eo332_j = 0; AetherSlice _ad_250; int _ad_250_j; AetherSlice _ad_251; int _ad_251_j; int _ad_r310;     std_cryptography_tls13_cert__LeafCert* m = NULL;
     int d = 0;
 while (j < ni) {
         if (AETHER_RT_DATA_PRESENT(aether_caps_armed) && atomic_load_explicit(&aether_caps_armed, memory_order_relaxed) && aether_exec_poll()) { __aether_abort_call(); break; }
@@ -94802,12 +94845,13 @@ d = (depth + 1);
 if (d > cx->max_depth) {
                         {
 #line 3408 "std/cryptography/tls13_cert/module.ae"
-if (_AE_SEQ_OPEN _AE_SEQ_LET(_eo332) (aether_slice_sub(bytes_view(cert->issuer), (int64_t)(0), (int64_t)(cert->issuer_len), sizeof(unsigned char), "std/cryptography/tls13_cert/module.ae", 3408)) _AE_SEQ_NEXT (_ad_250 = _eo332, _ad_250_j = aether_slice_journal((const void*)&_ad_250, _ad_250, aether_slice_release_at), _ad_251 = aether_slice_sub(bytes_view(m->subject), (int64_t)(0), (int64_t)(m->subject_len), sizeof(unsigned char), "std/cryptography/tls13_cert/module.ae", 3408), _ad_251_j = aether_slice_journal((const void*)&_ad_251, _ad_251, aether_slice_release_at), _ad_r310 = tls13_cert_dn_equal(_eo332, _ad_251), aether_unwind_forget_tok(_ad_250_j, (const void*)&_ad_250), aether_slice_release_at((const void*)&_ad_250), aether_unwind_forget_tok(_ad_251_j, (const void*)&_ad_251), aether_slice_release_at((const void*)&_ad_251), _ad_r310) _AE_SEQ_CLOSE == 1) {
+if (_AE_SEQ_OPEN (aether_unwind_forget_tok(_eo332_j, (const void*)&_eo332), aether_slice_release(&_eo332), _eo332 = (aether_slice_copy(aether_slice_sub(bytes_view(cert->issuer), (int64_t)(0), (int64_t)(cert->issuer_len), sizeof(unsigned char), "std/cryptography/tls13_cert/module.ae", 3408))), _eo332_j = aether_slice_journal((const void*)&_eo332, _eo332, aether_slice_release_at), _eo332) _AE_SEQ_NEXT (_ad_250 = _eo332, _ad_250_j = aether_slice_journal((const void*)&_ad_250, _ad_250, aether_slice_release_at), _ad_251 = aether_slice_sub(bytes_view(m->subject), (int64_t)(0), (int64_t)(m->subject_len), sizeof(unsigned char), "std/cryptography/tls13_cert/module.ae", 3408), _ad_251_j = aether_slice_journal((const void*)&_ad_251, _ad_251, aether_slice_release_at), _ad_r310 = tls13_cert_dn_equal(_eo332, _ad_251), aether_unwind_forget_tok(_ad_250_j, (const void*)&_ad_250), aether_slice_release_at((const void*)&_ad_250), aether_unwind_forget_tok(_ad_251_j, (const void*)&_ad_251), aether_slice_release_at((const void*)&_ad_251), _ad_r310) _AE_SEQ_CLOSE == 1) {
                                 {
 #line 3409 "std/cryptography/tls13_cert/module.ae"
 tls13_cert_chain_note(cx, ae_const_tls13_cert_CHAIN_TOO_LONG);
                                 }
                             }
+                            /* deferred */ aether_unwind_forget_tok(_eo332_j, (const void*)&_eo332); _eo332_j = 0; aether_slice_release(&_eo332);
                         }
 #line 3411 "std/cryptography/tls13_cert/module.ae"
                     } else {
@@ -95033,7 +95077,7 @@ if (tls13_cert_cert_time_ok(c, at) == 1) {
 
 #line 3487 "std/cryptography/tls13_cert/module.ae"
 static AETHER_MAYBE_UNUSED void* tls13_cert_find_issuer_cert(std_cryptography_tls13_cert__LeafCert* leaf, void* intermediates, void* anchors) {
-_AE_C11_ONLY(AetherSlice _eo333;) AetherSlice _ad_252; int _ad_252_j; AetherSlice _ad_253; int _ad_253_j; int _ad_r311; 
+AetherSlice _eo333 = {0}; int _eo333_j = 0; AetherSlice _ad_252; int _ad_252_j; AetherSlice _ad_253; int _ad_253_j; int _ad_r311; 
 #line 3488 "std/cryptography/tls13_cert/module.ae"
 if (intermediates != NULL) {
         {
@@ -95051,19 +95095,21 @@ m = ((std_cryptography_tls13_cert__LeafCert*)(list_at(intermediates, i)));
 if (m != NULL) {
                         {
 #line 3494 "std/cryptography/tls13_cert/module.ae"
-if (_AE_SEQ_OPEN _AE_SEQ_LET(_eo333) (aether_slice_sub(bytes_view(leaf->issuer), (int64_t)(0), (int64_t)(leaf->issuer_len), sizeof(unsigned char), "std/cryptography/tls13_cert/module.ae", 3494)) _AE_SEQ_NEXT (_ad_252 = _eo333, _ad_252_j = aether_slice_journal((const void*)&_ad_252, _ad_252, aether_slice_release_at), _ad_253 = aether_slice_sub(bytes_view(m->subject), (int64_t)(0), (int64_t)(m->subject_len), sizeof(unsigned char), "std/cryptography/tls13_cert/module.ae", 3494), _ad_253_j = aether_slice_journal((const void*)&_ad_253, _ad_253, aether_slice_release_at), _ad_r311 = tls13_cert_dn_equal(_eo333, _ad_253), aether_unwind_forget_tok(_ad_252_j, (const void*)&_ad_252), aether_slice_release_at((const void*)&_ad_252), aether_unwind_forget_tok(_ad_253_j, (const void*)&_ad_253), aether_slice_release_at((const void*)&_ad_253), _ad_r311) _AE_SEQ_CLOSE == 1) {
+if (_AE_SEQ_OPEN (aether_unwind_forget_tok(_eo333_j, (const void*)&_eo333), aether_slice_release(&_eo333), _eo333 = (aether_slice_copy(aether_slice_sub(bytes_view(leaf->issuer), (int64_t)(0), (int64_t)(leaf->issuer_len), sizeof(unsigned char), "std/cryptography/tls13_cert/module.ae", 3494))), _eo333_j = aether_slice_journal((const void*)&_eo333, _eo333, aether_slice_release_at), _eo333) _AE_SEQ_NEXT (_ad_252 = _eo333, _ad_252_j = aether_slice_journal((const void*)&_ad_252, _ad_252, aether_slice_release_at), _ad_253 = aether_slice_sub(bytes_view(m->subject), (int64_t)(0), (int64_t)(m->subject_len), sizeof(unsigned char), "std/cryptography/tls13_cert/module.ae", 3494), _ad_253_j = aether_slice_journal((const void*)&_ad_253, _ad_253, aether_slice_release_at), _ad_r311 = tls13_cert_dn_equal(_eo333, _ad_253), aether_unwind_forget_tok(_ad_252_j, (const void*)&_ad_252), aether_slice_release_at((const void*)&_ad_252), aether_unwind_forget_tok(_ad_253_j, (const void*)&_ad_253), aether_slice_release_at((const void*)&_ad_253), _ad_r311) _AE_SEQ_CLOSE == 1) {
                                 {
 #line 3495 "std/cryptography/tls13_cert/module.ae"
 if (tls13_cert_verify_cert_signature(leaf, m) == 1) {
                                         {
                                             {
                                                 void* _builder_ret = ((void*)(m));
+                                                /* deferred */ aether_unwind_forget_tok(_eo333_j, (const void*)&_eo333); _eo333_j = 0; aether_slice_release(&_eo333);
                                                 return _builder_ret;
                                             }
                                         }
                                     }
                                 }
                             }
+                            /* deferred */ aether_unwind_forget_tok(_eo333_j, (const void*)&_eo333); _eo333_j = 0; aether_slice_release(&_eo333);
                         }
                     }
 #line 3498 "std/cryptography/tls13_cert/module.ae"
@@ -95072,7 +95118,7 @@ i = (i + 1);
             }
         }
     }
-_AE_C11_ONLY(AetherSlice _eo334;) AetherSlice _ad_254; int _ad_254_j; AetherSlice _ad_255; int _ad_255_j; int _ad_r312; 
+AetherSlice _eo334 = {0}; int _eo334_j = 0; AetherSlice _ad_254; int _ad_254_j; AetherSlice _ad_255; int _ad_255_j; int _ad_r312; 
 #line 3501 "std/cryptography/tls13_cert/module.ae"
 if (anchors != NULL) {
         {
@@ -95090,19 +95136,21 @@ a = ((std_cryptography_tls13_cert__LeafCert*)(list_at(anchors, j)));
 if (a != NULL) {
                         {
 #line 3507 "std/cryptography/tls13_cert/module.ae"
-if (_AE_SEQ_OPEN _AE_SEQ_LET(_eo334) (aether_slice_sub(bytes_view(leaf->issuer), (int64_t)(0), (int64_t)(leaf->issuer_len), sizeof(unsigned char), "std/cryptography/tls13_cert/module.ae", 3507)) _AE_SEQ_NEXT (_ad_254 = _eo334, _ad_254_j = aether_slice_journal((const void*)&_ad_254, _ad_254, aether_slice_release_at), _ad_255 = aether_slice_sub(bytes_view(a->subject), (int64_t)(0), (int64_t)(a->subject_len), sizeof(unsigned char), "std/cryptography/tls13_cert/module.ae", 3507), _ad_255_j = aether_slice_journal((const void*)&_ad_255, _ad_255, aether_slice_release_at), _ad_r312 = tls13_cert_dn_equal(_eo334, _ad_255), aether_unwind_forget_tok(_ad_254_j, (const void*)&_ad_254), aether_slice_release_at((const void*)&_ad_254), aether_unwind_forget_tok(_ad_255_j, (const void*)&_ad_255), aether_slice_release_at((const void*)&_ad_255), _ad_r312) _AE_SEQ_CLOSE == 1) {
+if (_AE_SEQ_OPEN (aether_unwind_forget_tok(_eo334_j, (const void*)&_eo334), aether_slice_release(&_eo334), _eo334 = (aether_slice_copy(aether_slice_sub(bytes_view(leaf->issuer), (int64_t)(0), (int64_t)(leaf->issuer_len), sizeof(unsigned char), "std/cryptography/tls13_cert/module.ae", 3507))), _eo334_j = aether_slice_journal((const void*)&_eo334, _eo334, aether_slice_release_at), _eo334) _AE_SEQ_NEXT (_ad_254 = _eo334, _ad_254_j = aether_slice_journal((const void*)&_ad_254, _ad_254, aether_slice_release_at), _ad_255 = aether_slice_sub(bytes_view(a->subject), (int64_t)(0), (int64_t)(a->subject_len), sizeof(unsigned char), "std/cryptography/tls13_cert/module.ae", 3507), _ad_255_j = aether_slice_journal((const void*)&_ad_255, _ad_255, aether_slice_release_at), _ad_r312 = tls13_cert_dn_equal(_eo334, _ad_255), aether_unwind_forget_tok(_ad_254_j, (const void*)&_ad_254), aether_slice_release_at((const void*)&_ad_254), aether_unwind_forget_tok(_ad_255_j, (const void*)&_ad_255), aether_slice_release_at((const void*)&_ad_255), _ad_r312) _AE_SEQ_CLOSE == 1) {
                                 {
 #line 3508 "std/cryptography/tls13_cert/module.ae"
 if (tls13_cert_verify_cert_signature(leaf, a) == 1) {
                                         {
                                             {
                                                 void* _builder_ret = ((void*)(a));
+                                                /* deferred */ aether_unwind_forget_tok(_eo334_j, (const void*)&_eo334); _eo334_j = 0; aether_slice_release(&_eo334);
                                                 return _builder_ret;
                                             }
                                         }
                                     }
                                 }
                             }
+                            /* deferred */ aether_unwind_forget_tok(_eo334_j, (const void*)&_eo334); _eo334_j = 0; aether_slice_release(&_eo334);
                         }
                     }
 #line 3511 "std/cryptography/tls13_cert/module.ae"
@@ -95827,16 +95875,18 @@ static inline AETHER_MAYBE_UNUSED void* tls13_client_finished_key_algo(void* sec
 void* empty = bytes_new(1);
 #line 371 "std/cryptography/tls13_client/module.ae"
 bytes_set(empty, 0, 0);
-_AE_C11_ONLY(AetherSlice _eo335;) AetherSlice _ad_262; int _ad_262_j; AetherSlice _ad_263; int _ad_263_j; void* _ad_r319; 
+AetherSlice _eo335 = {0}; int _eo335_j = 0; AetherSlice _ad_262; int _ad_262_j; AetherSlice _ad_263; int _ad_263_j; void* _ad_r319; 
 #line 372 "std/cryptography/tls13_client/module.ae"
-void* fk = _AE_SEQ_OPEN _AE_SEQ_LET(_eo335) (aether_slice_sub(bytes_view(secret), (int64_t)(0), (int64_t)(hlen), sizeof(unsigned char), "std/cryptography/tls13_client/module.ae", 372)) _AE_SEQ_NEXT (_ad_262 = _eo335, _ad_262_j = aether_slice_journal((const void*)&_ad_262, _ad_262, aether_slice_release_at), _ad_263 = aether_slice_sub(bytes_view(empty), (int64_t)(0), (int64_t)(0), sizeof(unsigned char), "std/cryptography/tls13_client/module.ae", 372), _ad_263_j = aether_slice_journal((const void*)&_ad_263, _ad_263, aether_slice_release_at), _ad_r319 = tls13_kdf_expand_label(hash_algo, _eo335, ((const char*)&_ae_slit_51b5152ffddbd983), _ad_263, hlen), aether_unwind_forget_tok(_ad_262_j, (const void*)&_ad_262), aether_slice_release_at((const void*)&_ad_262), aether_unwind_forget_tok(_ad_263_j, (const void*)&_ad_263), aether_slice_release_at((const void*)&_ad_263), _ad_r319) _AE_SEQ_CLOSE;
+void* fk = _AE_SEQ_OPEN (aether_unwind_forget_tok(_eo335_j, (const void*)&_eo335), aether_slice_release(&_eo335), _eo335 = (aether_slice_copy(aether_slice_sub(bytes_view(secret), (int64_t)(0), (int64_t)(hlen), sizeof(unsigned char), "std/cryptography/tls13_client/module.ae", 372))), _eo335_j = aether_slice_journal((const void*)&_eo335, _eo335, aether_slice_release_at), _eo335) _AE_SEQ_NEXT (_ad_262 = _eo335, _ad_262_j = aether_slice_journal((const void*)&_ad_262, _ad_262, aether_slice_release_at), _ad_263 = aether_slice_sub(bytes_view(empty), (int64_t)(0), (int64_t)(0), sizeof(unsigned char), "std/cryptography/tls13_client/module.ae", 372), _ad_263_j = aether_slice_journal((const void*)&_ad_263, _ad_263, aether_slice_release_at), _ad_r319 = tls13_kdf_expand_label(hash_algo, _eo335, ((const char*)&_ae_slit_51b5152ffddbd983), _ad_263, hlen), aether_unwind_forget_tok(_ad_262_j, (const void*)&_ad_262), aether_slice_release_at((const void*)&_ad_262), aether_unwind_forget_tok(_ad_263_j, (const void*)&_ad_263), aether_slice_release_at((const void*)&_ad_263), _ad_r319) _AE_SEQ_CLOSE;
 #line 373 "std/cryptography/tls13_client/module.ae"
 bytes_wipe_free(empty);
 #line 374 "std/cryptography/tls13_client/module.ae"
     {
         void* _builder_ret = fk;
+        /* deferred */ aether_unwind_forget_tok(_eo335_j, (const void*)&_eo335); _eo335_j = 0; aether_slice_release(&_eo335);
         return _builder_ret;
     }
+    /* deferred */ aether_unwind_forget_tok(_eo335_j, (const void*)&_eo335); _eo335_j = 0; aether_slice_release(&_eo335);
 }
 
 #line 378 "std/cryptography/tls13_client/module.ae"
@@ -97396,7 +97446,7 @@ void* ch = NULL;
 int shares = ae_const_tls13_client_GB_ALL;
 #line 1105 "std/cryptography/tls13_client/module.ae"
 int named = (ae_const_tls13_client_GB_ALL | ae_const_tls13_client_GB_NAMED);
-_AE_C11_ONLY(AetherSlice _eo341;) _AE_C11_ONLY(AetherSlice _eo342;) _AE_C11_ONLY(AetherSlice _eo343;) AetherSlice _ad_273; int _ad_273_j; AetherSlice _ad_274; int _ad_274_j; AetherSlice _ad_275; int _ad_275_j; AetherSlice _ad_276; int _ad_276_j; void* _ad_r343; _AE_C11_ONLY(AetherSlice _eo344;) _AE_C11_ONLY(AetherSlice _eo345;) _AE_C11_ONLY(AetherSlice _eo346;) AetherSlice _ad_277; int _ad_277_j; AetherSlice _ad_278; int _ad_278_j; AetherSlice _ad_279; int _ad_279_j; AetherSlice _ad_280; int _ad_280_j; void* _ad_r344; _AE_C11_ONLY(AetherSlice _eo347;) _AE_C11_ONLY(AetherSlice _eo348;) _AE_C11_ONLY(AetherSlice _eo349;) AetherSlice _ad_281; int _ad_281_j; AetherSlice _ad_282; int _ad_282_j; AetherSlice _ad_283; int _ad_283_j; AetherSlice _ad_284; int _ad_284_j; void* _ad_r345; 
+AetherSlice _eo341 = {0}; int _eo341_j = 0; AetherSlice _eo342 = {0}; int _eo342_j = 0; AetherSlice _eo343 = {0}; int _eo343_j = 0; AetherSlice _ad_273; int _ad_273_j; AetherSlice _ad_274; int _ad_274_j; AetherSlice _ad_275; int _ad_275_j; AetherSlice _ad_276; int _ad_276_j; void* _ad_r343; AetherSlice _eo344 = {0}; int _eo344_j = 0; AetherSlice _eo345 = {0}; int _eo345_j = 0; AetherSlice _eo346 = {0}; int _eo346_j = 0; AetherSlice _ad_277; int _ad_277_j; AetherSlice _ad_278; int _ad_278_j; AetherSlice _ad_279; int _ad_279_j; AetherSlice _ad_280; int _ad_280_j; void* _ad_r344; AetherSlice _eo347 = {0}; int _eo347_j = 0; AetherSlice _eo348 = {0}; int _eo348_j = 0; AetherSlice _eo349 = {0}; int _eo349_j = 0; AetherSlice _ad_281; int _ad_281_j; AetherSlice _ad_282; int _ad_282_j; AetherSlice _ad_283; int _ad_283_j; AetherSlice _ad_284; int _ad_284_j; void* _ad_r345; 
 #line 1106 "std/cryptography/tls13_client/module.ae"
 if (pol == ae_const_tls13_hs_KX_PQ1024) {
         {
@@ -97407,13 +97457,16 @@ if (pol == ae_const_tls13_hs_KX_PQ1024) {
 #line 1108 "std/cryptography/tls13_client/module.ae"
 bytes_wipe_free(ek);
 #line 1109 "std/cryptography/tls13_client/module.ae"
-ch = _AE_SEQ_OPEN _AE_SEQ_LET(_eo341) (aether_slice_sub(bytes_view(sid), (int64_t)(0), (int64_t)(32), sizeof(unsigned char), "std/cryptography/tls13_client/module.ae", 1109)) _AE_SEQ_NEXT _AE_SEQ_LET(_eo342) (aether_slice_sub(bytes_view(kem), (int64_t)(0), (int64_t)(kem_len), sizeof(unsigned char), "std/cryptography/tls13_client/module.ae", 1109)) _AE_SEQ_NEXT _AE_SEQ_LET(_eo343) (aether_slice_sub(bytes_view(empty), (int64_t)(0), (int64_t)(0), sizeof(unsigned char), "std/cryptography/tls13_client/module.ae", 1109)) _AE_SEQ_NEXT (_ad_273 = _eo341, _ad_273_j = aether_slice_journal((const void*)&_ad_273, _ad_273, aether_slice_release_at), _ad_274 = _eo342, _ad_274_j = aether_slice_journal((const void*)&_ad_274, _ad_274, aether_slice_release_at), _ad_275 = _eo343, _ad_275_j = aether_slice_journal((const void*)&_ad_275, _ad_275, aether_slice_release_at), _ad_276 = aether_slice_sub(bytes_view(empty), (int64_t)(0), (int64_t)(0), sizeof(unsigned char), "std/cryptography/tls13_client/module.ae", 1109), _ad_276_j = aether_slice_journal((const void*)&_ad_276, _ad_276, aether_slice_release_at), _ad_r343 = tls13_hs_client_hello_offer(rnd, _eo341, ae_const_tls13_hs_GROUP_SECP384R1MLKEM1024, _eo342, 0, _eo343, 0, _ad_276, host, ae_const_tls13_hs_GROUP_MLKEM1024, 0, 0), aether_unwind_forget_tok(_ad_273_j, (const void*)&_ad_273), aether_slice_release_at((const void*)&_ad_273), aether_unwind_forget_tok(_ad_274_j, (const void*)&_ad_274), aether_slice_release_at((const void*)&_ad_274), aether_unwind_forget_tok(_ad_275_j, (const void*)&_ad_275), aether_slice_release_at((const void*)&_ad_275), aether_unwind_forget_tok(_ad_276_j, (const void*)&_ad_276), aether_slice_release_at((const void*)&_ad_276), _ad_r343) _AE_SEQ_CLOSE;
+ch = _AE_SEQ_OPEN (aether_unwind_forget_tok(_eo341_j, (const void*)&_eo341), aether_slice_release(&_eo341), _eo341 = (aether_slice_copy(aether_slice_sub(bytes_view(sid), (int64_t)(0), (int64_t)(32), sizeof(unsigned char), "std/cryptography/tls13_client/module.ae", 1109))), _eo341_j = aether_slice_journal((const void*)&_eo341, _eo341, aether_slice_release_at), _eo341) _AE_SEQ_NEXT (aether_unwind_forget_tok(_eo342_j, (const void*)&_eo342), aether_slice_release(&_eo342), _eo342 = (aether_slice_copy(aether_slice_sub(bytes_view(kem), (int64_t)(0), (int64_t)(kem_len), sizeof(unsigned char), "std/cryptography/tls13_client/module.ae", 1109))), _eo342_j = aether_slice_journal((const void*)&_eo342, _eo342, aether_slice_release_at), _eo342) _AE_SEQ_NEXT (aether_unwind_forget_tok(_eo343_j, (const void*)&_eo343), aether_slice_release(&_eo343), _eo343 = (aether_slice_copy(aether_slice_sub(bytes_view(empty), (int64_t)(0), (int64_t)(0), sizeof(unsigned char), "std/cryptography/tls13_client/module.ae", 1109))), _eo343_j = aether_slice_journal((const void*)&_eo343, _eo343, aether_slice_release_at), _eo343) _AE_SEQ_NEXT (_ad_273 = _eo341, _ad_273_j = aether_slice_journal((const void*)&_ad_273, _ad_273, aether_slice_release_at), _ad_274 = _eo342, _ad_274_j = aether_slice_journal((const void*)&_ad_274, _ad_274, aether_slice_release_at), _ad_275 = _eo343, _ad_275_j = aether_slice_journal((const void*)&_ad_275, _ad_275, aether_slice_release_at), _ad_276 = aether_slice_sub(bytes_view(empty), (int64_t)(0), (int64_t)(0), sizeof(unsigned char), "std/cryptography/tls13_client/module.ae", 1109), _ad_276_j = aether_slice_journal((const void*)&_ad_276, _ad_276, aether_slice_release_at), _ad_r343 = tls13_hs_client_hello_offer(rnd, _eo341, ae_const_tls13_hs_GROUP_SECP384R1MLKEM1024, _eo342, 0, _eo343, 0, _ad_276, host, ae_const_tls13_hs_GROUP_MLKEM1024, 0, 0), aether_unwind_forget_tok(_ad_273_j, (const void*)&_ad_273), aether_slice_release_at((const void*)&_ad_273), aether_unwind_forget_tok(_ad_274_j, (const void*)&_ad_274), aether_slice_release_at((const void*)&_ad_274), aether_unwind_forget_tok(_ad_275_j, (const void*)&_ad_275), aether_slice_release_at((const void*)&_ad_275), aether_unwind_forget_tok(_ad_276_j, (const void*)&_ad_276), aether_slice_release_at((const void*)&_ad_276), _ad_r343) _AE_SEQ_CLOSE;
 #line 1110 "std/cryptography/tls13_client/module.ae"
 bytes_wipe_free(kem);
 #line 1111 "std/cryptography/tls13_client/module.ae"
 shares = ae_const_tls13_client_GB_SECP384R1MLKEM1024;
 #line 1112 "std/cryptography/tls13_client/module.ae"
 named = (ae_const_tls13_client_GB_SECP384R1MLKEM1024 | ae_const_tls13_client_GB_MLKEM1024);
+            /* deferred */ aether_unwind_forget_tok(_eo343_j, (const void*)&_eo343); _eo343_j = 0; aether_slice_release(&_eo343);
+            /* deferred */ aether_unwind_forget_tok(_eo342_j, (const void*)&_eo342); _eo342_j = 0; aether_slice_release(&_eo342);
+            /* deferred */ aether_unwind_forget_tok(_eo341_j, (const void*)&_eo341); _eo341_j = 0; aether_slice_release(&_eo341);
         }
 #line 1113 "std/cryptography/tls13_client/module.ae"
     } else {
@@ -97434,11 +97487,14 @@ bytes_wipe_free(ek);
 if (pol == ae_const_tls13_hs_KX_PQ) {
                 {
 #line 1122 "std/cryptography/tls13_client/module.ae"
-ch = _AE_SEQ_OPEN _AE_SEQ_LET(_eo344) (aether_slice_sub(bytes_view(sid), (int64_t)(0), (int64_t)(32), sizeof(unsigned char), "std/cryptography/tls13_client/module.ae", 1122)) _AE_SEQ_NEXT _AE_SEQ_LET(_eo345) (aether_slice_sub(bytes_view(hybrid), (int64_t)(0), (int64_t)((ek_len + 32)), sizeof(unsigned char), "std/cryptography/tls13_client/module.ae", 1122)) _AE_SEQ_NEXT _AE_SEQ_LET(_eo346) (aether_slice_sub(bytes_view(empty), (int64_t)(0), (int64_t)(0), sizeof(unsigned char), "std/cryptography/tls13_client/module.ae", 1122)) _AE_SEQ_NEXT (_ad_277 = _eo344, _ad_277_j = aether_slice_journal((const void*)&_ad_277, _ad_277, aether_slice_release_at), _ad_278 = _eo345, _ad_278_j = aether_slice_journal((const void*)&_ad_278, _ad_278, aether_slice_release_at), _ad_279 = _eo346, _ad_279_j = aether_slice_journal((const void*)&_ad_279, _ad_279, aether_slice_release_at), _ad_280 = aether_slice_sub(bytes_view(empty), (int64_t)(0), (int64_t)(0), sizeof(unsigned char), "std/cryptography/tls13_client/module.ae", 1122), _ad_280_j = aether_slice_journal((const void*)&_ad_280, _ad_280, aether_slice_release_at), _ad_r344 = tls13_hs_client_hello_offer(rnd, _eo344, ae_const_tls13_hs_GROUP_X25519MLKEM768, _eo345, 0, _eo346, 0, _ad_280, host, ae_const_tls13_hs_GROUP_SECP384R1MLKEM1024, ae_const_tls13_hs_GROUP_MLKEM1024, 0), aether_unwind_forget_tok(_ad_277_j, (const void*)&_ad_277), aether_slice_release_at((const void*)&_ad_277), aether_unwind_forget_tok(_ad_278_j, (const void*)&_ad_278), aether_slice_release_at((const void*)&_ad_278), aether_unwind_forget_tok(_ad_279_j, (const void*)&_ad_279), aether_slice_release_at((const void*)&_ad_279), aether_unwind_forget_tok(_ad_280_j, (const void*)&_ad_280), aether_slice_release_at((const void*)&_ad_280), _ad_r344) _AE_SEQ_CLOSE;
+ch = _AE_SEQ_OPEN (aether_unwind_forget_tok(_eo344_j, (const void*)&_eo344), aether_slice_release(&_eo344), _eo344 = (aether_slice_copy(aether_slice_sub(bytes_view(sid), (int64_t)(0), (int64_t)(32), sizeof(unsigned char), "std/cryptography/tls13_client/module.ae", 1122))), _eo344_j = aether_slice_journal((const void*)&_eo344, _eo344, aether_slice_release_at), _eo344) _AE_SEQ_NEXT (aether_unwind_forget_tok(_eo345_j, (const void*)&_eo345), aether_slice_release(&_eo345), _eo345 = (aether_slice_copy(aether_slice_sub(bytes_view(hybrid), (int64_t)(0), (int64_t)((ek_len + 32)), sizeof(unsigned char), "std/cryptography/tls13_client/module.ae", 1122))), _eo345_j = aether_slice_journal((const void*)&_eo345, _eo345, aether_slice_release_at), _eo345) _AE_SEQ_NEXT (aether_unwind_forget_tok(_eo346_j, (const void*)&_eo346), aether_slice_release(&_eo346), _eo346 = (aether_slice_copy(aether_slice_sub(bytes_view(empty), (int64_t)(0), (int64_t)(0), sizeof(unsigned char), "std/cryptography/tls13_client/module.ae", 1122))), _eo346_j = aether_slice_journal((const void*)&_eo346, _eo346, aether_slice_release_at), _eo346) _AE_SEQ_NEXT (_ad_277 = _eo344, _ad_277_j = aether_slice_journal((const void*)&_ad_277, _ad_277, aether_slice_release_at), _ad_278 = _eo345, _ad_278_j = aether_slice_journal((const void*)&_ad_278, _ad_278, aether_slice_release_at), _ad_279 = _eo346, _ad_279_j = aether_slice_journal((const void*)&_ad_279, _ad_279, aether_slice_release_at), _ad_280 = aether_slice_sub(bytes_view(empty), (int64_t)(0), (int64_t)(0), sizeof(unsigned char), "std/cryptography/tls13_client/module.ae", 1122), _ad_280_j = aether_slice_journal((const void*)&_ad_280, _ad_280, aether_slice_release_at), _ad_r344 = tls13_hs_client_hello_offer(rnd, _eo344, ae_const_tls13_hs_GROUP_X25519MLKEM768, _eo345, 0, _eo346, 0, _ad_280, host, ae_const_tls13_hs_GROUP_SECP384R1MLKEM1024, ae_const_tls13_hs_GROUP_MLKEM1024, 0), aether_unwind_forget_tok(_ad_277_j, (const void*)&_ad_277), aether_slice_release_at((const void*)&_ad_277), aether_unwind_forget_tok(_ad_278_j, (const void*)&_ad_278), aether_slice_release_at((const void*)&_ad_278), aether_unwind_forget_tok(_ad_279_j, (const void*)&_ad_279), aether_slice_release_at((const void*)&_ad_279), aether_unwind_forget_tok(_ad_280_j, (const void*)&_ad_280), aether_slice_release_at((const void*)&_ad_280), _ad_r344) _AE_SEQ_CLOSE;
 #line 1123 "std/cryptography/tls13_client/module.ae"
 shares = ae_const_tls13_client_GB_X25519MLKEM768;
 #line 1124 "std/cryptography/tls13_client/module.ae"
 named = (ae_const_tls13_client_GB_X25519MLKEM768 | ae_const_tls13_client_GB_SECP384R1MLKEM1024 | ae_const_tls13_client_GB_MLKEM1024);
+                    /* deferred */ aether_unwind_forget_tok(_eo346_j, (const void*)&_eo346); _eo346_j = 0; aether_slice_release(&_eo346);
+                    /* deferred */ aether_unwind_forget_tok(_eo345_j, (const void*)&_eo345); _eo345_j = 0; aether_slice_release(&_eo345);
+                    /* deferred */ aether_unwind_forget_tok(_eo344_j, (const void*)&_eo344); _eo344_j = 0; aether_slice_release(&_eo344);
                 }
 #line 1125 "std/cryptography/tls13_client/module.ae"
             } else {
@@ -97448,9 +97504,12 @@ named = (ae_const_tls13_client_GB_X25519MLKEM768 | ae_const_tls13_client_GB_SECP
                     void* p_pub = _tup393._0;
                     int p_pub_len = _tup393._1;
 #line 1127 "std/cryptography/tls13_client/module.ae"
-ch = _AE_SEQ_OPEN _AE_SEQ_LET(_eo347) (aether_slice_sub(bytes_view(sid), (int64_t)(0), (int64_t)(32), sizeof(unsigned char), "std/cryptography/tls13_client/module.ae", 1127)) _AE_SEQ_NEXT _AE_SEQ_LET(_eo348) (aether_slice_sub(bytes_view(hybrid), (int64_t)(0), (int64_t)((ek_len + 32)), sizeof(unsigned char), "std/cryptography/tls13_client/module.ae", 1127)) _AE_SEQ_NEXT _AE_SEQ_LET(_eo349) (aether_slice_sub(bytes_view(x_pub), (int64_t)(0), (int64_t)(x_pub_len), sizeof(unsigned char), "std/cryptography/tls13_client/module.ae", 1127)) _AE_SEQ_NEXT (_ad_281 = _eo347, _ad_281_j = aether_slice_journal((const void*)&_ad_281, _ad_281, aether_slice_release_at), _ad_282 = _eo348, _ad_282_j = aether_slice_journal((const void*)&_ad_282, _ad_282, aether_slice_release_at), _ad_283 = _eo349, _ad_283_j = aether_slice_journal((const void*)&_ad_283, _ad_283, aether_slice_release_at), _ad_284 = aether_slice_sub(bytes_view(p_pub), (int64_t)(0), (int64_t)(p_pub_len), sizeof(unsigned char), "std/cryptography/tls13_client/module.ae", 1127), _ad_284_j = aether_slice_journal((const void*)&_ad_284, _ad_284, aether_slice_release_at), _ad_r345 = tls13_hs_client_hello_offer(rnd, _eo347, ae_const_tls13_hs_GROUP_X25519MLKEM768, _eo348, ae_const_tls13_hs_GROUP_X25519, _eo349, ae_const_tls13_hs_GROUP_SECP256R1, _ad_284, host, ae_const_tls13_hs_GROUP_SECP384R1MLKEM1024, ae_const_tls13_hs_GROUP_MLKEM1024, ae_const_tls13_hs_GROUP_SECP384R1), aether_unwind_forget_tok(_ad_281_j, (const void*)&_ad_281), aether_slice_release_at((const void*)&_ad_281), aether_unwind_forget_tok(_ad_282_j, (const void*)&_ad_282), aether_slice_release_at((const void*)&_ad_282), aether_unwind_forget_tok(_ad_283_j, (const void*)&_ad_283), aether_slice_release_at((const void*)&_ad_283), aether_unwind_forget_tok(_ad_284_j, (const void*)&_ad_284), aether_slice_release_at((const void*)&_ad_284), _ad_r345) _AE_SEQ_CLOSE;
+ch = _AE_SEQ_OPEN (aether_unwind_forget_tok(_eo347_j, (const void*)&_eo347), aether_slice_release(&_eo347), _eo347 = (aether_slice_copy(aether_slice_sub(bytes_view(sid), (int64_t)(0), (int64_t)(32), sizeof(unsigned char), "std/cryptography/tls13_client/module.ae", 1127))), _eo347_j = aether_slice_journal((const void*)&_eo347, _eo347, aether_slice_release_at), _eo347) _AE_SEQ_NEXT (aether_unwind_forget_tok(_eo348_j, (const void*)&_eo348), aether_slice_release(&_eo348), _eo348 = (aether_slice_copy(aether_slice_sub(bytes_view(hybrid), (int64_t)(0), (int64_t)((ek_len + 32)), sizeof(unsigned char), "std/cryptography/tls13_client/module.ae", 1127))), _eo348_j = aether_slice_journal((const void*)&_eo348, _eo348, aether_slice_release_at), _eo348) _AE_SEQ_NEXT (aether_unwind_forget_tok(_eo349_j, (const void*)&_eo349), aether_slice_release(&_eo349), _eo349 = (aether_slice_copy(aether_slice_sub(bytes_view(x_pub), (int64_t)(0), (int64_t)(x_pub_len), sizeof(unsigned char), "std/cryptography/tls13_client/module.ae", 1127))), _eo349_j = aether_slice_journal((const void*)&_eo349, _eo349, aether_slice_release_at), _eo349) _AE_SEQ_NEXT (_ad_281 = _eo347, _ad_281_j = aether_slice_journal((const void*)&_ad_281, _ad_281, aether_slice_release_at), _ad_282 = _eo348, _ad_282_j = aether_slice_journal((const void*)&_ad_282, _ad_282, aether_slice_release_at), _ad_283 = _eo349, _ad_283_j = aether_slice_journal((const void*)&_ad_283, _ad_283, aether_slice_release_at), _ad_284 = aether_slice_sub(bytes_view(p_pub), (int64_t)(0), (int64_t)(p_pub_len), sizeof(unsigned char), "std/cryptography/tls13_client/module.ae", 1127), _ad_284_j = aether_slice_journal((const void*)&_ad_284, _ad_284, aether_slice_release_at), _ad_r345 = tls13_hs_client_hello_offer(rnd, _eo347, ae_const_tls13_hs_GROUP_X25519MLKEM768, _eo348, ae_const_tls13_hs_GROUP_X25519, _eo349, ae_const_tls13_hs_GROUP_SECP256R1, _ad_284, host, ae_const_tls13_hs_GROUP_SECP384R1MLKEM1024, ae_const_tls13_hs_GROUP_MLKEM1024, ae_const_tls13_hs_GROUP_SECP384R1), aether_unwind_forget_tok(_ad_281_j, (const void*)&_ad_281), aether_slice_release_at((const void*)&_ad_281), aether_unwind_forget_tok(_ad_282_j, (const void*)&_ad_282), aether_slice_release_at((const void*)&_ad_282), aether_unwind_forget_tok(_ad_283_j, (const void*)&_ad_283), aether_slice_release_at((const void*)&_ad_283), aether_unwind_forget_tok(_ad_284_j, (const void*)&_ad_284), aether_slice_release_at((const void*)&_ad_284), _ad_r345) _AE_SEQ_CLOSE;
 #line 1128 "std/cryptography/tls13_client/module.ae"
 bytes_wipe_free(p_pub);
+                    /* deferred */ aether_unwind_forget_tok(_eo349_j, (const void*)&_eo349); _eo349_j = 0; aether_slice_release(&_eo349);
+                    /* deferred */ aether_unwind_forget_tok(_eo348_j, (const void*)&_eo348); _eo348_j = 0; aether_slice_release(&_eo348);
+                    /* deferred */ aether_unwind_forget_tok(_eo347_j, (const void*)&_eo347); _eo347_j = 0; aether_slice_release(&_eo347);
                 }
             }
 #line 1130 "std/cryptography/tls13_client/module.ae"
@@ -97516,7 +97575,7 @@ int sh_msg_len = 0;
 std_cryptography_tls13_hs__ShParsed parsed = (std_cryptography_tls13_hs__ShParsed){.version = 0, .cipher_suite = 0, .group = 0, .key_share = NULL, .key_share_len = 0, .is_hello_retry = 0, .psk_accepted = 0, .alert = 0};
 #line 1158 "std/cryptography/tls13_client/module.ae"
 int reading = 1;
-AetherSlice _ad_287; int _ad_287_j; const char* _ad_r347; _AE_C11_ONLY(AetherSlice _eo350;) AetherSlice _ad_288; int _ad_288_j; AetherSlice _ad_289; int _ad_289_j; void* _ad_r348; _AE_C11_ONLY(AetherSlice _eo351;) _AE_C11_ONLY(int _eo352;) _AE_C11_ONLY(AetherSlice _eo353;) AetherSlice _ad_290; int _ad_290_j; AetherSlice _ad_291; int _ad_291_j; AetherSlice _ad_292; int _ad_292_j; AetherSlice _ad_293; int _ad_293_j; AetherSlice _ad_294; int _ad_294_j; const char* _ad_r349;     std_cryptography_tls13_hs__PskCh pch = {0};
+AetherSlice _ad_287; int _ad_287_j; const char* _ad_r347; AetherSlice _eo350 = {0}; int _eo350_j = 0; AetherSlice _ad_288; int _ad_288_j; AetherSlice _ad_289; int _ad_289_j; void* _ad_r348; AetherSlice _eo351 = {0}; int _eo351_j = 0; _AE_C11_ONLY(int _eo352;) AetherSlice _eo353 = {0}; int _eo353_j = 0; AetherSlice _ad_290; int _ad_290_j; AetherSlice _ad_291; int _ad_291_j; AetherSlice _ad_292; int _ad_292_j; AetherSlice _ad_293; int _ad_293_j; AetherSlice _ad_294; int _ad_294_j; const char* _ad_r349;     std_cryptography_tls13_hs__PskCh pch = {0};
     void* share = NULL;
     int share_len = 0;
 while (reading == 1) {
@@ -97652,7 +97711,7 @@ if (parsed.is_hello_retry == 1) {
                     int _hh = _tup396._3; (void)_hh;
                     { const char* _tmp_old = _he; _he = _tup396._4; aether_heap_str_free(_tmp_old); }
 #line 1198 "std/cryptography/tls13_client/module.ae"
-tr = _AE_SEQ_OPEN _AE_SEQ_LET(_eo350) (aether_slice_sub(bytes_view(ch), (int64_t)(0), (int64_t)(ch_len), sizeof(unsigned char), "std/cryptography/tls13_client/module.ae", 1198)) _AE_SEQ_NEXT (_ad_288 = _eo350, _ad_288_j = aether_slice_journal((const void*)&_ad_288, _ad_288, aether_slice_release_at), _ad_289 = aether_slice_sub(bytes_view(sh), (int64_t)(0), (int64_t)(sh_msg_len), sizeof(unsigned char), "std/cryptography/tls13_client/module.ae", 1198), _ad_289_j = aether_slice_journal((const void*)&_ad_289, _ad_289, aether_slice_release_at), _ad_r348 = tls13_client_transcript_retry(tr, _eo350, _ad_289, halgo), aether_unwind_forget_tok(_ad_288_j, (const void*)&_ad_288), aether_slice_release_at((const void*)&_ad_288), aether_unwind_forget_tok(_ad_289_j, (const void*)&_ad_289), aether_slice_release_at((const void*)&_ad_289), _ad_r348) _AE_SEQ_CLOSE;
+tr = _AE_SEQ_OPEN (aether_unwind_forget_tok(_eo350_j, (const void*)&_eo350), aether_slice_release(&_eo350), _eo350 = (aether_slice_copy(aether_slice_sub(bytes_view(ch), (int64_t)(0), (int64_t)(ch_len), sizeof(unsigned char), "std/cryptography/tls13_client/module.ae", 1198))), _eo350_j = aether_slice_journal((const void*)&_eo350, _eo350, aether_slice_release_at), _eo350) _AE_SEQ_NEXT (_ad_288 = _eo350, _ad_288_j = aether_slice_journal((const void*)&_ad_288, _ad_288, aether_slice_release_at), _ad_289 = aether_slice_sub(bytes_view(sh), (int64_t)(0), (int64_t)(sh_msg_len), sizeof(unsigned char), "std/cryptography/tls13_client/module.ae", 1198), _ad_289_j = aether_slice_journal((const void*)&_ad_289, _ad_289, aether_slice_release_at), _ad_r348 = tls13_client_transcript_retry(tr, _eo350, _ad_289, halgo), aether_unwind_forget_tok(_ad_288_j, (const void*)&_ad_288), aether_slice_release_at((const void*)&_ad_288), aether_unwind_forget_tok(_ad_289_j, (const void*)&_ad_289), aether_slice_release_at((const void*)&_ad_289), _ad_r348) _AE_SEQ_CLOSE;
 #line 1199 "std/cryptography/tls13_client/module.ae"
 pch = (std_cryptography_tls13_hs__PskCh){.buf = NULL, .buf_len = 0, .binder_off = 0, .truncated_len = 0};
 #line 1204 "std/cryptography/tls13_client/module.ae"
@@ -97739,6 +97798,7 @@ tls13_client_recio_free(rio);
 #line 1232 "std/cryptography/tls13_client/module.ae"
                                     {
                                         _tuple_ptr_string _builder_ret = (_tuple_ptr_string){NULL, aether_uniform_heap_str((const char*)(rerr), 0)};
+                                        /* deferred */ aether_unwind_forget_tok(_eo350_j, (const void*)&_eo350); _eo350_j = 0; aether_slice_release(&_eo350);
                                         /* deferred */ aether_unwind_forget((const void*)&result_err); aether_heap_str_free(result_err); result_err = NULL;
                                         /* deferred */ aether_unwind_forget((const void*)&agerr); aether_heap_str_free(agerr); agerr = NULL;
                                         /* deferred */ aether_unwind_forget((const void*)&serr2); aether_heap_str_free(serr2); serr2 = NULL;
@@ -97760,7 +97820,7 @@ shares = tls13_client_group_bit(parsed.group);
                         }
                     }
 #line 1236 "std/cryptography/tls13_client/module.ae"
-_AE_SEQ_OPEN _AE_SEQ_LET(_eo351) (aether_slice_sub(bytes_view(ch), (int64_t)(0), (int64_t)(ch_len), sizeof(unsigned char), "std/cryptography/tls13_client/module.ae", 1236)) _AE_SEQ_NEXT _AE_SEQ_LET(_eo352) (parsed.group) _AE_SEQ_NEXT _AE_SEQ_LET(_eo353) (aether_slice_sub(bytes_view(share), (int64_t)(0), (int64_t)(share_len), sizeof(unsigned char), "std/cryptography/tls13_client/module.ae", 1236)) _AE_SEQ_NEXT (_ad_290 = _eo351, _ad_290_j = aether_slice_journal((const void*)&_ad_290, _ad_290, aether_slice_release_at), _ad_291 = _eo353, _ad_291_j = aether_slice_journal((const void*)&_ad_291, _ad_291, aether_slice_release_at), _ad_292 = aether_slice_sub(bytes_view(sh), (int64_t)(parsed.cookie_off), (int64_t)((parsed.cookie_off + parsed.cookie_len)), sizeof(unsigned char), "std/cryptography/tls13_client/module.ae", 1236), _ad_292_j = aether_slice_journal((const void*)&_ad_292, _ad_292, aether_slice_release_at), tls13_hs_client_hello_retry(_eo351, _eo352, _eo353, _ad_292, (&(pch))), aether_unwind_forget_tok(_ad_290_j, (const void*)&_ad_290), aether_slice_release_at((const void*)&_ad_290), aether_unwind_forget_tok(_ad_291_j, (const void*)&_ad_291), aether_slice_release_at((const void*)&_ad_291), aether_unwind_forget_tok(_ad_292_j, (const void*)&_ad_292), aether_slice_release_at((const void*)&_ad_292)) _AE_SEQ_CLOSE;
+_AE_SEQ_OPEN (aether_unwind_forget_tok(_eo351_j, (const void*)&_eo351), aether_slice_release(&_eo351), _eo351 = (aether_slice_copy(aether_slice_sub(bytes_view(ch), (int64_t)(0), (int64_t)(ch_len), sizeof(unsigned char), "std/cryptography/tls13_client/module.ae", 1236))), _eo351_j = aether_slice_journal((const void*)&_eo351, _eo351, aether_slice_release_at), _eo351) _AE_SEQ_NEXT _AE_SEQ_LET(_eo352) (parsed.group) _AE_SEQ_NEXT (aether_unwind_forget_tok(_eo353_j, (const void*)&_eo353), aether_slice_release(&_eo353), _eo353 = (aether_slice_copy(aether_slice_sub(bytes_view(share), (int64_t)(0), (int64_t)(share_len), sizeof(unsigned char), "std/cryptography/tls13_client/module.ae", 1236))), _eo353_j = aether_slice_journal((const void*)&_eo353, _eo353, aether_slice_release_at), _eo353) _AE_SEQ_NEXT (_ad_290 = _eo351, _ad_290_j = aether_slice_journal((const void*)&_ad_290, _ad_290, aether_slice_release_at), _ad_291 = _eo353, _ad_291_j = aether_slice_journal((const void*)&_ad_291, _ad_291, aether_slice_release_at), _ad_292 = aether_slice_sub(bytes_view(sh), (int64_t)(parsed.cookie_off), (int64_t)((parsed.cookie_off + parsed.cookie_len)), sizeof(unsigned char), "std/cryptography/tls13_client/module.ae", 1236), _ad_292_j = aether_slice_journal((const void*)&_ad_292, _ad_292, aether_slice_release_at), tls13_hs_client_hello_retry(_eo351, _eo352, _eo353, _ad_292, (&(pch))), aether_unwind_forget_tok(_ad_290_j, (const void*)&_ad_290), aether_slice_release_at((const void*)&_ad_290), aether_unwind_forget_tok(_ad_291_j, (const void*)&_ad_291), aether_slice_release_at((const void*)&_ad_291), aether_unwind_forget_tok(_ad_292_j, (const void*)&_ad_292), aether_slice_release_at((const void*)&_ad_292)) _AE_SEQ_CLOSE;
 #line 1237 "std/cryptography/tls13_client/module.ae"
 bytes_wipe_free(share);
 #line 1238 "std/cryptography/tls13_client/module.ae"
@@ -97796,6 +97856,9 @@ tls13_client_recio_free(rio);
 #line 1251 "std/cryptography/tls13_client/module.ae"
                             {
                                 _tuple_ptr_string _builder_ret = (_tuple_ptr_string){NULL, aether_uniform_heap_str((const char*)(serr2), 0)};
+                                /* deferred */ aether_unwind_forget_tok(_eo353_j, (const void*)&_eo353); _eo353_j = 0; aether_slice_release(&_eo353);
+                                /* deferred */ aether_unwind_forget_tok(_eo351_j, (const void*)&_eo351); _eo351_j = 0; aether_slice_release(&_eo351);
+                                /* deferred */ aether_unwind_forget_tok(_eo350_j, (const void*)&_eo350); _eo350_j = 0; aether_slice_release(&_eo350);
                                 /* deferred */ aether_unwind_forget((const void*)&result_err); aether_heap_str_free(result_err); result_err = NULL;
                                 /* deferred */ aether_unwind_forget((const void*)&agerr); aether_heap_str_free(agerr); agerr = NULL;
                                 /* deferred */ aether_unwind_forget((const void*)&serr2); aether_heap_str_free(serr2); serr2 = NULL;
@@ -97816,6 +97879,9 @@ tls13_client_recio_free(rio);
 retried = 1;
 #line 1254 "std/cryptography/tls13_client/module.ae"
 hrr_suite = parsed.cipher_suite;
+                    /* deferred */ aether_unwind_forget_tok(_eo353_j, (const void*)&_eo353); _eo353_j = 0; aether_slice_release(&_eo353);
+                    /* deferred */ aether_unwind_forget_tok(_eo351_j, (const void*)&_eo351); _eo351_j = 0; aether_slice_release(&_eo351);
+                    /* deferred */ aether_unwind_forget_tok(_eo350_j, (const void*)&_eo350); _eo350_j = 0; aether_slice_release(&_eo350);
                 }
 #line 1255 "std/cryptography/tls13_client/module.ae"
             } else {
@@ -97961,9 +98027,9 @@ if (aether_string_length_inline(host) > 0) {
 offered = (offered | ae_const_tls13_hs_OFFER_SNI);
         }
     }
-_AE_C11_ONLY(AetherSlice _eo354;) AetherSlice _ad_296; int _ad_296_j; _tuple_ptr_string _ad_r350; 
+AetherSlice _eo354 = {0}; int _eo354_j = 0; AetherSlice _ad_296; int _ad_296_j; _tuple_ptr_string _ad_r350; 
 #line 1306 "std/cryptography/tls13_client/module.ae"
-    _tuple_ptr_string _tup403 = _AE_SEQ_OPEN _AE_SEQ_LET(_eo354) (aether_slice_sub(bytes_view(shared), (int64_t)(0), (int64_t)(shared_len), sizeof(unsigned char), "std/cryptography/tls13_client/module.ae", 1306)) _AE_SEQ_NEXT (_ad_296 = _eo354, _ad_296_j = aether_slice_journal((const void*)&_ad_296, _ad_296, aether_slice_release_at), _ad_r350 = tls13_client_run_handshake_tail(sock, rio, tr, host, _eo354, parsed.cipher_suite, client_cert, client_cert_len, client_key, insecure, cafile, offered, ccs_sent), aether_unwind_forget_tok(_ad_296_j, (const void*)&_ad_296), aether_slice_release_at((const void*)&_ad_296), _ad_r350) _AE_SEQ_CLOSE;
+    _tuple_ptr_string _tup403 = _AE_SEQ_OPEN (aether_unwind_forget_tok(_eo354_j, (const void*)&_eo354), aether_slice_release(&_eo354), _eo354 = (aether_slice_copy(aether_slice_sub(bytes_view(shared), (int64_t)(0), (int64_t)(shared_len), sizeof(unsigned char), "std/cryptography/tls13_client/module.ae", 1306))), _eo354_j = aether_slice_journal((const void*)&_eo354, _eo354, aether_slice_release_at), _eo354) _AE_SEQ_NEXT (_ad_296 = _eo354, _ad_296_j = aether_slice_journal((const void*)&_ad_296, _ad_296, aether_slice_release_at), _ad_r350 = tls13_client_run_handshake_tail(sock, rio, tr, host, _eo354, parsed.cipher_suite, client_cert, client_cert_len, client_key, insecure, cafile, offered, ccs_sent), aether_unwind_forget_tok(_ad_296_j, (const void*)&_ad_296), aether_slice_release_at((const void*)&_ad_296), _ad_r350) _AE_SEQ_CLOSE;
     void* result = _tup403._0;
     { const char* _tmp_old = result_err; result_err = _tup403._1; aether_heap_str_free(_tmp_old); }
 #line 1308 "std/cryptography/tls13_client/module.ae"
@@ -97999,6 +98065,7 @@ const char* _ae_mv351;
 #line 1318 "std/cryptography/tls13_client/module.ae"
     {
         _tuple_ptr_string _builder_ret = (_tuple_ptr_string){result, (_ae_mv351 = result_err, result_err = NULL, _ae_mv351)};
+        /* deferred */ aether_unwind_forget_tok(_eo354_j, (const void*)&_eo354); _eo354_j = 0; aether_slice_release(&_eo354);
         /* deferred */ aether_unwind_forget((const void*)&result_err); aether_heap_str_free(result_err); result_err = NULL;
         /* deferred */ aether_unwind_forget((const void*)&agerr); aether_heap_str_free(agerr); agerr = NULL;
         /* deferred */ aether_unwind_forget((const void*)&serr2); aether_heap_str_free(serr2); serr2 = NULL;
@@ -98013,6 +98080,7 @@ const char* _ae_mv351;
         /* deferred */ aether_unwind_forget((const void*)&kerr); aether_heap_str_free(kerr); kerr = NULL;
         return _builder_ret;
     }
+    /* deferred */ aether_unwind_forget_tok(_eo354_j, (const void*)&_eo354); _eo354_j = 0; aether_slice_release(&_eo354);
     /* deferred */ aether_unwind_forget((const void*)&result_err); aether_heap_str_free(result_err); result_err = NULL;
     /* deferred */ aether_unwind_forget((const void*)&agerr); aether_heap_str_free(agerr); agerr = NULL;
     /* deferred */ aether_unwind_forget((const void*)&serr2); aether_heap_str_free(serr2); serr2 = NULL;
@@ -98699,9 +98767,9 @@ void* th_chsh = tls13_client_transcript_hash_algo(tr, hash_algo);
 AetherSlice _ad_299; int _ad_299_j; void* _ad_r354; 
 #line 1575 "std/cryptography/tls13_client/module.ae"
 void* keys = (_ad_299 = aether_slice_sub(bytes_view(th_chsh), (int64_t)(0), (int64_t)(hash_len), sizeof(unsigned char), "std/cryptography/tls13_client/module.ae", 1575), _ad_299_j = aether_slice_journal((const void*)&_ad_299, _ad_299, aether_slice_release_at), _ad_r354 = tls13_client_derive_handshake_keys_algo(shared, _ad_299, rec_key_len, hash_algo), aether_unwind_forget_tok(_ad_299_j, (const void*)&_ad_299), aether_slice_release_at((const void*)&_ad_299), _ad_r354);
-_AE_C11_ONLY(AetherSlice _eo355;) AetherSlice _ad_300; int _ad_300_j; void* _ad_r355; 
+AetherSlice _eo355 = {0}; int _eo355_j = 0; AetherSlice _ad_300; int _ad_300_j; void* _ad_r355; 
 #line 1576 "std/cryptography/tls13_client/module.ae"
-void* srv_ctx = _AE_SEQ_OPEN _AE_SEQ_LET(_eo355) (aether_slice_sub(bytes_view(tls13_client_hs_server_key(keys)), (int64_t)(0), (int64_t)(rec_key_len), sizeof(unsigned char), "std/cryptography/tls13_client/module.ae", 1576)) _AE_SEQ_NEXT (_ad_300 = _eo355, _ad_300_j = aether_slice_journal((const void*)&_ad_300, _ad_300, aether_slice_release_at), _ad_r355 = tls13_record_new_aead(rec_aead, _eo355, tls13_client_hs_server_iv(keys)), aether_unwind_forget_tok(_ad_300_j, (const void*)&_ad_300), aether_slice_release_at((const void*)&_ad_300), _ad_r355) _AE_SEQ_CLOSE;
+void* srv_ctx = _AE_SEQ_OPEN (aether_unwind_forget_tok(_eo355_j, (const void*)&_eo355), aether_slice_release(&_eo355), _eo355 = (aether_slice_copy(aether_slice_sub(bytes_view(tls13_client_hs_server_key(keys)), (int64_t)(0), (int64_t)(rec_key_len), sizeof(unsigned char), "std/cryptography/tls13_client/module.ae", 1576))), _eo355_j = aether_slice_journal((const void*)&_eo355, _eo355, aether_slice_release_at), _eo355) _AE_SEQ_NEXT (_ad_300 = _eo355, _ad_300_j = aether_slice_journal((const void*)&_ad_300, _ad_300, aether_slice_release_at), _ad_r355 = tls13_record_new_aead(rec_aead, _eo355, tls13_client_hs_server_iv(keys)), aether_unwind_forget_tok(_ad_300_j, (const void*)&_ad_300), aether_slice_release_at((const void*)&_ad_300), _ad_r355) _AE_SEQ_CLOSE;
 #line 1578 "std/cryptography/tls13_client/module.ae"
 void* fl = bytes_new(16384);
 #line 1579 "std/cryptography/tls13_client/module.ae"
@@ -98730,19 +98798,20 @@ if (ccs_sent == 0) {
 tls13_client_send_dummy_ccs(sock);
         }
     }
-_AE_C11_ONLY(AetherSlice _eo356;) AetherSlice _ad_301; int _ad_301_j; void* _ad_r356; 
+AetherSlice _eo356 = {0}; int _eo356_j = 0; AetherSlice _ad_301; int _ad_301_j; void* _ad_r356; 
 #line 1591 "std/cryptography/tls13_client/module.ae"
 if ((string_equals(ferr, ((const char*)&_ae_slit_cbf29ce484222325)) != 1) && (falert != 0)) {
         {
 #line 1592 "std/cryptography/tls13_client/module.ae"
-void* fa_ctx = _AE_SEQ_OPEN _AE_SEQ_LET(_eo356) (aether_slice_sub(bytes_view(tls13_client_hs_client_key(keys)), (int64_t)(0), (int64_t)(rec_key_len), sizeof(unsigned char), "std/cryptography/tls13_client/module.ae", 1592)) _AE_SEQ_NEXT (_ad_301 = _eo356, _ad_301_j = aether_slice_journal((const void*)&_ad_301, _ad_301, aether_slice_release_at), _ad_r356 = tls13_record_new_aead(rec_aead, _eo356, tls13_client_hs_client_iv(keys)), aether_unwind_forget_tok(_ad_301_j, (const void*)&_ad_301), aether_slice_release_at((const void*)&_ad_301), _ad_r356) _AE_SEQ_CLOSE;
+void* fa_ctx = _AE_SEQ_OPEN (aether_unwind_forget_tok(_eo356_j, (const void*)&_eo356), aether_slice_release(&_eo356), _eo356 = (aether_slice_copy(aether_slice_sub(bytes_view(tls13_client_hs_client_key(keys)), (int64_t)(0), (int64_t)(rec_key_len), sizeof(unsigned char), "std/cryptography/tls13_client/module.ae", 1592))), _eo356_j = aether_slice_journal((const void*)&_eo356, _eo356, aether_slice_release_at), _eo356) _AE_SEQ_NEXT (_ad_301 = _eo356, _ad_301_j = aether_slice_journal((const void*)&_ad_301, _ad_301, aether_slice_release_at), _ad_r356 = tls13_record_new_aead(rec_aead, _eo356, tls13_client_hs_client_iv(keys)), aether_unwind_forget_tok(_ad_301_j, (const void*)&_ad_301), aether_slice_release_at((const void*)&_ad_301), _ad_r356) _AE_SEQ_CLOSE;
 #line 1593 "std/cryptography/tls13_client/module.ae"
 tls13_client_send_alert_hs(sock, fa_ctx, ae_const_tls13_client_ALERT_LEVEL_FATAL, falert);
 #line 1594 "std/cryptography/tls13_client/module.ae"
 tls13_record_free_ctx(fa_ctx);
+            /* deferred */ aether_unwind_forget_tok(_eo356_j, (const void*)&_eo356); _eo356_j = 0; aether_slice_release(&_eo356);
         }
     }
-const char* _ae_mv357; _AE_C11_ONLY(AetherSlice _eo357;) AetherSlice _ad_302; int _ad_302_j; void* _ad_r358; 
+const char* _ae_mv357; AetherSlice _eo357 = {0}; int _eo357_j = 0; AetherSlice _ad_302; int _ad_302_j; void* _ad_r358; 
 #line 1600 "std/cryptography/tls13_client/module.ae"
 if (string_equals(ferr, ((const char*)&_ae_slit_cbf29ce484222325)) == 1) {
         {
@@ -98756,11 +98825,12 @@ if (ee_alert != 0) {
 #line 1603 "std/cryptography/tls13_client/module.ae"
 { const char* _ae_new = (_ae_mv357 = ee_err, ee_err = NULL, _ae_mv357); const char* _tmp_old = ferr; ferr = _ae_new; aether_heap_str_free(_tmp_old); }
 #line 1604 "std/cryptography/tls13_client/module.ae"
-void* ee_ctx = _AE_SEQ_OPEN _AE_SEQ_LET(_eo357) (aether_slice_sub(bytes_view(tls13_client_hs_client_key(keys)), (int64_t)(0), (int64_t)(rec_key_len), sizeof(unsigned char), "std/cryptography/tls13_client/module.ae", 1604)) _AE_SEQ_NEXT (_ad_302 = _eo357, _ad_302_j = aether_slice_journal((const void*)&_ad_302, _ad_302, aether_slice_release_at), _ad_r358 = tls13_record_new_aead(rec_aead, _eo357, tls13_client_hs_client_iv(keys)), aether_unwind_forget_tok(_ad_302_j, (const void*)&_ad_302), aether_slice_release_at((const void*)&_ad_302), _ad_r358) _AE_SEQ_CLOSE;
+void* ee_ctx = _AE_SEQ_OPEN (aether_unwind_forget_tok(_eo357_j, (const void*)&_eo357), aether_slice_release(&_eo357), _eo357 = (aether_slice_copy(aether_slice_sub(bytes_view(tls13_client_hs_client_key(keys)), (int64_t)(0), (int64_t)(rec_key_len), sizeof(unsigned char), "std/cryptography/tls13_client/module.ae", 1604))), _eo357_j = aether_slice_journal((const void*)&_eo357, _eo357, aether_slice_release_at), _eo357) _AE_SEQ_NEXT (_ad_302 = _eo357, _ad_302_j = aether_slice_journal((const void*)&_ad_302, _ad_302, aether_slice_release_at), _ad_r358 = tls13_record_new_aead(rec_aead, _eo357, tls13_client_hs_client_iv(keys)), aether_unwind_forget_tok(_ad_302_j, (const void*)&_ad_302), aether_slice_release_at((const void*)&_ad_302), _ad_r358) _AE_SEQ_CLOSE;
 #line 1605 "std/cryptography/tls13_client/module.ae"
 tls13_client_send_alert_hs(sock, ee_ctx, ae_const_tls13_client_ALERT_LEVEL_FATAL, ee_alert);
 #line 1606 "std/cryptography/tls13_client/module.ae"
 tls13_record_free_ctx(ee_ctx);
+                    /* deferred */ aether_unwind_forget_tok(_eo357_j, (const void*)&_eo357); _eo357_j = 0; aether_slice_release(&_eo357);
                 }
             }
         }
@@ -98782,7 +98852,7 @@ if (string_equals(ferr, ((const char*)&_ae_slit_cbf29ce484222325)) == 1) {
 void* result = NULL;
 #line 1616 "std/cryptography/tls13_client/module.ae"
 { const char* _ae_new = aether_uniform_heap_str((const char*)(ferr), 0); const char* _tmp_old = result_err; result_err = _ae_new; aether_heap_str_free(_tmp_old); }
-_AE_C11_ONLY(AetherSlice _eo358;) AetherSlice _ad_303; int _ad_303_j; void* _ad_r359; _AE_C11_ONLY(void* _eo359;) AetherSlice _ad_304; int _ad_304_j; void* _ad_r360; AetherSlice _ad_305; int _ad_305_j; int _ad_r361; _AE_C11_ONLY(AetherSlice _eo360;) AetherSlice _ad_306; int _ad_306_j; void* _ad_r362; _AE_C11_ONLY(AetherSlice _eo361;) AetherSlice _ad_307; int _ad_307_j; void* _ad_r363; AetherSlice _ad_308; int _ad_308_j; void* _ad_r364; AetherSlice _ad_309; int _ad_309_j; void* _ad_r365; AetherSlice _ad_310; int _ad_310_j; void* _ad_r366; AetherSlice _ad_311; int _ad_311_j; int _ad_r367; AetherSlice _ad_312; int _ad_312_j; AetherSlice _ad_313; int _ad_313_j; _tuple_ptr_string _ad_r368; const char* _ae_mv369; AetherSlice _ad_314; int _ad_314_j; void* _ad_r370; AetherSlice _ad_315; int _ad_315_j; int _ad_r371; AetherSlice _ad_316; int _ad_316_j; AetherSlice _ad_317; int _ad_317_j; int _ad_r372; AetherSlice _ad_318; int _ad_318_j; _AE_C11_ONLY(void* _eo362;) AetherSlice _ad_319; int _ad_319_j; void* _ad_r373; AetherSlice _ad_320; int _ad_320_j; int _ad_r374; AetherSlice _ad_321; int _ad_321_j; _AE_C11_ONLY(AetherSlice _eo363;) AetherSlice _ad_322; int _ad_322_j; AetherSlice _ad_323; int _ad_323_j; void* _ad_r375; 
+AetherSlice _eo358 = {0}; int _eo358_j = 0; AetherSlice _ad_303; int _ad_303_j; void* _ad_r359; _AE_C11_ONLY(void* _eo359;) AetherSlice _ad_304; int _ad_304_j; void* _ad_r360; AetherSlice _ad_305; int _ad_305_j; int _ad_r361; AetherSlice _eo360 = {0}; int _eo360_j = 0; AetherSlice _ad_306; int _ad_306_j; void* _ad_r362; AetherSlice _eo361 = {0}; int _eo361_j = 0; AetherSlice _ad_307; int _ad_307_j; void* _ad_r363; AetherSlice _ad_308; int _ad_308_j; void* _ad_r364; AetherSlice _ad_309; int _ad_309_j; void* _ad_r365; AetherSlice _ad_310; int _ad_310_j; void* _ad_r366; AetherSlice _ad_311; int _ad_311_j; int _ad_r367; AetherSlice _ad_312; int _ad_312_j; AetherSlice _ad_313; int _ad_313_j; _tuple_ptr_string _ad_r368; const char* _ae_mv369; AetherSlice _ad_314; int _ad_314_j; void* _ad_r370; AetherSlice _ad_315; int _ad_315_j; int _ad_r371; AetherSlice _ad_316; int _ad_316_j; AetherSlice _ad_317; int _ad_317_j; int _ad_r372; AetherSlice _ad_318; int _ad_318_j; _AE_C11_ONLY(void* _eo362;) AetherSlice _ad_319; int _ad_319_j; void* _ad_r373; AetherSlice _ad_320; int _ad_320_j; int _ad_r374; AetherSlice _ad_321; int _ad_321_j; AetherSlice _eo363 = {0}; int _eo363_j = 0; AetherSlice _ad_322; int _ad_322_j; AetherSlice _ad_323; int _ad_323_j; void* _ad_r375; 
 #line 1617 "std/cryptography/tls13_client/module.ae"
 if (string_equals(ferr, ((const char*)&_ae_slit_cbf29ce484222325)) == 1) {
         {
@@ -98849,11 +98919,12 @@ auth_alert = tls13_client_alert_for_auth_error(auth_err);
                         }
                     }
 #line 1647 "std/cryptography/tls13_client/module.ae"
-void* alert_ctx = _AE_SEQ_OPEN _AE_SEQ_LET(_eo358) (aether_slice_sub(bytes_view(tls13_client_hs_client_key(keys)), (int64_t)(0), (int64_t)(rec_key_len), sizeof(unsigned char), "std/cryptography/tls13_client/module.ae", 1647)) _AE_SEQ_NEXT (_ad_303 = _eo358, _ad_303_j = aether_slice_journal((const void*)&_ad_303, _ad_303, aether_slice_release_at), _ad_r359 = tls13_record_new_aead(rec_aead, _eo358, tls13_client_hs_client_iv(keys)), aether_unwind_forget_tok(_ad_303_j, (const void*)&_ad_303), aether_slice_release_at((const void*)&_ad_303), _ad_r359) _AE_SEQ_CLOSE;
+void* alert_ctx = _AE_SEQ_OPEN (aether_unwind_forget_tok(_eo358_j, (const void*)&_eo358), aether_slice_release(&_eo358), _eo358 = (aether_slice_copy(aether_slice_sub(bytes_view(tls13_client_hs_client_key(keys)), (int64_t)(0), (int64_t)(rec_key_len), sizeof(unsigned char), "std/cryptography/tls13_client/module.ae", 1647))), _eo358_j = aether_slice_journal((const void*)&_eo358, _eo358, aether_slice_release_at), _eo358) _AE_SEQ_NEXT (_ad_303 = _eo358, _ad_303_j = aether_slice_journal((const void*)&_ad_303, _ad_303, aether_slice_release_at), _ad_r359 = tls13_record_new_aead(rec_aead, _eo358, tls13_client_hs_client_iv(keys)), aether_unwind_forget_tok(_ad_303_j, (const void*)&_ad_303), aether_slice_release_at((const void*)&_ad_303), _ad_r359) _AE_SEQ_CLOSE;
 #line 1648 "std/cryptography/tls13_client/module.ae"
 tls13_client_send_alert_hs(sock, alert_ctx, ae_const_tls13_client_ALERT_LEVEL_FATAL, auth_alert);
 #line 1649 "std/cryptography/tls13_client/module.ae"
 tls13_record_free_ctx(alert_ctx);
+                    /* deferred */ aether_unwind_forget_tok(_eo358_j, (const void*)&_eo358); _eo358_j = 0; aether_slice_release(&_eo358);
                 }
 #line 1650 "std/cryptography/tls13_client/module.ae"
             } else {
@@ -98866,17 +98937,18 @@ if ((_ad_305 = aether_slice_sub(bytes_view(server_verify_data), (int64_t)(0), (i
 #line 1653 "std/cryptography/tls13_client/module.ae"
 { const char* _ae_new = ((const char*)&_ae_slit_67dfe8addfc370bf); const char* _tmp_old = result_err; result_err = _ae_new; aether_heap_str_free(_tmp_old); }
 #line 1654 "std/cryptography/tls13_client/module.ae"
-void* fctx = _AE_SEQ_OPEN _AE_SEQ_LET(_eo360) (aether_slice_sub(bytes_view(tls13_client_hs_client_key(keys)), (int64_t)(0), (int64_t)(rec_key_len), sizeof(unsigned char), "std/cryptography/tls13_client/module.ae", 1654)) _AE_SEQ_NEXT (_ad_306 = _eo360, _ad_306_j = aether_slice_journal((const void*)&_ad_306, _ad_306, aether_slice_release_at), _ad_r362 = tls13_record_new_aead(rec_aead, _eo360, tls13_client_hs_client_iv(keys)), aether_unwind_forget_tok(_ad_306_j, (const void*)&_ad_306), aether_slice_release_at((const void*)&_ad_306), _ad_r362) _AE_SEQ_CLOSE;
+void* fctx = _AE_SEQ_OPEN (aether_unwind_forget_tok(_eo360_j, (const void*)&_eo360), aether_slice_release(&_eo360), _eo360 = (aether_slice_copy(aether_slice_sub(bytes_view(tls13_client_hs_client_key(keys)), (int64_t)(0), (int64_t)(rec_key_len), sizeof(unsigned char), "std/cryptography/tls13_client/module.ae", 1654))), _eo360_j = aether_slice_journal((const void*)&_eo360, _eo360, aether_slice_release_at), _eo360) _AE_SEQ_NEXT (_ad_306 = _eo360, _ad_306_j = aether_slice_journal((const void*)&_ad_306, _ad_306, aether_slice_release_at), _ad_r362 = tls13_record_new_aead(rec_aead, _eo360, tls13_client_hs_client_iv(keys)), aether_unwind_forget_tok(_ad_306_j, (const void*)&_ad_306), aether_slice_release_at((const void*)&_ad_306), _ad_r362) _AE_SEQ_CLOSE;
 #line 1655 "std/cryptography/tls13_client/module.ae"
 tls13_client_send_alert_hs(sock, fctx, ae_const_tls13_client_ALERT_LEVEL_FATAL, ae_const_tls13_client_ALERT_DECRYPT_ERROR);
 #line 1656 "std/cryptography/tls13_client/module.ae"
 tls13_record_free_ctx(fctx);
+                            /* deferred */ aether_unwind_forget_tok(_eo360_j, (const void*)&_eo360); _eo360_j = 0; aether_slice_release(&_eo360);
                         }
 #line 1657 "std/cryptography/tls13_client/module.ae"
                     } else {
                         {
 #line 1658 "std/cryptography/tls13_client/module.ae"
-void* cli_hs_ctx = _AE_SEQ_OPEN _AE_SEQ_LET(_eo361) (aether_slice_sub(bytes_view(tls13_client_hs_client_key(keys)), (int64_t)(0), (int64_t)(rec_key_len), sizeof(unsigned char), "std/cryptography/tls13_client/module.ae", 1658)) _AE_SEQ_NEXT (_ad_307 = _eo361, _ad_307_j = aether_slice_journal((const void*)&_ad_307, _ad_307, aether_slice_release_at), _ad_r363 = tls13_record_new_aead(rec_aead, _eo361, tls13_client_hs_client_iv(keys)), aether_unwind_forget_tok(_ad_307_j, (const void*)&_ad_307), aether_slice_release_at((const void*)&_ad_307), _ad_r363) _AE_SEQ_CLOSE;
+void* cli_hs_ctx = _AE_SEQ_OPEN (aether_unwind_forget_tok(_eo361_j, (const void*)&_eo361), aether_slice_release(&_eo361), _eo361 = (aether_slice_copy(aether_slice_sub(bytes_view(tls13_client_hs_client_key(keys)), (int64_t)(0), (int64_t)(rec_key_len), sizeof(unsigned char), "std/cryptography/tls13_client/module.ae", 1658))), _eo361_j = aether_slice_journal((const void*)&_eo361, _eo361, aether_slice_release_at), _eo361) _AE_SEQ_NEXT (_ad_307 = _eo361, _ad_307_j = aether_slice_journal((const void*)&_ad_307, _ad_307, aether_slice_release_at), _ad_r363 = tls13_record_new_aead(rec_aead, _eo361, tls13_client_hs_client_iv(keys)), aether_unwind_forget_tok(_ad_307_j, (const void*)&_ad_307), aether_slice_release_at((const void*)&_ad_307), _ad_r363) _AE_SEQ_CLOSE;
 #line 1663 "std/cryptography/tls13_client/module.ae"
 void* th_sf = tls13_client_transcript_hash_algo(tr, hash_algo);
 #line 1664 "std/cryptography/tls13_client/module.ae"
@@ -98971,7 +99043,7 @@ sent = (sent & (_ad_320 = bytes_view(cfin), _ad_320_j = aether_slice_journal((co
 #line 1723 "std/cryptography/tls13_client/module.ae"
 void* th_cf = tls13_client_transcript_hash_algo(tr, hash_algo);
 #line 1724 "std/cryptography/tls13_client/module.ae"
-void* res_master = _AE_SEQ_OPEN _AE_SEQ_LET(_eo363) (aether_slice_sub(bytes_view(ms), (int64_t)(0), (int64_t)(hash_len), sizeof(unsigned char), "std/cryptography/tls13_client/module.ae", 1724)) _AE_SEQ_NEXT (_ad_322 = _eo363, _ad_322_j = aether_slice_journal((const void*)&_ad_322, _ad_322, aether_slice_release_at), _ad_323 = aether_slice_sub(bytes_view(th_cf), (int64_t)(0), (int64_t)(hash_len), sizeof(unsigned char), "std/cryptography/tls13_client/module.ae", 1724), _ad_323_j = aether_slice_journal((const void*)&_ad_323, _ad_323, aether_slice_release_at), _ad_r375 = tls13_kdf_derive_secret(hash_algo, _eo363, ((const char*)&_ae_slit_c255d861f9649b69), _ad_323), aether_unwind_forget_tok(_ad_322_j, (const void*)&_ad_322), aether_slice_release_at((const void*)&_ad_322), aether_unwind_forget_tok(_ad_323_j, (const void*)&_ad_323), aether_slice_release_at((const void*)&_ad_323), _ad_r375) _AE_SEQ_CLOSE;
+void* res_master = _AE_SEQ_OPEN (aether_unwind_forget_tok(_eo363_j, (const void*)&_eo363), aether_slice_release(&_eo363), _eo363 = (aether_slice_copy(aether_slice_sub(bytes_view(ms), (int64_t)(0), (int64_t)(hash_len), sizeof(unsigned char), "std/cryptography/tls13_client/module.ae", 1724))), _eo363_j = aether_slice_journal((const void*)&_eo363, _eo363, aether_slice_release_at), _eo363) _AE_SEQ_NEXT (_ad_322 = _eo363, _ad_322_j = aether_slice_journal((const void*)&_ad_322, _ad_322, aether_slice_release_at), _ad_323 = aether_slice_sub(bytes_view(th_cf), (int64_t)(0), (int64_t)(hash_len), sizeof(unsigned char), "std/cryptography/tls13_client/module.ae", 1724), _ad_323_j = aether_slice_journal((const void*)&_ad_323, _ad_323, aether_slice_release_at), _ad_r375 = tls13_kdf_derive_secret(hash_algo, _eo363, ((const char*)&_ae_slit_c255d861f9649b69), _ad_323), aether_unwind_forget_tok(_ad_322_j, (const void*)&_ad_322), aether_slice_release_at((const void*)&_ad_322), aether_unwind_forget_tok(_ad_323_j, (const void*)&_ad_323), aether_slice_release_at((const void*)&_ad_323), _ad_r375) _AE_SEQ_CLOSE;
 #line 1725 "std/cryptography/tls13_client/module.ae"
 bytes_wipe_free(th_cf);
 #line 1728 "std/cryptography/tls13_client/module.ae"
@@ -99005,6 +99077,8 @@ tls13_record_free_ctx(cli_hs_ctx);
 #line 1737 "std/cryptography/tls13_client/module.ae"
 tls13_ks_free_secret(ms);
 bytes_wipe_free(th_sf);
+                            /* deferred */ aether_unwind_forget_tok(_eo363_j, (const void*)&_eo363); _eo363_j = 0; aether_slice_release(&_eo363);
+                            /* deferred */ aether_unwind_forget_tok(_eo361_j, (const void*)&_eo361); _eo361_j = 0; aether_slice_release(&_eo361);
                         }
                     }
 #line 1739 "std/cryptography/tls13_client/module.ae"
@@ -99043,6 +99117,7 @@ const char* _ae_mv376;
 #line 1750 "std/cryptography/tls13_client/module.ae"
     {
         _tuple_ptr_string _builder_ret = (_tuple_ptr_string){result, (_ae_mv376 = result_err, result_err = NULL, _ae_mv376)};
+        /* deferred */ aether_unwind_forget_tok(_eo355_j, (const void*)&_eo355); _eo355_j = 0; aether_slice_release(&_eo355);
         /* deferred */ aether_unwind_forget((const void*)&cv_why); aether_heap_str_free(cv_why); cv_why = NULL;
         /* deferred */ aether_unwind_forget((const void*)&cv_refused); aether_heap_str_free(cv_refused); cv_refused = NULL;
         /* deferred */ aether_unwind_forget((const void*)&tsErr); aether_heap_str_free(tsErr); tsErr = NULL;
@@ -99054,6 +99129,7 @@ const char* _ae_mv376;
         /* deferred */ aether_unwind_forget((const void*)&hash_algo); aether_heap_str_free(hash_algo); hash_algo = NULL;
         return _builder_ret;
     }
+    /* deferred */ aether_unwind_forget_tok(_eo355_j, (const void*)&_eo355); _eo355_j = 0; aether_slice_release(&_eo355);
     /* deferred */ aether_unwind_forget((const void*)&cv_why); aether_heap_str_free(cv_why); cv_why = NULL;
     /* deferred */ aether_unwind_forget((const void*)&cv_refused); aether_heap_str_free(cv_refused); cv_refused = NULL;
     /* deferred */ aether_unwind_forget((const void*)&tsErr); aether_heap_str_free(tsErr); tsErr = NULL;
@@ -102047,15 +102123,17 @@ aged = 0;
 obf_age = ((int)(((aged + (((int64_t)(st->age_add)) & 0xFFFFFFFF)) & 0xFFFFFFFF)));
         }
     }
-_tuple_ptr_string _ae_ct421; _AE_C11_ONLY(AetherSlice _eo403;) AetherSlice _ad_352; int _ad_352_j; _tuple_ptr_string _ad_r422; 
+_tuple_ptr_string _ae_ct421; AetherSlice _eo403 = {0}; int _eo403_j = 0; AetherSlice _ad_352; int _ad_352_j; _tuple_ptr_string _ad_r422; 
 #line 2833 "std/cryptography/tls13_client/module.ae"
     {
-        _tuple_ptr_string _builder_ret = (_ae_ct421 = _AE_SEQ_OPEN _AE_SEQ_LET(_eo403) (aether_slice_sub(bytes_view(st->ticket), (int64_t)(0), (int64_t)(st->ticket_len), sizeof(unsigned char), "std/cryptography/tls13_client/module.ae", 2833)) _AE_SEQ_NEXT (_ad_352 = _eo403, _ad_352_j = aether_slice_journal((const void*)&_ad_352, _ad_352, aether_slice_release_at), _ad_r422 = tls13_client_psk_handshake(host, port, NULL, x25519_priv, psk, algo, hl, _eo403, obf_age, 0, want_0rtt, early_data, st->cipher_suite, due_ms, cancel), aether_unwind_forget_tok(_ad_352_j, (const void*)&_ad_352), aether_slice_release_at((const void*)&_ad_352), _ad_r422) _AE_SEQ_CLOSE, _ae_ct421);
+        _tuple_ptr_string _builder_ret = (_ae_ct421 = _AE_SEQ_OPEN (aether_unwind_forget_tok(_eo403_j, (const void*)&_eo403), aether_slice_release(&_eo403), _eo403 = (aether_slice_copy(aether_slice_sub(bytes_view(st->ticket), (int64_t)(0), (int64_t)(st->ticket_len), sizeof(unsigned char), "std/cryptography/tls13_client/module.ae", 2833))), _eo403_j = aether_slice_journal((const void*)&_eo403, _eo403, aether_slice_release_at), _eo403) _AE_SEQ_NEXT (_ad_352 = _eo403, _ad_352_j = aether_slice_journal((const void*)&_ad_352, _ad_352, aether_slice_release_at), _ad_r422 = tls13_client_psk_handshake(host, port, NULL, x25519_priv, psk, algo, hl, _eo403, obf_age, 0, want_0rtt, early_data, st->cipher_suite, due_ms, cancel), aether_unwind_forget_tok(_ad_352_j, (const void*)&_ad_352), aether_slice_release_at((const void*)&_ad_352), _ad_r422) _AE_SEQ_CLOSE, _ae_ct421);
+        /* deferred */ aether_unwind_forget_tok(_eo403_j, (const void*)&_eo403); _eo403_j = 0; aether_slice_release(&_eo403);
         /* deferred */ aether_unwind_forget((const void*)&ed_err); aether_heap_str_free(ed_err); ed_err = NULL;
         /* deferred */ aether_unwind_forget((const void*)&ed_algo); aether_heap_str_free(ed_algo); ed_algo = NULL;
         /* deferred */ aether_unwind_forget((const void*)&algo); aether_heap_str_free(algo); algo = NULL;
         return _builder_ret;
     }
+    /* deferred */ aether_unwind_forget_tok(_eo403_j, (const void*)&_eo403); _eo403_j = 0; aether_slice_release(&_eo403);
     /* deferred */ aether_unwind_forget((const void*)&ed_err); aether_heap_str_free(ed_err); ed_err = NULL;
     /* deferred */ aether_unwind_forget((const void*)&ed_algo); aether_heap_str_free(ed_algo); ed_algo = NULL;
     /* deferred */ aether_unwind_forget((const void*)&algo); aether_heap_str_free(algo); algo = NULL;
@@ -102518,7 +102596,7 @@ int alert = 0;
 std_cryptography_tls13_hs__ShParsed parsed = (std_cryptography_tls13_hs__ShParsed){.version = 0, .cipher_suite = 0, .group = 0, .key_share = NULL, .key_share_len = 0, .is_hello_retry = 0, .psk_accepted = 0, .alert = 0};
 #line 3046 "std/cryptography/tls13_client/module.ae"
 int reading = 1;
-AetherSlice _ad_361; int _ad_361_j; const char* _ad_r434; _AE_C11_ONLY(AetherSlice _eo404;) AetherSlice _ad_362; int _ad_362_j; AetherSlice _ad_363; int _ad_363_j; void* _ad_r435; _AE_C11_ONLY(AetherSlice _eo405;) _AE_C11_ONLY(int _eo406;) _AE_C11_ONLY(AetherSlice _eo407;) AetherSlice _ad_364; int _ad_364_j; AetherSlice _ad_365; int _ad_365_j; AetherSlice _ad_366; int _ad_366_j; AetherSlice _ad_367; int _ad_367_j; AetherSlice _ad_368; int _ad_368_j; const char* _ad_r436;     int shares = 0;
+AetherSlice _ad_361; int _ad_361_j; const char* _ad_r434; AetherSlice _eo404 = {0}; int _eo404_j = 0; AetherSlice _ad_362; int _ad_362_j; AetherSlice _ad_363; int _ad_363_j; void* _ad_r435; AetherSlice _eo405 = {0}; int _eo405_j = 0; _AE_C11_ONLY(int _eo406;) AetherSlice _eo407 = {0}; int _eo407_j = 0; AetherSlice _ad_364; int _ad_364_j; AetherSlice _ad_365; int _ad_365_j; AetherSlice _ad_366; int _ad_366_j; AetherSlice _ad_367; int _ad_367_j; AetherSlice _ad_368; int _ad_368_j; const char* _ad_r436;     int shares = 0;
 while (reading == 1) {
         if (AETHER_RT_DATA_PRESENT(aether_caps_armed) && atomic_load_explicit(&aether_caps_armed, memory_order_relaxed) && aether_exec_poll()) { __aether_abort_call(); break; }
         {
@@ -102659,11 +102737,11 @@ reading = 0;
                                             } else {
                                                 {
 #line 3104 "std/cryptography/tls13_client/module.ae"
-tr = _AE_SEQ_OPEN _AE_SEQ_LET(_eo404) (aether_slice_sub(bytes_view(ch), (int64_t)(0), (int64_t)(ch_len), sizeof(unsigned char), "std/cryptography/tls13_client/module.ae", 3104)) _AE_SEQ_NEXT (_ad_362 = _eo404, _ad_362_j = aether_slice_journal((const void*)&_ad_362, _ad_362, aether_slice_release_at), _ad_363 = aether_slice_sub(bytes_view(sh), (int64_t)(0), (int64_t)(sh_msg_len), sizeof(unsigned char), "std/cryptography/tls13_client/module.ae", 3104), _ad_363_j = aether_slice_journal((const void*)&_ad_363, _ad_363, aether_slice_release_at), _ad_r435 = tls13_client_transcript_retry(tr, _eo404, _ad_363, algo), aether_unwind_forget_tok(_ad_362_j, (const void*)&_ad_362), aether_slice_release_at((const void*)&_ad_362), aether_unwind_forget_tok(_ad_363_j, (const void*)&_ad_363), aether_slice_release_at((const void*)&_ad_363), _ad_r435) _AE_SEQ_CLOSE;
+tr = _AE_SEQ_OPEN (aether_unwind_forget_tok(_eo404_j, (const void*)&_eo404), aether_slice_release(&_eo404), _eo404 = (aether_slice_copy(aether_slice_sub(bytes_view(ch), (int64_t)(0), (int64_t)(ch_len), sizeof(unsigned char), "std/cryptography/tls13_client/module.ae", 3104))), _eo404_j = aether_slice_journal((const void*)&_eo404, _eo404, aether_slice_release_at), _eo404) _AE_SEQ_NEXT (_ad_362 = _eo404, _ad_362_j = aether_slice_journal((const void*)&_ad_362, _ad_362, aether_slice_release_at), _ad_363 = aether_slice_sub(bytes_view(sh), (int64_t)(0), (int64_t)(sh_msg_len), sizeof(unsigned char), "std/cryptography/tls13_client/module.ae", 3104), _ad_363_j = aether_slice_journal((const void*)&_ad_363, _ad_363, aether_slice_release_at), _ad_r435 = tls13_client_transcript_retry(tr, _eo404, _ad_363, algo), aether_unwind_forget_tok(_ad_362_j, (const void*)&_ad_362), aether_slice_release_at((const void*)&_ad_362), aether_unwind_forget_tok(_ad_363_j, (const void*)&_ad_363), aether_slice_release_at((const void*)&_ad_363), _ad_r435) _AE_SEQ_CLOSE;
 #line 3105 "std/cryptography/tls13_client/module.ae"
 std_cryptography_tls13_hs__PskCh pch2 = (std_cryptography_tls13_hs__PskCh){.buf = NULL, .buf_len = 0, .binder_off = 0, .truncated_len = 0};
 #line 3106 "std/cryptography/tls13_client/module.ae"
-_AE_SEQ_OPEN _AE_SEQ_LET(_eo405) (aether_slice_sub(bytes_view(ch), (int64_t)(0), (int64_t)(ch_len), sizeof(unsigned char), "std/cryptography/tls13_client/module.ae", 3106)) _AE_SEQ_NEXT _AE_SEQ_LET(_eo406) (parsed.group) _AE_SEQ_NEXT _AE_SEQ_LET(_eo407) (aether_slice_sub(bytes_view(share), (int64_t)(0), (int64_t)(share_len), sizeof(unsigned char), "std/cryptography/tls13_client/module.ae", 3106)) _AE_SEQ_NEXT (_ad_364 = _eo405, _ad_364_j = aether_slice_journal((const void*)&_ad_364, _ad_364, aether_slice_release_at), _ad_365 = _eo407, _ad_365_j = aether_slice_journal((const void*)&_ad_365, _ad_365, aether_slice_release_at), _ad_366 = aether_slice_sub(bytes_view(sh), (int64_t)(parsed.cookie_off), (int64_t)((parsed.cookie_off + parsed.cookie_len)), sizeof(unsigned char), "std/cryptography/tls13_client/module.ae", 3106), _ad_366_j = aether_slice_journal((const void*)&_ad_366, _ad_366, aether_slice_release_at), tls13_hs_client_hello_retry(_eo405, _eo406, _eo407, _ad_366, (&(pch2))), aether_unwind_forget_tok(_ad_364_j, (const void*)&_ad_364), aether_slice_release_at((const void*)&_ad_364), aether_unwind_forget_tok(_ad_365_j, (const void*)&_ad_365), aether_slice_release_at((const void*)&_ad_365), aether_unwind_forget_tok(_ad_366_j, (const void*)&_ad_366), aether_slice_release_at((const void*)&_ad_366)) _AE_SEQ_CLOSE;
+_AE_SEQ_OPEN (aether_unwind_forget_tok(_eo405_j, (const void*)&_eo405), aether_slice_release(&_eo405), _eo405 = (aether_slice_copy(aether_slice_sub(bytes_view(ch), (int64_t)(0), (int64_t)(ch_len), sizeof(unsigned char), "std/cryptography/tls13_client/module.ae", 3106))), _eo405_j = aether_slice_journal((const void*)&_eo405, _eo405, aether_slice_release_at), _eo405) _AE_SEQ_NEXT _AE_SEQ_LET(_eo406) (parsed.group) _AE_SEQ_NEXT (aether_unwind_forget_tok(_eo407_j, (const void*)&_eo407), aether_slice_release(&_eo407), _eo407 = (aether_slice_copy(aether_slice_sub(bytes_view(share), (int64_t)(0), (int64_t)(share_len), sizeof(unsigned char), "std/cryptography/tls13_client/module.ae", 3106))), _eo407_j = aether_slice_journal((const void*)&_eo407, _eo407, aether_slice_release_at), _eo407) _AE_SEQ_NEXT (_ad_364 = _eo405, _ad_364_j = aether_slice_journal((const void*)&_ad_364, _ad_364, aether_slice_release_at), _ad_365 = _eo407, _ad_365_j = aether_slice_journal((const void*)&_ad_365, _ad_365, aether_slice_release_at), _ad_366 = aether_slice_sub(bytes_view(sh), (int64_t)(parsed.cookie_off), (int64_t)((parsed.cookie_off + parsed.cookie_len)), sizeof(unsigned char), "std/cryptography/tls13_client/module.ae", 3106), _ad_366_j = aether_slice_journal((const void*)&_ad_366, _ad_366, aether_slice_release_at), tls13_hs_client_hello_retry(_eo405, _eo406, _eo407, _ad_366, (&(pch2))), aether_unwind_forget_tok(_ad_364_j, (const void*)&_ad_364), aether_slice_release_at((const void*)&_ad_364), aether_unwind_forget_tok(_ad_365_j, (const void*)&_ad_365), aether_slice_release_at((const void*)&_ad_365), aether_unwind_forget_tok(_ad_366_j, (const void*)&_ad_366), aether_slice_release_at((const void*)&_ad_366)) _AE_SEQ_CLOSE;
 #line 3107 "std/cryptography/tls13_client/module.ae"
 bytes_wipe_free(share);
 #line 3108 "std/cryptography/tls13_client/module.ae"
@@ -102709,6 +102787,9 @@ want_0rtt = 0;
 retried = 1;
 #line 3129 "std/cryptography/tls13_client/module.ae"
 hrr_suite = parsed.cipher_suite;
+                                                    /* deferred */ aether_unwind_forget_tok(_eo407_j, (const void*)&_eo407); _eo407_j = 0; aether_slice_release(&_eo407);
+                                                    /* deferred */ aether_unwind_forget_tok(_eo405_j, (const void*)&_eo405); _eo405_j = 0; aether_slice_release(&_eo405);
+                                                    /* deferred */ aether_unwind_forget_tok(_eo404_j, (const void*)&_eo404); _eo404_j = 0; aether_slice_release(&_eo404);
                                                 }
                                             }
                                         }
@@ -102922,12 +103003,12 @@ AetherSlice _ad_369; int _ad_369_j;
 int shared_len = bytes_length(shared);
 #line 3199 "std/cryptography/tls13_client/module.ae"
 void* th_chsh = tls13_client_transcript_hash_algo(tr, hash_algo);
-_AE_C11_ONLY(AetherSlice _eo408;) _AE_C11_ONLY(AetherSlice _eo409;) AetherSlice _ad_370; int _ad_370_j; AetherSlice _ad_371; int _ad_371_j; AetherSlice _ad_372; int _ad_372_j; void* _ad_r438; 
+AetherSlice _eo408 = {0}; int _eo408_j = 0; AetherSlice _eo409 = {0}; int _eo409_j = 0; AetherSlice _ad_370; int _ad_370_j; AetherSlice _ad_371; int _ad_371_j; AetherSlice _ad_372; int _ad_372_j; void* _ad_r438; 
 #line 3200 "std/cryptography/tls13_client/module.ae"
-void* keys = _AE_SEQ_OPEN _AE_SEQ_LET(_eo408) (aether_slice_sub(bytes_view(psk), (int64_t)(0), (int64_t)(hl), sizeof(unsigned char), "std/cryptography/tls13_client/module.ae", 3200)) _AE_SEQ_NEXT _AE_SEQ_LET(_eo409) (aether_slice_sub(bytes_view(shared), (int64_t)(0), (int64_t)(shared_len), sizeof(unsigned char), "std/cryptography/tls13_client/module.ae", 3200)) _AE_SEQ_NEXT (_ad_370 = _eo408, _ad_370_j = aether_slice_journal((const void*)&_ad_370, _ad_370, aether_slice_release_at), _ad_371 = _eo409, _ad_371_j = aether_slice_journal((const void*)&_ad_371, _ad_371, aether_slice_release_at), _ad_372 = aether_slice_sub(bytes_view(th_chsh), (int64_t)(0), (int64_t)(hash_len), sizeof(unsigned char), "std/cryptography/tls13_client/module.ae", 3200), _ad_372_j = aether_slice_journal((const void*)&_ad_372, _ad_372, aether_slice_release_at), _ad_r438 = tls13_client_derive_handshake_keys_psk(_eo408, _eo409, _ad_372, rec_key_len, hash_algo), aether_unwind_forget_tok(_ad_370_j, (const void*)&_ad_370), aether_slice_release_at((const void*)&_ad_370), aether_unwind_forget_tok(_ad_371_j, (const void*)&_ad_371), aether_slice_release_at((const void*)&_ad_371), aether_unwind_forget_tok(_ad_372_j, (const void*)&_ad_372), aether_slice_release_at((const void*)&_ad_372), _ad_r438) _AE_SEQ_CLOSE;
-_AE_C11_ONLY(AetherSlice _eo410;) AetherSlice _ad_373; int _ad_373_j; void* _ad_r439; 
+void* keys = _AE_SEQ_OPEN (aether_unwind_forget_tok(_eo408_j, (const void*)&_eo408), aether_slice_release(&_eo408), _eo408 = (aether_slice_copy(aether_slice_sub(bytes_view(psk), (int64_t)(0), (int64_t)(hl), sizeof(unsigned char), "std/cryptography/tls13_client/module.ae", 3200))), _eo408_j = aether_slice_journal((const void*)&_eo408, _eo408, aether_slice_release_at), _eo408) _AE_SEQ_NEXT (aether_unwind_forget_tok(_eo409_j, (const void*)&_eo409), aether_slice_release(&_eo409), _eo409 = (aether_slice_copy(aether_slice_sub(bytes_view(shared), (int64_t)(0), (int64_t)(shared_len), sizeof(unsigned char), "std/cryptography/tls13_client/module.ae", 3200))), _eo409_j = aether_slice_journal((const void*)&_eo409, _eo409, aether_slice_release_at), _eo409) _AE_SEQ_NEXT (_ad_370 = _eo408, _ad_370_j = aether_slice_journal((const void*)&_ad_370, _ad_370, aether_slice_release_at), _ad_371 = _eo409, _ad_371_j = aether_slice_journal((const void*)&_ad_371, _ad_371, aether_slice_release_at), _ad_372 = aether_slice_sub(bytes_view(th_chsh), (int64_t)(0), (int64_t)(hash_len), sizeof(unsigned char), "std/cryptography/tls13_client/module.ae", 3200), _ad_372_j = aether_slice_journal((const void*)&_ad_372, _ad_372, aether_slice_release_at), _ad_r438 = tls13_client_derive_handshake_keys_psk(_eo408, _eo409, _ad_372, rec_key_len, hash_algo), aether_unwind_forget_tok(_ad_370_j, (const void*)&_ad_370), aether_slice_release_at((const void*)&_ad_370), aether_unwind_forget_tok(_ad_371_j, (const void*)&_ad_371), aether_slice_release_at((const void*)&_ad_371), aether_unwind_forget_tok(_ad_372_j, (const void*)&_ad_372), aether_slice_release_at((const void*)&_ad_372), _ad_r438) _AE_SEQ_CLOSE;
+AetherSlice _eo410 = {0}; int _eo410_j = 0; AetherSlice _ad_373; int _ad_373_j; void* _ad_r439; 
 #line 3201 "std/cryptography/tls13_client/module.ae"
-void* srv_ctx = _AE_SEQ_OPEN _AE_SEQ_LET(_eo410) (aether_slice_sub(bytes_view(tls13_client_hs_server_key(keys)), (int64_t)(0), (int64_t)(rec_key_len), sizeof(unsigned char), "std/cryptography/tls13_client/module.ae", 3201)) _AE_SEQ_NEXT (_ad_373 = _eo410, _ad_373_j = aether_slice_journal((const void*)&_ad_373, _ad_373, aether_slice_release_at), _ad_r439 = tls13_record_new_aead(rec_aead, _eo410, tls13_client_hs_server_iv(keys)), aether_unwind_forget_tok(_ad_373_j, (const void*)&_ad_373), aether_slice_release_at((const void*)&_ad_373), _ad_r439) _AE_SEQ_CLOSE;
+void* srv_ctx = _AE_SEQ_OPEN (aether_unwind_forget_tok(_eo410_j, (const void*)&_eo410), aether_slice_release(&_eo410), _eo410 = (aether_slice_copy(aether_slice_sub(bytes_view(tls13_client_hs_server_key(keys)), (int64_t)(0), (int64_t)(rec_key_len), sizeof(unsigned char), "std/cryptography/tls13_client/module.ae", 3201))), _eo410_j = aether_slice_journal((const void*)&_eo410, _eo410, aether_slice_release_at), _eo410) _AE_SEQ_NEXT (_ad_373 = _eo410, _ad_373_j = aether_slice_journal((const void*)&_ad_373, _ad_373, aether_slice_release_at), _ad_r439 = tls13_record_new_aead(rec_aead, _eo410, tls13_client_hs_server_iv(keys)), aether_unwind_forget_tok(_ad_373_j, (const void*)&_ad_373), aether_slice_release_at((const void*)&_ad_373), _ad_r439) _AE_SEQ_CLOSE;
 #line 3204 "std/cryptography/tls13_client/module.ae"
 void* fl = bytes_new(16384);
 #line 3205 "std/cryptography/tls13_client/module.ae"
@@ -102947,19 +103028,20 @@ if (ccs_sent == 0) {
 tls13_client_send_dummy_ccs(sock);
         }
     }
-_AE_C11_ONLY(AetherSlice _eo411;) AetherSlice _ad_374; int _ad_374_j; void* _ad_r440; 
+AetherSlice _eo411 = {0}; int _eo411_j = 0; AetherSlice _ad_374; int _ad_374_j; void* _ad_r440; 
 #line 3213 "std/cryptography/tls13_client/module.ae"
 if ((string_equals(ferr, ((const char*)&_ae_slit_cbf29ce484222325)) != 1) && (falert != 0)) {
         {
 #line 3214 "std/cryptography/tls13_client/module.ae"
-void* fa_ctx = _AE_SEQ_OPEN _AE_SEQ_LET(_eo411) (aether_slice_sub(bytes_view(tls13_client_hs_client_key(keys)), (int64_t)(0), (int64_t)(rec_key_len), sizeof(unsigned char), "std/cryptography/tls13_client/module.ae", 3214)) _AE_SEQ_NEXT (_ad_374 = _eo411, _ad_374_j = aether_slice_journal((const void*)&_ad_374, _ad_374, aether_slice_release_at), _ad_r440 = tls13_record_new_aead(rec_aead, _eo411, tls13_client_hs_client_iv(keys)), aether_unwind_forget_tok(_ad_374_j, (const void*)&_ad_374), aether_slice_release_at((const void*)&_ad_374), _ad_r440) _AE_SEQ_CLOSE;
+void* fa_ctx = _AE_SEQ_OPEN (aether_unwind_forget_tok(_eo411_j, (const void*)&_eo411), aether_slice_release(&_eo411), _eo411 = (aether_slice_copy(aether_slice_sub(bytes_view(tls13_client_hs_client_key(keys)), (int64_t)(0), (int64_t)(rec_key_len), sizeof(unsigned char), "std/cryptography/tls13_client/module.ae", 3214))), _eo411_j = aether_slice_journal((const void*)&_eo411, _eo411, aether_slice_release_at), _eo411) _AE_SEQ_NEXT (_ad_374 = _eo411, _ad_374_j = aether_slice_journal((const void*)&_ad_374, _ad_374, aether_slice_release_at), _ad_r440 = tls13_record_new_aead(rec_aead, _eo411, tls13_client_hs_client_iv(keys)), aether_unwind_forget_tok(_ad_374_j, (const void*)&_ad_374), aether_slice_release_at((const void*)&_ad_374), _ad_r440) _AE_SEQ_CLOSE;
 #line 3215 "std/cryptography/tls13_client/module.ae"
 tls13_client_send_alert_hs(sock, fa_ctx, ae_const_tls13_client_ALERT_LEVEL_FATAL, falert);
 #line 3216 "std/cryptography/tls13_client/module.ae"
 tls13_record_free_ctx(fa_ctx);
+            /* deferred */ aether_unwind_forget_tok(_eo411_j, (const void*)&_eo411); _eo411_j = 0; aether_slice_release(&_eo411);
         }
     }
-const char* _ae_mv441; _AE_C11_ONLY(AetherSlice _eo412;) AetherSlice _ad_375; int _ad_375_j; void* _ad_r442; 
+const char* _ae_mv441; AetherSlice _eo412 = {0}; int _eo412_j = 0; AetherSlice _ad_375; int _ad_375_j; void* _ad_r442; 
 #line 3222 "std/cryptography/tls13_client/module.ae"
 if (string_equals(ferr, ((const char*)&_ae_slit_cbf29ce484222325)) == 1) {
         {
@@ -102987,11 +103069,12 @@ if (ree_alert != 0) {
 #line 3228 "std/cryptography/tls13_client/module.ae"
 { const char* _ae_new = (_ae_mv441 = ree_err, ree_err = NULL, _ae_mv441); const char* _tmp_old = ferr; ferr = _ae_new; aether_heap_str_free(_tmp_old); }
 #line 3229 "std/cryptography/tls13_client/module.ae"
-void* ree_ctx = _AE_SEQ_OPEN _AE_SEQ_LET(_eo412) (aether_slice_sub(bytes_view(tls13_client_hs_client_key(keys)), (int64_t)(0), (int64_t)(rec_key_len), sizeof(unsigned char), "std/cryptography/tls13_client/module.ae", 3229)) _AE_SEQ_NEXT (_ad_375 = _eo412, _ad_375_j = aether_slice_journal((const void*)&_ad_375, _ad_375, aether_slice_release_at), _ad_r442 = tls13_record_new_aead(rec_aead, _eo412, tls13_client_hs_client_iv(keys)), aether_unwind_forget_tok(_ad_375_j, (const void*)&_ad_375), aether_slice_release_at((const void*)&_ad_375), _ad_r442) _AE_SEQ_CLOSE;
+void* ree_ctx = _AE_SEQ_OPEN (aether_unwind_forget_tok(_eo412_j, (const void*)&_eo412), aether_slice_release(&_eo412), _eo412 = (aether_slice_copy(aether_slice_sub(bytes_view(tls13_client_hs_client_key(keys)), (int64_t)(0), (int64_t)(rec_key_len), sizeof(unsigned char), "std/cryptography/tls13_client/module.ae", 3229))), _eo412_j = aether_slice_journal((const void*)&_eo412, _eo412, aether_slice_release_at), _eo412) _AE_SEQ_NEXT (_ad_375 = _eo412, _ad_375_j = aether_slice_journal((const void*)&_ad_375, _ad_375, aether_slice_release_at), _ad_r442 = tls13_record_new_aead(rec_aead, _eo412, tls13_client_hs_client_iv(keys)), aether_unwind_forget_tok(_ad_375_j, (const void*)&_ad_375), aether_slice_release_at((const void*)&_ad_375), _ad_r442) _AE_SEQ_CLOSE;
 #line 3230 "std/cryptography/tls13_client/module.ae"
 tls13_client_send_alert_hs(sock, ree_ctx, ae_const_tls13_client_ALERT_LEVEL_FATAL, ree_alert);
 #line 3231 "std/cryptography/tls13_client/module.ae"
 tls13_record_free_ctx(ree_ctx);
+                    /* deferred */ aether_unwind_forget_tok(_eo412_j, (const void*)&_eo412); _eo412_j = 0; aether_slice_release(&_eo412);
                 }
             }
         }
@@ -103018,7 +103101,7 @@ tls13_client_send_alert_hs(sock, ed_ctx, ae_const_tls13_client_ALERT_LEVEL_FATAL
 void* result = NULL;
 #line 3252 "std/cryptography/tls13_client/module.ae"
 { const char* _ae_new = aether_uniform_heap_str((const char*)(ferr), 0); const char* _tmp_old = result_err; result_err = _ae_new; aether_heap_str_free(_tmp_old); }
-_AE_C11_ONLY(void* _eo413;) AetherSlice _ad_376; int _ad_376_j; void* _ad_r443; AetherSlice _ad_377; int _ad_377_j; int _ad_r444; _AE_C11_ONLY(AetherSlice _eo414;) AetherSlice _ad_378; int _ad_378_j; void* _ad_r445; AetherSlice _ad_379; int _ad_379_j; void* _ad_r446; AetherSlice _ad_380; int _ad_380_j; void* _ad_r447; _AE_C11_ONLY(AetherSlice _eo415;) AetherSlice _ad_381; int _ad_381_j; void* _ad_r448; AetherSlice _ad_382; int _ad_382_j; int _ad_r449; AetherSlice _ad_383; int _ad_383_j; _AE_C11_ONLY(void* _eo416;) AetherSlice _ad_384; int _ad_384_j; void* _ad_r450; AetherSlice _ad_385; int _ad_385_j; int _ad_r451; AetherSlice _ad_386; int _ad_386_j; _AE_C11_ONLY(AetherSlice _eo417;) AetherSlice _ad_387; int _ad_387_j; AetherSlice _ad_388; int _ad_388_j; void* _ad_r452; 
+_AE_C11_ONLY(void* _eo413;) AetherSlice _ad_376; int _ad_376_j; void* _ad_r443; AetherSlice _ad_377; int _ad_377_j; int _ad_r444; AetherSlice _eo414 = {0}; int _eo414_j = 0; AetherSlice _ad_378; int _ad_378_j; void* _ad_r445; AetherSlice _ad_379; int _ad_379_j; void* _ad_r446; AetherSlice _ad_380; int _ad_380_j; void* _ad_r447; AetherSlice _eo415 = {0}; int _eo415_j = 0; AetherSlice _ad_381; int _ad_381_j; void* _ad_r448; AetherSlice _ad_382; int _ad_382_j; int _ad_r449; AetherSlice _ad_383; int _ad_383_j; _AE_C11_ONLY(void* _eo416;) AetherSlice _ad_384; int _ad_384_j; void* _ad_r450; AetherSlice _ad_385; int _ad_385_j; int _ad_r451; AetherSlice _ad_386; int _ad_386_j; AetherSlice _eo417 = {0}; int _eo417_j = 0; AetherSlice _ad_387; int _ad_387_j; AetherSlice _ad_388; int _ad_388_j; void* _ad_r452; 
 #line 3253 "std/cryptography/tls13_client/module.ae"
 if (string_equals(ferr, ((const char*)&_ae_slit_cbf29ce484222325)) == 1) {
         {
@@ -103038,11 +103121,12 @@ if ((_ad_377 = aether_slice_sub(bytes_view(server_verify_data), (int64_t)(0), (i
 #line 3259 "std/cryptography/tls13_client/module.ae"
 { const char* _ae_new = (const char*)(_aether_interp("%s: server Finished MAC verification failed", (const void*)(what))); const char* _tmp_old = result_err; result_err = _ae_new; aether_heap_str_free(_tmp_old); }
 #line 3260 "std/cryptography/tls13_client/module.ae"
-void* rf_ctx = _AE_SEQ_OPEN _AE_SEQ_LET(_eo414) (aether_slice_sub(bytes_view(tls13_client_hs_client_key(keys)), (int64_t)(0), (int64_t)(rec_key_len), sizeof(unsigned char), "std/cryptography/tls13_client/module.ae", 3260)) _AE_SEQ_NEXT (_ad_378 = _eo414, _ad_378_j = aether_slice_journal((const void*)&_ad_378, _ad_378, aether_slice_release_at), _ad_r445 = tls13_record_new_aead(rec_aead, _eo414, tls13_client_hs_client_iv(keys)), aether_unwind_forget_tok(_ad_378_j, (const void*)&_ad_378), aether_slice_release_at((const void*)&_ad_378), _ad_r445) _AE_SEQ_CLOSE;
+void* rf_ctx = _AE_SEQ_OPEN (aether_unwind_forget_tok(_eo414_j, (const void*)&_eo414), aether_slice_release(&_eo414), _eo414 = (aether_slice_copy(aether_slice_sub(bytes_view(tls13_client_hs_client_key(keys)), (int64_t)(0), (int64_t)(rec_key_len), sizeof(unsigned char), "std/cryptography/tls13_client/module.ae", 3260))), _eo414_j = aether_slice_journal((const void*)&_eo414, _eo414, aether_slice_release_at), _eo414) _AE_SEQ_NEXT (_ad_378 = _eo414, _ad_378_j = aether_slice_journal((const void*)&_ad_378, _ad_378, aether_slice_release_at), _ad_r445 = tls13_record_new_aead(rec_aead, _eo414, tls13_client_hs_client_iv(keys)), aether_unwind_forget_tok(_ad_378_j, (const void*)&_ad_378), aether_slice_release_at((const void*)&_ad_378), _ad_r445) _AE_SEQ_CLOSE;
 #line 3261 "std/cryptography/tls13_client/module.ae"
 tls13_client_send_alert_hs(sock, rf_ctx, ae_const_tls13_client_ALERT_LEVEL_FATAL, ae_const_tls13_client_ALERT_DECRYPT_ERROR);
 #line 3262 "std/cryptography/tls13_client/module.ae"
 tls13_record_free_ctx(rf_ctx);
+                    /* deferred */ aether_unwind_forget_tok(_eo414_j, (const void*)&_eo414); _eo414_j = 0; aether_slice_release(&_eo414);
                 }
 #line 3263 "std/cryptography/tls13_client/module.ae"
             } else {
@@ -103056,7 +103140,7 @@ void* c_ap = (_ad_379 = aether_slice_sub(bytes_view(th_sf), (int64_t)(0), (int64
 #line 3270 "std/cryptography/tls13_client/module.ae"
 void* s_ap = (_ad_380 = aether_slice_sub(bytes_view(th_sf), (int64_t)(0), (int64_t)(hash_len), sizeof(unsigned char), "std/cryptography/tls13_client/module.ae", 3270), _ad_380_j = aether_slice_journal((const void*)&_ad_380, _ad_380, aether_slice_release_at), _ad_r447 = tls13_ks_traffic_secret(hash_algo, ms, ((const char*)&_ae_slit_126c9a0ce392d41e), _ad_380), aether_unwind_forget_tok(_ad_380_j, (const void*)&_ad_380), aether_slice_release_at((const void*)&_ad_380), _ad_r447);
 #line 3271 "std/cryptography/tls13_client/module.ae"
-void* cli_hs_ctx = _AE_SEQ_OPEN _AE_SEQ_LET(_eo415) (aether_slice_sub(bytes_view(tls13_client_hs_client_key(keys)), (int64_t)(0), (int64_t)(rec_key_len), sizeof(unsigned char), "std/cryptography/tls13_client/module.ae", 3271)) _AE_SEQ_NEXT (_ad_381 = _eo415, _ad_381_j = aether_slice_journal((const void*)&_ad_381, _ad_381, aether_slice_release_at), _ad_r448 = tls13_record_new_aead(rec_aead, _eo415, tls13_client_hs_client_iv(keys)), aether_unwind_forget_tok(_ad_381_j, (const void*)&_ad_381), aether_slice_release_at((const void*)&_ad_381), _ad_r448) _AE_SEQ_CLOSE;
+void* cli_hs_ctx = _AE_SEQ_OPEN (aether_unwind_forget_tok(_eo415_j, (const void*)&_eo415), aether_slice_release(&_eo415), _eo415 = (aether_slice_copy(aether_slice_sub(bytes_view(tls13_client_hs_client_key(keys)), (int64_t)(0), (int64_t)(rec_key_len), sizeof(unsigned char), "std/cryptography/tls13_client/module.ae", 3271))), _eo415_j = aether_slice_journal((const void*)&_eo415, _eo415, aether_slice_release_at), _eo415) _AE_SEQ_NEXT (_ad_381 = _eo415, _ad_381_j = aether_slice_journal((const void*)&_ad_381, _ad_381, aether_slice_release_at), _ad_r448 = tls13_record_new_aead(rec_aead, _eo415, tls13_client_hs_client_iv(keys)), aether_unwind_forget_tok(_ad_381_j, (const void*)&_ad_381), aether_slice_release_at((const void*)&_ad_381), _ad_r448) _AE_SEQ_CLOSE;
 #line 3275 "std/cryptography/tls13_client/module.ae"
 int sent = 1;
 #line 3276 "std/cryptography/tls13_client/module.ae"
@@ -103087,7 +103171,7 @@ sent = (sent & (_ad_385 = bytes_view(cfin), _ad_385_j = aether_slice_journal((co
 #line 3288 "std/cryptography/tls13_client/module.ae"
 void* th_cf = tls13_client_transcript_hash_algo(tr, hash_algo);
 #line 3289 "std/cryptography/tls13_client/module.ae"
-void* res_master2 = _AE_SEQ_OPEN _AE_SEQ_LET(_eo417) (aether_slice_sub(bytes_view(ms), (int64_t)(0), (int64_t)(hash_len), sizeof(unsigned char), "std/cryptography/tls13_client/module.ae", 3289)) _AE_SEQ_NEXT (_ad_387 = _eo417, _ad_387_j = aether_slice_journal((const void*)&_ad_387, _ad_387, aether_slice_release_at), _ad_388 = aether_slice_sub(bytes_view(th_cf), (int64_t)(0), (int64_t)(hash_len), sizeof(unsigned char), "std/cryptography/tls13_client/module.ae", 3289), _ad_388_j = aether_slice_journal((const void*)&_ad_388, _ad_388, aether_slice_release_at), _ad_r452 = tls13_kdf_derive_secret(hash_algo, _eo417, ((const char*)&_ae_slit_c255d861f9649b69), _ad_388), aether_unwind_forget_tok(_ad_387_j, (const void*)&_ad_387), aether_slice_release_at((const void*)&_ad_387), aether_unwind_forget_tok(_ad_388_j, (const void*)&_ad_388), aether_slice_release_at((const void*)&_ad_388), _ad_r452) _AE_SEQ_CLOSE;
+void* res_master2 = _AE_SEQ_OPEN (aether_unwind_forget_tok(_eo417_j, (const void*)&_eo417), aether_slice_release(&_eo417), _eo417 = (aether_slice_copy(aether_slice_sub(bytes_view(ms), (int64_t)(0), (int64_t)(hash_len), sizeof(unsigned char), "std/cryptography/tls13_client/module.ae", 3289))), _eo417_j = aether_slice_journal((const void*)&_eo417, _eo417, aether_slice_release_at), _eo417) _AE_SEQ_NEXT (_ad_387 = _eo417, _ad_387_j = aether_slice_journal((const void*)&_ad_387, _ad_387, aether_slice_release_at), _ad_388 = aether_slice_sub(bytes_view(th_cf), (int64_t)(0), (int64_t)(hash_len), sizeof(unsigned char), "std/cryptography/tls13_client/module.ae", 3289), _ad_388_j = aether_slice_journal((const void*)&_ad_388, _ad_388, aether_slice_release_at), _ad_r452 = tls13_kdf_derive_secret(hash_algo, _eo417, ((const char*)&_ae_slit_c255d861f9649b69), _ad_388), aether_unwind_forget_tok(_ad_387_j, (const void*)&_ad_387), aether_slice_release_at((const void*)&_ad_387), aether_unwind_forget_tok(_ad_388_j, (const void*)&_ad_388), aether_slice_release_at((const void*)&_ad_388), _ad_r452) _AE_SEQ_CLOSE;
 #line 3290 "std/cryptography/tls13_client/module.ae"
 bytes_wipe_free(th_cf);
 #line 3292 "std/cryptography/tls13_client/module.ae"
@@ -103119,6 +103203,8 @@ tls13_record_free_ctx(cli_hs_ctx);
 #line 3302 "std/cryptography/tls13_client/module.ae"
 tls13_ks_free_secret(ms);
 bytes_wipe_free(th_sf);
+                    /* deferred */ aether_unwind_forget_tok(_eo417_j, (const void*)&_eo417); _eo417_j = 0; aether_slice_release(&_eo417);
+                    /* deferred */ aether_unwind_forget_tok(_eo415_j, (const void*)&_eo415); _eo415_j = 0; aether_slice_release(&_eo415);
                 }
             }
 #line 3304 "std/cryptography/tls13_client/module.ae"
@@ -103182,6 +103268,9 @@ const char* _ae_mv453;
 #line 3321 "std/cryptography/tls13_client/module.ae"
     {
         _tuple_ptr_string _builder_ret = (_tuple_ptr_string){result, (_ae_mv453 = result_err, result_err = NULL, _ae_mv453)};
+        /* deferred */ aether_unwind_forget_tok(_eo410_j, (const void*)&_eo410); _eo410_j = 0; aether_slice_release(&_eo410);
+        /* deferred */ aether_unwind_forget_tok(_eo409_j, (const void*)&_eo409); _eo409_j = 0; aether_slice_release(&_eo409);
+        /* deferred */ aether_unwind_forget_tok(_eo408_j, (const void*)&_eo408); _eo408_j = 0; aether_slice_release(&_eo408);
         /* deferred */ aether_unwind_forget((const void*)&result_err); aether_heap_str_free(result_err); result_err = NULL;
         /* deferred */ aether_unwind_forget((const void*)&ree_err); aether_heap_str_free(ree_err); ree_err = NULL;
         /* deferred */ aether_unwind_forget((const void*)&ferr); aether_heap_str_free(ferr); ferr = NULL;
@@ -103202,6 +103291,9 @@ const char* _ae_mv453;
         /* deferred */ aether_unwind_forget((const void*)&_ed_algo); aether_heap_str_free(_ed_algo); _ed_algo = NULL;
         return _builder_ret;
     }
+    /* deferred */ aether_unwind_forget_tok(_eo410_j, (const void*)&_eo410); _eo410_j = 0; aether_slice_release(&_eo410);
+    /* deferred */ aether_unwind_forget_tok(_eo409_j, (const void*)&_eo409); _eo409_j = 0; aether_slice_release(&_eo409);
+    /* deferred */ aether_unwind_forget_tok(_eo408_j, (const void*)&_eo408); _eo408_j = 0; aether_slice_release(&_eo408);
     /* deferred */ aether_unwind_forget((const void*)&result_err); aether_heap_str_free(result_err); result_err = NULL;
     /* deferred */ aether_unwind_forget((const void*)&ree_err); aether_heap_str_free(ree_err); ree_err = NULL;
     /* deferred */ aether_unwind_forget((const void*)&ferr); aether_heap_str_free(ferr); ferr = NULL;
@@ -103259,9 +103351,9 @@ AetherSlice _ad_390; int _ad_390_j;
 void* th = tls13_client_transcript_hash_algo(t, algo);
 #line 3344 "std/cryptography/tls13_client/module.ae"
 tls13_client_transcript_free(t);
-_AE_C11_ONLY(AetherSlice _eo418;) AetherSlice _ad_391; int _ad_391_j; AetherSlice _ad_392; int _ad_392_j; void* _ad_r454; 
+AetherSlice _eo418 = {0}; int _eo418_j = 0; AetherSlice _ad_391; int _ad_391_j; AetherSlice _ad_392; int _ad_392_j; void* _ad_r454; 
 #line 3345 "std/cryptography/tls13_client/module.ae"
-void* binder = _AE_SEQ_OPEN _AE_SEQ_LET(_eo418) (aether_slice_sub(bytes_view(bfk), (int64_t)(0), (int64_t)(hl), sizeof(unsigned char), "std/cryptography/tls13_client/module.ae", 3345)) _AE_SEQ_NEXT (_ad_391 = _eo418, _ad_391_j = aether_slice_journal((const void*)&_ad_391, _ad_391, aether_slice_release_at), _ad_392 = aether_slice_sub(bytes_view(th), (int64_t)(0), (int64_t)(hl), sizeof(unsigned char), "std/cryptography/tls13_client/module.ae", 3345), _ad_392_j = aether_slice_journal((const void*)&_ad_392, _ad_392, aether_slice_release_at), _ad_r454 = hmac_hmac_bytes(algo, _eo418, _ad_392), aether_unwind_forget_tok(_ad_391_j, (const void*)&_ad_391), aether_slice_release_at((const void*)&_ad_391), aether_unwind_forget_tok(_ad_392_j, (const void*)&_ad_392), aether_slice_release_at((const void*)&_ad_392), _ad_r454) _AE_SEQ_CLOSE;
+void* binder = _AE_SEQ_OPEN (aether_unwind_forget_tok(_eo418_j, (const void*)&_eo418), aether_slice_release(&_eo418), _eo418 = (aether_slice_copy(aether_slice_sub(bytes_view(bfk), (int64_t)(0), (int64_t)(hl), sizeof(unsigned char), "std/cryptography/tls13_client/module.ae", 3345))), _eo418_j = aether_slice_journal((const void*)&_eo418, _eo418, aether_slice_release_at), _eo418) _AE_SEQ_NEXT (_ad_391 = _eo418, _ad_391_j = aether_slice_journal((const void*)&_ad_391, _ad_391, aether_slice_release_at), _ad_392 = aether_slice_sub(bytes_view(th), (int64_t)(0), (int64_t)(hl), sizeof(unsigned char), "std/cryptography/tls13_client/module.ae", 3345), _ad_392_j = aether_slice_journal((const void*)&_ad_392, _ad_392, aether_slice_release_at), _ad_r454 = hmac_hmac_bytes(algo, _eo418, _ad_392), aether_unwind_forget_tok(_ad_391_j, (const void*)&_ad_391), aether_slice_release_at((const void*)&_ad_391), aether_unwind_forget_tok(_ad_392_j, (const void*)&_ad_392), aether_slice_release_at((const void*)&_ad_392), _ad_r454) _AE_SEQ_CLOSE;
 #line 3346 "std/cryptography/tls13_client/module.ae"
 int bp = 0;
 while (bp < hl) {
@@ -103278,6 +103370,7 @@ tls13_ks_free_secret(bkey);
 tls13_ks_free_secret(bfk);
 bytes_wipe_free(th);
 tls13_ks_free_secret(binder);
+    /* deferred */ aether_unwind_forget_tok(_eo418_j, (const void*)&_eo418); _eo418_j = 0; aether_slice_release(&_eo418);
 }
 
 #line 3355 "std/cryptography/tls13_client/module.ae"
@@ -104596,7 +104689,7 @@ p = (p + total);
             }
         }
     }
-_AE_C11_ONLY(AetherSlice _eo421;) AetherSlice _ad_399; int _ad_399_j; AetherSlice _ad_400; int _ad_400_j; _tuple_int_string _ad_r463; 
+AetherSlice _eo421 = {0}; int _eo421_j = 0; AetherSlice _ad_399; int _ad_399_j; AetherSlice _ad_400; int _ad_400_j; _tuple_int_string _ad_r463; 
 #line 3706 "std/cryptography/tls13_client/module.ae"
 if (string_equals(err, ((const char*)&_ae_slit_cbf29ce484222325)) == 1) {
         {
@@ -104626,9 +104719,10 @@ alert = ae_const_tls13_client_ALERT_ILLEGAL_PARAMETER;
                         } else {
                             {
 #line 3718 "std/cryptography/tls13_client/module.ae"
-                                _tuple_int_string _tup459 = _AE_SEQ_OPEN _AE_SEQ_LET(_eo421) (aether_slice_sub(bytes_view(th_thru_cert), (int64_t)(0), (int64_t)(th_len), sizeof(unsigned char), "std/cryptography/tls13_client/module.ae", 3718)) _AE_SEQ_NEXT (_ad_399 = _eo421, _ad_399_j = aether_slice_journal((const void*)&_ad_399, _ad_399, aether_slice_release_at), _ad_400 = aether_slice_sub(bytes_view(cv_sig), (int64_t)(0), (int64_t)(cv_sig_len), sizeof(unsigned char), "std/cryptography/tls13_client/module.ae", 3718), _ad_400_j = aether_slice_journal((const void*)&_ad_400, _ad_400, aether_slice_release_at), _ad_r463 = tls13_cert_check_leaf_cert_verify((&(leaf)), cv_scheme, _eo421, _ad_400), aether_unwind_forget_tok(_ad_399_j, (const void*)&_ad_399), aether_slice_release_at((const void*)&_ad_399), aether_unwind_forget_tok(_ad_400_j, (const void*)&_ad_400), aether_slice_release_at((const void*)&_ad_400), _ad_r463) _AE_SEQ_CLOSE;
+                                _tuple_int_string _tup459 = _AE_SEQ_OPEN (aether_unwind_forget_tok(_eo421_j, (const void*)&_eo421), aether_slice_release(&_eo421), _eo421 = (aether_slice_copy(aether_slice_sub(bytes_view(th_thru_cert), (int64_t)(0), (int64_t)(th_len), sizeof(unsigned char), "std/cryptography/tls13_client/module.ae", 3718))), _eo421_j = aether_slice_journal((const void*)&_eo421, _eo421, aether_slice_release_at), _eo421) _AE_SEQ_NEXT (_ad_399 = _eo421, _ad_399_j = aether_slice_journal((const void*)&_ad_399, _ad_399, aether_slice_release_at), _ad_400 = aether_slice_sub(bytes_view(cv_sig), (int64_t)(0), (int64_t)(cv_sig_len), sizeof(unsigned char), "std/cryptography/tls13_client/module.ae", 3718), _ad_400_j = aether_slice_journal((const void*)&_ad_400, _ad_400, aether_slice_release_at), _ad_r463 = tls13_cert_check_leaf_cert_verify((&(leaf)), cv_scheme, _eo421, _ad_400), aether_unwind_forget_tok(_ad_399_j, (const void*)&_ad_399), aether_slice_release_at((const void*)&_ad_399), aether_unwind_forget_tok(_ad_400_j, (const void*)&_ad_400), aether_slice_release_at((const void*)&_ad_400), _ad_r463) _AE_SEQ_CLOSE;
                                 alert = _tup459._0;
                                 { const char* _tmp_old = err; err = _tup459._1; aether_heap_str_free(_tmp_old); }
+                                /* deferred */ aether_unwind_forget_tok(_eo421_j, (const void*)&_eo421); _eo421_j = 0; aether_slice_release(&_eo421);
                             }
                         }
                     }
@@ -110500,9 +110594,9 @@ int hl = tls13_ks_hlen(algo);
 void* salt = tls13_ks_zeros(hl);
 #line 84 "std/cryptography/tls13_ks/module.ae"
 void* ikm = tls13_ks_zeros(hl);
-_AE_C11_ONLY(AetherSlice _eo428;) AetherSlice _ad_419; int _ad_419_j; AetherSlice _ad_420; int _ad_420_j; void* _ad_r483; 
+AetherSlice _eo428 = {0}; int _eo428_j = 0; AetherSlice _ad_419; int _ad_419_j; AetherSlice _ad_420; int _ad_420_j; void* _ad_r483; 
 #line 85 "std/cryptography/tls13_ks/module.ae"
-void* prk = _AE_SEQ_OPEN _AE_SEQ_LET(_eo428) (aether_slice_sub(bytes_view(salt), (int64_t)(0), (int64_t)(hl), sizeof(unsigned char), "std/cryptography/tls13_ks/module.ae", 85)) _AE_SEQ_NEXT (_ad_419 = _eo428, _ad_419_j = aether_slice_journal((const void*)&_ad_419, _ad_419, aether_slice_release_at), _ad_420 = aether_slice_sub(bytes_view(ikm), (int64_t)(0), (int64_t)(hl), sizeof(unsigned char), "std/cryptography/tls13_ks/module.ae", 85), _ad_420_j = aether_slice_journal((const void*)&_ad_420, _ad_420, aether_slice_release_at), _ad_r483 = hkdf_hkdf_extract(algo, _eo428, _ad_420), aether_unwind_forget_tok(_ad_419_j, (const void*)&_ad_419), aether_slice_release_at((const void*)&_ad_419), aether_unwind_forget_tok(_ad_420_j, (const void*)&_ad_420), aether_slice_release_at((const void*)&_ad_420), _ad_r483) _AE_SEQ_CLOSE;
+void* prk = _AE_SEQ_OPEN (aether_unwind_forget_tok(_eo428_j, (const void*)&_eo428), aether_slice_release(&_eo428), _eo428 = (aether_slice_copy(aether_slice_sub(bytes_view(salt), (int64_t)(0), (int64_t)(hl), sizeof(unsigned char), "std/cryptography/tls13_ks/module.ae", 85))), _eo428_j = aether_slice_journal((const void*)&_eo428, _eo428, aether_slice_release_at), _eo428) _AE_SEQ_NEXT (_ad_419 = _eo428, _ad_419_j = aether_slice_journal((const void*)&_ad_419, _ad_419, aether_slice_release_at), _ad_420 = aether_slice_sub(bytes_view(ikm), (int64_t)(0), (int64_t)(hl), sizeof(unsigned char), "std/cryptography/tls13_ks/module.ae", 85), _ad_420_j = aether_slice_journal((const void*)&_ad_420, _ad_420, aether_slice_release_at), _ad_r483 = hkdf_hkdf_extract(algo, _eo428, _ad_420), aether_unwind_forget_tok(_ad_419_j, (const void*)&_ad_419), aether_slice_release_at((const void*)&_ad_419), aether_unwind_forget_tok(_ad_420_j, (const void*)&_ad_420), aether_slice_release_at((const void*)&_ad_420), _ad_r483) _AE_SEQ_CLOSE;
 #line 86 "std/cryptography/tls13_ks/module.ae"
 bytes_wipe_free(salt);
 #line 87 "std/cryptography/tls13_ks/module.ae"
@@ -110510,8 +110604,10 @@ bytes_wipe_free(ikm);
 #line 88 "std/cryptography/tls13_ks/module.ae"
     {
         void* _builder_ret = prk;
+        /* deferred */ aether_unwind_forget_tok(_eo428_j, (const void*)&_eo428); _eo428_j = 0; aether_slice_release(&_eo428);
         return _builder_ret;
     }
+    /* deferred */ aether_unwind_forget_tok(_eo428_j, (const void*)&_eo428); _eo428_j = 0; aether_slice_release(&_eo428);
 }
 
 #line 93 "std/cryptography/tls13_ks/module.ae"
@@ -110575,16 +110671,18 @@ static inline AETHER_MAYBE_UNUSED void* tls13_ks_binder_key_labelled(const char*
 int hl = tls13_ks_hlen(algo);
 #line 127 "std/cryptography/tls13_ks/module.ae"
 void* empty_th = tls13_ks_empty_transcript_hash(algo);
-_AE_C11_ONLY(AetherSlice _eo429;) AetherSlice _ad_423; int _ad_423_j; AetherSlice _ad_424; int _ad_424_j; void* _ad_r486; 
+AetherSlice _eo429 = {0}; int _eo429_j = 0; AetherSlice _ad_423; int _ad_423_j; AetherSlice _ad_424; int _ad_424_j; void* _ad_r486; 
 #line 128 "std/cryptography/tls13_ks/module.ae"
-void* bk = _AE_SEQ_OPEN _AE_SEQ_LET(_eo429) (aether_slice_sub(bytes_view(early), (int64_t)(0), (int64_t)(hl), sizeof(unsigned char), "std/cryptography/tls13_ks/module.ae", 128)) _AE_SEQ_NEXT (_ad_423 = _eo429, _ad_423_j = aether_slice_journal((const void*)&_ad_423, _ad_423, aether_slice_release_at), _ad_424 = aether_slice_sub(bytes_view(empty_th), (int64_t)(0), (int64_t)(hl), sizeof(unsigned char), "std/cryptography/tls13_ks/module.ae", 128), _ad_424_j = aether_slice_journal((const void*)&_ad_424, _ad_424, aether_slice_release_at), _ad_r486 = tls13_kdf_derive_secret(algo, _eo429, label, _ad_424), aether_unwind_forget_tok(_ad_423_j, (const void*)&_ad_423), aether_slice_release_at((const void*)&_ad_423), aether_unwind_forget_tok(_ad_424_j, (const void*)&_ad_424), aether_slice_release_at((const void*)&_ad_424), _ad_r486) _AE_SEQ_CLOSE;
+void* bk = _AE_SEQ_OPEN (aether_unwind_forget_tok(_eo429_j, (const void*)&_eo429), aether_slice_release(&_eo429), _eo429 = (aether_slice_copy(aether_slice_sub(bytes_view(early), (int64_t)(0), (int64_t)(hl), sizeof(unsigned char), "std/cryptography/tls13_ks/module.ae", 128))), _eo429_j = aether_slice_journal((const void*)&_eo429, _eo429, aether_slice_release_at), _eo429) _AE_SEQ_NEXT (_ad_423 = _eo429, _ad_423_j = aether_slice_journal((const void*)&_ad_423, _ad_423, aether_slice_release_at), _ad_424 = aether_slice_sub(bytes_view(empty_th), (int64_t)(0), (int64_t)(hl), sizeof(unsigned char), "std/cryptography/tls13_ks/module.ae", 128), _ad_424_j = aether_slice_journal((const void*)&_ad_424, _ad_424, aether_slice_release_at), _ad_r486 = tls13_kdf_derive_secret(algo, _eo429, label, _ad_424), aether_unwind_forget_tok(_ad_423_j, (const void*)&_ad_423), aether_slice_release_at((const void*)&_ad_423), aether_unwind_forget_tok(_ad_424_j, (const void*)&_ad_424), aether_slice_release_at((const void*)&_ad_424), _ad_r486) _AE_SEQ_CLOSE;
 #line 129 "std/cryptography/tls13_ks/module.ae"
 bytes_wipe_free(empty_th);
 #line 130 "std/cryptography/tls13_ks/module.ae"
     {
         void* _builder_ret = bk;
+        /* deferred */ aether_unwind_forget_tok(_eo429_j, (const void*)&_eo429); _eo429_j = 0; aether_slice_release(&_eo429);
         return _builder_ret;
     }
+    /* deferred */ aether_unwind_forget_tok(_eo429_j, (const void*)&_eo429); _eo429_j = 0; aether_slice_release(&_eo429);
 }
 
 #line 137 "std/cryptography/tls13_ks/module.ae"
@@ -110612,9 +110710,9 @@ static inline AETHER_MAYBE_UNUSED void* tls13_ks_handshake_secret(const char* al
 int hl = tls13_ks_hlen(algo);
 #line 155 "std/cryptography/tls13_ks/module.ae"
 void* empty_th = tls13_ks_empty_transcript_hash(algo);
-_AE_C11_ONLY(AetherSlice _eo430;) AetherSlice _ad_426; int _ad_426_j; AetherSlice _ad_427; int _ad_427_j; void* _ad_r488; 
+AetherSlice _eo430 = {0}; int _eo430_j = 0; AetherSlice _ad_426; int _ad_426_j; AetherSlice _ad_427; int _ad_427_j; void* _ad_r488; 
 #line 157 "std/cryptography/tls13_ks/module.ae"
-void* salt = _AE_SEQ_OPEN _AE_SEQ_LET(_eo430) (aether_slice_sub(bytes_view(early), (int64_t)(0), (int64_t)(hl), sizeof(unsigned char), "std/cryptography/tls13_ks/module.ae", 157)) _AE_SEQ_NEXT (_ad_426 = _eo430, _ad_426_j = aether_slice_journal((const void*)&_ad_426, _ad_426, aether_slice_release_at), _ad_427 = aether_slice_sub(bytes_view(empty_th), (int64_t)(0), (int64_t)(hl), sizeof(unsigned char), "std/cryptography/tls13_ks/module.ae", 157), _ad_427_j = aether_slice_journal((const void*)&_ad_427, _ad_427, aether_slice_release_at), _ad_r488 = tls13_kdf_derive_secret(algo, _eo430, ((const char*)&_ae_slit_147b846f3bed0096), _ad_427), aether_unwind_forget_tok(_ad_426_j, (const void*)&_ad_426), aether_slice_release_at((const void*)&_ad_426), aether_unwind_forget_tok(_ad_427_j, (const void*)&_ad_427), aether_slice_release_at((const void*)&_ad_427), _ad_r488) _AE_SEQ_CLOSE;
+void* salt = _AE_SEQ_OPEN (aether_unwind_forget_tok(_eo430_j, (const void*)&_eo430), aether_slice_release(&_eo430), _eo430 = (aether_slice_copy(aether_slice_sub(bytes_view(early), (int64_t)(0), (int64_t)(hl), sizeof(unsigned char), "std/cryptography/tls13_ks/module.ae", 157))), _eo430_j = aether_slice_journal((const void*)&_eo430, _eo430, aether_slice_release_at), _eo430) _AE_SEQ_NEXT (_ad_426 = _eo430, _ad_426_j = aether_slice_journal((const void*)&_ad_426, _ad_426, aether_slice_release_at), _ad_427 = aether_slice_sub(bytes_view(empty_th), (int64_t)(0), (int64_t)(hl), sizeof(unsigned char), "std/cryptography/tls13_ks/module.ae", 157), _ad_427_j = aether_slice_journal((const void*)&_ad_427, _ad_427, aether_slice_release_at), _ad_r488 = tls13_kdf_derive_secret(algo, _eo430, ((const char*)&_ae_slit_147b846f3bed0096), _ad_427), aether_unwind_forget_tok(_ad_426_j, (const void*)&_ad_426), aether_slice_release_at((const void*)&_ad_426), aether_unwind_forget_tok(_ad_427_j, (const void*)&_ad_427), aether_slice_release_at((const void*)&_ad_427), _ad_r488) _AE_SEQ_CLOSE;
 AetherSlice _ad_428; int _ad_428_j; void* _ad_r489; 
 #line 158 "std/cryptography/tls13_ks/module.ae"
 void* prk = (_ad_428 = aether_slice_sub(bytes_view(salt), (int64_t)(0), (int64_t)(hl), sizeof(unsigned char), "std/cryptography/tls13_ks/module.ae", 158), _ad_428_j = aether_slice_journal((const void*)&_ad_428, _ad_428, aether_slice_release_at), _ad_r489 = hkdf_hkdf_extract(algo, _ad_428, ecdhe), aether_unwind_forget_tok(_ad_428_j, (const void*)&_ad_428), aether_slice_release_at((const void*)&_ad_428), _ad_r489);
@@ -110625,8 +110723,10 @@ bytes_wipe_free(salt);
 #line 161 "std/cryptography/tls13_ks/module.ae"
     {
         void* _builder_ret = prk;
+        /* deferred */ aether_unwind_forget_tok(_eo430_j, (const void*)&_eo430); _eo430_j = 0; aether_slice_release(&_eo430);
         return _builder_ret;
     }
+    /* deferred */ aether_unwind_forget_tok(_eo430_j, (const void*)&_eo430); _eo430_j = 0; aether_slice_release(&_eo430);
 }
 
 #line 166 "std/cryptography/tls13_ks/module.ae"
@@ -110635,14 +110735,14 @@ static inline AETHER_MAYBE_UNUSED void* tls13_ks_master_secret(const char* algo,
 int hl = tls13_ks_hlen(algo);
 #line 168 "std/cryptography/tls13_ks/module.ae"
 void* empty_th = tls13_ks_empty_transcript_hash(algo);
-_AE_C11_ONLY(AetherSlice _eo431;) AetherSlice _ad_429; int _ad_429_j; AetherSlice _ad_430; int _ad_430_j; void* _ad_r490; 
+AetherSlice _eo431 = {0}; int _eo431_j = 0; AetherSlice _ad_429; int _ad_429_j; AetherSlice _ad_430; int _ad_430_j; void* _ad_r490; 
 #line 169 "std/cryptography/tls13_ks/module.ae"
-void* salt = _AE_SEQ_OPEN _AE_SEQ_LET(_eo431) (aether_slice_sub(bytes_view(handshake), (int64_t)(0), (int64_t)(hl), sizeof(unsigned char), "std/cryptography/tls13_ks/module.ae", 169)) _AE_SEQ_NEXT (_ad_429 = _eo431, _ad_429_j = aether_slice_journal((const void*)&_ad_429, _ad_429, aether_slice_release_at), _ad_430 = aether_slice_sub(bytes_view(empty_th), (int64_t)(0), (int64_t)(hl), sizeof(unsigned char), "std/cryptography/tls13_ks/module.ae", 169), _ad_430_j = aether_slice_journal((const void*)&_ad_430, _ad_430, aether_slice_release_at), _ad_r490 = tls13_kdf_derive_secret(algo, _eo431, ((const char*)&_ae_slit_147b846f3bed0096), _ad_430), aether_unwind_forget_tok(_ad_429_j, (const void*)&_ad_429), aether_slice_release_at((const void*)&_ad_429), aether_unwind_forget_tok(_ad_430_j, (const void*)&_ad_430), aether_slice_release_at((const void*)&_ad_430), _ad_r490) _AE_SEQ_CLOSE;
+void* salt = _AE_SEQ_OPEN (aether_unwind_forget_tok(_eo431_j, (const void*)&_eo431), aether_slice_release(&_eo431), _eo431 = (aether_slice_copy(aether_slice_sub(bytes_view(handshake), (int64_t)(0), (int64_t)(hl), sizeof(unsigned char), "std/cryptography/tls13_ks/module.ae", 169))), _eo431_j = aether_slice_journal((const void*)&_eo431, _eo431, aether_slice_release_at), _eo431) _AE_SEQ_NEXT (_ad_429 = _eo431, _ad_429_j = aether_slice_journal((const void*)&_ad_429, _ad_429, aether_slice_release_at), _ad_430 = aether_slice_sub(bytes_view(empty_th), (int64_t)(0), (int64_t)(hl), sizeof(unsigned char), "std/cryptography/tls13_ks/module.ae", 169), _ad_430_j = aether_slice_journal((const void*)&_ad_430, _ad_430, aether_slice_release_at), _ad_r490 = tls13_kdf_derive_secret(algo, _eo431, ((const char*)&_ae_slit_147b846f3bed0096), _ad_430), aether_unwind_forget_tok(_ad_429_j, (const void*)&_ad_429), aether_slice_release_at((const void*)&_ad_429), aether_unwind_forget_tok(_ad_430_j, (const void*)&_ad_430), aether_slice_release_at((const void*)&_ad_430), _ad_r490) _AE_SEQ_CLOSE;
 #line 170 "std/cryptography/tls13_ks/module.ae"
 void* ikm = tls13_ks_zeros(hl);
-_AE_C11_ONLY(AetherSlice _eo432;) AetherSlice _ad_431; int _ad_431_j; AetherSlice _ad_432; int _ad_432_j; void* _ad_r491; 
+AetherSlice _eo432 = {0}; int _eo432_j = 0; AetherSlice _ad_431; int _ad_431_j; AetherSlice _ad_432; int _ad_432_j; void* _ad_r491; 
 #line 171 "std/cryptography/tls13_ks/module.ae"
-void* prk = _AE_SEQ_OPEN _AE_SEQ_LET(_eo432) (aether_slice_sub(bytes_view(salt), (int64_t)(0), (int64_t)(hl), sizeof(unsigned char), "std/cryptography/tls13_ks/module.ae", 171)) _AE_SEQ_NEXT (_ad_431 = _eo432, _ad_431_j = aether_slice_journal((const void*)&_ad_431, _ad_431, aether_slice_release_at), _ad_432 = aether_slice_sub(bytes_view(ikm), (int64_t)(0), (int64_t)(hl), sizeof(unsigned char), "std/cryptography/tls13_ks/module.ae", 171), _ad_432_j = aether_slice_journal((const void*)&_ad_432, _ad_432, aether_slice_release_at), _ad_r491 = hkdf_hkdf_extract(algo, _eo432, _ad_432), aether_unwind_forget_tok(_ad_431_j, (const void*)&_ad_431), aether_slice_release_at((const void*)&_ad_431), aether_unwind_forget_tok(_ad_432_j, (const void*)&_ad_432), aether_slice_release_at((const void*)&_ad_432), _ad_r491) _AE_SEQ_CLOSE;
+void* prk = _AE_SEQ_OPEN (aether_unwind_forget_tok(_eo432_j, (const void*)&_eo432), aether_slice_release(&_eo432), _eo432 = (aether_slice_copy(aether_slice_sub(bytes_view(salt), (int64_t)(0), (int64_t)(hl), sizeof(unsigned char), "std/cryptography/tls13_ks/module.ae", 171))), _eo432_j = aether_slice_journal((const void*)&_eo432, _eo432, aether_slice_release_at), _eo432) _AE_SEQ_NEXT (_ad_431 = _eo432, _ad_431_j = aether_slice_journal((const void*)&_ad_431, _ad_431, aether_slice_release_at), _ad_432 = aether_slice_sub(bytes_view(ikm), (int64_t)(0), (int64_t)(hl), sizeof(unsigned char), "std/cryptography/tls13_ks/module.ae", 171), _ad_432_j = aether_slice_journal((const void*)&_ad_432, _ad_432, aether_slice_release_at), _ad_r491 = hkdf_hkdf_extract(algo, _eo432, _ad_432), aether_unwind_forget_tok(_ad_431_j, (const void*)&_ad_431), aether_slice_release_at((const void*)&_ad_431), aether_unwind_forget_tok(_ad_432_j, (const void*)&_ad_432), aether_slice_release_at((const void*)&_ad_432), _ad_r491) _AE_SEQ_CLOSE;
 #line 172 "std/cryptography/tls13_ks/module.ae"
 bytes_wipe_free(empty_th);
 #line 173 "std/cryptography/tls13_ks/module.ae"
@@ -110652,8 +110752,12 @@ bytes_wipe_free(ikm);
 #line 175 "std/cryptography/tls13_ks/module.ae"
     {
         void* _builder_ret = prk;
+        /* deferred */ aether_unwind_forget_tok(_eo432_j, (const void*)&_eo432); _eo432_j = 0; aether_slice_release(&_eo432);
+        /* deferred */ aether_unwind_forget_tok(_eo431_j, (const void*)&_eo431); _eo431_j = 0; aether_slice_release(&_eo431);
         return _builder_ret;
     }
+    /* deferred */ aether_unwind_forget_tok(_eo432_j, (const void*)&_eo432); _eo432_j = 0; aether_slice_release(&_eo432);
+    /* deferred */ aether_unwind_forget_tok(_eo431_j, (const void*)&_eo431); _eo431_j = 0; aether_slice_release(&_eo431);
 }
 
 #line 181 "std/cryptography/tls13_ks/module.ae"
@@ -110706,9 +110810,9 @@ static inline AETHER_MAYBE_UNUSED void* tls13_ks_next_traffic_secret(const char*
 int hl = tls13_ks_hlen(algo);
 #line 204 "std/cryptography/tls13_ks/module.ae"
 void* empty = tls13_ks_zeros(0);
-_AE_C11_ONLY(AetherSlice _eo433;) AetherSlice _ad_435; int _ad_435_j; AetherSlice _ad_436; int _ad_436_j; void* _ad_r494; 
+AetherSlice _eo433 = {0}; int _eo433_j = 0; AetherSlice _ad_435; int _ad_435_j; AetherSlice _ad_436; int _ad_436_j; void* _ad_r494; 
 #line 205 "std/cryptography/tls13_ks/module.ae"
-void* nxt = _AE_SEQ_OPEN _AE_SEQ_LET(_eo433) (aether_slice_sub(bytes_view(secret), (int64_t)(0), (int64_t)(hl), sizeof(unsigned char), "std/cryptography/tls13_ks/module.ae", 205)) _AE_SEQ_NEXT (_ad_435 = _eo433, _ad_435_j = aether_slice_journal((const void*)&_ad_435, _ad_435, aether_slice_release_at), _ad_436 = aether_slice_sub(bytes_view(empty), (int64_t)(0), (int64_t)(0), sizeof(unsigned char), "std/cryptography/tls13_ks/module.ae", 205), _ad_436_j = aether_slice_journal((const void*)&_ad_436, _ad_436, aether_slice_release_at), _ad_r494 = tls13_kdf_expand_label(algo, _eo433, ((const char*)&_ae_slit_b411936097145b91), _ad_436, hl), aether_unwind_forget_tok(_ad_435_j, (const void*)&_ad_435), aether_slice_release_at((const void*)&_ad_435), aether_unwind_forget_tok(_ad_436_j, (const void*)&_ad_436), aether_slice_release_at((const void*)&_ad_436), _ad_r494) _AE_SEQ_CLOSE;
+void* nxt = _AE_SEQ_OPEN (aether_unwind_forget_tok(_eo433_j, (const void*)&_eo433), aether_slice_release(&_eo433), _eo433 = (aether_slice_copy(aether_slice_sub(bytes_view(secret), (int64_t)(0), (int64_t)(hl), sizeof(unsigned char), "std/cryptography/tls13_ks/module.ae", 205))), _eo433_j = aether_slice_journal((const void*)&_eo433, _eo433, aether_slice_release_at), _eo433) _AE_SEQ_NEXT (_ad_435 = _eo433, _ad_435_j = aether_slice_journal((const void*)&_ad_435, _ad_435, aether_slice_release_at), _ad_436 = aether_slice_sub(bytes_view(empty), (int64_t)(0), (int64_t)(0), sizeof(unsigned char), "std/cryptography/tls13_ks/module.ae", 205), _ad_436_j = aether_slice_journal((const void*)&_ad_436, _ad_436, aether_slice_release_at), _ad_r494 = tls13_kdf_expand_label(algo, _eo433, ((const char*)&_ae_slit_b411936097145b91), _ad_436, hl), aether_unwind_forget_tok(_ad_435_j, (const void*)&_ad_435), aether_slice_release_at((const void*)&_ad_435), aether_unwind_forget_tok(_ad_436_j, (const void*)&_ad_436), aether_slice_release_at((const void*)&_ad_436), _ad_r494) _AE_SEQ_CLOSE;
 #line 206 "std/cryptography/tls13_ks/module.ae"
 bytes_wipe_free(empty);
 #line 207 "std/cryptography/tls13_ks/module.ae"
@@ -110716,8 +110820,10 @@ tls13_ks_free_secret(secret);
 #line 208 "std/cryptography/tls13_ks/module.ae"
     {
         void* _builder_ret = nxt;
+        /* deferred */ aether_unwind_forget_tok(_eo433_j, (const void*)&_eo433); _eo433_j = 0; aether_slice_release(&_eo433);
         return _builder_ret;
     }
+    /* deferred */ aether_unwind_forget_tok(_eo433_j, (const void*)&_eo433); _eo433_j = 0; aether_slice_release(&_eo433);
 }
 
 #line 216 "std/cryptography/tls13_ks/module.ae"
@@ -110759,16 +110865,18 @@ static inline AETHER_MAYBE_UNUSED void* tls13_ks_write_iv(const char* algo, void
 int hl = tls13_ks_hlen(algo);
 #line 238 "std/cryptography/tls13_ks/module.ae"
 void* empty = tls13_ks_zeros(0);
-_AE_C11_ONLY(AetherSlice _eo434;) AetherSlice _ad_439; int _ad_439_j; AetherSlice _ad_440; int _ad_440_j; void* _ad_r496; 
+AetherSlice _eo434 = {0}; int _eo434_j = 0; AetherSlice _ad_439; int _ad_439_j; AetherSlice _ad_440; int _ad_440_j; void* _ad_r496; 
 #line 239 "std/cryptography/tls13_ks/module.ae"
-void* iv = _AE_SEQ_OPEN _AE_SEQ_LET(_eo434) (aether_slice_sub(bytes_view(secret), (int64_t)(0), (int64_t)(hl), sizeof(unsigned char), "std/cryptography/tls13_ks/module.ae", 239)) _AE_SEQ_NEXT (_ad_439 = _eo434, _ad_439_j = aether_slice_journal((const void*)&_ad_439, _ad_439, aether_slice_release_at), _ad_440 = aether_slice_sub(bytes_view(empty), (int64_t)(0), (int64_t)(0), sizeof(unsigned char), "std/cryptography/tls13_ks/module.ae", 239), _ad_440_j = aether_slice_journal((const void*)&_ad_440, _ad_440, aether_slice_release_at), _ad_r496 = tls13_kdf_expand_label(algo, _eo434, ((const char*)&_ae_slit_08b74007b55c5956), _ad_440, ae_const_tls13_ks_IV_LEN), aether_unwind_forget_tok(_ad_439_j, (const void*)&_ad_439), aether_slice_release_at((const void*)&_ad_439), aether_unwind_forget_tok(_ad_440_j, (const void*)&_ad_440), aether_slice_release_at((const void*)&_ad_440), _ad_r496) _AE_SEQ_CLOSE;
+void* iv = _AE_SEQ_OPEN (aether_unwind_forget_tok(_eo434_j, (const void*)&_eo434), aether_slice_release(&_eo434), _eo434 = (aether_slice_copy(aether_slice_sub(bytes_view(secret), (int64_t)(0), (int64_t)(hl), sizeof(unsigned char), "std/cryptography/tls13_ks/module.ae", 239))), _eo434_j = aether_slice_journal((const void*)&_eo434, _eo434, aether_slice_release_at), _eo434) _AE_SEQ_NEXT (_ad_439 = _eo434, _ad_439_j = aether_slice_journal((const void*)&_ad_439, _ad_439, aether_slice_release_at), _ad_440 = aether_slice_sub(bytes_view(empty), (int64_t)(0), (int64_t)(0), sizeof(unsigned char), "std/cryptography/tls13_ks/module.ae", 239), _ad_440_j = aether_slice_journal((const void*)&_ad_440, _ad_440, aether_slice_release_at), _ad_r496 = tls13_kdf_expand_label(algo, _eo434, ((const char*)&_ae_slit_08b74007b55c5956), _ad_440, ae_const_tls13_ks_IV_LEN), aether_unwind_forget_tok(_ad_439_j, (const void*)&_ad_439), aether_slice_release_at((const void*)&_ad_439), aether_unwind_forget_tok(_ad_440_j, (const void*)&_ad_440), aether_slice_release_at((const void*)&_ad_440), _ad_r496) _AE_SEQ_CLOSE;
 #line 240 "std/cryptography/tls13_ks/module.ae"
 bytes_wipe_free(empty);
 #line 241 "std/cryptography/tls13_ks/module.ae"
     {
         void* _builder_ret = iv;
+        /* deferred */ aether_unwind_forget_tok(_eo434_j, (const void*)&_eo434); _eo434_j = 0; aether_slice_release(&_eo434);
         return _builder_ret;
     }
+    /* deferred */ aether_unwind_forget_tok(_eo434_j, (const void*)&_eo434); _eo434_j = 0; aether_slice_release(&_eo434);
 }
 
 #line 248 "std/cryptography/tls13_ks/module.ae"
@@ -111124,18 +111232,20 @@ void* aad = tls13_record_build_aad(ct_len);
 void* nonce = tls13_record_nonce_for(c->iv, c->seq);
 #line 220 "std/cryptography/tls13_record/module.ae"
 void* enc = NULL;
-_AE_C11_ONLY(void* _eo435;) _AE_C11_ONLY(AetherSlice _eo436;) AetherSlice _ad_442; int _ad_442_j; AetherSlice _ad_443; int _ad_443_j; void* _ad_r498; _AE_C11_ONLY(void* _eo437;) _AE_C11_ONLY(AetherSlice _eo438;) AetherSlice _ad_444; int _ad_444_j; AetherSlice _ad_445; int _ad_445_j; void* _ad_r499; 
+_AE_C11_ONLY(void* _eo435;) AetherSlice _eo436 = {0}; int _eo436_j = 0; AetherSlice _ad_442; int _ad_442_j; AetherSlice _ad_443; int _ad_443_j; void* _ad_r498; _AE_C11_ONLY(void* _eo437;) AetherSlice _eo438 = {0}; int _eo438_j = 0; AetherSlice _ad_444; int _ad_444_j; AetherSlice _ad_445; int _ad_445_j; void* _ad_r499; 
 #line 221 "std/cryptography/tls13_record/module.ae"
 if ((c->aead == ae_const_tls13_record_AEAD_AES_128_GCM) || (c->aead == ae_const_tls13_record_AEAD_AES_256_GCM)) {
         {
 #line 222 "std/cryptography/tls13_record/module.ae"
-enc = _AE_SEQ_OPEN _AE_SEQ_LET(_eo435) (c->aes_ctx) _AE_SEQ_NEXT _AE_SEQ_LET(_eo436) (aether_slice_sub(bytes_view(aad), (int64_t)(0), (int64_t)(ae_const_tls13_record_RECORD_HEADER_LEN), sizeof(unsigned char), "std/cryptography/tls13_record/module.ae", 222)) _AE_SEQ_NEXT (_ad_442 = _eo436, _ad_442_j = aether_slice_journal((const void*)&_ad_442, _ad_442, aether_slice_release_at), _ad_443 = aether_slice_sub(bytes_view(inner), (int64_t)(0), (int64_t)(inner_len), sizeof(unsigned char), "std/cryptography/tls13_record/module.ae", 222), _ad_443_j = aether_slice_journal((const void*)&_ad_443, _ad_443, aether_slice_release_at), _ad_r498 = aes_gcm_seal(_eo435, nonce, _eo436, _ad_443), aether_unwind_forget_tok(_ad_442_j, (const void*)&_ad_442), aether_slice_release_at((const void*)&_ad_442), aether_unwind_forget_tok(_ad_443_j, (const void*)&_ad_443), aether_slice_release_at((const void*)&_ad_443), _ad_r498) _AE_SEQ_CLOSE;
+enc = _AE_SEQ_OPEN _AE_SEQ_LET(_eo435) (c->aes_ctx) _AE_SEQ_NEXT (aether_unwind_forget_tok(_eo436_j, (const void*)&_eo436), aether_slice_release(&_eo436), _eo436 = (aether_slice_copy(aether_slice_sub(bytes_view(aad), (int64_t)(0), (int64_t)(ae_const_tls13_record_RECORD_HEADER_LEN), sizeof(unsigned char), "std/cryptography/tls13_record/module.ae", 222))), _eo436_j = aether_slice_journal((const void*)&_eo436, _eo436, aether_slice_release_at), _eo436) _AE_SEQ_NEXT (_ad_442 = _eo436, _ad_442_j = aether_slice_journal((const void*)&_ad_442, _ad_442, aether_slice_release_at), _ad_443 = aether_slice_sub(bytes_view(inner), (int64_t)(0), (int64_t)(inner_len), sizeof(unsigned char), "std/cryptography/tls13_record/module.ae", 222), _ad_443_j = aether_slice_journal((const void*)&_ad_443, _ad_443, aether_slice_release_at), _ad_r498 = aes_gcm_seal(_eo435, nonce, _eo436, _ad_443), aether_unwind_forget_tok(_ad_442_j, (const void*)&_ad_442), aether_slice_release_at((const void*)&_ad_442), aether_unwind_forget_tok(_ad_443_j, (const void*)&_ad_443), aether_slice_release_at((const void*)&_ad_443), _ad_r498) _AE_SEQ_CLOSE;
+            /* deferred */ aether_unwind_forget_tok(_eo436_j, (const void*)&_eo436); _eo436_j = 0; aether_slice_release(&_eo436);
         }
 #line 223 "std/cryptography/tls13_record/module.ae"
     } else {
         {
 #line 224 "std/cryptography/tls13_record/module.ae"
-enc = _AE_SEQ_OPEN _AE_SEQ_LET(_eo437) (c->key) _AE_SEQ_NEXT _AE_SEQ_LET(_eo438) (aether_slice_sub(bytes_view(aad), (int64_t)(0), (int64_t)(ae_const_tls13_record_RECORD_HEADER_LEN), sizeof(unsigned char), "std/cryptography/tls13_record/module.ae", 224)) _AE_SEQ_NEXT (_ad_444 = _eo438, _ad_444_j = aether_slice_journal((const void*)&_ad_444, _ad_444, aether_slice_release_at), _ad_445 = aether_slice_sub(bytes_view(inner), (int64_t)(0), (int64_t)(inner_len), sizeof(unsigned char), "std/cryptography/tls13_record/module.ae", 224), _ad_445_j = aether_slice_journal((const void*)&_ad_445, _ad_445, aether_slice_release_at), _ad_r499 = chacha20poly1305_aead_seal(_eo437, nonce, _eo438, _ad_445), aether_unwind_forget_tok(_ad_444_j, (const void*)&_ad_444), aether_slice_release_at((const void*)&_ad_444), aether_unwind_forget_tok(_ad_445_j, (const void*)&_ad_445), aether_slice_release_at((const void*)&_ad_445), _ad_r499) _AE_SEQ_CLOSE;
+enc = _AE_SEQ_OPEN _AE_SEQ_LET(_eo437) (c->key) _AE_SEQ_NEXT (aether_unwind_forget_tok(_eo438_j, (const void*)&_eo438), aether_slice_release(&_eo438), _eo438 = (aether_slice_copy(aether_slice_sub(bytes_view(aad), (int64_t)(0), (int64_t)(ae_const_tls13_record_RECORD_HEADER_LEN), sizeof(unsigned char), "std/cryptography/tls13_record/module.ae", 224))), _eo438_j = aether_slice_journal((const void*)&_eo438, _eo438, aether_slice_release_at), _eo438) _AE_SEQ_NEXT (_ad_444 = _eo438, _ad_444_j = aether_slice_journal((const void*)&_ad_444, _ad_444, aether_slice_release_at), _ad_445 = aether_slice_sub(bytes_view(inner), (int64_t)(0), (int64_t)(inner_len), sizeof(unsigned char), "std/cryptography/tls13_record/module.ae", 224), _ad_445_j = aether_slice_journal((const void*)&_ad_445, _ad_445, aether_slice_release_at), _ad_r499 = chacha20poly1305_aead_seal(_eo437, nonce, _eo438, _ad_445), aether_unwind_forget_tok(_ad_444_j, (const void*)&_ad_444), aether_slice_release_at((const void*)&_ad_444), aether_unwind_forget_tok(_ad_445_j, (const void*)&_ad_445), aether_slice_release_at((const void*)&_ad_445), _ad_r499) _AE_SEQ_CLOSE;
+            /* deferred */ aether_unwind_forget_tok(_eo438_j, (const void*)&_eo438); _eo438_j = 0; aether_slice_release(&_eo438);
         }
     }
 #line 229 "std/cryptography/tls13_record/module.ae"
@@ -113413,9 +113523,9 @@ int hrr_len = bytes_length(hrr);
 AetherSlice _ad_457; int _ad_457_j; const char* _ad_r515; 
 #line 680 "std/cryptography/tls13_server/module.ae"
 { const char* _ae_new = (const char*)((_ad_457 = aether_slice_sub(bytes_view(hrr), (int64_t)(0), (int64_t)(hrr_len), sizeof(unsigned char), "std/cryptography/tls13_server/module.ae", 680), _ad_457_j = aether_slice_journal((const void*)&_ad_457, _ad_457, aether_slice_release_at), _ad_r515 = tls13_server_send_plaintext_handshake(sock, _ad_457), aether_unwind_forget_tok(_ad_457_j, (const void*)&_ad_457), aether_slice_release_at((const void*)&_ad_457), _ad_r515)); const char* _tmp_old = serr; serr = _ae_new; aether_heap_str_free(_tmp_old); }
-_AE_C11_ONLY(AetherSlice _eo447;) AetherSlice _ad_458; int _ad_458_j; AetherSlice _ad_459; int _ad_459_j; void* _ad_r516; 
+AetherSlice _eo447 = {0}; int _eo447_j = 0; AetherSlice _ad_458; int _ad_458_j; AetherSlice _ad_459; int _ad_459_j; void* _ad_r516; 
 #line 681 "std/cryptography/tls13_server/module.ae"
-void* tr2 = _AE_SEQ_OPEN _AE_SEQ_LET(_eo447) (aether_slice_sub(bytes_view(ch1), (int64_t)(0), (int64_t)(bytes_length(ch1)), sizeof(unsigned char), "std/cryptography/tls13_server/module.ae", 681)) _AE_SEQ_NEXT (_ad_458 = _eo447, _ad_458_j = aether_slice_journal((const void*)&_ad_458, _ad_458, aether_slice_release_at), _ad_459 = aether_slice_sub(bytes_view(hrr), (int64_t)(0), (int64_t)(hrr_len), sizeof(unsigned char), "std/cryptography/tls13_server/module.ae", 681), _ad_459_j = aether_slice_journal((const void*)&_ad_459, _ad_459, aether_slice_release_at), _ad_r516 = tls13_client_transcript_retry(tr, _eo447, _ad_459, algo), aether_unwind_forget_tok(_ad_458_j, (const void*)&_ad_458), aether_slice_release_at((const void*)&_ad_458), aether_unwind_forget_tok(_ad_459_j, (const void*)&_ad_459), aether_slice_release_at((const void*)&_ad_459), _ad_r516) _AE_SEQ_CLOSE;
+void* tr2 = _AE_SEQ_OPEN (aether_unwind_forget_tok(_eo447_j, (const void*)&_eo447), aether_slice_release(&_eo447), _eo447 = (aether_slice_copy(aether_slice_sub(bytes_view(ch1), (int64_t)(0), (int64_t)(bytes_length(ch1)), sizeof(unsigned char), "std/cryptography/tls13_server/module.ae", 681))), _eo447_j = aether_slice_journal((const void*)&_eo447, _eo447, aether_slice_release_at), _eo447) _AE_SEQ_NEXT (_ad_458 = _eo447, _ad_458_j = aether_slice_journal((const void*)&_ad_458, _ad_458, aether_slice_release_at), _ad_459 = aether_slice_sub(bytes_view(hrr), (int64_t)(0), (int64_t)(hrr_len), sizeof(unsigned char), "std/cryptography/tls13_server/module.ae", 681), _ad_459_j = aether_slice_journal((const void*)&_ad_459, _ad_459, aether_slice_release_at), _ad_r516 = tls13_client_transcript_retry(tr, _eo447, _ad_459, algo), aether_unwind_forget_tok(_ad_458_j, (const void*)&_ad_458), aether_slice_release_at((const void*)&_ad_458), aether_unwind_forget_tok(_ad_459_j, (const void*)&_ad_459), aether_slice_release_at((const void*)&_ad_459), _ad_r516) _AE_SEQ_CLOSE;
 #line 682 "std/cryptography/tls13_server/module.ae"
 bytes_wipe_free(hrr);
 #line 683 "std/cryptography/tls13_server/module.ae"
@@ -113428,6 +113538,7 @@ bytes_wipe_free(sid);
 #line 686 "std/cryptography/tls13_server/module.ae"
             {
                 _tuple_int_string_ptr_ptr _builder_ret = (_tuple_int_string_ptr_ptr){0, aether_uniform_heap_str((const char*)(serr), 0), tr2, bytes_new(0)};
+                /* deferred */ aether_unwind_forget_tok(_eo447_j, (const void*)&_eo447); _eo447_j = 0; aether_slice_release(&_eo447);
                 /* deferred */ aether_unwind_forget((const void*)&perr); aether_heap_str_free(perr); perr = NULL;
                 /* deferred */ aether_unwind_forget((const void*)&rerr); aether_heap_str_free(rerr); rerr = NULL;
                 /* deferred */ aether_unwind_forget((const void*)&serr); aether_heap_str_free(serr); serr = NULL;
@@ -113460,6 +113571,7 @@ bytes_wipe_free(sid);
 #line 694 "std/cryptography/tls13_server/module.ae"
             {
                 _AE_AUTO(int) _eo448 = (rio->alert); _tuple_int_string_ptr_ptr _builder_ret = (_tuple_int_string_ptr_ptr){_eo448, aether_uniform_heap_str((const char*)(rerr), 0), tr2, bytes_new(0)};
+                /* deferred */ aether_unwind_forget_tok(_eo447_j, (const void*)&_eo447); _eo447_j = 0; aether_slice_release(&_eo447);
                 /* deferred */ aether_unwind_forget((const void*)&perr); aether_heap_str_free(perr); perr = NULL;
                 /* deferred */ aether_unwind_forget((const void*)&rerr); aether_heap_str_free(rerr); rerr = NULL;
                 /* deferred */ aether_unwind_forget((const void*)&serr); aether_heap_str_free(serr); serr = NULL;
@@ -113535,6 +113647,7 @@ if (!string_equals(perr, ((const char*)&_ae_slit_cbf29ce484222325))) {
         {
             {
                 _tuple_int_string_ptr_ptr _builder_ret = (_tuple_int_string_ptr_ptr){alert, aether_uniform_heap_str((const char*)(perr), 0), tr2, ch2};
+                /* deferred */ aether_unwind_forget_tok(_eo447_j, (const void*)&_eo447); _eo447_j = 0; aether_slice_release(&_eo447);
                 /* deferred */ aether_unwind_forget((const void*)&perr); aether_heap_str_free(perr); perr = NULL;
                 /* deferred */ aether_unwind_forget((const void*)&rerr); aether_heap_str_free(rerr); rerr = NULL;
                 /* deferred */ aether_unwind_forget((const void*)&serr); aether_heap_str_free(serr); serr = NULL;
@@ -113550,6 +113663,7 @@ AetherSlice _ad_462; int _ad_462_j;
 #line 719 "std/cryptography/tls13_server/module.ae"
     {
         _tuple_int_string_ptr_ptr _builder_ret = (_tuple_int_string_ptr_ptr){0, ((const char*)&_ae_slit_cbf29ce484222325), tr2, ch2};
+        /* deferred */ aether_unwind_forget_tok(_eo447_j, (const void*)&_eo447); _eo447_j = 0; aether_slice_release(&_eo447);
         /* deferred */ aether_unwind_forget((const void*)&perr); aether_heap_str_free(perr); perr = NULL;
         /* deferred */ aether_unwind_forget((const void*)&rerr); aether_heap_str_free(rerr); rerr = NULL;
         /* deferred */ aether_unwind_forget((const void*)&serr); aether_heap_str_free(serr); serr = NULL;
@@ -113557,6 +113671,7 @@ AetherSlice _ad_462; int _ad_462_j;
         /* deferred */ aether_unwind_forget((const void*)&algo); aether_heap_str_free(algo); algo = NULL;
         return _builder_ret;
     }
+    /* deferred */ aether_unwind_forget_tok(_eo447_j, (const void*)&_eo447); _eo447_j = 0; aether_slice_release(&_eo447);
     /* deferred */ aether_unwind_forget((const void*)&perr); aether_heap_str_free(perr); perr = NULL;
     /* deferred */ aether_unwind_forget((const void*)&rerr); aether_heap_str_free(rerr); rerr = NULL;
     /* deferred */ aether_unwind_forget((const void*)&serr); aether_heap_str_free(serr); serr = NULL;
@@ -114377,9 +114492,9 @@ bytes_wipe_free(shared);
             }
         }
     }
-_AE_C11_ONLY(AetherSlice _eo449;) _AE_C11_ONLY(int _eo450;) _AE_C11_ONLY(int _eo451;) AetherSlice _ad_465; int _ad_465_j; AetherSlice _ad_466; int _ad_466_j; void* _ad_r521; 
+AetherSlice _eo449 = {0}; int _eo449_j = 0; _AE_C11_ONLY(int _eo450;) _AE_C11_ONLY(int _eo451;) AetherSlice _ad_465; int _ad_465_j; AetherSlice _ad_466; int _ad_466_j; void* _ad_r521; 
 #line 938 "std/cryptography/tls13_server/module.ae"
-void* sh = _AE_SEQ_OPEN _AE_SEQ_LET(_eo449) (aether_slice_sub(bytes_view(ch_parsed.session_id), (int64_t)(0), (int64_t)(ch_parsed.session_id_len), sizeof(unsigned char), "std/cryptography/tls13_server/module.ae", 938)) _AE_SEQ_NEXT _AE_SEQ_LET(_eo450) (ch_parsed.cipher_suite) _AE_SEQ_NEXT _AE_SEQ_LET(_eo451) (ch_parsed.group) _AE_SEQ_NEXT (_ad_465 = _eo449, _ad_465_j = aether_slice_journal((const void*)&_ad_465, _ad_465, aether_slice_release_at), _ad_466 = aether_slice_sub(bytes_view(server_ks), (int64_t)(0), (int64_t)(server_ks_len), sizeof(unsigned char), "std/cryptography/tls13_server/module.ae", 938), _ad_466_j = aether_slice_journal((const void*)&_ad_466, _ad_466, aether_slice_release_at), _ad_r521 = tls13_hs_server_hello(srnd, _eo449, _eo450, _eo451, _ad_466), aether_unwind_forget_tok(_ad_465_j, (const void*)&_ad_465), aether_slice_release_at((const void*)&_ad_465), aether_unwind_forget_tok(_ad_466_j, (const void*)&_ad_466), aether_slice_release_at((const void*)&_ad_466), _ad_r521) _AE_SEQ_CLOSE;
+void* sh = _AE_SEQ_OPEN (aether_unwind_forget_tok(_eo449_j, (const void*)&_eo449), aether_slice_release(&_eo449), _eo449 = (aether_slice_copy(aether_slice_sub(bytes_view(ch_parsed.session_id), (int64_t)(0), (int64_t)(ch_parsed.session_id_len), sizeof(unsigned char), "std/cryptography/tls13_server/module.ae", 938))), _eo449_j = aether_slice_journal((const void*)&_eo449, _eo449, aether_slice_release_at), _eo449) _AE_SEQ_NEXT _AE_SEQ_LET(_eo450) (ch_parsed.cipher_suite) _AE_SEQ_NEXT _AE_SEQ_LET(_eo451) (ch_parsed.group) _AE_SEQ_NEXT (_ad_465 = _eo449, _ad_465_j = aether_slice_journal((const void*)&_ad_465, _ad_465, aether_slice_release_at), _ad_466 = aether_slice_sub(bytes_view(server_ks), (int64_t)(0), (int64_t)(server_ks_len), sizeof(unsigned char), "std/cryptography/tls13_server/module.ae", 938), _ad_466_j = aether_slice_journal((const void*)&_ad_466, _ad_466, aether_slice_release_at), _ad_r521 = tls13_hs_server_hello(srnd, _eo449, _eo450, _eo451, _ad_466), aether_unwind_forget_tok(_ad_465_j, (const void*)&_ad_465), aether_slice_release_at((const void*)&_ad_465), aether_unwind_forget_tok(_ad_466_j, (const void*)&_ad_466), aether_slice_release_at((const void*)&_ad_466), _ad_r521) _AE_SEQ_CLOSE;
 #line 939 "std/cryptography/tls13_server/module.ae"
 bytes_wipe_free(server_ks);
 #line 940 "std/cryptography/tls13_server/module.ae"
@@ -114402,6 +114517,7 @@ tls13_server_recio_free(rio);
 #line 945 "std/cryptography/tls13_server/module.ae"
             {
                 _tuple_ptr_string _builder_ret = (_tuple_ptr_string){NULL, aether_uniform_heap_str((const char*)(sherr), 0)};
+                /* deferred */ aether_unwind_forget_tok(_eo449_j, (const void*)&_eo449); _eo449_j = 0; aether_slice_release(&_eo449);
                 /* deferred */ aether_unwind_forget((const void*)&cf_err); aether_heap_str_free(cf_err); cf_err = NULL;
                 /* deferred */ aether_unwind_forget((const void*)&why); aether_heap_str_free(why); why = NULL;
                 /* deferred */ aether_unwind_forget((const void*)&lerr); aether_heap_str_free(lerr); lerr = NULL;
@@ -114451,6 +114567,7 @@ tls13_server_recio_free(rio);
 #line 959 "std/cryptography/tls13_server/module.ae"
             {
                 _tuple_ptr_string _builder_ret = (_tuple_ptr_string){NULL, aether_uniform_heap_str((const char*)(suite_err), 0)};
+                /* deferred */ aether_unwind_forget_tok(_eo449_j, (const void*)&_eo449); _eo449_j = 0; aether_slice_release(&_eo449);
                 /* deferred */ aether_unwind_forget((const void*)&cf_err); aether_heap_str_free(cf_err); cf_err = NULL;
                 /* deferred */ aether_unwind_forget((const void*)&why); aether_heap_str_free(why); why = NULL;
                 /* deferred */ aether_unwind_forget((const void*)&lerr); aether_heap_str_free(lerr); lerr = NULL;
@@ -114471,17 +114588,17 @@ tls13_server_recio_free(rio);
     }
 #line 962 "std/cryptography/tls13_server/module.ae"
 void* th_chsh = tls13_server_transcript_hash_algo(tr, hash_algo);
-_AE_C11_ONLY(AetherSlice _eo452;) AetherSlice _ad_469; int _ad_469_j; AetherSlice _ad_470; int _ad_470_j; void* _ad_r523; 
+AetherSlice _eo452 = {0}; int _eo452_j = 0; AetherSlice _ad_469; int _ad_469_j; AetherSlice _ad_470; int _ad_470_j; void* _ad_r523; 
 #line 963 "std/cryptography/tls13_server/module.ae"
-void* keys = _AE_SEQ_OPEN _AE_SEQ_LET(_eo452) (aether_slice_sub(bytes_view(shared), (int64_t)(0), (int64_t)(shared_len), sizeof(unsigned char), "std/cryptography/tls13_server/module.ae", 963)) _AE_SEQ_NEXT (_ad_469 = _eo452, _ad_469_j = aether_slice_journal((const void*)&_ad_469, _ad_469, aether_slice_release_at), _ad_470 = aether_slice_sub(bytes_view(th_chsh), (int64_t)(0), (int64_t)(hash_len), sizeof(unsigned char), "std/cryptography/tls13_server/module.ae", 963), _ad_470_j = aether_slice_journal((const void*)&_ad_470, _ad_470, aether_slice_release_at), _ad_r523 = tls13_server_derive_handshake_keys_algo(_eo452, _ad_470, rec_key_len, hash_algo), aether_unwind_forget_tok(_ad_469_j, (const void*)&_ad_469), aether_slice_release_at((const void*)&_ad_469), aether_unwind_forget_tok(_ad_470_j, (const void*)&_ad_470), aether_slice_release_at((const void*)&_ad_470), _ad_r523) _AE_SEQ_CLOSE;
+void* keys = _AE_SEQ_OPEN (aether_unwind_forget_tok(_eo452_j, (const void*)&_eo452), aether_slice_release(&_eo452), _eo452 = (aether_slice_copy(aether_slice_sub(bytes_view(shared), (int64_t)(0), (int64_t)(shared_len), sizeof(unsigned char), "std/cryptography/tls13_server/module.ae", 963))), _eo452_j = aether_slice_journal((const void*)&_eo452, _eo452, aether_slice_release_at), _eo452) _AE_SEQ_NEXT (_ad_469 = _eo452, _ad_469_j = aether_slice_journal((const void*)&_ad_469, _ad_469, aether_slice_release_at), _ad_470 = aether_slice_sub(bytes_view(th_chsh), (int64_t)(0), (int64_t)(hash_len), sizeof(unsigned char), "std/cryptography/tls13_server/module.ae", 963), _ad_470_j = aether_slice_journal((const void*)&_ad_470, _ad_470, aether_slice_release_at), _ad_r523 = tls13_server_derive_handshake_keys_algo(_eo452, _ad_470, rec_key_len, hash_algo), aether_unwind_forget_tok(_ad_469_j, (const void*)&_ad_469), aether_slice_release_at((const void*)&_ad_469), aether_unwind_forget_tok(_ad_470_j, (const void*)&_ad_470), aether_slice_release_at((const void*)&_ad_470), _ad_r523) _AE_SEQ_CLOSE;
 #line 964 "std/cryptography/tls13_server/module.ae"
 bytes_wipe_free(shared);
-_AE_C11_ONLY(AetherSlice _eo453;) AetherSlice _ad_471; int _ad_471_j; void* _ad_r524; 
+AetherSlice _eo453 = {0}; int _eo453_j = 0; AetherSlice _ad_471; int _ad_471_j; void* _ad_r524; 
 #line 966 "std/cryptography/tls13_server/module.ae"
-void* srv_hs_ctx = _AE_SEQ_OPEN _AE_SEQ_LET(_eo453) (aether_slice_sub(bytes_view(tls13_server_hs_server_key(keys)), (int64_t)(0), (int64_t)(rec_key_len), sizeof(unsigned char), "std/cryptography/tls13_server/module.ae", 966)) _AE_SEQ_NEXT (_ad_471 = _eo453, _ad_471_j = aether_slice_journal((const void*)&_ad_471, _ad_471, aether_slice_release_at), _ad_r524 = tls13_record_new_aead(rec_aead, _eo453, tls13_server_hs_server_iv(keys)), aether_unwind_forget_tok(_ad_471_j, (const void*)&_ad_471), aether_slice_release_at((const void*)&_ad_471), _ad_r524) _AE_SEQ_CLOSE;
-_AE_C11_ONLY(AetherSlice _eo454;) AetherSlice _ad_472; int _ad_472_j; void* _ad_r525; 
+void* srv_hs_ctx = _AE_SEQ_OPEN (aether_unwind_forget_tok(_eo453_j, (const void*)&_eo453), aether_slice_release(&_eo453), _eo453 = (aether_slice_copy(aether_slice_sub(bytes_view(tls13_server_hs_server_key(keys)), (int64_t)(0), (int64_t)(rec_key_len), sizeof(unsigned char), "std/cryptography/tls13_server/module.ae", 966))), _eo453_j = aether_slice_journal((const void*)&_eo453, _eo453, aether_slice_release_at), _eo453) _AE_SEQ_NEXT (_ad_471 = _eo453, _ad_471_j = aether_slice_journal((const void*)&_ad_471, _ad_471, aether_slice_release_at), _ad_r524 = tls13_record_new_aead(rec_aead, _eo453, tls13_server_hs_server_iv(keys)), aether_unwind_forget_tok(_ad_471_j, (const void*)&_ad_471), aether_slice_release_at((const void*)&_ad_471), _ad_r524) _AE_SEQ_CLOSE;
+AetherSlice _eo454 = {0}; int _eo454_j = 0; AetherSlice _ad_472; int _ad_472_j; void* _ad_r525; 
 #line 967 "std/cryptography/tls13_server/module.ae"
-void* cli_hs_ctx = _AE_SEQ_OPEN _AE_SEQ_LET(_eo454) (aether_slice_sub(bytes_view(tls13_server_hs_client_key(keys)), (int64_t)(0), (int64_t)(rec_key_len), sizeof(unsigned char), "std/cryptography/tls13_server/module.ae", 967)) _AE_SEQ_NEXT (_ad_472 = _eo454, _ad_472_j = aether_slice_journal((const void*)&_ad_472, _ad_472, aether_slice_release_at), _ad_r525 = tls13_record_new_aead(rec_aead, _eo454, tls13_server_hs_client_iv(keys)), aether_unwind_forget_tok(_ad_472_j, (const void*)&_ad_472), aether_slice_release_at((const void*)&_ad_472), _ad_r525) _AE_SEQ_CLOSE;
+void* cli_hs_ctx = _AE_SEQ_OPEN (aether_unwind_forget_tok(_eo454_j, (const void*)&_eo454), aether_slice_release(&_eo454), _eo454 = (aether_slice_copy(aether_slice_sub(bytes_view(tls13_server_hs_client_key(keys)), (int64_t)(0), (int64_t)(rec_key_len), sizeof(unsigned char), "std/cryptography/tls13_server/module.ae", 967))), _eo454_j = aether_slice_journal((const void*)&_eo454, _eo454, aether_slice_release_at), _eo454) _AE_SEQ_NEXT (_ad_472 = _eo454, _ad_472_j = aether_slice_journal((const void*)&_ad_472, _ad_472, aether_slice_release_at), _ad_r525 = tls13_record_new_aead(rec_aead, _eo454, tls13_server_hs_client_iv(keys)), aether_unwind_forget_tok(_ad_472_j, (const void*)&_ad_472), aether_slice_release_at((const void*)&_ad_472), _ad_r525) _AE_SEQ_CLOSE;
 #line 974 "std/cryptography/tls13_server/module.ae"
 void* ee = tls13_hs_encrypted_extensions();
 AetherSlice _ad_473; int _ad_473_j; const char* _ad_r526; 
@@ -114607,6 +114724,10 @@ bytes_wipe_free(th_chsh);
 #line 1032 "std/cryptography/tls13_server/module.ae"
             {
                 _tuple_ptr_string _builder_ret = (_tuple_ptr_string){NULL, (_ae_mv531 = cv_err, cv_err = NULL, _ae_mv531)};
+                /* deferred */ aether_unwind_forget_tok(_eo454_j, (const void*)&_eo454); _eo454_j = 0; aether_slice_release(&_eo454);
+                /* deferred */ aether_unwind_forget_tok(_eo453_j, (const void*)&_eo453); _eo453_j = 0; aether_slice_release(&_eo453);
+                /* deferred */ aether_unwind_forget_tok(_eo452_j, (const void*)&_eo452); _eo452_j = 0; aether_slice_release(&_eo452);
+                /* deferred */ aether_unwind_forget_tok(_eo449_j, (const void*)&_eo449); _eo449_j = 0; aether_slice_release(&_eo449);
                 /* deferred */ aether_unwind_forget((const void*)&cf_err); aether_heap_str_free(cf_err); cf_err = NULL;
                 /* deferred */ aether_unwind_forget((const void*)&why); aether_heap_str_free(why); why = NULL;
                 /* deferred */ aether_unwind_forget((const void*)&lerr); aether_heap_str_free(lerr); lerr = NULL;
@@ -114683,6 +114804,10 @@ bytes_wipe_free(th_chsh);
 #line 1051 "std/cryptography/tls13_server/module.ae"
             {
                 _tuple_ptr_string _builder_ret = (_tuple_ptr_string){NULL, (const char*)(_aether_interp("handshake: %s", (const void*)(fl_err)))};
+                /* deferred */ aether_unwind_forget_tok(_eo454_j, (const void*)&_eo454); _eo454_j = 0; aether_slice_release(&_eo454);
+                /* deferred */ aether_unwind_forget_tok(_eo453_j, (const void*)&_eo453); _eo453_j = 0; aether_slice_release(&_eo453);
+                /* deferred */ aether_unwind_forget_tok(_eo452_j, (const void*)&_eo452); _eo452_j = 0; aether_slice_release(&_eo452);
+                /* deferred */ aether_unwind_forget_tok(_eo449_j, (const void*)&_eo449); _eo449_j = 0; aether_slice_release(&_eo449);
                 /* deferred */ aether_unwind_forget((const void*)&cf_err); aether_heap_str_free(cf_err); cf_err = NULL;
                 /* deferred */ aether_unwind_forget((const void*)&why); aether_heap_str_free(why); why = NULL;
                 /* deferred */ aether_unwind_forget((const void*)&lerr); aether_heap_str_free(lerr); lerr = NULL;
@@ -114771,6 +114896,10 @@ bytes_wipe_free(th_chsh);
 #line 1084 "std/cryptography/tls13_server/module.ae"
             {
                 _tuple_ptr_string _builder_ret = (_tuple_ptr_string){NULL, aether_uniform_heap_str((const char*)(cf_err), 0)};
+                /* deferred */ aether_unwind_forget_tok(_eo454_j, (const void*)&_eo454); _eo454_j = 0; aether_slice_release(&_eo454);
+                /* deferred */ aether_unwind_forget_tok(_eo453_j, (const void*)&_eo453); _eo453_j = 0; aether_slice_release(&_eo453);
+                /* deferred */ aether_unwind_forget_tok(_eo452_j, (const void*)&_eo452); _eo452_j = 0; aether_slice_release(&_eo452);
+                /* deferred */ aether_unwind_forget_tok(_eo449_j, (const void*)&_eo449); _eo449_j = 0; aether_slice_release(&_eo449);
                 /* deferred */ aether_unwind_forget((const void*)&cf_err); aether_heap_str_free(cf_err); cf_err = NULL;
                 /* deferred */ aether_unwind_forget((const void*)&why); aether_heap_str_free(why); why = NULL;
                 /* deferred */ aether_unwind_forget((const void*)&lerr); aether_heap_str_free(lerr); lerr = NULL;
@@ -114851,6 +114980,10 @@ std_cryptography_tls13_server__ServerConn* conn = ((std_cryptography_tls13_serve
 #line 1120 "std/cryptography/tls13_server/module.ae"
     {
         _tuple_ptr_string _builder_ret = (_tuple_ptr_string){((void*)(conn)), ((const char*)&_ae_slit_cbf29ce484222325)};
+        /* deferred */ aether_unwind_forget_tok(_eo454_j, (const void*)&_eo454); _eo454_j = 0; aether_slice_release(&_eo454);
+        /* deferred */ aether_unwind_forget_tok(_eo453_j, (const void*)&_eo453); _eo453_j = 0; aether_slice_release(&_eo453);
+        /* deferred */ aether_unwind_forget_tok(_eo452_j, (const void*)&_eo452); _eo452_j = 0; aether_slice_release(&_eo452);
+        /* deferred */ aether_unwind_forget_tok(_eo449_j, (const void*)&_eo449); _eo449_j = 0; aether_slice_release(&_eo449);
         /* deferred */ aether_unwind_forget((const void*)&cf_err); aether_heap_str_free(cf_err); cf_err = NULL;
         /* deferred */ aether_unwind_forget((const void*)&why); aether_heap_str_free(why); why = NULL;
         /* deferred */ aether_unwind_forget((const void*)&lerr); aether_heap_str_free(lerr); lerr = NULL;
@@ -114867,6 +115000,10 @@ std_cryptography_tls13_server__ServerConn* conn = ((std_cryptography_tls13_serve
         /* deferred */ aether_unwind_forget((const void*)&cherr); aether_heap_str_free(cherr); cherr = NULL;
         return _builder_ret;
     }
+    /* deferred */ aether_unwind_forget_tok(_eo454_j, (const void*)&_eo454); _eo454_j = 0; aether_slice_release(&_eo454);
+    /* deferred */ aether_unwind_forget_tok(_eo453_j, (const void*)&_eo453); _eo453_j = 0; aether_slice_release(&_eo453);
+    /* deferred */ aether_unwind_forget_tok(_eo452_j, (const void*)&_eo452); _eo452_j = 0; aether_slice_release(&_eo452);
+    /* deferred */ aether_unwind_forget_tok(_eo449_j, (const void*)&_eo449); _eo449_j = 0; aether_slice_release(&_eo449);
     /* deferred */ aether_unwind_forget((const void*)&cf_err); aether_heap_str_free(cf_err); cf_err = NULL;
     /* deferred */ aether_unwind_forget((const void*)&why); aether_heap_str_free(why); why = NULL;
     /* deferred */ aether_unwind_forget((const void*)&lerr); aether_heap_str_free(lerr); lerr = NULL;
@@ -188834,9 +188971,9 @@ if (e->uncomp_size > 2147483647) {
     }
 #line 525 "std/zip/module.ae"
 { const char* _ae_new = (const char*)(zip_slice_string(b, data_at, comp)); const char* _tmp_old = comp_str; comp_str = _ae_new; aether_heap_str_free(_tmp_old); }
-_AE_C11_ONLY(AetherSlice _eo545;) AetherSlice _ad_1194; int _ad_1194_j; _tuple_string_int_string _ad_r1220; 
+AetherSlice _eo545 = {0}; int _eo545_j = 0; AetherSlice _ad_1194; int _ad_1194_j; _tuple_string_int_string _ad_r1220; 
 #line 526 "std/zip/module.ae"
-    _tuple_string_int_string _tup806 = _AE_SEQ_OPEN _AE_SEQ_LET(_eo545) (aether_slice_sub(string_bytes(comp_str), (int64_t)(0), (int64_t)(comp), sizeof(unsigned char), "std/zip/module.ae", 526)) _AE_SEQ_NEXT (_ad_1194 = _eo545, _ad_1194_j = aether_slice_journal((const void*)&_ad_1194, _ad_1194, aether_slice_release_at), _ad_r1220 = zlib_inflate_raw_max(_eo545, ((int)(e->uncomp_size))), aether_unwind_forget_tok(_ad_1194_j, (const void*)&_ad_1194), aether_slice_release_at((const void*)&_ad_1194), _ad_r1220) _AE_SEQ_CLOSE;
+    _tuple_string_int_string _tup806 = _AE_SEQ_OPEN (aether_unwind_forget_tok(_eo545_j, (const void*)&_eo545), aether_slice_release(&_eo545), _eo545 = (aether_slice_copy(aether_slice_sub(string_bytes(comp_str), (int64_t)(0), (int64_t)(comp), sizeof(unsigned char), "std/zip/module.ae", 526))), _eo545_j = aether_slice_journal((const void*)&_eo545, _eo545, aether_slice_release_at), _eo545) _AE_SEQ_NEXT (_ad_1194 = _eo545, _ad_1194_j = aether_slice_journal((const void*)&_ad_1194, _ad_1194, aether_slice_release_at), _ad_r1220 = zlib_inflate_raw_max(_eo545, ((int)(e->uncomp_size))), aether_unwind_forget_tok(_ad_1194_j, (const void*)&_ad_1194), aether_slice_release_at((const void*)&_ad_1194), _ad_r1220) _AE_SEQ_CLOSE;
     { const char* _tmp_old = body; body = _tup806._0; aether_heap_str_free(_tmp_old); }
     int blen2 = _tup806._1;
     { const char* _tmp_old = ie; ie = _tup806._2; aether_heap_str_free(_tmp_old); }
@@ -188846,6 +188983,7 @@ if (string_equals(ie, ((const char*)&_ae_slit_cbf29ce484222325)) != 1) {
 #line 528 "std/zip/module.ae"
             {
                 _tuple_string_int_string _builder_ret = (_tuple_string_int_string){((const char*)&_ae_slit_cbf29ce484222325), 0, (const char*)(_aether_interp("zip: %s", (const void*)(ie)))};
+                /* deferred */ aether_unwind_forget_tok(_eo545_j, (const void*)&_eo545); _eo545_j = 0; aether_slice_release(&_eo545);
                 /* deferred */ aether_unwind_forget((const void*)&ie); aether_heap_str_free(ie); ie = NULL;
                 /* deferred */ aether_unwind_forget((const void*)&body); aether_heap_str_free(body); body = NULL;
                 /* deferred */ aether_unwind_forget((const void*)&comp_str); aether_heap_str_free(comp_str); comp_str = NULL;
@@ -188860,6 +188998,7 @@ if (((int64_t)(blen2)) != e->uncomp_size) {
 #line 533 "std/zip/module.ae"
             {
                 _tuple_string_int_string _builder_ret = (_tuple_string_int_string){((const char*)&_ae_slit_cbf29ce484222325), 0, ((const char*)&_ae_slit_b3b585477725472f)};
+                /* deferred */ aether_unwind_forget_tok(_eo545_j, (const void*)&_eo545); _eo545_j = 0; aether_slice_release(&_eo545);
                 /* deferred */ aether_unwind_forget((const void*)&ie); aether_heap_str_free(ie); ie = NULL;
                 /* deferred */ aether_unwind_forget((const void*)&body); aether_heap_str_free(body); body = NULL;
                 /* deferred */ aether_unwind_forget((const void*)&comp_str); aether_heap_str_free(comp_str); comp_str = NULL;
@@ -188888,6 +189027,7 @@ if (((int64_t)got & 0xFFFFFFFF) != ((int64_t)e->crc32 & 0xFFFFFFFF)) {
 #line 541 "std/zip/module.ae"
             {
                 _tuple_string_int_string _builder_ret = (_tuple_string_int_string){((const char*)&_ae_slit_cbf29ce484222325), 0, ((const char*)&_ae_slit_6fd16e1c43893d8a)};
+                /* deferred */ aether_unwind_forget_tok(_eo545_j, (const void*)&_eo545); _eo545_j = 0; aether_slice_release(&_eo545);
                 /* deferred */ aether_unwind_forget((const void*)&ie); aether_heap_str_free(ie); ie = NULL;
                 /* deferred */ aether_unwind_forget((const void*)&body); aether_heap_str_free(body); body = NULL;
                 /* deferred */ aether_unwind_forget((const void*)&comp_str); aether_heap_str_free(comp_str); comp_str = NULL;
@@ -188899,12 +189039,14 @@ if (((int64_t)got & 0xFFFFFFFF) != ((int64_t)e->crc32 & 0xFFFFFFFF)) {
 #line 543 "std/zip/module.ae"
     {
         _tuple_string_int_string _builder_ret = (_tuple_string_int_string){aether_uniform_heap_str((const char*)(body), 0), blen2, ((const char*)&_ae_slit_cbf29ce484222325)};
+        /* deferred */ aether_unwind_forget_tok(_eo545_j, (const void*)&_eo545); _eo545_j = 0; aether_slice_release(&_eo545);
         /* deferred */ aether_unwind_forget((const void*)&ie); aether_heap_str_free(ie); ie = NULL;
         /* deferred */ aether_unwind_forget((const void*)&body); aether_heap_str_free(body); body = NULL;
         /* deferred */ aether_unwind_forget((const void*)&comp_str); aether_heap_str_free(comp_str); comp_str = NULL;
         /* deferred */ aether_unwind_forget((const void*)&out); aether_heap_str_free(out); out = NULL;
         return _builder_ret;
     }
+    /* deferred */ aether_unwind_forget_tok(_eo545_j, (const void*)&_eo545); _eo545_j = 0; aether_slice_release(&_eo545);
     /* deferred */ aether_unwind_forget((const void*)&ie); aether_heap_str_free(ie); ie = NULL;
     /* deferred */ aether_unwind_forget((const void*)&body); aether_heap_str_free(body); body = NULL;
     /* deferred */ aether_unwind_forget((const void*)&comp_str); aether_heap_str_free(comp_str); comp_str = NULL;
@@ -198534,7 +198676,7 @@ static int _closure_fn_5(_closure_env_5* _env, const char* path, int kind, int d
     aether_unwind_track_str_place((const void*)&ename, NULL);
     aether_unwind_track_str_place((const void*)&pfxs, NULL);
     aether_unwind_track_str_place((const void*)&aerr, NULL);
-_AE_C11_ONLY(void* _eo565;) _AE_C11_ONLY(AetherSlice _eo566;) AetherSlice _ad_1230; int _ad_1230_j; const char* _ad_r1281; 
+_AE_C11_ONLY(void* _eo565;) AetherSlice _eo566 = {0}; int _eo566_j = 0; AetherSlice _ad_1230; int _ad_1230_j; const char* _ad_r1281; 
 #line 1023 "std/zip/module.ae"
 if (kind == ae_const_fs_STAT_KIND_FILE) {
         {
@@ -198590,7 +198732,7 @@ ename_owned = 1;
                 }
             }
 #line 1045 "std/zip/module.ae"
-{ const char* _ae_new = (const char*)(_AE_SEQ_OPEN _AE_SEQ_LET(_eo565) (ctx->w) _AE_SEQ_NEXT _AE_SEQ_LET(_eo566) (aether_slice_sub(string_bytes(data), (int64_t)(0), (int64_t)(dlen), sizeof(unsigned char), "std/zip/module.ae", 1045)) _AE_SEQ_NEXT (_ad_1230 = _eo566, _ad_1230_j = aether_slice_journal((const void*)&_ad_1230, _ad_1230, aether_slice_release_at), _ad_r1281 = zip_writer_add(_eo565, ename, _eo566, ctx->method, ctx->level), aether_unwind_forget_tok(_ad_1230_j, (const void*)&_ad_1230), aether_slice_release_at((const void*)&_ad_1230), _ad_r1281) _AE_SEQ_CLOSE); const char* _tmp_old = aerr; aerr = _ae_new; aether_heap_str_free(_tmp_old); }
+{ const char* _ae_new = (const char*)(_AE_SEQ_OPEN _AE_SEQ_LET(_eo565) (ctx->w) _AE_SEQ_NEXT (aether_unwind_forget_tok(_eo566_j, (const void*)&_eo566), aether_slice_release(&_eo566), _eo566 = (aether_slice_copy(aether_slice_sub(string_bytes(data), (int64_t)(0), (int64_t)(dlen), sizeof(unsigned char), "std/zip/module.ae", 1045))), _eo566_j = aether_slice_journal((const void*)&_eo566, _eo566, aether_slice_release_at), _eo566) _AE_SEQ_NEXT (_ad_1230 = _eo566, _ad_1230_j = aether_slice_journal((const void*)&_ad_1230, _ad_1230, aether_slice_release_at), _ad_r1281 = zip_writer_add(_eo565, ename, _eo566, ctx->method, ctx->level), aether_unwind_forget_tok(_ad_1230_j, (const void*)&_ad_1230), aether_slice_release_at((const void*)&_ad_1230), _ad_r1281) _AE_SEQ_CLOSE); const char* _tmp_old = aerr; aerr = _ae_new; aether_heap_str_free(_tmp_old); }
 #line 1046 "std/zip/module.ae"
 if (ename_owned == 1) {
                 {
@@ -198607,6 +198749,7 @@ zip_dtc_set_err(ctx, aerr);
 #line 1050 "std/zip/module.ae"
                     {
                         int _builder_ret = ae_const_fs_WALK_STOP;
+                        /* deferred */ aether_unwind_forget_tok(_eo566_j, (const void*)&_eo566); _eo566_j = 0; aether_slice_release(&_eo566);
                         /* deferred */ aether_unwind_forget((const void*)&aerr); aether_heap_str_free(aerr); aerr = NULL;
                         /* deferred */ aether_unwind_forget((const void*)&pfxs); aether_heap_str_free(pfxs); pfxs = NULL;
                         /* deferred */ aether_unwind_forget((const void*)&ename); aether_heap_str_free(ename); ename = NULL;
@@ -198617,6 +198760,7 @@ zip_dtc_set_err(ctx, aerr);
                     }
                 }
             }
+            /* deferred */ aether_unwind_forget_tok(_eo566_j, (const void*)&_eo566); _eo566_j = 0; aether_slice_release(&_eo566);
         }
     }
 #line 1053 "std/zip/module.ae"
@@ -198721,8 +198865,8 @@ AETHER_WEAK_DEF int aether_std_outcome(void) { return aether_last_outcome(); }
 AETHER_WEAK_DEF const char* aether_std_outcome_text(void) { return aether_last_outcome_text(); }
 
 #include "aether_abi.h"
-#if !defined(AETHER_RUNTIME_ABI_REV) || AETHER_VERSION_NUM != 987000 || AETHER_RUNTIME_ABI_REV != 8
-#error "this C was generated by aetherc 0.987.0 (runtime ABI 0.987.0/abi8), and is compiled against the runtime headers of another Aether: generate it again with that Aether's aetherc"
+#if !defined(AETHER_RUNTIME_ABI_REV) || AETHER_VERSION_NUM != 988000 || AETHER_RUNTIME_ABI_REV != 8
+#error "this C was generated by aetherc 0.988.0 (runtime ABI 0.988.0/abi8), and is compiled against the runtime headers of another Aether: generate it again with that Aether's aetherc"
 #endif
 extern void aether_exec_note_outcome(int outcome, const char* text);
 static _Atomic int _aether_lib_abi = 0;   /* 0 not yet asked, 1 the same, 2 another */
@@ -219641,7 +219785,7 @@ static const char* const _aether_lib_struct_names[] = {
 };
 
 static const struct _AetherLibMeta _aether_lib_meta = {
-    "1.13", "0.987.0", "build/emitted-c/stdlib.ae", 1594, _aether_lib_fns, 4, _aether_lib_closures, 386, _aether_lib_consts, 139, _aether_lib_structs, _aether_lib_src_sigs, _aether_lib_fn_modules, _aether_lib_const_modules, NULL, _aether_lib_closure_modules, 1, NULL, "aether_std_string_release", "aether_std_outcome",
+    "1.13", "0.988.0", "build/emitted-c/stdlib.ae", 1594, _aether_lib_fns, 4, _aether_lib_closures, 386, _aether_lib_consts, 139, _aether_lib_structs, _aether_lib_src_sigs, _aether_lib_fn_modules, _aether_lib_const_modules, NULL, _aether_lib_closure_modules, 1, NULL, "aether_std_string_release", "aether_std_outcome",
     1, AETHER_RUNTIME_ABI_ID, "outcome_check,string_release,actors,module_structs,builder_factory"
 #if defined(__ELF__)
     ",own_runtime"
