@@ -68,6 +68,7 @@ const void* aether_std_audio__last_error(void);
 int32_t aether_std_audio__stream_queued(AetherValue* src);
 int32_t aether_std_audio__stream_capacity(AetherValue* src);
 int64_t aether_std_audio__stream_underruns(AetherValue* src);
+int32_t aether_std_audio__is_generator(AetherValue* src);
 void aether_std_audio__unload(AetherValue* src);
 int32_t aether_std_audio__play(AetherValue* src);
 int32_t aether_std_audio__pause(AetherValue* src);
