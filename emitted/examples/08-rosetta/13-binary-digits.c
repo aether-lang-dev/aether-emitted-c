@@ -741,7 +741,7 @@ int64_t _fi_i_0 = 0;
                 (void)_fi_i_0;
                 for (; (_fi_i_0 < _fi_n_0); (++(_fi_i_0))) {
                     {
-int n = _fi_xs_0[aether_array_index((int64_t)(_fi_i_0), 4, "examples/08-rosetta/13-binary-digits.ae", 15)];
+int n = _fi_xs_0[_fi_i_0];
 #line 16 "examples/08-rosetta/13-binary-digits.ae"
 (_ad_2 = (char*)(binary(n)), _ad_2_j = aether_unwind_track_str_place((const void*)&_ad_2, NULL), _aether_println_str(_ad_2), aether_unwind_forget_tok(_ad_2_j, (const void*)&_ad_2), aether_heap_str_free(_ad_2));
                     }

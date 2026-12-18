@@ -784,7 +784,7 @@ int64_t _fi_i_0 = 0;
                 (void)_fi_i_0;
                 for (; (_fi_i_0 < _fi_n_0); (++(_fi_i_0))) {
                     {
-int n = _fi_xs_0[aether_array_index((int64_t)(_fi_i_0), 5, "examples/08-rosetta/04-factorial.ae", 19)];
+int n = _fi_xs_0[_fi_i_0];
 #line 20 "examples/08-rosetta/04-factorial.ae"
 { int _ad_0 = (int)(n); long long _ad_1 = (long long)((_oe0 = factorial(n), (_oe0._1 && aether_string_data((const void*)_oe0._1)[0]) ? (_oer0 = 0, aether_heap_str_free((void*)_oe0._1), (void)0) : (_oer0 = _oe0._0, aether_heap_str_free((void*)_oe0._1), (void)0), _oer0)); _aether_interp_print("%d! = %lld\n", (int)_ad_0, (long long)_ad_1); };
                     }

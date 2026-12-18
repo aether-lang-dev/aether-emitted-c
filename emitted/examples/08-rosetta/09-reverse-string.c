@@ -1088,7 +1088,7 @@ int64_t _fi_i_0 = 0;
                 (void)_fi_i_0;
                 for (; (_fi_i_0 < _fi_n_0); (++(_fi_i_0))) {
                     {
-{ const char* _ae_new = aether_uniform_heap_str((const char*)(_fi_xs_0[aether_array_index((int64_t)(_fi_i_0), 3, "examples/08-rosetta/09-reverse-string.ae", 22)]), 0); const char* _tmp_old = s; s = _ae_new; aether_heap_str_free(_tmp_old); }
+{ const char* _ae_new = aether_uniform_heap_str((const char*)(_fi_xs_0[_fi_i_0]), 0); const char* _tmp_old = s; s = _ae_new; aether_heap_str_free(_tmp_old); }
 #line 23 "examples/08-rosetta/09-reverse-string.ae"
 { const char* _ad_2 = (const char*)(s); const char* _ad_3 = (const char*)(reverse(s)); _aether_interp_print("%s -> %s\n", (const void*)(_ad_2), (const void*)(_ad_3)); aether_heap_str_free(_ad_3); };
                     }

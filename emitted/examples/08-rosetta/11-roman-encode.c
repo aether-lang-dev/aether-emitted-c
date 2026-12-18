@@ -763,12 +763,12 @@ const char* roman(int n) {
 int i = 0;
         for (; (i < (13)); (++(i))) {
             {
-while (n >= ae_const_VALUES[aether_array_index((int64_t)(i), 13, "examples/08-rosetta/11-roman-encode.ae", 18)]) {
+while (n >= ae_const_VALUES[i]) {
                     {
 #line 19 "examples/08-rosetta/11-roman-encode.ae"
-{ const char* _ae_new = (const char*)(_aether_interp("%s%s", (const void*)(out), (const void*)(ae_const_SYMBOLS[aether_array_index((int64_t)(i), 13, "examples/08-rosetta/11-roman-encode.ae", 19)]))); const char* _tmp_old = out; out = _ae_new; aether_heap_str_free(_tmp_old); }
+{ const char* _ae_new = (const char*)(_aether_interp("%s%s", (const void*)(out), (const void*)(ae_const_SYMBOLS[i]))); const char* _tmp_old = out; out = _ae_new; aether_heap_str_free(_tmp_old); }
 #line 20 "examples/08-rosetta/11-roman-encode.ae"
-n -= ae_const_VALUES[aether_array_index((int64_t)(i), 13, "examples/08-rosetta/11-roman-encode.ae", 20)];
+n -= ae_const_VALUES[i];
                     }
                 }
             }
@@ -807,7 +807,7 @@ int64_t _fi_i_0 = 0;
                 (void)_fi_i_0;
                 for (; (_fi_i_0 < _fi_n_0); (++(_fi_i_0))) {
                     {
-int n = _fi_xs_0[aether_array_index((int64_t)(_fi_i_0), 5, "examples/08-rosetta/11-roman-encode.ae", 27)];
+int n = _fi_xs_0[_fi_i_0];
 #line 28 "examples/08-rosetta/11-roman-encode.ae"
 { int _ad_0 = (int)(n); const char* _ad_1 = (const char*)(roman(n)); _aether_interp_print("%d = %s\n", (int)_ad_0, (const void*)(_ad_1)); aether_heap_str_free(_ad_1); };
                     }

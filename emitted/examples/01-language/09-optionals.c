@@ -906,7 +906,7 @@ int i = 0;
         for (; (i < (aether_slice_len_int(names))); (++(i))) {
             {
 #line 23 "examples/01-language/09-optionals.ae"
-if (string_equals((*(const char**)aether_slice_at(names, (int64_t)(i), sizeof(const char*), "examples/01-language/09-optionals.ae", 23)), wanted)) {
+if (string_equals((*(const char**)aether_slice_view_at(names, (int64_t)(i), sizeof(const char*))), wanted)) {
                     {
 #line 24 "examples/01-language/09-optionals.ae"
                         {

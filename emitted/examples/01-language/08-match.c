@@ -950,7 +950,7 @@ int i = 0;
             for (; (i < (6)); (++(i))) {
                 {
 #line 68 "examples/01-language/08-match.ae"
-{ int _ad_0 = (int)(samples[aether_array_index((int64_t)(i), 6, "examples/01-language/08-match.ae", 68)]); const char* _ad_1 = (const char*)(classify(samples[aether_array_index((int64_t)(i), 6, "examples/01-language/08-match.ae", 68)])); _aether_interp_print("%d: %s\n", (int)_ad_0, (const void*)(_ad_1)); aether_heap_str_free(_ad_1); };
+{ int _ad_0 = (int)(samples[i]); const char* _ad_1 = (const char*)(classify(samples[i])); _aether_interp_print("%d: %s\n", (int)_ad_0, (const void*)(_ad_1)); aether_heap_str_free(_ad_1); };
                 }
             }
         }

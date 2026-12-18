@@ -902,7 +902,7 @@ int i = 0;
             for (; (i < (3)); (++(i))) {
                 {
 #line 70 "examples/01-language/07-enums-and-sums.ae"
-(_ad_4 = (char*)(ae_describe(shapes[aether_array_index((int64_t)(i), 3, "examples/01-language/07-enums-and-sums.ae", 70)])), _ad_4_j = aether_unwind_track_str_place((const void*)&_ad_4, NULL), _aether_println_str(_ad_4), aether_unwind_forget_tok(_ad_4_j, (const void*)&_ad_4), aether_heap_str_free(_ad_4));
+(_ad_4 = (char*)(ae_describe(shapes[i])), _ad_4_j = aether_unwind_track_str_place((const void*)&_ad_4, NULL), _aether_println_str(_ad_4), aether_unwind_forget_tok(_ad_4_j, (const void*)&_ad_4), aether_heap_str_free(_ad_4));
                 }
             }
         }

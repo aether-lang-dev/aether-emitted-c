@@ -831,7 +831,7 @@ int r = 0;
                         for (; (r < (aether_slice_len_int(cols))); (++(r))) {
                             {
 #line 28 "examples/08-rosetta/08-n-queens.ae"
-((*(int*)aether_slice_at_w(first, (int64_t)(r), sizeof(int), "examples/08-rosetta/08-n-queens.ae", 28)) = (*(int*)aether_slice_at(cols, (int64_t)(r), sizeof(int), "examples/08-rosetta/08-n-queens.ae", 28)));
+((*(int*)aether_slice_at_w(first, (int64_t)(r), sizeof(int), "examples/08-rosetta/08-n-queens.ae", 28)) = (*(int*)aether_slice_view_at(cols, (int64_t)(r), sizeof(int))));
                             }
                         }
                     }
@@ -924,7 +924,7 @@ int c = 0;
                     for (; (c < (aether_slice_len_int(cols))); (++(c))) {
                         {
 #line 47 "examples/08-rosetta/08-n-queens.ae"
-{ const char* _ae_new = ((((*(int*)aether_slice_at(cols, (int64_t)(r), sizeof(int), "examples/08-rosetta/08-n-queens.ae", 47)) == c)) ? ((const char*)&_ae_slit_af640c4c86023e1c) : ((const char*)&_ae_slit_af63a34c86018bb1)); const char* _tmp_old = square; square = _ae_new; aether_heap_str_free(_tmp_old); }
+{ const char* _ae_new = ((((*(int*)aether_slice_view_at(cols, (int64_t)(r), sizeof(int))) == c)) ? ((const char*)&_ae_slit_af640c4c86023e1c) : ((const char*)&_ae_slit_af63a34c86018bb1)); const char* _tmp_old = square; square = _ae_new; aether_heap_str_free(_tmp_old); }
 #line 48 "examples/08-rosetta/08-n-queens.ae"
 { const char* _ae_new = (const char*)(_aether_interp("%s%s", (const void*)(line), (const void*)(square))); const char* _tmp_old = line; line = _ae_new; aether_heap_str_free(_tmp_old); }
                         }

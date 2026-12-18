@@ -1135,7 +1135,7 @@ int i = 0;
         for (; (i < (aether_slice_len_int(xs))); (++(i))) {
             {
 #line 43 "examples/01-language/10-errors.ae"
-total = (total + (*(int*)aether_slice_at(xs, (int64_t)(i), sizeof(int), "examples/01-language/10-errors.ae", 43)));
+total = (total + (*(int*)aether_slice_view_at(xs, (int64_t)(i), sizeof(int))));
             }
         }
     }

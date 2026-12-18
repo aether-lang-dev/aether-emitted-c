@@ -1978,7 +1978,7 @@ int i = 0;
 while (i < length) {
         {
 #line 66 "std/encoding/module.ae"
-c = ((*(unsigned char*)aether_slice_at(data, (int64_t)(i), sizeof(unsigned char), "std/encoding/module.ae", 66)) & 255);
+c = ((*(unsigned char*)aether_slice_view_at(data, (int64_t)(i), sizeof(unsigned char))) & 255);
 #line 67 "std/encoding/module.ae"
 bytes_set(buf, (i * 2), encoding_hex_digit(((c >> 4) & 15)));
 #line 68 "std/encoding/module.ae"
@@ -2082,7 +2082,7 @@ int i = 0;
 while (i < (aether_slice_len_int(a))) {
         {
 #line 95 "std/cryptography/ct/module.ae"
-acc = (acc | (((*(unsigned char*)aether_slice_at(a, (int64_t)(i), sizeof(unsigned char), "std/cryptography/ct/module.ae", 95)) ^ (*(unsigned char*)aether_slice_at(b, (int64_t)(i), sizeof(unsigned char), "std/cryptography/ct/module.ae", 95))) & 255));
+acc = (acc | (((*(unsigned char*)aether_slice_view_at(a, (int64_t)(i), sizeof(unsigned char))) ^ (*(unsigned char*)aether_slice_at(b, (int64_t)(i), sizeof(unsigned char), "std/cryptography/ct/module.ae", 95))) & 255));
 #line 96 "std/cryptography/ct/module.ae"
 i = (i + 1);
         }
@@ -2990,7 +2990,7 @@ while (i < 16) {
 #line 175 "std/cryptography/sha2/module.ae"
 word = bytes_get_be32(ctx->block, (i * 4));
 #line 178 "std/cryptography/sha2/module.ae"
-(ctx->w[aether_array_index((int64_t)(i), 80, "std/cryptography/sha2/module.ae", 178)] = sha2_m32(word));
+(ctx->w[i] = sha2_m32(word));
 #line 179 "std/cryptography/sha2/module.ae"
 i = (i + 1);
         }
@@ -3007,13 +3007,13 @@ i = 16;
 while (i < 64) {
         {
 #line 184 "std/cryptography/sha2/module.ae"
-w2 = ctx->w[aether_array_index((int64_t)((i - 2)), 80, "std/cryptography/sha2/module.ae", 184)];
+w2 = ctx->w[(i - 2)];
 #line 185 "std/cryptography/sha2/module.ae"
-w7 = ctx->w[aether_array_index((int64_t)((i - 7)), 80, "std/cryptography/sha2/module.ae", 185)];
+w7 = ctx->w[(i - 7)];
 #line 186 "std/cryptography/sha2/module.ae"
-w15 = ctx->w[aether_array_index((int64_t)((i - 15)), 80, "std/cryptography/sha2/module.ae", 186)];
+w15 = ctx->w[(i - 15)];
 #line 187 "std/cryptography/sha2/module.ae"
-w16 = ctx->w[aether_array_index((int64_t)((i - 16)), 80, "std/cryptography/sha2/module.ae", 187)];
+w16 = ctx->w[(i - 16)];
 #line 189 "std/cryptography/sha2/module.ae"
 t1 = sha2_theta1_256((w2 & 0xFFFFFFFF));
 #line 190 "std/cryptography/sha2/module.ae"
@@ -3021,7 +3021,7 @@ t0 = sha2_theta0_256((w15 & 0xFFFFFFFF));
 #line 191 "std/cryptography/sha2/module.ae"
 v = sha2_m32((t1 + w7 + t0 + w16));
 #line 192 "std/cryptography/sha2/module.ae"
-(ctx->w[aether_array_index((int64_t)(i), 80, "std/cryptography/sha2/module.ae", 192)] = v);
+(ctx->w[i] = v);
 #line 193 "std/cryptography/sha2/module.ae"
 i = (i + 1);
         }
@@ -3054,9 +3054,9 @@ i = 0;
 while (i < 64) {
         {
 #line 207 "std/cryptography/sha2/module.ae"
-kv = ae_const_sha2_K256[aether_array_index((int64_t)(i), 64, "std/cryptography/sha2/module.ae", 207)];
+kv = ae_const_sha2_K256[i];
 #line 208 "std/cryptography/sha2/module.ae"
-wv = ctx->w[aether_array_index((int64_t)(i), 80, "std/cryptography/sha2/module.ae", 208)];
+wv = ctx->w[i];
 #line 209 "std/cryptography/sha2/module.ae"
 s1 = sha2_sum1_256(e);
 #line 210 "std/cryptography/sha2/module.ae"
@@ -3117,7 +3117,7 @@ while (i < 16) {
 #line 242 "std/cryptography/sha2/module.ae"
 word = bytes_get_be64(ctx->block, (i * 8));
 #line 243 "std/cryptography/sha2/module.ae"
-(ctx->w[aether_array_index((int64_t)(i), 80, "std/cryptography/sha2/module.ae", 243)] = word);
+(ctx->w[i] = word);
 #line 244 "std/cryptography/sha2/module.ae"
 i = (i + 1);
         }
@@ -3132,17 +3132,17 @@ _AE_C11_ONLY(int64_t _eo18;)     int64_t w2 = 0;
 while (i < 80) {
         {
 #line 248 "std/cryptography/sha2/module.ae"
-w2 = ctx->w[aether_array_index((int64_t)((i - 2)), 80, "std/cryptography/sha2/module.ae", 248)];
+w2 = ctx->w[(i - 2)];
 #line 249 "std/cryptography/sha2/module.ae"
-w7 = ctx->w[aether_array_index((int64_t)((i - 7)), 80, "std/cryptography/sha2/module.ae", 249)];
+w7 = ctx->w[(i - 7)];
 #line 250 "std/cryptography/sha2/module.ae"
-w15 = ctx->w[aether_array_index((int64_t)((i - 15)), 80, "std/cryptography/sha2/module.ae", 250)];
+w15 = ctx->w[(i - 15)];
 #line 251 "std/cryptography/sha2/module.ae"
-w16 = ctx->w[aether_array_index((int64_t)((i - 16)), 80, "std/cryptography/sha2/module.ae", 251)];
+w16 = ctx->w[(i - 16)];
 #line 252 "std/cryptography/sha2/module.ae"
 v = (_AE_SEQ_OPEN _AE_SEQ_LET(_eo18) (sha2_sigma1_512(w2) + w7) _AE_SEQ_NEXT (_eo18 + sha2_sigma0_512(w15)) _AE_SEQ_CLOSE + w16);
 #line 253 "std/cryptography/sha2/module.ae"
-(ctx->w[aether_array_index((int64_t)(i), 80, "std/cryptography/sha2/module.ae", 253)] = v);
+(ctx->w[i] = v);
 #line 254 "std/cryptography/sha2/module.ae"
 i = (i + 1);
         }
@@ -3172,9 +3172,9 @@ _AE_C11_ONLY(int64_t _eo19;) _AE_C11_ONLY(int64_t _eo20;)     int64_t kv = 0;
 while (i < 80) {
         {
 #line 268 "std/cryptography/sha2/module.ae"
-kv = ae_const_sha2_K512[aether_array_index((int64_t)(i), 80, "std/cryptography/sha2/module.ae", 268)];
+kv = ae_const_sha2_K512[i];
 #line 269 "std/cryptography/sha2/module.ae"
-wv = ctx->w[aether_array_index((int64_t)(i), 80, "std/cryptography/sha2/module.ae", 269)];
+wv = ctx->w[i];
 #line 270 "std/cryptography/sha2/module.ae"
 t1 = (_AE_SEQ_OPEN _AE_SEQ_LET(_eo19) (h + sha2_sum1_512(e)) _AE_SEQ_NEXT (_eo19 + sha2_ch64(e, f, g)) _AE_SEQ_CLOSE + kv + wv);
 #line 271 "std/cryptography/sha2/module.ae"
@@ -3542,7 +3542,7 @@ int i = 0;
 while (i < length) {
         {
 #line 415 "std/cryptography/sha2/module.ae"
-b = (*(unsigned char*)aether_slice_at(data, (int64_t)(i), sizeof(unsigned char), "std/cryptography/sha2/module.ae", 415));
+b = (*(unsigned char*)aether_slice_view_at(data, (int64_t)(i), sizeof(unsigned char)));
 #line 416 "std/cryptography/sha2/module.ae"
 bytes_set(c->block, c->block_len, (b & 255));
 #line 417 "std/cryptography/sha2/module.ae"

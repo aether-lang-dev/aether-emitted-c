@@ -1717,7 +1717,7 @@ int i = 0;
             for (; (i < (5)); (++(i))) {
                 {
 #line 101 "examples/02-actors/06-pipeline.ae"
-{ void* _ae_to = (void*)(parser); Line _msg = { ._message_id = 1, .text = inputs[aether_array_index((int64_t)(i), 5, "examples/02-actors/06-pipeline.ae", 101)] }; _msg.text = _aether_msg_str(_msg.text, 0); if (!_ae_to) (void)(_aether_msg_release_Line(&_msg)); aether_send_message_batch((ActorBase*)_aether_send_target(_ae_to, "null_actor_send: send to a null actor reference at " "examples/02-actors/06-pipeline.ae" ":101:9"), &_msg, sizeof(Line)); };
+{ void* _ae_to = (void*)(parser); Line _msg = { ._message_id = 1, .text = inputs[i] }; _msg.text = _aether_msg_str(_msg.text, 0); if (!_ae_to) (void)(_aether_msg_release_Line(&_msg)); aether_send_message_batch((ActorBase*)_aether_send_target(_ae_to, "null_actor_send: send to a null actor reference at " "examples/02-actors/06-pipeline.ae" ":101:9"), &_msg, sizeof(Line)); };
                 }
             }
             scheduler_send_batch_flush();

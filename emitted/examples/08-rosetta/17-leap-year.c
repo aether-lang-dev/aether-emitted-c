@@ -733,7 +733,7 @@ int64_t _fi_i_0 = 0;
                 (void)_fi_i_0;
                 for (; (_fi_i_0 < _fi_n_0); (++(_fi_i_0))) {
                     {
-int year = _fi_xs_0[aether_array_index((int64_t)(_fi_i_0), 6, "examples/08-rosetta/17-leap-year.ae", 15)];
+int year = _fi_xs_0[_fi_i_0];
 #line 16 "examples/08-rosetta/17-leap-year.ae"
 { const char* _ae_new = ((leap(year)) ? ((const char*)&_ae_slit_589a303030f3a26f) : ((const char*)&_ae_slit_ca060bdc418488aa)); const char* _tmp_old = kind; kind = _ae_new; aether_heap_str_free(_tmp_old); }
 #line 17 "examples/08-rosetta/17-leap-year.ae"

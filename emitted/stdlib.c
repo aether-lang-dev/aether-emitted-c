@@ -41812,7 +41812,7 @@ while (i < nlen) {
         if (AETHER_RT_DATA_PRESENT(aether_caps_armed) && atomic_load_explicit(&aether_caps_armed, memory_order_relaxed) && aether_exec_poll()) { __aether_abort_call(); break; }
         {
 #line 784 "std/cryptography/aes/module.ae"
-bytes_set(ctr, (1 + i), (*(unsigned char*)aether_slice_at(nonce, (int64_t)(i), sizeof(unsigned char), "std/cryptography/aes/module.ae", 784)));
+bytes_set(ctr, (1 + i), (*(unsigned char*)aether_slice_view_at(nonce, (int64_t)(i), sizeof(unsigned char))));
 i = (i + 1);
         }
     }
@@ -42134,7 +42134,7 @@ while (i < nlen) {
         if (AETHER_RT_DATA_PRESENT(aether_caps_armed) && atomic_load_explicit(&aether_caps_armed, memory_order_relaxed) && aether_exec_poll()) { __aether_abort_call(); break; }
         {
 #line 807 "std/cryptography/aes/module.ae"
-bytes_set(b0, (1 + i), (*(unsigned char*)aether_slice_at(nonce, (int64_t)(i), sizeof(unsigned char), "std/cryptography/aes/module.ae", 807)));
+bytes_set(b0, (1 + i), (*(unsigned char*)aether_slice_view_at(nonce, (int64_t)(i), sizeof(unsigned char))));
 i = (i + 1);
         }
     }
@@ -42888,7 +42888,7 @@ while (i < dlen) {
         if (AETHER_RT_DATA_PRESENT(aether_caps_armed) && atomic_load_explicit(&aether_caps_armed, memory_order_relaxed) && aether_exec_poll()) { __aether_abort_call(); break; }
         {
 #line 1010 "std/cryptography/aes/module.ae"
-bytes_set(buf, (16 + i), (*(unsigned char*)aether_slice_at(data, (int64_t)(i), sizeof(unsigned char), "std/cryptography/aes/module.ae", 1010)));
+bytes_set(buf, (16 + i), (*(unsigned char*)aether_slice_view_at(data, (int64_t)(i), sizeof(unsigned char))));
 i = (i + 1);
         }
     }
@@ -43444,7 +43444,7 @@ while (i < nlen) {
         if (AETHER_RT_DATA_PRESENT(aether_caps_armed) && atomic_load_explicit(&aether_caps_armed, memory_order_relaxed) && aether_exec_poll()) { __aether_abort_call(); break; }
         {
 #line 1176 "std/cryptography/aes/module.ae"
-bytes_set(nb, (16 - nlen + i), (*(unsigned char*)aether_slice_at(nonce, (int64_t)(i), sizeof(unsigned char), "std/cryptography/aes/module.ae", 1176)));
+bytes_set(nb, (16 - nlen + i), (*(unsigned char*)aether_slice_view_at(nonce, (int64_t)(i), sizeof(unsigned char))));
 i = (i + 1);
         }
     }
@@ -46191,7 +46191,7 @@ while (i < length) {
         if (AETHER_RT_DATA_PRESENT(aether_caps_armed) && atomic_load_explicit(&aether_caps_armed, memory_order_relaxed) && aether_exec_poll()) { __aether_abort_call(); break; }
         {
 #line 116 "std/cryptography/ascon/module.ae"
-b = (*(unsigned char*)aether_slice_at(data, (int64_t)(i), sizeof(unsigned char), "std/cryptography/ascon/module.ae", 116));
+b = (*(unsigned char*)aether_slice_view_at(data, (int64_t)(i), sizeof(unsigned char)));
 #line 117 "std/cryptography/ascon/module.ae"
 bytes_set(c->block, c->block_len, (b & 255));
 #line 118 "std/cryptography/ascon/module.ae"
@@ -46727,7 +46727,7 @@ while (i < length) {
         if (AETHER_RT_DATA_PRESENT(aether_caps_armed) && atomic_load_explicit(&aether_caps_armed, memory_order_relaxed) && aether_exec_poll()) { __aether_abort_call(); break; }
         {
 #line 94 "std/cryptography/ascon256/module.ae"
-b = (*(unsigned char*)aether_slice_at(data, (int64_t)(i), sizeof(unsigned char), "std/cryptography/ascon256/module.ae", 94));
+b = (*(unsigned char*)aether_slice_view_at(data, (int64_t)(i), sizeof(unsigned char)));
 #line 95 "std/cryptography/ascon256/module.ae"
 bytes_set(c->block, c->block_len, (b & 255));
 #line 96 "std/cryptography/ascon256/module.ae"
@@ -48561,7 +48561,7 @@ while (i < length) {
         if (AETHER_RT_DATA_PRESENT(aether_caps_armed) && atomic_load_explicit(&aether_caps_armed, memory_order_relaxed) && aether_exec_poll()) { __aether_abort_call(); break; }
         {
 #line 97 "std/cryptography/ascon_xof128/module.ae"
-b = (*(unsigned char*)aether_slice_at(data, (int64_t)(i), sizeof(unsigned char), "std/cryptography/ascon_xof128/module.ae", 97));
+b = (*(unsigned char*)aether_slice_view_at(data, (int64_t)(i), sizeof(unsigned char)));
 #line 98 "std/cryptography/ascon_xof128/module.ae"
 bytes_set(c->block, c->block_len, (b & 255));
 #line 99 "std/cryptography/ascon_xof128/module.ae"
@@ -51797,7 +51797,7 @@ while (i < 18) {
         if (AETHER_RT_DATA_PRESENT(aether_caps_armed) && atomic_load_explicit(&aether_caps_armed, memory_order_relaxed) && aether_exec_poll()) { __aether_abort_call(); break; }
         {
 #line 413 "std/cryptography/bcrypt/module.ae"
-(ctx->p[aether_array_index((int64_t)(i), 18, "std/cryptography/bcrypt/module.ae", 413)] = ae_const_bcrypt_KP[aether_array_index((int64_t)(i), 18, "std/cryptography/bcrypt/module.ae", 413)]);
+(ctx->p[i] = ae_const_bcrypt_KP[i]);
 #line 414 "std/cryptography/bcrypt/module.ae"
 i = (i + 1);
         }
@@ -51808,13 +51808,13 @@ while (i < 256) {
         if (AETHER_RT_DATA_PRESENT(aether_caps_armed) && atomic_load_explicit(&aether_caps_armed, memory_order_relaxed) && aether_exec_poll()) { __aether_abort_call(); break; }
         {
 #line 418 "std/cryptography/bcrypt/module.ae"
-(ctx->s[aether_array_index((int64_t)(i), 1024, "std/cryptography/bcrypt/module.ae", 418)] = ae_const_bcrypt_KS0[aether_array_index((int64_t)(i), 256, "std/cryptography/bcrypt/module.ae", 418)]);
+(ctx->s[i] = ae_const_bcrypt_KS0[i]);
 #line 419 "std/cryptography/bcrypt/module.ae"
-(ctx->s[aether_array_index((int64_t)((256 + i)), 1024, "std/cryptography/bcrypt/module.ae", 419)] = ae_const_bcrypt_KS1[aether_array_index((int64_t)(i), 256, "std/cryptography/bcrypt/module.ae", 419)]);
+(ctx->s[(256 + i)] = ae_const_bcrypt_KS1[i]);
 #line 420 "std/cryptography/bcrypt/module.ae"
-(ctx->s[aether_array_index((int64_t)((512 + i)), 1024, "std/cryptography/bcrypt/module.ae", 420)] = ae_const_bcrypt_KS2[aether_array_index((int64_t)(i), 256, "std/cryptography/bcrypt/module.ae", 420)]);
+(ctx->s[(512 + i)] = ae_const_bcrypt_KS2[i]);
 #line 421 "std/cryptography/bcrypt/module.ae"
-(ctx->s[aether_array_index((int64_t)((768 + i)), 1024, "std/cryptography/bcrypt/module.ae", 421)] = ae_const_bcrypt_KS3[aether_array_index((int64_t)(i), 256, "std/cryptography/bcrypt/module.ae", 421)]);
+(ctx->s[(768 + i)] = ae_const_bcrypt_KS3[i]);
 #line 422 "std/cryptography/bcrypt/module.ae"
 i = (i + 1);
         }
@@ -52136,9 +52136,9 @@ while (j < 6) {
                 if (AETHER_RT_DATA_PRESENT(aether_caps_armed) && atomic_load_explicit(&aether_caps_armed, memory_order_relaxed) && aether_exec_poll()) { __aether_abort_call(); break; }
                 {
 #line 558 "std/cryptography/bcrypt/module.ae"
-left = text[aether_array_index((int64_t)(j), 6, "std/cryptography/bcrypt/module.ae", 558)];
+left = text[j];
 #line 559 "std/cryptography/bcrypt/module.ae"
-right = text[aether_array_index((int64_t)((j + 1)), 6, "std/cryptography/bcrypt/module.ae", 559)];
+right = text[(j + 1)];
 #line 561 "std/cryptography/bcrypt/module.ae"
 left = (left ^ ctx->p[0]);
 #line 562 "std/cryptography/bcrypt/module.ae"
@@ -52157,9 +52157,9 @@ k = (k + 2);
 #line 568 "std/cryptography/bcrypt/module.ae"
 right = (right ^ ctx->p[aether_array_index((int64_t)((ae_const_bcrypt_ROUNDS + 1)), 18, "std/cryptography/bcrypt/module.ae", 568)]);
 #line 570 "std/cryptography/bcrypt/module.ae"
-(text[aether_array_index((int64_t)(j), 6, "std/cryptography/bcrypt/module.ae", 570)] = right);
+(text[j] = right);
 #line 571 "std/cryptography/bcrypt/module.ae"
-(text[aether_array_index((int64_t)((j + 1)), 6, "std/cryptography/bcrypt/module.ae", 571)] = left);
+(text[(j + 1)] = left);
 #line 572 "std/cryptography/bcrypt/module.ae"
 j = (j + 2);
                 }
@@ -52176,7 +52176,7 @@ while (w < 6) {
         if (AETHER_RT_DATA_PRESENT(aether_caps_armed) && atomic_load_explicit(&aether_caps_armed, memory_order_relaxed) && aether_exec_poll()) { __aether_abort_call(); break; }
         {
 #line 580 "std/cryptography/bcrypt/module.ae"
-val = text[aether_array_index((int64_t)(w), 6, "std/cryptography/bcrypt/module.ae", 580)];
+val = text[w];
 #line 581 "std/cryptography/bcrypt/module.ae"
 off = (w * 4);
 #line 582 "std/cryptography/bcrypt/module.ae"
@@ -53574,7 +53574,7 @@ while (i < 16) {
                 if (AETHER_RT_DATA_PRESENT(aether_caps_armed) && atomic_load_explicit(&aether_caps_armed, memory_order_relaxed) && aether_exec_poll()) { __aether_abort_call(); break; }
                 {
 #line 158 "std/cryptography/blake2/module.ae"
-(m[aether_array_index((int64_t)(i), 16, "std/cryptography/blake2/module.ae", 158)] = blake2_load_le64(c->block, (i * 8)));
+(m[i] = blake2_load_le64(c->block, (i * 8)));
 #line 159 "std/cryptography/blake2/module.ae"
 i = (i + 1);
                 }
@@ -53589,7 +53589,7 @@ while (i < 16) {
                 if (AETHER_RT_DATA_PRESENT(aether_caps_armed) && atomic_load_explicit(&aether_caps_armed, memory_order_relaxed) && aether_exec_poll()) { __aether_abort_call(); break; }
                 {
 #line 164 "std/cryptography/blake2/module.ae"
-(m[aether_array_index((int64_t)(i), 16, "std/cryptography/blake2/module.ae", 164)] = ((int64_t)bytes_get_le32(c->block, (i * 4)) & 0xFFFFFFFF));
+(m[i] = ((int64_t)bytes_get_le32(c->block, (i * 4)) & 0xFFFFFFFF));
 #line 165 "std/cryptography/blake2/module.ae"
 i = (i + 1);
                 }
@@ -53602,7 +53602,7 @@ while (i < 8) {
         if (AETHER_RT_DATA_PRESENT(aether_caps_armed) && atomic_load_explicit(&aether_caps_armed, memory_order_relaxed) && aether_exec_poll()) { __aether_abort_call(); break; }
         {
 #line 172 "std/cryptography/blake2/module.ae"
-(v[aether_array_index((int64_t)(i), 16, "std/cryptography/blake2/module.ae", 172)] = c->h[aether_array_index((int64_t)(i), 16, "std/cryptography/blake2/module.ae", 172)]);
+(v[i] = c->h[i]);
 #line 173 "std/cryptography/blake2/module.ae"
 i = (i + 1);
         }
@@ -53616,7 +53616,7 @@ while (i < 8) {
                 if (AETHER_RT_DATA_PRESENT(aether_caps_armed) && atomic_load_explicit(&aether_caps_armed, memory_order_relaxed) && aether_exec_poll()) { __aether_abort_call(); break; }
                 {
 #line 178 "std/cryptography/blake2/module.ae"
-(v[aether_array_index((int64_t)((8 + i)), 16, "std/cryptography/blake2/module.ae", 178)] = ae_const_blake2_IV_B[aether_array_index((int64_t)(i), 8, "std/cryptography/blake2/module.ae", 178)]);
+(v[(8 + i)] = ae_const_blake2_IV_B[i]);
 #line 179 "std/cryptography/blake2/module.ae"
 i = (i + 1);
                 }
@@ -53642,7 +53642,7 @@ while (i < 8) {
                 if (AETHER_RT_DATA_PRESENT(aether_caps_armed) && atomic_load_explicit(&aether_caps_armed, memory_order_relaxed) && aether_exec_poll()) { __aether_abort_call(); break; }
                 {
 #line 190 "std/cryptography/blake2/module.ae"
-(v[aether_array_index((int64_t)((8 + i)), 16, "std/cryptography/blake2/module.ae", 190)] = ae_const_blake2_IV_S[aether_array_index((int64_t)(i), 8, "std/cryptography/blake2/module.ae", 190)]);
+(v[(8 + i)] = ae_const_blake2_IV_S[i]);
 #line 191 "std/cryptography/blake2/module.ae"
 i = (i + 1);
                 }
@@ -53780,9 +53780,9 @@ while (i < 8) {
                 if (AETHER_RT_DATA_PRESENT(aether_caps_armed) && atomic_load_explicit(&aether_caps_armed, memory_order_relaxed) && aether_exec_poll()) { __aether_abort_call(); break; }
                 {
 #line 251 "std/cryptography/blake2/module.ae"
-nv = (c->h[aether_array_index((int64_t)(i), 16, "std/cryptography/blake2/module.ae", 251)] ^ v[aether_array_index((int64_t)(i), 16, "std/cryptography/blake2/module.ae", 251)] ^ v[aether_array_index((int64_t)((i + 8)), 16, "std/cryptography/blake2/module.ae", 251)]);
+nv = (c->h[i] ^ v[i] ^ v[(i + 8)]);
 #line 252 "std/cryptography/blake2/module.ae"
-(c->h[aether_array_index((int64_t)(i), 16, "std/cryptography/blake2/module.ae", 252)] = nv);
+(c->h[i] = nv);
 #line 253 "std/cryptography/blake2/module.ae"
 i = (i + 1);
                 }
@@ -53798,9 +53798,9 @@ while (i < 8) {
                 if (AETHER_RT_DATA_PRESENT(aether_caps_armed) && atomic_load_explicit(&aether_caps_armed, memory_order_relaxed) && aether_exec_poll()) { __aether_abort_call(); break; }
                 {
 #line 258 "std/cryptography/blake2/module.ae"
-nv = ((c->h[aether_array_index((int64_t)(i), 16, "std/cryptography/blake2/module.ae", 258)] ^ v[aether_array_index((int64_t)(i), 16, "std/cryptography/blake2/module.ae", 258)] ^ v[aether_array_index((int64_t)((i + 8)), 16, "std/cryptography/blake2/module.ae", 258)]) & 0xFFFFFFFF);
+nv = ((c->h[i] ^ v[i] ^ v[(i + 8)]) & 0xFFFFFFFF);
 #line 259 "std/cryptography/blake2/module.ae"
-(c->h[aether_array_index((int64_t)(i), 16, "std/cryptography/blake2/module.ae", 259)] = nv);
+(c->h[i] = nv);
 #line 260 "std/cryptography/blake2/module.ae"
 i = (i + 1);
                 }
@@ -53894,7 +53894,7 @@ while (i < 8) {
                 if (AETHER_RT_DATA_PRESENT(aether_caps_armed) && atomic_load_explicit(&aether_caps_armed, memory_order_relaxed) && aether_exec_poll()) { __aether_abort_call(); break; }
                 {
 #line 304 "std/cryptography/blake2/module.ae"
-(c->h[aether_array_index((int64_t)(i), 16, "std/cryptography/blake2/module.ae", 304)] = ae_const_blake2_IV_B[aether_array_index((int64_t)(i), 8, "std/cryptography/blake2/module.ae", 304)]);
+(c->h[i] = ae_const_blake2_IV_B[i]);
 #line 305 "std/cryptography/blake2/module.ae"
 i = (i + 1);
                 }
@@ -53913,7 +53913,7 @@ while (i < 8) {
                 if (AETHER_RT_DATA_PRESENT(aether_caps_armed) && atomic_load_explicit(&aether_caps_armed, memory_order_relaxed) && aether_exec_poll()) { __aether_abort_call(); break; }
                 {
 #line 313 "std/cryptography/blake2/module.ae"
-(c->h[aether_array_index((int64_t)(i), 16, "std/cryptography/blake2/module.ae", 313)] = ae_const_blake2_IV_S[aether_array_index((int64_t)(i), 8, "std/cryptography/blake2/module.ae", 313)]);
+(c->h[i] = ae_const_blake2_IV_S[i]);
 #line 314 "std/cryptography/blake2/module.ae"
 i = (i + 1);
                 }
@@ -53984,7 +53984,7 @@ while (i < key_len) {
         if (AETHER_RT_DATA_PRESENT(aether_caps_armed) && atomic_load_explicit(&aether_caps_armed, memory_order_relaxed) && aether_exec_poll()) { __aether_abort_call(); break; }
         {
 #line 330 "std/cryptography/blake2/module.ae"
-bytes_set(c->block, i, ((*(unsigned char*)aether_slice_at(key, (int64_t)(i), sizeof(unsigned char), "std/cryptography/blake2/module.ae", 330)) & 255));
+bytes_set(c->block, i, ((*(unsigned char*)aether_slice_view_at(key, (int64_t)(i), sizeof(unsigned char))) & 255));
 #line 331 "std/cryptography/blake2/module.ae"
 i = (i + 1);
         }
@@ -54186,7 +54186,7 @@ while (i < length) {
         if (AETHER_RT_DATA_PRESENT(aether_caps_armed) && atomic_load_explicit(&aether_caps_armed, memory_order_relaxed) && aether_exec_poll()) { __aether_abort_call(); break; }
         {
 #line 402 "std/cryptography/blake2/module.ae"
-blake2_push_byte(c, (*(unsigned char*)aether_slice_at(data, (int64_t)(i), sizeof(unsigned char), "std/cryptography/blake2/module.ae", 402)));
+blake2_push_byte(c, (*(unsigned char*)aether_slice_view_at(data, (int64_t)(i), sizeof(unsigned char))));
 #line 403 "std/cryptography/blake2/module.ae"
 i = (i + 1);
         }
@@ -54235,7 +54235,7 @@ while (i < 8) {
                 if (AETHER_RT_DATA_PRESENT(aether_caps_armed) && atomic_load_explicit(&aether_caps_armed, memory_order_relaxed) && aether_exec_poll()) { __aether_abort_call(); break; }
                 {
 #line 433 "std/cryptography/blake2/module.ae"
-blake2_store_le64(full, (i * 8), c->h[aether_array_index((int64_t)(i), 16, "std/cryptography/blake2/module.ae", 433)]);
+blake2_store_le64(full, (i * 8), c->h[i]);
 #line 434 "std/cryptography/blake2/module.ae"
 i = (i + 1);
                 }
@@ -54250,7 +54250,7 @@ while (i < 8) {
                 if (AETHER_RT_DATA_PRESENT(aether_caps_armed) && atomic_load_explicit(&aether_caps_armed, memory_order_relaxed) && aether_exec_poll()) { __aether_abort_call(); break; }
                 {
 #line 439 "std/cryptography/blake2/module.ae"
-bytes_set_le32(full, (i * 4), (c->h[aether_array_index((int64_t)(i), 16, "std/cryptography/blake2/module.ae", 439)] & 0xFFFFFFFF));
+bytes_set_le32(full, (i * 4), (c->h[i] & 0xFFFFFFFF));
 #line 440 "std/cryptography/blake2/module.ae"
 i = (i + 1);
                 }
@@ -55284,7 +55284,7 @@ while (i < 4) {
         if (AETHER_RT_DATA_PRESENT(aether_caps_armed) && atomic_load_explicit(&aether_caps_armed, memory_order_relaxed) && aether_exec_poll()) { __aether_abort_call(); break; }
         {
 #line 310 "std/cryptography/blake3/module.ae"
-blake3_set_word(c->theV, (ae_const_blake3_NUMWORDS + i), ae_const_blake3_IV[aether_array_index((int64_t)(i), 8, "std/cryptography/blake3/module.ae", 310)]);
+blake3_set_word(c->theV, (ae_const_blake3_NUMWORDS + i), ae_const_blake3_IV[i]);
 #line 311 "std/cryptography/blake3/module.ae"
 i = (i + 1);
         }
@@ -55354,7 +55354,7 @@ while (i < 4) {
         if (AETHER_RT_DATA_PRESENT(aether_caps_armed) && atomic_load_explicit(&aether_caps_armed, memory_order_relaxed) && aether_exec_poll()) { __aether_abort_call(); break; }
         {
 #line 347 "std/cryptography/blake3/module.ae"
-blake3_set_word(c->theV, (ae_const_blake3_NUMWORDS + i), ae_const_blake3_IV[aether_array_index((int64_t)(i), 8, "std/cryptography/blake3/module.ae", 347)]);
+blake3_set_word(c->theV, (ae_const_blake3_NUMWORDS + i), ae_const_blake3_IV[i]);
 #line 348 "std/cryptography/blake3/module.ae"
 i = (i + 1);
         }
@@ -55390,7 +55390,7 @@ while (i < 4) {
         if (AETHER_RT_DATA_PRESENT(aether_caps_armed) && atomic_load_explicit(&aether_caps_armed, memory_order_relaxed) && aether_exec_poll()) { __aether_abort_call(); break; }
         {
 #line 366 "std/cryptography/blake3/module.ae"
-blake3_set_word(c->theV, (ae_const_blake3_NUMWORDS + i), ae_const_blake3_IV[aether_array_index((int64_t)(i), 8, "std/cryptography/blake3/module.ae", 366)]);
+blake3_set_word(c->theV, (ae_const_blake3_NUMWORDS + i), ae_const_blake3_IV[i]);
 #line 367 "std/cryptography/blake3/module.ae"
 i = (i + 1);
         }
@@ -56484,7 +56484,7 @@ while (i < 8) {
         if (AETHER_RT_DATA_PRESENT(aether_caps_armed) && atomic_load_explicit(&aether_caps_armed, memory_order_relaxed) && aether_exec_poll()) { __aether_abort_call(); break; }
         {
 #line 77 "std/cryptography/chacha20poly1305/module.ae"
-(st[aether_array_index((int64_t)((4 + i)), 16, "std/cryptography/chacha20poly1305/module.ae", 77)] = chacha20poly1305_le32(key, (i * 4)));
+(st[(4 + i)] = chacha20poly1305_le32(key, (i * 4)));
 #line 78 "std/cryptography/chacha20poly1305/module.ae"
 i = (i + 1);
         }
@@ -56533,7 +56533,7 @@ while (i < 16) {
         if (AETHER_RT_DATA_PRESENT(aether_caps_armed) && atomic_load_explicit(&aether_caps_armed, memory_order_relaxed) && aether_exec_poll()) { __aether_abort_call(); break; }
         {
 #line 105 "std/cryptography/chacha20poly1305/module.ae"
-v = chacha20poly1305_m32((work[aether_array_index((int64_t)(i), 16, "std/cryptography/chacha20poly1305/module.ae", 105)] + st[aether_array_index((int64_t)(i), 16, "std/cryptography/chacha20poly1305/module.ae", 105)]));
+v = chacha20poly1305_m32((work[i] + st[i]));
 #line 106 "std/cryptography/chacha20poly1305/module.ae"
 chacha20poly1305_set_le32(out, (i * 4), v);
 #line 107 "std/cryptography/chacha20poly1305/module.ae"
@@ -57754,7 +57754,7 @@ while (i < (aether_slice_len_int(a))) {
         if (AETHER_RT_DATA_PRESENT(aether_caps_armed) && atomic_load_explicit(&aether_caps_armed, memory_order_relaxed) && aether_exec_poll()) { __aether_abort_call(); break; }
         {
 #line 95 "std/cryptography/ct/module.ae"
-acc = (acc | (((*(unsigned char*)aether_slice_at(a, (int64_t)(i), sizeof(unsigned char), "std/cryptography/ct/module.ae", 95)) ^ (*(unsigned char*)aether_slice_at(b, (int64_t)(i), sizeof(unsigned char), "std/cryptography/ct/module.ae", 95))) & 255));
+acc = (acc | (((*(unsigned char*)aether_slice_view_at(a, (int64_t)(i), sizeof(unsigned char))) ^ (*(unsigned char*)aether_slice_at(b, (int64_t)(i), sizeof(unsigned char), "std/cryptography/ct/module.ae", 95))) & 255));
 #line 96 "std/cryptography/ct/module.ae"
 i = (i + 1);
         }
@@ -57999,7 +57999,7 @@ while (j < pd_len) {
         if (AETHER_RT_DATA_PRESENT(aether_caps_armed) && atomic_load_explicit(&aether_caps_armed, memory_order_relaxed) && aether_exec_poll()) { __aether_abort_call(); break; }
         {
 #line 88 "std/cryptography/drbg/module.ae"
-bytes_set(buf, (ms + 1 + j), (*(unsigned char*)aether_slice_at(provided_data, (int64_t)(j), sizeof(unsigned char), "std/cryptography/drbg/module.ae", 88)));
+bytes_set(buf, (ms + 1 + j), (*(unsigned char*)aether_slice_view_at(provided_data, (int64_t)(j), sizeof(unsigned char))));
 #line 89 "std/cryptography/drbg/module.ae"
 j = (j + 1);
         }
@@ -58054,7 +58054,7 @@ while (j < pd_len) {
         if (AETHER_RT_DATA_PRESENT(aether_caps_armed) && atomic_load_explicit(&aether_caps_armed, memory_order_relaxed) && aether_exec_poll()) { __aether_abort_call(); break; }
         {
 #line 115 "std/cryptography/drbg/module.ae"
-bytes_set(buf2, (ms + 1 + j), (*(unsigned char*)aether_slice_at(provided_data, (int64_t)(j), sizeof(unsigned char), "std/cryptography/drbg/module.ae", 115)));
+bytes_set(buf2, (ms + 1 + j), (*(unsigned char*)aether_slice_view_at(provided_data, (int64_t)(j), sizeof(unsigned char))));
 #line 116 "std/cryptography/drbg/module.ae"
 j = (j + 1);
         }
@@ -58212,7 +58212,7 @@ while (i < alen) {
         if (AETHER_RT_DATA_PRESENT(aether_caps_armed) && atomic_load_explicit(&aether_caps_armed, memory_order_relaxed) && aether_exec_poll()) { __aether_abort_call(); break; }
         {
 #line 143 "std/cryptography/drbg/module.ae"
-bytes_set(out, off, (*(unsigned char*)aether_slice_at(a, (int64_t)(i), sizeof(unsigned char), "std/cryptography/drbg/module.ae", 143)));
+bytes_set(out, off, (*(unsigned char*)aether_slice_view_at(a, (int64_t)(i), sizeof(unsigned char))));
 #line 144 "std/cryptography/drbg/module.ae"
 off = (off + 1);
 #line 145 "std/cryptography/drbg/module.ae"
@@ -58225,7 +58225,7 @@ while (i < blen) {
         if (AETHER_RT_DATA_PRESENT(aether_caps_armed) && atomic_load_explicit(&aether_caps_armed, memory_order_relaxed) && aether_exec_poll()) { __aether_abort_call(); break; }
         {
 #line 149 "std/cryptography/drbg/module.ae"
-bytes_set(out, off, (*(unsigned char*)aether_slice_at(b, (int64_t)(i), sizeof(unsigned char), "std/cryptography/drbg/module.ae", 149)));
+bytes_set(out, off, (*(unsigned char*)aether_slice_view_at(b, (int64_t)(i), sizeof(unsigned char))));
 #line 150 "std/cryptography/drbg/module.ae"
 off = (off + 1);
 #line 151 "std/cryptography/drbg/module.ae"
@@ -58238,7 +58238,7 @@ while (i < clen) {
         if (AETHER_RT_DATA_PRESENT(aether_caps_armed) && atomic_load_explicit(&aether_caps_armed, memory_order_relaxed) && aether_exec_poll()) { __aether_abort_call(); break; }
         {
 #line 155 "std/cryptography/drbg/module.ae"
-bytes_set(out, off, (*(unsigned char*)aether_slice_at(c, (int64_t)(i), sizeof(unsigned char), "std/cryptography/drbg/module.ae", 155)));
+bytes_set(out, off, (*(unsigned char*)aether_slice_view_at(c, (int64_t)(i), sizeof(unsigned char))));
 #line 156 "std/cryptography/drbg/module.ae"
 off = (off + 1);
 #line 157 "std/cryptography/drbg/module.ae"
@@ -59678,11 +59678,11 @@ while (i < 16) {
         if (AETHER_RT_DATA_PRESENT(aether_caps_armed) && atomic_load_explicit(&aether_caps_armed, memory_order_relaxed) && aether_exec_poll()) { __aether_abort_call(); break; }
         {
 #line 492 "std/cryptography/dstu7564/module.ae"
-(ctx->state[aether_array_index((int64_t)(i), 16, "std/cryptography/dstu7564/module.ae", 492)] = 0);
+(ctx->state[i] = 0);
 #line 493 "std/cryptography/dstu7564/module.ae"
-(ctx->temp_state1[aether_array_index((int64_t)(i), 16, "std/cryptography/dstu7564/module.ae", 493)] = 0);
+(ctx->temp_state1[i] = 0);
 #line 494 "std/cryptography/dstu7564/module.ae"
-(ctx->temp_state2[aether_array_index((int64_t)(i), 16, "std/cryptography/dstu7564/module.ae", 494)] = 0);
+(ctx->temp_state2[i] = 0);
 #line 495 "std/cryptography/dstu7564/module.ae"
 i = (i + 1);
         }
@@ -59777,7 +59777,7 @@ while (i < length) {
         if (AETHER_RT_DATA_PRESENT(aether_caps_armed) && atomic_load_explicit(&aether_caps_armed, memory_order_relaxed) && aether_exec_poll()) { __aether_abort_call(); break; }
         {
 #line 514 "std/cryptography/dstu7564/module.ae"
-b = (*(unsigned char*)aether_slice_at(data, (int64_t)(i), sizeof(unsigned char), "std/cryptography/dstu7564/module.ae", 514));
+b = (*(unsigned char*)aether_slice_view_at(data, (int64_t)(i), sizeof(unsigned char)));
 #line 515 "std/cryptography/dstu7564/module.ae"
 bytes_set(c_ctx->buf, c_ctx->buf_off, (b & 255));
 #line 516 "std/cryptography/dstu7564/module.ae"
@@ -64412,7 +64412,7 @@ r = (r ^ ae_const_gost3411_2012_STREEBOG_T[aether_array_index((int64_t)((1536 + 
 #line 643 "std/cryptography/gost3411_2012/module.ae"
 r = (r ^ ae_const_gost3411_2012_STREEBOG_T[aether_array_index((int64_t)((1792 + v7)), 2048, "std/cryptography/gost3411_2012/module.ae", 643)]);
 #line 645 "std/cryptography/gost3411_2012/module.ae"
-(res[aether_array_index((int64_t)(w), 8, "std/cryptography/gost3411_2012/module.ae", 645)] = r);
+(res[w] = r);
 #line 646 "std/cryptography/gost3411_2012/module.ae"
 w = (w + 1);
         }
@@ -64424,7 +64424,7 @@ while (w < 8) {
         if (AETHER_RT_DATA_PRESENT(aether_caps_armed) && atomic_load_explicit(&aether_caps_armed, memory_order_relaxed) && aether_exec_poll()) { __aether_abort_call(); break; }
         {
 #line 651 "std/cryptography/gost3411_2012/module.ae"
-r_w = res[aether_array_index((int64_t)(w), 8, "std/cryptography/gost3411_2012/module.ae", 651)];
+r_w = res[w];
 #line 652 "std/cryptography/gost3411_2012/module.ae"
 gost3411_2012_store_le64(V, (w * 8), r_w);
 #line 653 "std/cryptography/gost3411_2012/module.ae"
@@ -64653,7 +64653,7 @@ while (i < length) {
         if (AETHER_RT_DATA_PRESENT(aether_caps_armed) && atomic_load_explicit(&aether_caps_armed, memory_order_relaxed) && aether_exec_poll()) { __aether_abort_call(); break; }
         {
 #line 750 "std/cryptography/gost3411_2012/module.ae"
-gost3411_2012_update_byte(c, (*(unsigned char*)aether_slice_at(data, (int64_t)(i), sizeof(unsigned char), "std/cryptography/gost3411_2012/module.ae", 750)));
+gost3411_2012_update_byte(c, (*(unsigned char*)aether_slice_view_at(data, (int64_t)(i), sizeof(unsigned char))));
 #line 751 "std/cryptography/gost3411_2012/module.ae"
 i = (i + 1);
         }
@@ -65469,7 +65469,7 @@ while (i < length) {
         if (AETHER_RT_DATA_PRESENT(aether_caps_armed) && atomic_load_explicit(&aether_caps_armed, memory_order_relaxed) && aether_exec_poll()) { __aether_abort_call(); break; }
         {
 #line 271 "std/cryptography/haraka256/module.ae"
-haraka256_update_byte(c, (*(unsigned char*)aether_slice_at(data, (int64_t)(i), sizeof(unsigned char), "std/cryptography/haraka256/module.ae", 271)));
+haraka256_update_byte(c, (*(unsigned char*)aether_slice_view_at(data, (int64_t)(i), sizeof(unsigned char))));
 #line 272 "std/cryptography/haraka256/module.ae"
 i = (i + 1);
         }
@@ -66252,7 +66252,7 @@ while (i < length) {
         if (AETHER_RT_DATA_PRESENT(aether_caps_armed) && atomic_load_explicit(&aether_caps_armed, memory_order_relaxed) && aether_exec_poll()) { __aether_abort_call(); break; }
         {
 #line 323 "std/cryptography/haraka512/module.ae"
-haraka512_update_byte(c, (*(unsigned char*)aether_slice_at(data, (int64_t)(i), sizeof(unsigned char), "std/cryptography/haraka512/module.ae", 323)));
+haraka512_update_byte(c, (*(unsigned char*)aether_slice_view_at(data, (int64_t)(i), sizeof(unsigned char))));
 #line 324 "std/cryptography/haraka512/module.ae"
 i = (i + 1);
         }
@@ -67822,7 +67822,7 @@ while (i < length) {
         if (AETHER_RT_DATA_PRESENT(aether_caps_armed) && atomic_load_explicit(&aether_caps_armed, memory_order_relaxed) && aether_exec_poll()) { __aether_abort_call(); break; }
         {
 #line 92 "std/cryptography/isap/module.ae"
-b = (*(unsigned char*)aether_slice_at(data, (int64_t)(i), sizeof(unsigned char), "std/cryptography/isap/module.ae", 92));
+b = (*(unsigned char*)aether_slice_view_at(data, (int64_t)(i), sizeof(unsigned char)));
 #line 93 "std/cryptography/isap/module.ae"
 bytes_set(c->block, c->block_len, (b & 255));
 #line 94 "std/cryptography/isap/module.ae"
@@ -70856,7 +70856,7 @@ while (i < 64) {
         if (AETHER_RT_DATA_PRESENT(aether_caps_armed) && atomic_load_explicit(&aether_caps_armed, memory_order_relaxed) && aether_exec_poll()) { __aether_abort_call(); break; }
         {
 #line 391 "std/cryptography/mlkem/module.ae"
-z = ae_const_mlkem_ZETAS[aether_array_index((int64_t)((64 + i)), 128, "std/cryptography/mlkem/module.ae", 391)];
+z = ae_const_mlkem_ZETAS[(64 + i)];
 #line 392 "std/cryptography/mlkem/module.ae"
 mlkem_basemul(rpv, rb, (4 * i), (*(int*)aether_slice_view_at(apv, (int64_t)((ab + (4 * i))), sizeof(int))), (*(int*)aether_slice_view_at(apv, (int64_t)((ab + (4 * i) + 1)), sizeof(int))), (*(int*)aether_slice_view_at(bpv, (int64_t)((bb + (4 * i))), sizeof(int))), (*(int*)aether_slice_view_at(bpv, (int64_t)((bb + (4 * i) + 1)), sizeof(int))), z);
 #line 395 "std/cryptography/mlkem/module.ae"
@@ -70883,7 +70883,7 @@ while (i < 64) {
         if (AETHER_RT_DATA_PRESENT(aether_caps_armed) && atomic_load_explicit(&aether_caps_armed, memory_order_relaxed) && aether_exec_poll()) { __aether_abort_call(); break; }
         {
 #line 391 "std/cryptography/mlkem/module.ae"
-z = ae_const_mlkem_ZETAS[aether_array_index((int64_t)((64 + i)), 128, "std/cryptography/mlkem/module.ae", 391)];
+z = ae_const_mlkem_ZETAS[(64 + i)];
 #line 392 "std/cryptography/mlkem/module.ae"
 mlkem_basemul(rpv, rb, (4 * i), (*(int*)aether_slice_at(apv, (int64_t)((ab + (4 * i))), sizeof(int), "std/cryptography/mlkem/module.ae", 393)), (*(int*)aether_slice_at(apv, (int64_t)((ab + (4 * i) + 1)), sizeof(int), "std/cryptography/mlkem/module.ae", 393)), (*(int*)aether_slice_at(bpv, (int64_t)((bb + (4 * i))), sizeof(int), "std/cryptography/mlkem/module.ae", 394)), (*(int*)aether_slice_at(bpv, (int64_t)((bb + (4 * i) + 1)), sizeof(int), "std/cryptography/mlkem/module.ae", 394)), z);
 #line 395 "std/cryptography/mlkem/module.ae"
@@ -75498,7 +75498,7 @@ while (i < length) {
         if (AETHER_RT_DATA_PRESENT(aether_caps_armed) && atomic_load_explicit(&aether_caps_armed, memory_order_relaxed) && aether_exec_poll()) { __aether_abort_call(); break; }
         {
 #line 239 "std/cryptography/photon_beetle/module.ae"
-b = (*(unsigned char*)aether_slice_at(data, (int64_t)(i), sizeof(unsigned char), "std/cryptography/photon_beetle/module.ae", 239));
+b = (*(unsigned char*)aether_slice_view_at(data, (int64_t)(i), sizeof(unsigned char)));
 #line 240 "std/cryptography/photon_beetle/module.ae"
 bytes_set(c->block, c->block_len, (b & 255));
 #line 241 "std/cryptography/photon_beetle/module.ae"
@@ -77691,7 +77691,7 @@ _AE_C11_ONLY(int _eo260;) while (i < len) {
         if (AETHER_RT_DATA_PRESENT(aether_caps_armed) && atomic_load_explicit(&aether_caps_armed, memory_order_relaxed) && aether_exec_poll()) { __aether_abort_call(); break; }
         {
 #line 884 "std/cryptography/rsa/module.ae"
-bytes_set(dst, i, (_AE_SEQ_OPEN _AE_SEQ_LET(_eo260) (bytes_get(dst, i)) _AE_SEQ_NEXT (_eo260 ^ (*(unsigned char*)aether_slice_at(src, (int64_t)(i), sizeof(unsigned char), "std/cryptography/rsa/module.ae", 884))) _AE_SEQ_CLOSE & 0xFF));
+bytes_set(dst, i, (_AE_SEQ_OPEN _AE_SEQ_LET(_eo260) (bytes_get(dst, i)) _AE_SEQ_NEXT (_eo260 ^ (*(unsigned char*)aether_slice_view_at(src, (int64_t)(i), sizeof(unsigned char)))) _AE_SEQ_CLOSE & 0xFF));
 #line 885 "std/cryptography/rsa/module.ae"
 i = (i + 1);
         }
@@ -79195,7 +79195,7 @@ while (i < 16) {
 #line 175 "std/cryptography/sha2/module.ae"
 word = bytes_get_be32(ctx->block, (i * 4));
 #line 178 "std/cryptography/sha2/module.ae"
-(ctx->w[aether_array_index((int64_t)(i), 80, "std/cryptography/sha2/module.ae", 178)] = sha2_m32(word));
+(ctx->w[i] = sha2_m32(word));
 #line 179 "std/cryptography/sha2/module.ae"
 i = (i + 1);
         }
@@ -79213,13 +79213,13 @@ while (i < 64) {
         if (AETHER_RT_DATA_PRESENT(aether_caps_armed) && atomic_load_explicit(&aether_caps_armed, memory_order_relaxed) && aether_exec_poll()) { __aether_abort_call(); break; }
         {
 #line 184 "std/cryptography/sha2/module.ae"
-w2 = ctx->w[aether_array_index((int64_t)((i - 2)), 80, "std/cryptography/sha2/module.ae", 184)];
+w2 = ctx->w[(i - 2)];
 #line 185 "std/cryptography/sha2/module.ae"
-w7 = ctx->w[aether_array_index((int64_t)((i - 7)), 80, "std/cryptography/sha2/module.ae", 185)];
+w7 = ctx->w[(i - 7)];
 #line 186 "std/cryptography/sha2/module.ae"
-w15 = ctx->w[aether_array_index((int64_t)((i - 15)), 80, "std/cryptography/sha2/module.ae", 186)];
+w15 = ctx->w[(i - 15)];
 #line 187 "std/cryptography/sha2/module.ae"
-w16 = ctx->w[aether_array_index((int64_t)((i - 16)), 80, "std/cryptography/sha2/module.ae", 187)];
+w16 = ctx->w[(i - 16)];
 #line 189 "std/cryptography/sha2/module.ae"
 t1 = sha2_theta1_256((w2 & 0xFFFFFFFF));
 #line 190 "std/cryptography/sha2/module.ae"
@@ -79227,7 +79227,7 @@ t0 = sha2_theta0_256((w15 & 0xFFFFFFFF));
 #line 191 "std/cryptography/sha2/module.ae"
 v = sha2_m32((t1 + w7 + t0 + w16));
 #line 192 "std/cryptography/sha2/module.ae"
-(ctx->w[aether_array_index((int64_t)(i), 80, "std/cryptography/sha2/module.ae", 192)] = v);
+(ctx->w[i] = v);
 #line 193 "std/cryptography/sha2/module.ae"
 i = (i + 1);
         }
@@ -79261,9 +79261,9 @@ while (i < 64) {
         if (AETHER_RT_DATA_PRESENT(aether_caps_armed) && atomic_load_explicit(&aether_caps_armed, memory_order_relaxed) && aether_exec_poll()) { __aether_abort_call(); break; }
         {
 #line 207 "std/cryptography/sha2/module.ae"
-kv = ae_const_sha2_K256[aether_array_index((int64_t)(i), 64, "std/cryptography/sha2/module.ae", 207)];
+kv = ae_const_sha2_K256[i];
 #line 208 "std/cryptography/sha2/module.ae"
-wv = ctx->w[aether_array_index((int64_t)(i), 80, "std/cryptography/sha2/module.ae", 208)];
+wv = ctx->w[i];
 #line 209 "std/cryptography/sha2/module.ae"
 s1 = sha2_sum1_256(e);
 #line 210 "std/cryptography/sha2/module.ae"
@@ -79325,7 +79325,7 @@ while (i < 16) {
 #line 242 "std/cryptography/sha2/module.ae"
 word = bytes_get_be64(ctx->block, (i * 8));
 #line 243 "std/cryptography/sha2/module.ae"
-(ctx->w[aether_array_index((int64_t)(i), 80, "std/cryptography/sha2/module.ae", 243)] = word);
+(ctx->w[i] = word);
 #line 244 "std/cryptography/sha2/module.ae"
 i = (i + 1);
         }
@@ -79341,17 +79341,17 @@ while (i < 80) {
         if (AETHER_RT_DATA_PRESENT(aether_caps_armed) && atomic_load_explicit(&aether_caps_armed, memory_order_relaxed) && aether_exec_poll()) { __aether_abort_call(); break; }
         {
 #line 248 "std/cryptography/sha2/module.ae"
-w2 = ctx->w[aether_array_index((int64_t)((i - 2)), 80, "std/cryptography/sha2/module.ae", 248)];
+w2 = ctx->w[(i - 2)];
 #line 249 "std/cryptography/sha2/module.ae"
-w7 = ctx->w[aether_array_index((int64_t)((i - 7)), 80, "std/cryptography/sha2/module.ae", 249)];
+w7 = ctx->w[(i - 7)];
 #line 250 "std/cryptography/sha2/module.ae"
-w15 = ctx->w[aether_array_index((int64_t)((i - 15)), 80, "std/cryptography/sha2/module.ae", 250)];
+w15 = ctx->w[(i - 15)];
 #line 251 "std/cryptography/sha2/module.ae"
-w16 = ctx->w[aether_array_index((int64_t)((i - 16)), 80, "std/cryptography/sha2/module.ae", 251)];
+w16 = ctx->w[(i - 16)];
 #line 252 "std/cryptography/sha2/module.ae"
 v = (_AE_SEQ_OPEN _AE_SEQ_LET(_eo281) (sha2_sigma1_512(w2) + w7) _AE_SEQ_NEXT (_eo281 + sha2_sigma0_512(w15)) _AE_SEQ_CLOSE + w16);
 #line 253 "std/cryptography/sha2/module.ae"
-(ctx->w[aether_array_index((int64_t)(i), 80, "std/cryptography/sha2/module.ae", 253)] = v);
+(ctx->w[i] = v);
 #line 254 "std/cryptography/sha2/module.ae"
 i = (i + 1);
         }
@@ -79382,9 +79382,9 @@ while (i < 80) {
         if (AETHER_RT_DATA_PRESENT(aether_caps_armed) && atomic_load_explicit(&aether_caps_armed, memory_order_relaxed) && aether_exec_poll()) { __aether_abort_call(); break; }
         {
 #line 268 "std/cryptography/sha2/module.ae"
-kv = ae_const_sha2_K512[aether_array_index((int64_t)(i), 80, "std/cryptography/sha2/module.ae", 268)];
+kv = ae_const_sha2_K512[i];
 #line 269 "std/cryptography/sha2/module.ae"
-wv = ctx->w[aether_array_index((int64_t)(i), 80, "std/cryptography/sha2/module.ae", 269)];
+wv = ctx->w[i];
 #line 270 "std/cryptography/sha2/module.ae"
 t1 = (_AE_SEQ_OPEN _AE_SEQ_LET(_eo282) (h + sha2_sum1_512(e)) _AE_SEQ_NEXT (_eo282 + sha2_ch64(e, f, g)) _AE_SEQ_CLOSE + kv + wv);
 #line 271 "std/cryptography/sha2/module.ae"
@@ -79755,7 +79755,7 @@ while (i < length) {
         if (AETHER_RT_DATA_PRESENT(aether_caps_armed) && atomic_load_explicit(&aether_caps_armed, memory_order_relaxed) && aether_exec_poll()) { __aether_abort_call(); break; }
         {
 #line 415 "std/cryptography/sha2/module.ae"
-b = (*(unsigned char*)aether_slice_at(data, (int64_t)(i), sizeof(unsigned char), "std/cryptography/sha2/module.ae", 415));
+b = (*(unsigned char*)aether_slice_view_at(data, (int64_t)(i), sizeof(unsigned char)));
 #line 416 "std/cryptography/sha2/module.ae"
 bytes_set(c->block, c->block_len, (b & 255));
 #line 417 "std/cryptography/sha2/module.ae"
@@ -80554,9 +80554,9 @@ while (x < 5) {
                 if (AETHER_RT_DATA_PRESENT(aether_caps_armed) && atomic_load_explicit(&aether_caps_armed, memory_order_relaxed) && aether_exec_poll()) { __aether_abort_call(); break; }
                 {
 #line 105 "std/cryptography/sha3/module.ae"
-v = (c->s[aether_array_index((int64_t)(x), 25, "std/cryptography/sha3/module.ae", 105)] ^ c->s[aether_array_index((int64_t)((x + 5)), 25, "std/cryptography/sha3/module.ae", 106)] ^ c->s[aether_array_index((int64_t)((x + 10)), 25, "std/cryptography/sha3/module.ae", 107)] ^ c->s[aether_array_index((int64_t)((x + 15)), 25, "std/cryptography/sha3/module.ae", 108)] ^ c->s[aether_array_index((int64_t)((x + 20)), 25, "std/cryptography/sha3/module.ae", 109)]);
+v = (c->s[x] ^ c->s[(x + 5)] ^ c->s[(x + 10)] ^ c->s[(x + 15)] ^ c->s[(x + 20)]);
 #line 110 "std/cryptography/sha3/module.ae"
-(c->cc[aether_array_index((int64_t)(x), 5, "std/cryptography/sha3/module.ae", 110)] = v);
+(c->cc[x] = v);
 #line 111 "std/cryptography/sha3/module.ae"
 x = (x + 1);
                 }
@@ -80573,7 +80573,7 @@ xp1 = ((x + 1) % 5);
 #line 117 "std/cryptography/sha3/module.ae"
 d = _AE_SEQ_OPEN _AE_SEQ_LET(_eo285) (c->cc[aether_array_index((int64_t)(xm1), 5, "std/cryptography/sha3/module.ae", 117)]) _AE_SEQ_NEXT (_eo285 ^ bits_rotl64(c->cc[aether_array_index((int64_t)(xp1), 5, "std/cryptography/sha3/module.ae", 118)], 1)) _AE_SEQ_CLOSE;
 #line 119 "std/cryptography/sha3/module.ae"
-(c->dd[aether_array_index((int64_t)(x), 5, "std/cryptography/sha3/module.ae", 119)] = d);
+(c->dd[x] = d);
 #line 120 "std/cryptography/sha3/module.ae"
 x = (x + 1);
                 }
@@ -80584,7 +80584,7 @@ while (x < 5) {
                 if (AETHER_RT_DATA_PRESENT(aether_caps_armed) && atomic_load_explicit(&aether_caps_armed, memory_order_relaxed) && aether_exec_poll()) { __aether_abort_call(); break; }
                 {
 #line 124 "std/cryptography/sha3/module.ae"
-d = c->dd[aether_array_index((int64_t)(x), 5, "std/cryptography/sha3/module.ae", 124)];
+d = c->dd[x];
 #line 125 "std/cryptography/sha3/module.ae"
 y = 0;
 while (y < 5) {
@@ -80647,13 +80647,13 @@ while (x < 5) {
                         if (AETHER_RT_DATA_PRESENT(aether_caps_armed) && atomic_load_explicit(&aether_caps_armed, memory_order_relaxed) && aether_exec_poll()) { __aether_abort_call(); break; }
                         {
 #line 157 "std/cryptography/sha3/module.ae"
-b0 = c->bb[aether_array_index((int64_t)((x + (5 * y))), 25, "std/cryptography/sha3/module.ae", 157)];
+b0 = c->bb[(x + (5 * y))];
 #line 158 "std/cryptography/sha3/module.ae"
-b1 = c->bb[aether_array_index((int64_t)((((x + 1) % 5) + (5 * y))), 25, "std/cryptography/sha3/module.ae", 158)];
+b1 = c->bb[(((x + 1) % 5) + (5 * y))];
 #line 159 "std/cryptography/sha3/module.ae"
-b2 = c->bb[aether_array_index((int64_t)((((x + 2) % 5) + (5 * y))), 25, "std/cryptography/sha3/module.ae", 159)];
+b2 = c->bb[(((x + 2) % 5) + (5 * y))];
 #line 160 "std/cryptography/sha3/module.ae"
-(c->s[aether_array_index((int64_t)((x + (5 * y))), 25, "std/cryptography/sha3/module.ae", 160)] = (b0 ^ ((~(b1)) & b2)));
+(c->s[(x + (5 * y))] = (b0 ^ ((~(b1)) & b2)));
 #line 161 "std/cryptography/sha3/module.ae"
 x = (x + 1);
                         }
@@ -80663,7 +80663,7 @@ y = (y + 1);
                 }
             }
 #line 167 "std/cryptography/sha3/module.ae"
-(c->s[0] = (c->s[0] ^ ae_const_sha3_RC_K[aether_array_index((int64_t)(rnd), 24, "std/cryptography/sha3/module.ae", 167)]));
+(c->s[0] = (c->s[0] ^ ae_const_sha3_RC_K[rnd]));
 #line 169 "std/cryptography/sha3/module.ae"
 rnd = (rnd + 1);
         }
@@ -80890,7 +80890,7 @@ while (i < 25) {
         if (AETHER_RT_DATA_PRESENT(aether_caps_armed) && atomic_load_explicit(&aether_caps_armed, memory_order_relaxed) && aether_exec_poll()) { __aether_abort_call(); break; }
         {
 #line 278 "std/cryptography/sha3/module.ae"
-(ctx->s[aether_array_index((int64_t)(i), 25, "std/cryptography/sha3/module.ae", 278)] = 0);
+(ctx->s[i] = 0);
 #line 279 "std/cryptography/sha3/module.ae"
 i = (i + 1);
         }
@@ -80980,7 +80980,7 @@ while (i < length) {
         if (AETHER_RT_DATA_PRESENT(aether_caps_armed) && atomic_load_explicit(&aether_caps_armed, memory_order_relaxed) && aether_exec_poll()) { __aether_abort_call(); break; }
         {
 #line 294 "std/cryptography/sha3/module.ae"
-b = (*(unsigned char*)aether_slice_at(data, (int64_t)(i), sizeof(unsigned char), "std/cryptography/sha3/module.ae", 294));
+b = (*(unsigned char*)aether_slice_view_at(data, (int64_t)(i), sizeof(unsigned char)));
 #line 295 "std/cryptography/sha3/module.ae"
 sha3_feed_byte(c, (b & 255));
 #line 296 "std/cryptography/sha3/module.ae"
@@ -81983,9 +81983,9 @@ while (j < 4) {
                         if (AETHER_RT_DATA_PRESENT(aether_caps_armed) && atomic_load_explicit(&aether_caps_armed, memory_order_relaxed) && aether_exec_poll()) { __aether_abort_call(); break; }
                         {
 #line 147 "std/cryptography/skein/module.ae"
-x0 = c->tf_out[aether_array_index((int64_t)((2 * j)), 8, "std/cryptography/skein/module.ae", 147)];
+x0 = c->tf_out[(2 * j)];
 #line 148 "std/cryptography/skein/module.ae"
-x1 = c->tf_out[aether_array_index((int64_t)(((2 * j) + 1)), 8, "std/cryptography/skein/module.ae", 148)];
+x1 = c->tf_out[((2 * j) + 1)];
 #line 149 "std/cryptography/skein/module.ae"
 y0 = (x0 + x1);
 #line 150 "std/cryptography/skein/module.ae"
@@ -81993,9 +81993,9 @@ rot = ae_const_skein_SKEIN_ROT[aether_array_index((int64_t)(((round % 8 * 4) + j
 #line 151 "std/cryptography/skein/module.ae"
 y1 = (bits_rotl64(x1, rot) ^ y0);
 #line 152 "std/cryptography/skein/module.ae"
-(c->tf_out[aether_array_index((int64_t)((2 * j)), 8, "std/cryptography/skein/module.ae", 152)] = y0);
+(c->tf_out[(2 * j)] = y0);
 #line 153 "std/cryptography/skein/module.ae"
-(c->tf_out[aether_array_index((int64_t)(((2 * j) + 1)), 8, "std/cryptography/skein/module.ae", 153)] = y1);
+(c->tf_out[((2 * j) + 1)] = y1);
 #line 154 "std/cryptography/skein/module.ae"
 j = (j + 1);
                         }
@@ -82808,7 +82808,7 @@ while (i < 16) {
 #line 114 "std/cryptography/sm3/module.ae"
 word = bytes_get_be32(c->block, (i * 4));
 #line 115 "std/cryptography/sm3/module.ae"
-(c->w[aether_array_index((int64_t)(i), 68, "std/cryptography/sm3/module.ae", 115)] = ((int64_t)word & 0xFFFFFFFF));
+(c->w[i] = ((int64_t)word & 0xFFFFFFFF));
 #line 116 "std/cryptography/sm3/module.ae"
 i = (i + 1);
         }
@@ -82837,7 +82837,7 @@ r7 = sm3_rl(wj13, 7);
 #line 125 "std/cryptography/sm3/module.ae"
 v = (_AE_SEQ_OPEN _AE_SEQ_LET(_eo290) ((sm3_p1((x & 0xFFFFFFFF)) ^ r7)) _AE_SEQ_NEXT (_eo290 ^ sm3_wg(c, (i - 6))) _AE_SEQ_CLOSE & 0xFFFFFFFF);
 #line 126 "std/cryptography/sm3/module.ae"
-(c->w[aether_array_index((int64_t)(i), 68, "std/cryptography/sm3/module.ae", 126)] = v);
+(c->w[i] = v);
 #line 127 "std/cryptography/sm3/module.ae"
 i = (i + 1);
         }
@@ -82874,7 +82874,7 @@ while (j < 16) {
 #line 142 "std/cryptography/sm3/module.ae"
 a12 = sm3_rl(a, 12);
 #line 143 "std/cryptography/sm3/module.ae"
-s1_ = sm3_m32((a12 + e + ae_const_sm3_T_SM3[aether_array_index((int64_t)(j), 64, "std/cryptography/sm3/module.ae", 143)]));
+s1_ = sm3_m32((a12 + e + ae_const_sm3_T_SM3[j]));
 #line 144 "std/cryptography/sm3/module.ae"
 ss1 = sm3_rl(s1_, 7);
 #line 145 "std/cryptography/sm3/module.ae"
@@ -82915,7 +82915,7 @@ while (j < 64) {
 #line 163 "std/cryptography/sm3/module.ae"
 a12 = sm3_rl(a, 12);
 #line 164 "std/cryptography/sm3/module.ae"
-s1_ = sm3_m32((a12 + e + ae_const_sm3_T_SM3[aether_array_index((int64_t)(j), 64, "std/cryptography/sm3/module.ae", 164)]));
+s1_ = sm3_m32((a12 + e + ae_const_sm3_T_SM3[j]));
 #line 165 "std/cryptography/sm3/module.ae"
 ss1 = sm3_rl(s1_, 7);
 #line 166 "std/cryptography/sm3/module.ae"
@@ -83108,7 +83108,7 @@ while (i < length) {
         if (AETHER_RT_DATA_PRESENT(aether_caps_armed) && atomic_load_explicit(&aether_caps_armed, memory_order_relaxed) && aether_exec_poll()) { __aether_abort_call(); break; }
         {
 #line 226 "std/cryptography/sm3/module.ae"
-b = (*(unsigned char*)aether_slice_at(data, (int64_t)(i), sizeof(unsigned char), "std/cryptography/sm3/module.ae", 226));
+b = (*(unsigned char*)aether_slice_view_at(data, (int64_t)(i), sizeof(unsigned char)));
 #line 227 "std/cryptography/sm3/module.ae"
 bytes_set(c->block, c->block_len, (b & 255));
 #line 228 "std/cryptography/sm3/module.ae"
@@ -83531,9 +83531,9 @@ while (i < 32) {
         if (AETHER_RT_DATA_PRESENT(aether_caps_armed) && atomic_load_explicit(&aether_caps_armed, memory_order_relaxed) && aether_exec_poll()) { __aether_abort_call(); break; }
         {
 #line 141 "std/cryptography/sm4/module.ae"
-prev = (((int64_t)enc_rk[aether_array_index((int64_t)((i - 3)), 32, "std/cryptography/sm4/module.ae", 141)] ^ (int64_t)enc_rk[aether_array_index((int64_t)((i - 2)), 32, "std/cryptography/sm4/module.ae", 141)] ^ (int64_t)enc_rk[aether_array_index((int64_t)((i - 1)), 32, "std/cryptography/sm4/module.ae", 141)] ^ (int64_t)ae_const_sm4_CK[aether_array_index((int64_t)(i), 32, "std/cryptography/sm4/module.ae", 141)]) & 0xFFFFFFFF);
+prev = (((int64_t)enc_rk[(i - 3)] ^ (int64_t)enc_rk[(i - 2)] ^ (int64_t)enc_rk[(i - 1)] ^ (int64_t)ae_const_sm4_CK[i]) & 0xFFFFFFFF);
 #line 142 "std/cryptography/sm4/module.ae"
-(enc_rk[aether_array_index((int64_t)(i), 32, "std/cryptography/sm4/module.ae", 142)] = (_AE_SEQ_OPEN _AE_SEQ_LET(_eo300) (enc_rk[aether_array_index((int64_t)((i - 4)), 32, "std/cryptography/sm4/module.ae", 142)]) _AE_SEQ_NEXT ((int64_t)_eo300 ^ (int64_t)sm4_t_key(prev)) _AE_SEQ_CLOSE & 0xFFFFFFFF));
+(enc_rk[i] = (_AE_SEQ_OPEN _AE_SEQ_LET(_eo300) (enc_rk[(i - 4)]) _AE_SEQ_NEXT ((int64_t)_eo300 ^ (int64_t)sm4_t_key(prev)) _AE_SEQ_CLOSE & 0xFFFFFFFF));
 #line 143 "std/cryptography/sm4/module.ae"
 i = (i + 1);
         }
@@ -83547,13 +83547,13 @@ while (i < 32) {
 if (encrypt == 1) {
                 {
 #line 150 "std/cryptography/sm4/module.ae"
-(rk[aether_array_index((int64_t)(i), 32, "std/cryptography/sm4/module.ae", 150)] = enc_rk[aether_array_index((int64_t)(i), 32, "std/cryptography/sm4/module.ae", 150)]);
+(rk[i] = enc_rk[i]);
                 }
 #line 151 "std/cryptography/sm4/module.ae"
             } else {
                 {
 #line 152 "std/cryptography/sm4/module.ae"
-(rk[aether_array_index((int64_t)(i), 32, "std/cryptography/sm4/module.ae", 152)] = enc_rk[aether_array_index((int64_t)((31 - i)), 32, "std/cryptography/sm4/module.ae", 152)]);
+(rk[i] = enc_rk[(31 - i)]);
                 }
             }
 #line 154 "std/cryptography/sm4/module.ae"
@@ -83627,7 +83627,7 @@ while (i < 32) {
         if (AETHER_RT_DATA_PRESENT(aether_caps_armed) && atomic_load_explicit(&aether_caps_armed, memory_order_relaxed) && aether_exec_poll()) { __aether_abort_call(); break; }
         {
 #line 187 "std/cryptography/sm4/module.ae"
-t = ((x1 ^ x2 ^ x3 ^ (int64_t)c->rk[aether_array_index((int64_t)(i), 32, "std/cryptography/sm4/module.ae", 187)]) & 0xFFFFFFFF);
+t = ((x1 ^ x2 ^ x3 ^ (int64_t)c->rk[i]) & 0xFFFFFFFF);
 #line 188 "std/cryptography/sm4/module.ae"
 nx = ((x0 ^ (int64_t)sm4_t_round(t)) & 0xFFFFFFFF);
 #line 189 "std/cryptography/sm4/module.ae"
@@ -85028,7 +85028,7 @@ while (i < 16) {
         if (AETHER_RT_DATA_PRESENT(aether_caps_armed) && atomic_load_explicit(&aether_caps_armed, memory_order_relaxed) && aether_exec_poll()) { __aether_abort_call(); break; }
         {
 #line 276 "std/cryptography/sparkle/module.ae"
-(ctx->state[aether_array_index((int64_t)(i), 16, "std/cryptography/sparkle/module.ae", 276)] = 0);
+(ctx->state[i] = 0);
 #line 277 "std/cryptography/sparkle/module.ae"
 i = (i + 1);
         }
@@ -85126,7 +85126,7 @@ while (i < length) {
         if (AETHER_RT_DATA_PRESENT(aether_caps_armed) && atomic_load_explicit(&aether_caps_armed, memory_order_relaxed) && aether_exec_poll()) { __aether_abort_call(); break; }
         {
 #line 297 "std/cryptography/sparkle/module.ae"
-b = (*(unsigned char*)aether_slice_at(data, (int64_t)(i), sizeof(unsigned char), "std/cryptography/sparkle/module.ae", 297));
+b = (*(unsigned char*)aether_slice_view_at(data, (int64_t)(i), sizeof(unsigned char)));
 #line 304 "std/cryptography/sparkle/module.ae"
 if (c->block_len == 16) {
                 {
@@ -85186,7 +85186,7 @@ while (i < 4) {
         if (AETHER_RT_DATA_PRESENT(aether_caps_armed) && atomic_load_explicit(&aether_caps_armed, memory_order_relaxed) && aether_exec_poll()) { __aether_abort_call(); break; }
         {
 #line 333 "std/cryptography/sparkle/module.ae"
-bytes_set_le32(out, (i * 4), (c->state[aether_array_index((int64_t)(i), 16, "std/cryptography/sparkle/module.ae", 333)] & 0xFFFFFFFF));
+bytes_set_le32(out, (i * 4), (c->state[i] & 0xFFFFFFFF));
 #line 334 "std/cryptography/sparkle/module.ae"
 i = (i + 1);
         }
@@ -85202,7 +85202,7 @@ while (i < 4) {
                 if (AETHER_RT_DATA_PRESENT(aether_caps_armed) && atomic_load_explicit(&aether_caps_armed, memory_order_relaxed) && aether_exec_poll()) { __aether_abort_call(); break; }
                 {
 #line 341 "std/cryptography/sparkle/module.ae"
-bytes_set_le32(out, (16 + (i * 4)), (c->state[aether_array_index((int64_t)(i), 16, "std/cryptography/sparkle/module.ae", 341)] & 0xFFFFFFFF));
+bytes_set_le32(out, (16 + (i * 4)), (c->state[i] & 0xFFFFFFFF));
 #line 342 "std/cryptography/sparkle/module.ae"
 i = (i + 1);
                 }
@@ -85215,7 +85215,7 @@ while (i < 4) {
                 if (AETHER_RT_DATA_PRESENT(aether_caps_armed) && atomic_load_explicit(&aether_caps_armed, memory_order_relaxed) && aether_exec_poll()) { __aether_abort_call(); break; }
                 {
 #line 347 "std/cryptography/sparkle/module.ae"
-bytes_set_le32(out, (32 + (i * 4)), (c->state[aether_array_index((int64_t)(i), 16, "std/cryptography/sparkle/module.ae", 347)] & 0xFFFFFFFF));
+bytes_set_le32(out, (32 + (i * 4)), (c->state[i] & 0xFFFFFFFF));
 #line 348 "std/cryptography/sparkle/module.ae"
 i = (i + 1);
                 }
@@ -85232,7 +85232,7 @@ while (i < 4) {
                 if (AETHER_RT_DATA_PRESENT(aether_caps_armed) && atomic_load_explicit(&aether_caps_armed, memory_order_relaxed) && aether_exec_poll()) { __aether_abort_call(); break; }
                 {
 #line 354 "std/cryptography/sparkle/module.ae"
-bytes_set_le32(out, (16 + (i * 4)), (c->state[aether_array_index((int64_t)(i), 16, "std/cryptography/sparkle/module.ae", 354)] & 0xFFFFFFFF));
+bytes_set_le32(out, (16 + (i * 4)), (c->state[i] & 0xFFFFFFFF));
 #line 355 "std/cryptography/sparkle/module.ae"
 i = (i + 1);
                 }
@@ -86004,7 +86004,7 @@ while (j < th_len) {
         if (AETHER_RT_DATA_PRESENT(aether_caps_armed) && atomic_load_explicit(&aether_caps_armed, memory_order_relaxed) && aether_exec_poll()) { __aether_abort_call(); break; }
         {
 #line 292 "std/cryptography/tls13_cert/module.ae"
-bytes_set(out, (off + j), ((*(unsigned char*)aether_slice_at(transcript_hash, (int64_t)(j), sizeof(unsigned char), "std/cryptography/tls13_cert/module.ae", 292)) & 0xFF));
+bytes_set(out, (off + j), ((*(unsigned char*)aether_slice_view_at(transcript_hash, (int64_t)(j), sizeof(unsigned char))) & 0xFF));
 #line 293 "std/cryptography/tls13_cert/module.ae"
 j = (j + 1);
         }
@@ -100259,7 +100259,7 @@ _AE_C11_ONLY(int _eo378;) while (i < n) {
         if (AETHER_RT_DATA_PRESENT(aether_caps_armed) && atomic_load_explicit(&aether_caps_armed, memory_order_relaxed) && aether_exec_poll()) { __aether_abort_call(); break; }
         {
 #line 1991 "std/cryptography/tls13_client/module.ae"
-diff = (diff | (_AE_SEQ_OPEN _AE_SEQ_LET(_eo378) (bytes_get(a, i)) _AE_SEQ_NEXT (_eo378 ^ (*(unsigned char*)aether_slice_at(b, (int64_t)(i), sizeof(unsigned char), "std/cryptography/tls13_client/module.ae", 1991))) _AE_SEQ_CLOSE & 0xFF));
+diff = (diff | (_AE_SEQ_OPEN _AE_SEQ_LET(_eo378) (bytes_get(a, i)) _AE_SEQ_NEXT (_eo378 ^ (*(unsigned char*)aether_slice_view_at(b, (int64_t)(i), sizeof(unsigned char)))) _AE_SEQ_CLOSE & 0xFF));
 #line 1992 "std/cryptography/tls13_client/module.ae"
 i = (i + 1);
         }
@@ -106203,7 +106203,7 @@ while (i < src_len) {
         if (AETHER_RT_DATA_PRESENT(aether_caps_armed) && atomic_load_explicit(&aether_caps_armed, memory_order_relaxed) && aether_exec_poll()) { __aether_abort_call(); break; }
         {
 #line 187 "std/cryptography/tls13_hs/module.ae"
-bytes_set(b, (off + i), ((*(unsigned char*)aether_slice_at(src, (int64_t)(i), sizeof(unsigned char), "std/cryptography/tls13_hs/module.ae", 187)) & 0xFF));
+bytes_set(b, (off + i), ((*(unsigned char*)aether_slice_view_at(src, (int64_t)(i), sizeof(unsigned char))) & 0xFF));
 #line 188 "std/cryptography/tls13_hs/module.ae"
 i = (i + 1);
         }
@@ -111047,7 +111047,7 @@ while (j < ctx_len) {
         if (AETHER_RT_DATA_PRESENT(aether_caps_armed) && atomic_load_explicit(&aether_caps_armed, memory_order_relaxed) && aether_exec_poll()) { __aether_abort_call(); break; }
         {
 #line 87 "std/cryptography/tls13_kdf/module.ae"
-bytes_set(hl, (ctx_pos + 1 + j), ((*(unsigned char*)aether_slice_at(context, (int64_t)(j), sizeof(unsigned char), "std/cryptography/tls13_kdf/module.ae", 87)) & 255));
+bytes_set(hl, (ctx_pos + 1 + j), ((*(unsigned char*)aether_slice_view_at(context, (int64_t)(j), sizeof(unsigned char))) & 255));
 #line 88 "std/cryptography/tls13_kdf/module.ae"
 j = (j + 1);
         }
@@ -113794,7 +113794,7 @@ _AE_C11_ONLY(int _eo446;) while (i < n) {
         if (AETHER_RT_DATA_PRESENT(aether_caps_armed) && atomic_load_explicit(&aether_caps_armed, memory_order_relaxed) && aether_exec_poll()) { __aether_abort_call(); break; }
         {
 #line 580 "std/cryptography/tls13_server/module.ae"
-diff = (diff | (_AE_SEQ_OPEN _AE_SEQ_LET(_eo446) (bytes_get(a, i)) _AE_SEQ_NEXT (_eo446 ^ (*(unsigned char*)aether_slice_at(b, (int64_t)(i), sizeof(unsigned char), "std/cryptography/tls13_server/module.ae", 580))) _AE_SEQ_CLOSE & 0xFF));
+diff = (diff | (_AE_SEQ_OPEN _AE_SEQ_LET(_eo446) (bytes_get(a, i)) _AE_SEQ_NEXT (_eo446 ^ (*(unsigned char*)aether_slice_view_at(b, (int64_t)(i), sizeof(unsigned char)))) _AE_SEQ_CLOSE & 0xFF));
 #line 581 "std/cryptography/tls13_server/module.ae"
 i = (i + 1);
         }
@@ -120713,7 +120713,7 @@ b10 = xoodyak_rotl32(a10, 11);
 #line 100 "std/cryptography/xoodyak/module.ae"
 b11 = xoodyak_rotl32(a11, 11);
 #line 103 "std/cryptography/xoodyak/module.ae"
-b0 = ((b0 ^ (int64_t)ae_const_xoodyak_XOODYAK_RC[aether_array_index((int64_t)(i), 12, "std/cryptography/xoodyak/module.ae", 103)]) & 0xFFFFFFFF);
+b0 = ((b0 ^ (int64_t)ae_const_xoodyak_XOODYAK_RC[i]) & 0xFFFFFFFF);
 #line 106 "std/cryptography/xoodyak/module.ae"
 a0 = ((b0 ^ ((~(b4)) & b8)) & 0xFFFFFFFF);
 #line 107 "std/cryptography/xoodyak/module.ae"
@@ -120840,7 +120840,7 @@ while (i < len) {
 #line 154 "std/cryptography/xoodyak/module.ae"
 b_st = bytes_get(c->m_state, i);
 #line 155 "std/cryptography/xoodyak/module.ae"
-b_buf = (*(unsigned char*)aether_slice_at(buf, (int64_t)(i), sizeof(unsigned char), "std/cryptography/xoodyak/module.ae", 155));
+b_buf = (*(unsigned char*)aether_slice_view_at(buf, (int64_t)(i), sizeof(unsigned char)));
 #line 156 "std/cryptography/xoodyak/module.ae"
 bytes_set(c->m_state, i, ((b_st ^ b_buf) & 255));
 #line 157 "std/cryptography/xoodyak/module.ae"
@@ -120996,7 +120996,7 @@ while (i < length) {
         if (AETHER_RT_DATA_PRESENT(aether_caps_armed) && atomic_load_explicit(&aether_caps_armed, memory_order_relaxed) && aether_exec_poll()) { __aether_abort_call(); break; }
         {
 #line 213 "std/cryptography/xoodyak/module.ae"
-xoodyak_update_byte(c, (*(unsigned char*)aether_slice_at(data, (int64_t)(i), sizeof(unsigned char), "std/cryptography/xoodyak/module.ae", 213)));
+xoodyak_update_byte(c, (*(unsigned char*)aether_slice_view_at(data, (int64_t)(i), sizeof(unsigned char))));
 #line 214 "std/cryptography/xoodyak/module.ae"
 i = (i + 1);
         }
@@ -123593,7 +123593,7 @@ while (i < length) {
         if (AETHER_RT_DATA_PRESENT(aether_caps_armed) && atomic_load_explicit(&aether_caps_armed, memory_order_relaxed) && aether_exec_poll()) { __aether_abort_call(); break; }
         {
 #line 66 "std/encoding/module.ae"
-c = ((*(unsigned char*)aether_slice_at(data, (int64_t)(i), sizeof(unsigned char), "std/encoding/module.ae", 66)) & 255);
+c = ((*(unsigned char*)aether_slice_view_at(data, (int64_t)(i), sizeof(unsigned char))) & 255);
 #line 67 "std/encoding/module.ae"
 bytes_set(buf, (i * 2), encoding_hex_digit(((c >> 4) & 15)));
 #line 68 "std/encoding/module.ae"
@@ -130499,7 +130499,7 @@ while (i < length) {
         if (AETHER_RT_DATA_PRESENT(aether_caps_armed) && atomic_load_explicit(&aether_caps_armed, memory_order_relaxed) && aether_exec_poll()) { __aether_abort_call(); break; }
         {
 #line 47 "std/hash/module.ae"
-b = ((int64_t)(((*(unsigned char*)aether_slice_at(data, (int64_t)(i), sizeof(unsigned char), "std/hash/module.ae", 47)) & 255)));
+b = ((int64_t)(((*(unsigned char*)aether_slice_view_at(data, (int64_t)(i), sizeof(unsigned char))) & 255)));
 #line 48 "std/hash/module.ae"
 h = ((h ^ b) & mask);
 #line 49 "std/hash/module.ae"
@@ -130576,7 +130576,7 @@ while (i < length) {
         if (AETHER_RT_DATA_PRESENT(aether_caps_armed) && atomic_load_explicit(&aether_caps_armed, memory_order_relaxed) && aether_exec_poll()) { __aether_abort_call(); break; }
         {
 #line 66 "std/hash/module.ae"
-b = ((int64_t)(((*(unsigned char*)aether_slice_at(data, (int64_t)(i), sizeof(unsigned char), "std/hash/module.ae", 66)) & 255)));
+b = ((int64_t)(((*(unsigned char*)aether_slice_view_at(data, (int64_t)(i), sizeof(unsigned char))) & 255)));
 #line 67 "std/hash/module.ae"
 h = (h ^ b);
 #line 68 "std/hash/module.ae"
@@ -131088,7 +131088,7 @@ while (i < length) {
         if (AETHER_RT_DATA_PRESENT(aether_caps_armed) && atomic_load_explicit(&aether_caps_armed, memory_order_relaxed) && aether_exec_poll()) { __aether_abort_call(); break; }
         {
 #line 294 "std/hash/module.ae"
-b = ((int64_t)(((*(unsigned char*)aether_slice_at(data, (int64_t)(i), sizeof(unsigned char), "std/hash/module.ae", 294)) & 255)));
+b = ((int64_t)(((*(unsigned char*)aether_slice_view_at(data, (int64_t)(i), sizeof(unsigned char))) & 255)));
 #line 295 "std/hash/module.ae"
 idx = ((int)(((c ^ b) & (int64_t)255)));
 #line 296 "std/hash/module.ae"
@@ -199541,8 +199541,8 @@ AETHER_WEAK_DEF int aether_std_outcome(void) { return aether_last_outcome(); }
 AETHER_WEAK_DEF const char* aether_std_outcome_text(void) { return aether_last_outcome_text(); }
 
 #include "aether_abi.h"
-#if !defined(AETHER_RUNTIME_ABI_REV) || AETHER_VERSION_NUM != 994000 || AETHER_RUNTIME_ABI_REV != 8
-#error "this C was generated by aetherc 0.994.0 (runtime ABI 0.994.0/abi8), and is compiled against the runtime headers of another Aether: generate it again with that Aether's aetherc"
+#if !defined(AETHER_RUNTIME_ABI_REV) || AETHER_VERSION_NUM != 995000 || AETHER_RUNTIME_ABI_REV != 8
+#error "this C was generated by aetherc 0.995.0 (runtime ABI 0.995.0/abi8), and is compiled against the runtime headers of another Aether: generate it again with that Aether's aetherc"
 #endif
 extern void aether_exec_note_outcome(int outcome, const char* text);
 static _Atomic int _aether_lib_abi = 0;   /* 0 not yet asked, 1 the same, 2 another */
@@ -220512,7 +220512,7 @@ static const char* const _aether_lib_struct_names[] = {
 };
 
 static const struct _AetherLibMeta _aether_lib_meta = {
-    "1.13", "0.994.0", "build/emitted-c/stdlib.ae", 1598, _aether_lib_fns, 4, _aether_lib_closures, 386, _aether_lib_consts, 140, _aether_lib_structs, _aether_lib_src_sigs, _aether_lib_fn_modules, _aether_lib_const_modules, NULL, _aether_lib_closure_modules, 1, NULL, "aether_std_string_release", "aether_std_outcome",
+    "1.13", "0.995.0", "build/emitted-c/stdlib.ae", 1598, _aether_lib_fns, 4, _aether_lib_closures, 386, _aether_lib_consts, 140, _aether_lib_structs, _aether_lib_src_sigs, _aether_lib_fn_modules, _aether_lib_const_modules, NULL, _aether_lib_closure_modules, 1, NULL, "aether_std_string_release", "aether_std_outcome",
     1, AETHER_RUNTIME_ABI_ID, "outcome_check,string_release,actors,module_structs,builder_factory"
 #if defined(__ELF__)
     ",own_runtime"

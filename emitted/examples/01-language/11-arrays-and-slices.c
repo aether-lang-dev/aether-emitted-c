@@ -766,7 +766,7 @@ int i = 0;
         for (; (i < (aether_slice_len_int(xs))); (++(i))) {
             {
 #line 19 "examples/01-language/11-arrays-and-slices.ae"
-total = (total + (*(int*)aether_slice_at(xs, (int64_t)(i), sizeof(int), "examples/01-language/11-arrays-and-slices.ae", 19)));
+total = (total + (*(int*)aether_slice_view_at(xs, (int64_t)(i), sizeof(int))));
             }
         }
     }
@@ -812,7 +812,7 @@ int i = 0;
         for (; (i < (aether_slice_len_int(xs))); (++(i))) {
             {
 #line 33 "examples/01-language/11-arrays-and-slices.ae"
-((*(int*)aether_slice_at_w(xs, (int64_t)(i), sizeof(int), "examples/01-language/11-arrays-and-slices.ae", 33)) = ((*(int*)aether_slice_at(xs, (int64_t)(i), sizeof(int), "examples/01-language/11-arrays-and-slices.ae", 33)) * 2));
+((*(int*)aether_slice_view_at_w(xs, (int64_t)(i), sizeof(int), "examples/01-language/11-arrays-and-slices.ae", 33)) = ((*(int*)aether_slice_view_at(xs, (int64_t)(i), sizeof(int))) * 2));
             }
         }
     }
@@ -870,7 +870,7 @@ if (i > 0) {
                     }
                 }
 #line 43 "examples/01-language/11-arrays-and-slices.ae"
-{ const char* _ae_new = (const char*)(_aether_interp("%s%d", (const void*)(out), (int)(*(int*)aether_slice_at(xs, (int64_t)(i), sizeof(int), "examples/01-language/11-arrays-and-slices.ae", 43)))); const char* _tmp_old = out; out = _ae_new; aether_heap_str_free(_tmp_old); }
+{ const char* _ae_new = (const char*)(_aether_interp("%s%d", (const void*)(out), (int)(*(int*)aether_slice_view_at(xs, (int64_t)(i), sizeof(int))))); const char* _tmp_old = out; out = _ae_new; aether_heap_str_free(_tmp_old); }
             }
         }
     }

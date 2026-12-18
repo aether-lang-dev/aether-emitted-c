@@ -779,7 +779,7 @@ int i = 0;
         for (; (i < (aether_slice_len_int(xs))); (++(i))) {
             {
 #line 40 "examples/04-interop/03-callbacks.ae"
-{ const char* _ae_new = (const char*)(_aether_interp("%s %d", (const void*)(out), (int)(*(int*)aether_slice_at(xs, (int64_t)(i), sizeof(int), "examples/04-interop/03-callbacks.ae", 40)))); const char* _tmp_old = out; out = _ae_new; aether_heap_str_free(_tmp_old); }
+{ const char* _ae_new = (const char*)(_aether_interp("%s %d", (const void*)(out), (int)(*(int*)aether_slice_view_at(xs, (int64_t)(i), sizeof(int))))); const char* _tmp_old = out; out = _ae_new; aether_heap_str_free(_tmp_old); }
             }
         }
     }

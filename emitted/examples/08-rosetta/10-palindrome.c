@@ -1095,7 +1095,7 @@ int64_t _fi_i_0 = 0;
                 (void)_fi_i_0;
                 for (; (_fi_i_0 < _fi_n_0); (++(_fi_i_0))) {
                     {
-{ const char* _ae_new = aether_uniform_heap_str((const char*)(_fi_xs_0[aether_array_index((int64_t)(_fi_i_0), 4, "examples/08-rosetta/10-palindrome.ae", 37)]), 0); const char* _tmp_old = s; s = _ae_new; aether_heap_str_free(_tmp_old); }
+{ const char* _ae_new = aether_uniform_heap_str((const char*)(_fi_xs_0[_fi_i_0]), 0); const char* _tmp_old = s; s = _ae_new; aether_heap_str_free(_tmp_old); }
 #line 38 "examples/08-rosetta/10-palindrome.ae"
 { const char* _ad_2 = (const char*)(s); int _ad_3 = (int)(palindrome(s)); int _ad_4 = (int)(inexact_palindrome(s)); _aether_interp_print("\"%s\": exact %s, inexact %s\n", (const void*)(_ad_2), _ad_3 ? "true" : "false", _ad_4 ? "true" : "false"); };
                     }

@@ -1089,7 +1089,7 @@ int64_t _fi_i_0 = 0;
                 (void)_fi_i_0;
                 for (; (_fi_i_0 < _fi_n_0); (++(_fi_i_0))) {
                     {
-{ const char* _ae_new = aether_uniform_heap_str((const char*)(_fi_xs_0[aether_array_index((int64_t)(_fi_i_0), 5, "examples/08-rosetta/12-roman-decode.ae", 39)]), 0); const char* _tmp_old = r; r = _ae_new; aether_heap_str_free(_tmp_old); }
+{ const char* _ae_new = aether_uniform_heap_str((const char*)(_fi_xs_0[_fi_i_0]), 0); const char* _tmp_old = r; r = _ae_new; aether_heap_str_free(_tmp_old); }
 #line 40 "examples/08-rosetta/12-roman-decode.ae"
 { const char* _ad_0 = (const char*)(r); int _ad_1 = (int)(decode(r)); _aether_interp_print("%s = %d\n", (const void*)(_ad_0), (int)_ad_1); };
                     }
