@@ -1174,7 +1174,7 @@ int i = 0;
             for (; (i < ae_const_JOBS); (++(i))) {
                 {
 #line 81 "examples/02-actors/07-worker-pool.ae"
-{ void* _ae_to = (void*)(workers[aether_array_index((int64_t)(_ae_mod_i32(i, ae_const_WORKERS, "division_by_zero: division by zero at " "examples/02-actors/07-worker-pool.ae" ":81:19")), 3, "examples/02-actors/07-worker-pool.ae", 81)]); Job _msg = { ._message_id = 0, .id = i, .bound = ((i + 1) * 1000), .report_to = collector }; aether_send_message_batch((ActorBase*)_aether_send_target(_ae_to, "null_actor_send: send to a null actor reference at " "examples/02-actors/07-worker-pool.ae" ":81:16"), &_msg, sizeof(Job)); };
+{ void* _ae_to = (void*)(workers[_ae_mod_i32(i, ae_const_WORKERS, "division_by_zero: division by zero at " "examples/02-actors/07-worker-pool.ae" ":81:19")]); Job _msg = { ._message_id = 0, .id = i, .bound = ((i + 1) * 1000), .report_to = collector }; aether_send_message_batch((ActorBase*)_aether_send_target(_ae_to, "null_actor_send: send to a null actor reference at " "examples/02-actors/07-worker-pool.ae" ":81:16"), &_msg, sizeof(Job)); };
                 }
             }
             scheduler_send_batch_flush();

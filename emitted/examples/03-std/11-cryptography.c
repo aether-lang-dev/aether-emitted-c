@@ -3933,7 +3933,7 @@ int i = 0;
 while (i < ae_const_ecc_NMAX) {
         {
 #line 118 "std/cryptography/ecc/module.ae"
-(a->v[aether_array_index((int64_t)(i), 18, "std/cryptography/ecc/module.ae", 118)] = 0);
+(a->v[i] = 0);
 #line 119 "std/cryptography/ecc/module.ae"
 i = (i + 1);
         }
@@ -3947,7 +3947,7 @@ int i = 0;
 while (i < ae_const_ecc_NMAX) {
         {
 #line 126 "std/cryptography/ecc/module.ae"
-(r->v[aether_array_index((int64_t)(i), 18, "std/cryptography/ecc/module.ae", 126)] = a->v[aether_array_index((int64_t)(i), 18, "std/cryptography/ecc/module.ae", 126)]);
+(r->v[i] = a->v[i]);
 #line 127 "std/cryptography/ecc/module.ae"
 i = (i + 1);
         }
@@ -4087,13 +4087,13 @@ int i = 0;
 while (i < (ae_const_ecc_NMAX - 1)) {
         {
 #line 217 "std/cryptography/ecc/module.ae"
-(a->v[aether_array_index((int64_t)(i), 18, "std/cryptography/ecc/module.ae", 217)] = ((((uint32_t)(a->v[aether_array_index((int64_t)(i), 18, "std/cryptography/ecc/module.ae", 217)])) >> ((s) & 31)) | (((uint32_t)(a->v[aether_array_index((int64_t)((i + 1)), 18, "std/cryptography/ecc/module.ae", 217)])) << (((32 - s)) & 31))));
+(a->v[i] = ((((uint32_t)(a->v[i])) >> ((s) & 31)) | (((uint32_t)(a->v[(i + 1)])) << (((32 - s)) & 31))));
 #line 218 "std/cryptography/ecc/module.ae"
 i = (i + 1);
         }
     }
 #line 220 "std/cryptography/ecc/module.ae"
-(a->v[aether_array_index((int64_t)((ae_const_ecc_NMAX - 1)), 18, "std/cryptography/ecc/module.ae", 220)] = (((uint32_t)(a->v[aether_array_index((int64_t)((ae_const_ecc_NMAX - 1)), 18, "std/cryptography/ecc/module.ae", 220)])) >> ((s) & 31)));
+(a->v[(ae_const_ecc_NMAX - 1)] = (((uint32_t)(a->v[(ae_const_ecc_NMAX - 1)])) >> ((s) & 31)));
 }
 
 #line 226 "std/cryptography/ecc/module.ae"

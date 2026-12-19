@@ -1714,6 +1714,34 @@ const void* aether_std_url__encode_strict(const char* s);
 const void* aether_std_url__query_get(AetherValue* list, const char* name);
 AetherValue* aether_std_url__query_get_all(AetherValue* list, const char* name);
 void aether_std_url__query_free(AetherValue* list);
+void aether_std_verify__free(AetherValue* v);
+int32_t aether_std_verify__failed(AetherValue* v);
+int32_t aether_std_verify__done(AetherValue* v);
+const void* aether_std_verify__error(AetherValue* v);
+int64_t aether_std_verify__pos(AetherValue* v);
+int64_t aether_std_verify__remaining(AetherValue* v);
+int32_t aether_std_verify__at_end(AetherValue* v);
+int32_t aether_std_verify__read_u8(AetherValue* v);
+int32_t aether_std_verify__read_be_u16(AetherValue* v);
+int32_t aether_std_verify__read_be_u32(AetherValue* v);
+int64_t aether_std_verify__read_be_u64(AetherValue* v);
+int32_t aether_std_verify__read_le_u16(AetherValue* v);
+int32_t aether_std_verify__read_le_u32(AetherValue* v);
+int64_t aether_std_verify__read_le_u64(AetherValue* v);
+int64_t aether_std_verify__read_uleb(AetherValue* v);
+int64_t aether_std_verify__read_sleb(AetherValue* v);
+AetherValue* aether_std_verify__read_view(AetherValue* v, int64_t n);
+int32_t aether_std_verify__expect_u8(AetherValue* v, int32_t want);
+int32_t aether_std_verify__read_u8_range(AetherValue* v, int32_t lo, int32_t hi);
+int32_t aether_std_verify__reject(AetherValue* v, const char* msg);
+int64_t aether_std_verify__declared(AetherValue* v, int64_t n, int64_t unit);
+int32_t aether_std_verify__within(AetherValue* v, int64_t off, int64_t n);
+int32_t aether_std_verify__skip(AetherValue* v, int64_t n);
+int32_t aether_std_verify__seek(AetherValue* v, int64_t pos);
+int32_t aether_std_verify__expect_end(AetherValue* v);
+int32_t aether_std_verify__mark(AetherValue* v, int64_t off);
+int32_t aether_std_verify__link(AetherValue* v, int64_t off);
+int32_t aether_std_verify__link_or_null(AetherValue* v, int64_t off);
 /* aether_std_worker__run passes a struct or a closure by value, which only an
  * Aether importer declares (struct layouts are in the catalog's
  * struct records); it is not in this header. */

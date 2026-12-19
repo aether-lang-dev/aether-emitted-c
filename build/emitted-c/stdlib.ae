@@ -149,6 +149,7 @@ import std.ulid
 import std.unicode
 import std.url
 import std.uuid
+import std.verify
 import std.worker
 import std.xml
 import std.yaml
