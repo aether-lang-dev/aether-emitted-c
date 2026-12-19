@@ -928,7 +928,7 @@ int i = 0;
             for (; (i < (aether_slice_len_int(squares))); (++(i))) {
                 {
 #line 63 "examples/01-language/11-arrays-and-slices.ae"
-((*(int*)aether_slice_at_w(squares, (int64_t)(i), sizeof(int), "examples/01-language/11-arrays-and-slices.ae", 63)) = (i * i));
+((*(int*)aether_slice_view_at_w(squares, (int64_t)(i), sizeof(int), "examples/01-language/11-arrays-and-slices.ae", 63)) = (i * i));
                 }
             }
         }

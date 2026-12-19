@@ -1467,7 +1467,7 @@ i = 0;
 while (i < (35)) {
             {
 #line 125 "examples/03-std/12-verify.ae"
-((*(int*)aether_slice_at_w(tampered, (int64_t)(i), sizeof(int), "examples/03-std/12-verify.ae", 125)) = vals[aether_array_index((int64_t)(i), 35, "examples/03-std/12-verify.ae", 125)]);
+((*(int*)aether_slice_at_w(tampered, (int64_t)(i), sizeof(int), "examples/03-std/12-verify.ae", 125)) = vals[i]);
 #line 126 "examples/03-std/12-verify.ae"
 i = (i + 1);
             }
@@ -1511,7 +1511,7 @@ i = 0;
 while (i < 34) {
             {
 #line 149 "examples/03-std/12-verify.ae"
-((*(int*)aether_slice_at_w(truncated, (int64_t)(i), sizeof(int), "examples/03-std/12-verify.ae", 149)) = vals[aether_array_index((int64_t)(i), 35, "examples/03-std/12-verify.ae", 149)]);
+((*(int*)aether_slice_at_w(truncated, (int64_t)(i), sizeof(int), "examples/03-std/12-verify.ae", 149)) = vals[i]);
 #line 150 "examples/03-std/12-verify.ae"
 i = (i + 1);
             }

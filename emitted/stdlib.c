@@ -14238,6 +14238,7 @@ static inline AETHER_MAYBE_UNUSED const char* unicode_nfc(const char*);
 static inline AETHER_MAYBE_UNUSED const char* unicode_nfd(const char*);
 static inline AETHER_MAYBE_UNUSED const char* unicode_fold_accents(const char*);
 static inline AETHER_MAYBE_UNUSED const char* unicode_casefold(const char*);
+static inline AETHER_MAYBE_UNUSED const char* unicode_lower(const char*);
 static inline AETHER_MAYBE_UNUSED int unicode_grapheme_len(const char*);
 static inline AETHER_MAYBE_UNUSED const char* unicode_grapheme_substring(const char*, int, int);
 static inline AETHER_MAYBE_UNUSED int unicode_equals_ignore_case(const char*, const char*);
@@ -19347,6 +19348,9 @@ const char* aether_unicode_fold_accents(const char*);
 
 // Extern C function: aether_unicode_casefold
 const char* aether_unicode_casefold(const char*);
+
+// Extern C function: aether_unicode_lower
+const char* aether_unicode_lower(const char*);
 
 // Extern C function: aether_unicode_grapheme_len
 int aether_unicode_grapheme_len(const char*);
@@ -58689,23 +58693,23 @@ lo = (u & 0xFFFFFFFF);
 #line 145 "std/cryptography/dstu7564/module.ae"
 hi = (bits_lsr64(u, 32) & 0xFFFFFFFF);
 #line 147 "std/cryptography/dstu7564/module.ae"
-t0 = ae_const_dstu7564_S0_KUPYNA[aether_array_index((int64_t)((lo & (int64_t)255)), 256, "std/cryptography/dstu7564/module.ae", 147)];
+t0 = ae_const_dstu7564_S0_KUPYNA[(lo & (int64_t)255)];
 #line 148 "std/cryptography/dstu7564/module.ae"
-t1 = ae_const_dstu7564_S1_KUPYNA[aether_array_index((int64_t)(((lo >> (int64_t)8) & (int64_t)255)), 256, "std/cryptography/dstu7564/module.ae", 148)];
+t1 = ae_const_dstu7564_S1_KUPYNA[((lo >> (int64_t)8) & (int64_t)255)];
 #line 149 "std/cryptography/dstu7564/module.ae"
-t2 = ae_const_dstu7564_S2_KUPYNA[aether_array_index((int64_t)(((lo >> (int64_t)16) & (int64_t)255)), 256, "std/cryptography/dstu7564/module.ae", 149)];
+t2 = ae_const_dstu7564_S2_KUPYNA[((lo >> (int64_t)16) & (int64_t)255)];
 #line 150 "std/cryptography/dstu7564/module.ae"
-t3 = ae_const_dstu7564_S3_KUPYNA[aether_array_index((int64_t)(((lo >> (int64_t)24) & (int64_t)255)), 256, "std/cryptography/dstu7564/module.ae", 150)];
+t3 = ae_const_dstu7564_S3_KUPYNA[((lo >> (int64_t)24) & (int64_t)255)];
 #line 151 "std/cryptography/dstu7564/module.ae"
 new_lo = (((int64_t)(t0)) | ((int64_t)(((uint64_t)(((int64_t)(t1)))) << 8)) | ((int64_t)(((uint64_t)(((int64_t)(t2)))) << 16)) | ((int64_t)(((uint64_t)(((int64_t)(t3)))) << 24)));
 #line 153 "std/cryptography/dstu7564/module.ae"
-t4 = ae_const_dstu7564_S0_KUPYNA[aether_array_index((int64_t)((hi & (int64_t)255)), 256, "std/cryptography/dstu7564/module.ae", 153)];
+t4 = ae_const_dstu7564_S0_KUPYNA[(hi & (int64_t)255)];
 #line 154 "std/cryptography/dstu7564/module.ae"
-t5 = ae_const_dstu7564_S1_KUPYNA[aether_array_index((int64_t)(((hi >> (int64_t)8) & (int64_t)255)), 256, "std/cryptography/dstu7564/module.ae", 154)];
+t5 = ae_const_dstu7564_S1_KUPYNA[((hi >> (int64_t)8) & (int64_t)255)];
 #line 155 "std/cryptography/dstu7564/module.ae"
-t6 = ae_const_dstu7564_S2_KUPYNA[aether_array_index((int64_t)(((hi >> (int64_t)16) & (int64_t)255)), 256, "std/cryptography/dstu7564/module.ae", 155)];
+t6 = ae_const_dstu7564_S2_KUPYNA[((hi >> (int64_t)16) & (int64_t)255)];
 #line 156 "std/cryptography/dstu7564/module.ae"
-t7 = ae_const_dstu7564_S3_KUPYNA[aether_array_index((int64_t)(((hi >> (int64_t)24) & (int64_t)255)), 256, "std/cryptography/dstu7564/module.ae", 156)];
+t7 = ae_const_dstu7564_S3_KUPYNA[((hi >> (int64_t)24) & (int64_t)255)];
 #line 157 "std/cryptography/dstu7564/module.ae"
 new_hi = (((int64_t)(t4)) | ((int64_t)(((uint64_t)(((int64_t)(t5)))) << 8)) | ((int64_t)(((uint64_t)(((int64_t)(t6)))) << 16)) | ((int64_t)(((uint64_t)(((int64_t)(t7)))) << 24)));
 #line 159 "std/cryptography/dstu7564/module.ae"
@@ -58744,23 +58748,23 @@ lo = (u & 0xFFFFFFFF);
 #line 145 "std/cryptography/dstu7564/module.ae"
 hi = (bits_lsr64(u, 32) & 0xFFFFFFFF);
 #line 147 "std/cryptography/dstu7564/module.ae"
-t0 = ae_const_dstu7564_S0_KUPYNA[aether_array_index((int64_t)((lo & (int64_t)255)), 256, "std/cryptography/dstu7564/module.ae", 147)];
+t0 = ae_const_dstu7564_S0_KUPYNA[(lo & (int64_t)255)];
 #line 148 "std/cryptography/dstu7564/module.ae"
-t1 = ae_const_dstu7564_S1_KUPYNA[aether_array_index((int64_t)(((lo >> (int64_t)8) & (int64_t)255)), 256, "std/cryptography/dstu7564/module.ae", 148)];
+t1 = ae_const_dstu7564_S1_KUPYNA[((lo >> (int64_t)8) & (int64_t)255)];
 #line 149 "std/cryptography/dstu7564/module.ae"
-t2 = ae_const_dstu7564_S2_KUPYNA[aether_array_index((int64_t)(((lo >> (int64_t)16) & (int64_t)255)), 256, "std/cryptography/dstu7564/module.ae", 149)];
+t2 = ae_const_dstu7564_S2_KUPYNA[((lo >> (int64_t)16) & (int64_t)255)];
 #line 150 "std/cryptography/dstu7564/module.ae"
-t3 = ae_const_dstu7564_S3_KUPYNA[aether_array_index((int64_t)(((lo >> (int64_t)24) & (int64_t)255)), 256, "std/cryptography/dstu7564/module.ae", 150)];
+t3 = ae_const_dstu7564_S3_KUPYNA[((lo >> (int64_t)24) & (int64_t)255)];
 #line 151 "std/cryptography/dstu7564/module.ae"
 new_lo = (((int64_t)(t0)) | ((int64_t)(((uint64_t)(((int64_t)(t1)))) << 8)) | ((int64_t)(((uint64_t)(((int64_t)(t2)))) << 16)) | ((int64_t)(((uint64_t)(((int64_t)(t3)))) << 24)));
 #line 153 "std/cryptography/dstu7564/module.ae"
-t4 = ae_const_dstu7564_S0_KUPYNA[aether_array_index((int64_t)((hi & (int64_t)255)), 256, "std/cryptography/dstu7564/module.ae", 153)];
+t4 = ae_const_dstu7564_S0_KUPYNA[(hi & (int64_t)255)];
 #line 154 "std/cryptography/dstu7564/module.ae"
-t5 = ae_const_dstu7564_S1_KUPYNA[aether_array_index((int64_t)(((hi >> (int64_t)8) & (int64_t)255)), 256, "std/cryptography/dstu7564/module.ae", 154)];
+t5 = ae_const_dstu7564_S1_KUPYNA[((hi >> (int64_t)8) & (int64_t)255)];
 #line 155 "std/cryptography/dstu7564/module.ae"
-t6 = ae_const_dstu7564_S2_KUPYNA[aether_array_index((int64_t)(((hi >> (int64_t)16) & (int64_t)255)), 256, "std/cryptography/dstu7564/module.ae", 155)];
+t6 = ae_const_dstu7564_S2_KUPYNA[((hi >> (int64_t)16) & (int64_t)255)];
 #line 156 "std/cryptography/dstu7564/module.ae"
-t7 = ae_const_dstu7564_S3_KUPYNA[aether_array_index((int64_t)(((hi >> (int64_t)24) & (int64_t)255)), 256, "std/cryptography/dstu7564/module.ae", 156)];
+t7 = ae_const_dstu7564_S3_KUPYNA[((hi >> (int64_t)24) & (int64_t)255)];
 #line 157 "std/cryptography/dstu7564/module.ae"
 new_hi = (((int64_t)(t4)) | ((int64_t)(((uint64_t)(((int64_t)(t5)))) << 8)) | ((int64_t)(((uint64_t)(((int64_t)(t6)))) << 16)) | ((int64_t)(((uint64_t)(((int64_t)(t7)))) << 24)));
 #line 159 "std/cryptography/dstu7564/module.ae"
@@ -65235,7 +65239,7 @@ while (i < 16) {
 #line 109 "std/cryptography/haraka256/module.ae"
 b = bytes_get(dst, i);
 #line 110 "std/cryptography/haraka256/module.ae"
-bytes_set(c->s_scratch, i, ae_const_haraka256_AES_SBOX[aether_array_index((int64_t)((b & 255)), 256, "std/cryptography/haraka256/module.ae", 110)]);
+bytes_set(c->s_scratch, i, ae_const_haraka256_AES_SBOX[(b & 255)]);
 #line 111 "std/cryptography/haraka256/module.ae"
 i = (i + 1);
         }
@@ -65938,7 +65942,7 @@ while (i < 16) {
 #line 113 "std/cryptography/haraka512/module.ae"
 b = bytes_get(dst, i);
 #line 114 "std/cryptography/haraka512/module.ae"
-bytes_set(c->s_scratch, i, ae_const_haraka512_AES_SBOX[aether_array_index((int64_t)((b & 255)), 256, "std/cryptography/haraka512/module.ae", 114)]);
+bytes_set(c->s_scratch, i, ae_const_haraka512_AES_SBOX[(b & 255)]);
 #line 115 "std/cryptography/haraka512/module.ae"
 i = (i + 1);
         }
@@ -84387,7 +84391,7 @@ while (step < steps) {
         if (AETHER_RT_DATA_PRESENT(aether_caps_armed) && atomic_load_explicit(&aether_caps_armed, memory_order_relaxed) && aether_exec_poll()) { __aether_abort_call(); break; }
         {
 #line 75 "std/cryptography/sparkle/module.ae"
-s01 = (s01 ^ ae_const_sparkle_RCON[aether_array_index((int64_t)((step & 7)), 8, "std/cryptography/sparkle/module.ae", 75)]);
+s01 = (s01 ^ ae_const_sparkle_RCON[(step & 7)]);
 #line 76 "std/cryptography/sparkle/module.ae"
 s03 = (s03 ^ (int64_t)step);
 #line 78 "std/cryptography/sparkle/module.ae"
@@ -84525,7 +84529,7 @@ while (step < steps) {
         if (AETHER_RT_DATA_PRESENT(aether_caps_armed) && atomic_load_explicit(&aether_caps_armed, memory_order_relaxed) && aether_exec_poll()) { __aether_abort_call(); break; }
         {
 #line 75 "std/cryptography/sparkle/module.ae"
-s01 = (s01 ^ ae_const_sparkle_RCON[aether_array_index((int64_t)((step & 7)), 8, "std/cryptography/sparkle/module.ae", 75)]);
+s01 = (s01 ^ ae_const_sparkle_RCON[(step & 7)]);
 #line 76 "std/cryptography/sparkle/module.ae"
 s03 = (s03 ^ (int64_t)step);
 #line 78 "std/cryptography/sparkle/module.ae"
@@ -84670,7 +84674,7 @@ while (step < steps) {
         if (AETHER_RT_DATA_PRESENT(aether_caps_armed) && atomic_load_explicit(&aether_caps_armed, memory_order_relaxed) && aether_exec_poll()) { __aether_abort_call(); break; }
         {
 #line 147 "std/cryptography/sparkle/module.ae"
-s01 = (s01 ^ ae_const_sparkle_RCON[aether_array_index((int64_t)((step & 7)), 8, "std/cryptography/sparkle/module.ae", 147)]);
+s01 = (s01 ^ ae_const_sparkle_RCON[(step & 7)]);
 #line 148 "std/cryptography/sparkle/module.ae"
 s03 = (s03 ^ (int64_t)step);
 #line 149 "std/cryptography/sparkle/module.ae"
@@ -84732,7 +84736,7 @@ s14 = (s00 ^ u08 ^ t1357);
 #line 173 "std/cryptography/sparkle/module.ae"
 s15 = (s01 ^ u09 ^ t0246);
 #line 176 "std/cryptography/sparkle/module.ae"
-s09 = (s09 ^ ae_const_sparkle_RCON[aether_array_index((int64_t)((step & 7)), 8, "std/cryptography/sparkle/module.ae", 176)]);
+s09 = (s09 ^ ae_const_sparkle_RCON[(step & 7)]);
 #line 177 "std/cryptography/sparkle/module.ae"
 s11 = (s11 ^ (int64_t)step);
 #line 178 "std/cryptography/sparkle/module.ae"
@@ -84878,7 +84882,7 @@ while (step < steps) {
         if (AETHER_RT_DATA_PRESENT(aether_caps_armed) && atomic_load_explicit(&aether_caps_armed, memory_order_relaxed) && aether_exec_poll()) { __aether_abort_call(); break; }
         {
 #line 147 "std/cryptography/sparkle/module.ae"
-s01 = (s01 ^ ae_const_sparkle_RCON[aether_array_index((int64_t)((step & 7)), 8, "std/cryptography/sparkle/module.ae", 147)]);
+s01 = (s01 ^ ae_const_sparkle_RCON[(step & 7)]);
 #line 148 "std/cryptography/sparkle/module.ae"
 s03 = (s03 ^ (int64_t)step);
 #line 149 "std/cryptography/sparkle/module.ae"
@@ -84940,7 +84944,7 @@ s14 = (s00 ^ u08 ^ t1357);
 #line 173 "std/cryptography/sparkle/module.ae"
 s15 = (s01 ^ u09 ^ t0246);
 #line 176 "std/cryptography/sparkle/module.ae"
-s09 = (s09 ^ ae_const_sparkle_RCON[aether_array_index((int64_t)((step & 7)), 8, "std/cryptography/sparkle/module.ae", 176)]);
+s09 = (s09 ^ ae_const_sparkle_RCON[(step & 7)]);
 #line 177 "std/cryptography/sparkle/module.ae"
 s11 = (s11 ^ (int64_t)step);
 #line 178 "std/cryptography/sparkle/module.ae"
@@ -187208,7 +187212,7 @@ bytes_free(buf);
     /* deferred */ aether_unwind_forget((const void*)&raw); aether_heap_str_free(raw); raw = NULL;
 }
 
-#line 38 "std/unicode/module.ae"
+#line 40 "std/unicode/module.ae"
 static inline AETHER_MAYBE_UNUSED const char* unicode_nfc(const char* s) {
     {
         const char* _builder_ret = (const char*)(aether_string_adopt(aether_unicode_nfc(aether_string_data(s))));
@@ -187216,7 +187220,7 @@ static inline AETHER_MAYBE_UNUSED const char* unicode_nfc(const char* s) {
     }
 }
 
-#line 39 "std/unicode/module.ae"
+#line 41 "std/unicode/module.ae"
 static inline AETHER_MAYBE_UNUSED const char* unicode_nfd(const char* s) {
     {
         const char* _builder_ret = (const char*)(aether_string_adopt(aether_unicode_nfd(aether_string_data(s))));
@@ -187224,7 +187228,7 @@ static inline AETHER_MAYBE_UNUSED const char* unicode_nfd(const char* s) {
     }
 }
 
-#line 42 "std/unicode/module.ae"
+#line 44 "std/unicode/module.ae"
 static inline AETHER_MAYBE_UNUSED const char* unicode_fold_accents(const char* s) {
     {
         const char* _builder_ret = (const char*)(aether_string_adopt(aether_unicode_fold_accents(aether_string_data(s))));
@@ -187232,7 +187236,7 @@ static inline AETHER_MAYBE_UNUSED const char* unicode_fold_accents(const char* s
     }
 }
 
-#line 46 "std/unicode/module.ae"
+#line 48 "std/unicode/module.ae"
 static inline AETHER_MAYBE_UNUSED const char* unicode_casefold(const char* s) {
     {
         const char* _builder_ret = (const char*)(aether_string_adopt(aether_unicode_casefold(aether_string_data(s))));
@@ -187240,7 +187244,15 @@ static inline AETHER_MAYBE_UNUSED const char* unicode_casefold(const char* s) {
     }
 }
 
-#line 50 "std/unicode/module.ae"
+#line 54 "std/unicode/module.ae"
+static inline AETHER_MAYBE_UNUSED const char* unicode_lower(const char* s) {
+    {
+        const char* _builder_ret = (const char*)(aether_string_adopt(aether_unicode_lower(aether_string_data(s))));
+        return _builder_ret;
+    }
+}
+
+#line 58 "std/unicode/module.ae"
 static inline AETHER_MAYBE_UNUSED int unicode_grapheme_len(const char* s) {
     {
         int _builder_ret = aether_unicode_grapheme_len(aether_string_data(s));
@@ -187248,32 +187260,32 @@ static inline AETHER_MAYBE_UNUSED int unicode_grapheme_len(const char* s) {
     }
 }
 
-#line 55 "std/unicode/module.ae"
+#line 63 "std/unicode/module.ae"
 static inline AETHER_MAYBE_UNUSED const char* unicode_grapheme_substring(const char* s, int start, int count) {
-#line 56 "std/unicode/module.ae"
+#line 64 "std/unicode/module.ae"
     {
         const char* _builder_ret = (const char*)(aether_string_adopt(aether_unicode_grapheme_substring(aether_string_data(s), start, count)));
         return _builder_ret;
     }
 }
 
-#line 60 "std/unicode/module.ae"
+#line 68 "std/unicode/module.ae"
 static inline AETHER_MAYBE_UNUSED int unicode_equals_ignore_case(const char* a, const char* b) {
     const char* fa = NULL;
     const char* fb = NULL;
     aether_unwind_track_str_place((const void*)&fa, NULL);
     aether_unwind_track_str_place((const void*)&fb, NULL);
-#line 61 "std/unicode/module.ae"
+#line 69 "std/unicode/module.ae"
 { const char* _ae_new = (const char*)(aether_string_adopt(aether_unicode_casefold(aether_string_data(a)))); const char* _tmp_old = fa; fa = _ae_new; aether_heap_str_free(_tmp_old); }
-#line 62 "std/unicode/module.ae"
+#line 70 "std/unicode/module.ae"
 { const char* _ae_new = (const char*)(aether_string_adopt(aether_unicode_casefold(aether_string_data(b)))); const char* _tmp_old = fb; fb = _ae_new; aether_heap_str_free(_tmp_old); }
-#line 63 "std/unicode/module.ae"
+#line 71 "std/unicode/module.ae"
 int r = string_equals(fa, fb);
-#line 64 "std/unicode/module.ae"
+#line 72 "std/unicode/module.ae"
 (aether_heap_str_free((void*)fa), fa = NULL, (void)0);
-#line 65 "std/unicode/module.ae"
+#line 73 "std/unicode/module.ae"
 (aether_heap_str_free((void*)fb), fb = NULL, (void)0);
-#line 66 "std/unicode/module.ae"
+#line 74 "std/unicode/module.ae"
     {
         int _builder_ret = r;
         /* deferred */ aether_unwind_forget((const void*)&fb); aether_heap_str_free(fb); fb = NULL;
@@ -187284,7 +187296,7 @@ int r = string_equals(fa, fb);
     /* deferred */ aether_unwind_forget((const void*)&fa); aether_heap_str_free(fa); fa = NULL;
 }
 
-#line 71 "std/unicode/module.ae"
+#line 79 "std/unicode/module.ae"
 static inline AETHER_MAYBE_UNUSED int unicode_equals_fold_accents(const char* a, const char* b) {
     const char* aa = NULL;
     const char* bb = NULL;
@@ -187294,25 +187306,25 @@ static inline AETHER_MAYBE_UNUSED int unicode_equals_fold_accents(const char* a,
     aether_unwind_track_str_place((const void*)&bb, NULL);
     aether_unwind_track_str_place((const void*)&ca, NULL);
     aether_unwind_track_str_place((const void*)&cb, NULL);
-#line 72 "std/unicode/module.ae"
-{ const char* _ae_new = (const char*)(aether_string_adopt(aether_unicode_fold_accents(aether_string_data(a)))); const char* _tmp_old = aa; aa = _ae_new; aether_heap_str_free(_tmp_old); }
-#line 73 "std/unicode/module.ae"
-{ const char* _ae_new = (const char*)(aether_string_adopt(aether_unicode_fold_accents(aether_string_data(b)))); const char* _tmp_old = bb; bb = _ae_new; aether_heap_str_free(_tmp_old); }
-#line 74 "std/unicode/module.ae"
-{ const char* _ae_new = (const char*)(aether_string_adopt(aether_unicode_casefold(aether_string_data(aa)))); const char* _tmp_old = ca; ca = _ae_new; aether_heap_str_free(_tmp_old); }
-#line 75 "std/unicode/module.ae"
-{ const char* _ae_new = (const char*)(aether_string_adopt(aether_unicode_casefold(aether_string_data(bb)))); const char* _tmp_old = cb; cb = _ae_new; aether_heap_str_free(_tmp_old); }
-#line 76 "std/unicode/module.ae"
-int r = string_equals(ca, cb);
-#line 77 "std/unicode/module.ae"
-(aether_heap_str_free((void*)aa), aa = NULL, (void)0);
-#line 78 "std/unicode/module.ae"
-(aether_heap_str_free((void*)bb), bb = NULL, (void)0);
-#line 79 "std/unicode/module.ae"
-(aether_heap_str_free((void*)ca), ca = NULL, (void)0);
 #line 80 "std/unicode/module.ae"
-(aether_heap_str_free((void*)cb), cb = NULL, (void)0);
+{ const char* _ae_new = (const char*)(aether_string_adopt(aether_unicode_fold_accents(aether_string_data(a)))); const char* _tmp_old = aa; aa = _ae_new; aether_heap_str_free(_tmp_old); }
 #line 81 "std/unicode/module.ae"
+{ const char* _ae_new = (const char*)(aether_string_adopt(aether_unicode_fold_accents(aether_string_data(b)))); const char* _tmp_old = bb; bb = _ae_new; aether_heap_str_free(_tmp_old); }
+#line 82 "std/unicode/module.ae"
+{ const char* _ae_new = (const char*)(aether_string_adopt(aether_unicode_casefold(aether_string_data(aa)))); const char* _tmp_old = ca; ca = _ae_new; aether_heap_str_free(_tmp_old); }
+#line 83 "std/unicode/module.ae"
+{ const char* _ae_new = (const char*)(aether_string_adopt(aether_unicode_casefold(aether_string_data(bb)))); const char* _tmp_old = cb; cb = _ae_new; aether_heap_str_free(_tmp_old); }
+#line 84 "std/unicode/module.ae"
+int r = string_equals(ca, cb);
+#line 85 "std/unicode/module.ae"
+(aether_heap_str_free((void*)aa), aa = NULL, (void)0);
+#line 86 "std/unicode/module.ae"
+(aether_heap_str_free((void*)bb), bb = NULL, (void)0);
+#line 87 "std/unicode/module.ae"
+(aether_heap_str_free((void*)ca), ca = NULL, (void)0);
+#line 88 "std/unicode/module.ae"
+(aether_heap_str_free((void*)cb), cb = NULL, (void)0);
+#line 89 "std/unicode/module.ae"
     {
         int _builder_ret = r;
         /* deferred */ aether_unwind_forget((const void*)&cb); aether_heap_str_free(cb); cb = NULL;
@@ -199986,8 +199998,8 @@ AETHER_WEAK_DEF int aether_std_outcome(void) { return aether_last_outcome(); }
 AETHER_WEAK_DEF const char* aether_std_outcome_text(void) { return aether_last_outcome_text(); }
 
 #include "aether_abi.h"
-#if !defined(AETHER_RUNTIME_ABI_REV) || AETHER_VERSION_NUM != 999000 || AETHER_RUNTIME_ABI_REV != 8
-#error "this C was generated by aetherc 0.999.0 (runtime ABI 0.999.0/abi8), and is compiled against the runtime headers of another Aether: generate it again with that Aether's aetherc"
+#if !defined(AETHER_RUNTIME_ABI_REV) || AETHER_VERSION_NUM != 1002000 || AETHER_RUNTIME_ABI_REV != 8
+#error "this C was generated by aetherc 0.1002.0 (runtime ABI 0.1002.0/abi8), and is compiled against the runtime headers of another Aether: generate it again with that Aether's aetherc"
 #endif
 extern void aether_exec_note_outcome(int outcome, const char* text);
 static _Atomic int _aether_lib_abi = 0;   /* 0 not yet asked, 1 the same, 2 another */
@@ -212813,6 +212825,16 @@ const void* aether_std_unicode__casefold(const char* s) {
     }
     return _aether_r;
 }
+const void* aether_std_unicode__lower(const char* s) {
+    AETHER_LIB_ABI_GUARD(return (const void*){0});
+    AETHER_EXEC_STUB_ENTER(return (const void*){0});
+    const void* _aether_r = unicode_lower(s);
+    if (aether_exec_leave_outcome() != 0) {
+        string_release((const char*)_aether_r);
+        return (const void*){0};
+    }
+    return _aether_r;
+}
 int32_t aether_std_unicode__grapheme_len(const char* s) {
     AETHER_LIB_ABI_GUARD(return (int32_t){0});
     AETHER_EXEC_STUB_ENTER(return (int32_t){0});
@@ -215435,14 +215457,15 @@ static const struct _AetherLibFn _aether_lib_fns[] = {
     { "addr_string", "aether_std_udp__addr_string", "(ptr) -> string", "std/udp/module.ae", 164 },
     { "addr_equal", "aether_std_udp__addr_equal", "(ptr, ptr) -> bool", "std/udp/module.ae", 178 },
     { "addr_hash", "aether_std_udp__addr_hash", "(ptr) -> int", "std/udp/module.ae", 184 },
-    { "nfc", "aether_std_unicode__nfc", "(string) -> string", "std/unicode/module.ae", 38 },
-    { "nfd", "aether_std_unicode__nfd", "(string) -> string", "std/unicode/module.ae", 39 },
-    { "fold_accents", "aether_std_unicode__fold_accents", "(string) -> string", "std/unicode/module.ae", 42 },
-    { "casefold", "aether_std_unicode__casefold", "(string) -> string", "std/unicode/module.ae", 46 },
-    { "grapheme_len", "aether_std_unicode__grapheme_len", "(string) -> int", "std/unicode/module.ae", 50 },
-    { "grapheme_substring", "aether_std_unicode__grapheme_substring", "(string, int, int) -> string", "std/unicode/module.ae", 55 },
-    { "equals_ignore_case", "aether_std_unicode__equals_ignore_case", "(string, string) -> int", "std/unicode/module.ae", 60 },
-    { "equals_fold_accents", "aether_std_unicode__equals_fold_accents", "(string, string) -> int", "std/unicode/module.ae", 71 },
+    { "nfc", "aether_std_unicode__nfc", "(string) -> string", "std/unicode/module.ae", 40 },
+    { "nfd", "aether_std_unicode__nfd", "(string) -> string", "std/unicode/module.ae", 41 },
+    { "fold_accents", "aether_std_unicode__fold_accents", "(string) -> string", "std/unicode/module.ae", 44 },
+    { "casefold", "aether_std_unicode__casefold", "(string) -> string", "std/unicode/module.ae", 48 },
+    { "lower", "aether_std_unicode__lower", "(string) -> string", "std/unicode/module.ae", 54 },
+    { "grapheme_len", "aether_std_unicode__grapheme_len", "(string) -> int", "std/unicode/module.ae", 58 },
+    { "grapheme_substring", "aether_std_unicode__grapheme_substring", "(string, int, int) -> string", "std/unicode/module.ae", 63 },
+    { "equals_ignore_case", "aether_std_unicode__equals_ignore_case", "(string, string) -> int", "std/unicode/module.ae", 68 },
+    { "equals_fold_accents", "aether_std_unicode__equals_fold_accents", "(string, string) -> int", "std/unicode/module.ae", 79 },
     { "encode", "aether_std_url__encode", "(string) -> string", "std/url/module.ae", 110 },
     { "encode_path", "aether_std_url__encode_path", "(string) -> string", "std/url/module.ae", 117 },
     { "encode_strict", "aether_std_url__encode_strict", "(string) -> string", "std/url/module.ae", 124 },
@@ -218845,6 +218868,7 @@ static const char* const _aether_lib_src_sigs[] = {
     "(s: string) -> string",
     "(s: string) -> string",
     "(s: string) -> string",
+    "(s: string) -> string",
     "(s: string) -> int",
     "(s: string, start: int, count: int) -> string",
     "(a: string, b: string) -> int",
@@ -220478,6 +220502,7 @@ static const char* const _aether_lib_fn_modules[] = {
     "std.unicode",
     "std.unicode",
     "std.unicode",
+    "std.unicode",
     "std.url",
     "std.url",
     "std.url",
@@ -221291,7 +221316,7 @@ static const char* const _aether_lib_struct_names[] = {
 };
 
 static const struct _AetherLibMeta _aether_lib_meta = {
-    "1.13", "0.999.0", "build/emitted-c/stdlib.ae", 1626, _aether_lib_fns, 4, _aether_lib_closures, 386, _aether_lib_consts, 140, _aether_lib_structs, _aether_lib_src_sigs, _aether_lib_fn_modules, _aether_lib_const_modules, NULL, _aether_lib_closure_modules, 1, NULL, "aether_std_string_release", "aether_std_outcome",
+    "1.13", "0.1002.0", "build/emitted-c/stdlib.ae", 1627, _aether_lib_fns, 4, _aether_lib_closures, 386, _aether_lib_consts, 140, _aether_lib_structs, _aether_lib_src_sigs, _aether_lib_fn_modules, _aether_lib_const_modules, NULL, _aether_lib_closure_modules, 1, NULL, "aether_std_string_release", "aether_std_outcome",
     1, AETHER_RUNTIME_ABI_ID, "outcome_check,string_release,actors,module_structs,builder_factory"
 #if defined(__ELF__)
     ",own_runtime"

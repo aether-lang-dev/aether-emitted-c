@@ -745,6 +745,9 @@ const char* aether_unicode_fold_accents(const char*);
 // Extern C function: aether_unicode_casefold
 const char* aether_unicode_casefold(const char*);
 
+// Extern C function: aether_unicode_lower
+const char* aether_unicode_lower(const char*);
+
 // Extern C function: aether_unicode_grapheme_len
 int aether_unicode_grapheme_len(const char*);
 
@@ -1045,7 +1048,7 @@ int i = 0;
 }
 
 // Import: std.string
-#line 50 "std/unicode/module.ae"
+#line 58 "std/unicode/module.ae"
 static inline AETHER_MAYBE_UNUSED int unicode_grapheme_len(const char* s) {
     {
         int _builder_ret = aether_unicode_grapheme_len(aether_string_data(s));
@@ -1053,9 +1056,9 @@ static inline AETHER_MAYBE_UNUSED int unicode_grapheme_len(const char* s) {
     }
 }
 
-#line 55 "std/unicode/module.ae"
+#line 63 "std/unicode/module.ae"
 static inline AETHER_MAYBE_UNUSED const char* unicode_grapheme_substring(const char* s, int start, int count) {
-#line 56 "std/unicode/module.ae"
+#line 64 "std/unicode/module.ae"
     {
         const char* _builder_ret = (const char*)(aether_string_adopt(aether_unicode_grapheme_substring(aether_string_data(s), start, count)));
         return _builder_ret;
