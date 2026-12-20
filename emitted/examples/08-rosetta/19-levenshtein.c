@@ -4,6 +4,11 @@
 #if defined(__MINGW32__) && !defined(__USE_MINGW_ANSI_STDIO)
 #define __USE_MINGW_ANSI_STDIO 1
 #endif
+#if defined(__clang__)
+#pragma STDC FP_CONTRACT OFF
+#elif defined(_MSC_VER)
+#pragma fp_contract(off)
+#endif
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -772,6 +777,9 @@ double math_tgamma(double);
 
 // Extern C function: math_lgamma
 double math_lgamma(double);
+
+// Extern C function: math_fma
+double math_fma(double, double, double);
 
 // Extern C function: aether_math_sqrt_f32_inline (@c_import, header owns the prototype)
 // Extern C function: aether_math_abs_f32_inline (@c_import, header owns the prototype)
