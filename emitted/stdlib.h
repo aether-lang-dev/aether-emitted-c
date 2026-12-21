@@ -64,6 +64,8 @@ double aether_std_audio__rendered_sample(int32_t frame, int32_t channel);
 int32_t aether_std_audio__set_limiter(double ceiling_db, double release_ms);
 int32_t aether_std_audio__limiter_off(void);
 int32_t aether_std_audio__limiter_latency_frames(void);
+int32_t aether_std_audio__set_resampler(int32_t kind);
+int32_t aether_std_audio__resampler(void);
 /* aether_std_audio__load_wav passes a struct, closure, tuple or slice by value, which only an
  * Aether importer declares (struct layouts are in the catalog's
  * struct records); it is not in this header. */
