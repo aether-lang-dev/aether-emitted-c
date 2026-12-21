@@ -99,6 +99,10 @@ int32_t aether_std_audio__looping(AetherValue* src, int32_t on);
 int32_t aether_std_audio__is_looping(AetherValue* src);
 int32_t aether_std_audio__fade_ms(AetherValue* src, double from, double to, int64_t ms);
 int64_t aether_std_audio__played_frames(AetherValue* src);
+int32_t aether_std_audio__filter(AetherValue* src, int32_t stage, int32_t kind, double hz, double q, double gain_db);
+int32_t aether_std_audio__tap(AetherValue* src, int32_t index, double delay_ms, double gain, double pan);
+int32_t aether_std_audio__tap_filter(AetherValue* src, int32_t index, int32_t kind, double hz, double q, double gain_db);
+int32_t aether_std_audio__is_sounding(AetherValue* src);
 /* aether_std_audio__group_new passes a struct, closure, tuple or slice by value, which only an
  * Aether importer declares (struct layouts are in the catalog's
  * struct records); it is not in this header. */
@@ -2649,6 +2653,12 @@ void aether_std_jsonpath__free_result(AetherValue* results);
  * Aether importer declares (struct layouts are in the catalog's
  * struct records); it is not in this header. */
 /* aether_std_lanes__store2_slice passes a struct, closure, tuple or slice by value, which only an
+ * Aether importer declares (struct layouts are in the catalog's
+ * struct records); it is not in this header. */
+/* aether_std_lanes__f64load4_slice passes a struct, closure, tuple or slice by value, which only an
+ * Aether importer declares (struct layouts are in the catalog's
+ * struct records); it is not in this header. */
+/* aether_std_lanes__f64store4_slice passes a struct, closure, tuple or slice by value, which only an
  * Aether importer declares (struct layouts are in the catalog's
  * struct records); it is not in this header. */
 /* aether_std_lanes__i32load_slice passes a struct, closure, tuple or slice by value, which only an
