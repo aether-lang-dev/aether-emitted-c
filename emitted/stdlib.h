@@ -210,6 +210,12 @@ AetherValue* aether_std_bytes__data(AetherValue* b);
 int32_t aether_std_bytes__capacity(AetherValue* b);
 int32_t aether_std_bytes__set_length(AetherValue* b, int32_t length);
 AetherValue* aether_std_bytes__new(int32_t initial_capacity);
+/* aether_std_bytes__view passes a struct, closure, tuple or slice by value, which only an
+ * Aether importer declares (struct layouts are in the catalog's
+ * struct records); it is not in this header. */
+/* aether_std_bytes__capacity_view passes a struct, closure, tuple or slice by value, which only an
+ * Aether importer declares (struct layouts are in the catalog's
+ * struct records); it is not in this header. */
 /* aether_std_bytes__from_slice passes a struct, closure, tuple or slice by value, which only an
  * Aether importer declares (struct layouts are in the catalog's
  * struct records); it is not in this header. */
@@ -386,6 +392,9 @@ const void* aether_std_clapae__get_string(AetherValue* m, const char* name);
 int32_t aether_std_clapae__get_flag(AetherValue* m, const char* name);
 const void* aether_std_clapae__subcommand_name(AetherValue* m);
 AetherValue* aether_std_clapae__subcommand_matches(AetherValue* m, const char* name);
+/* aether_std_collections__intarr_view passes a struct, closure, tuple or slice by value, which only an
+ * Aether importer declares (struct layouts are in the catalog's
+ * struct records); it is not in this header. */
 /* aether_std_collections__list_get passes a struct, closure, tuple or slice by value, which only an
  * Aether importer declares (struct layouts are in the catalog's
  * struct records); it is not in this header. */
@@ -1980,6 +1989,9 @@ int32_t aether_std_file__fd(AetherValue* handle);
  * Aether importer declares (struct layouts are in the catalog's
  * struct records); it is not in this header. */
 const void* aether_std_floatarr__set(AetherValue* arr, int32_t i, double value);
+/* aether_std_floatarr__array passes a struct, closure, tuple or slice by value, which only an
+ * Aether importer declares (struct layouts are in the catalog's
+ * struct records); it is not in this header. */
 /* aether_std_fs__open passes a struct, closure, tuple or slice by value, which only an
  * Aether importer declares (struct layouts are in the catalog's
  * struct records); it is not in this header. */
@@ -2285,10 +2297,16 @@ int32_t aether_std_http__sse_comment(AetherValue* sse, const char* text);
 const void* aether_std_http__server_set_ws_max_message(AetherValue* server, int64_t max_bytes);
 const void* aether_std_http__ws_set_max_message(AetherValue* ws, int64_t max_bytes);
 const void* aether_std_http__ws_message(AetherValue* ws);
+/* aether_std_http__ws_message_bytes passes a struct, closure, tuple or slice by value, which only an
+ * Aether importer declares (struct layouts are in the catalog's
+ * struct records); it is not in this header. */
 const void* aether_std_http__server_bind(AetherValue* server, const char* host, int32_t port);
 const void* aether_std_http__server_start(AetherValue* server);
 const void* aether_std_http__server_start_background(AetherValue* server);
 /* aether_std_http__response_set_body_bytes passes a struct, closure, tuple or slice by value, which only an
+ * Aether importer declares (struct layouts are in the catalog's
+ * struct records); it is not in this header. */
+/* aether_std_http__request_body_bytes passes a struct, closure, tuple or slice by value, which only an
  * Aether importer declares (struct layouts are in the catalog's
  * struct records); it is not in this header. */
 /* aether_std_http__request_body_read passes a struct, closure, tuple or slice by value, which only an
@@ -2337,6 +2355,9 @@ const void* aether_std_http_client__set_pool(AetherValue* req, AetherValue* pool
  * struct records); it is not in this header. */
 int32_t aether_std_http_client__response_status(AetherValue* resp);
 const void* aether_std_http_client__response_body(AetherValue* resp);
+/* aether_std_http_client__response_body_bytes passes a struct, closure, tuple or slice by value, which only an
+ * Aether importer declares (struct layouts are in the catalog's
+ * struct records); it is not in this header. */
 int32_t aether_std_http_client__response_is_stream(AetherValue* resp);
 const void* aether_std_http_client__response_read(AetherValue* resp, int32_t max);
 /* aether_std_http_client__response_take_conn passes a struct, closure, tuple or slice by value, which only an
@@ -2454,6 +2475,9 @@ void aether_std_http1__response_free(AetherValue* rp);
 int32_t aether_std_http1__status_code(AetherValue* rp);
 AetherValue* aether_std_http1__status_reason(AetherValue* rp);
 int32_t aether_std_http1__header_count(AetherValue* rp);
+/* aether_std_http1__body passes a struct, closure, tuple or slice by value, which only an
+ * Aether importer declares (struct layouts are in the catalog's
+ * struct records); it is not in this header. */
 const void* aether_std_http1__header(AetherValue* rp, const char* name);
 /* aether_std_http1__find_header_end passes a struct, closure, tuple or slice by value, which only an
  * Aether importer declares (struct layouts are in the catalog's
@@ -2481,6 +2505,9 @@ const void* aether_std_http1__read_response_conn(AetherValue* rp, AetherValue* c
  * Aether importer declares (struct layouts are in the catalog's
  * struct records); it is not in this header. */
 const void* aether_std_intarr__set(AetherValue* arr, int32_t i, int32_t value);
+/* aether_std_intarr__array passes a struct, closure, tuple or slice by value, which only an
+ * Aether importer declares (struct layouts are in the catalog's
+ * struct records); it is not in this header. */
 AetherValue* aether_std_intmap__new(int32_t capacity_hint);
 void aether_std_intmap__free(AetherValue* m);
 int32_t aether_std_intmap__put(AetherValue* m, int64_t key, int64_t value);
@@ -2583,6 +2610,12 @@ int32_t aether_std_ipc__shared_buffer_fd(AetherValue* b);
  * Aether importer declares (struct layouts are in the catalog's
  * struct records); it is not in this header. */
 int32_t aether_std_ipc__shared_buffer_length(AetherValue* b);
+/* aether_std_ipc__shared_buffer_view passes a struct, closure, tuple or slice by value, which only an
+ * Aether importer declares (struct layouts are in the catalog's
+ * struct records); it is not in this header. */
+/* aether_std_ipc__shared_buffer_read_view passes a struct, closure, tuple or slice by value, which only an
+ * Aether importer declares (struct layouts are in the catalog's
+ * struct records); it is not in this header. */
 void aether_std_ipc__shared_buffer_free(AetherValue* b);
 /* aether_std_json__parse passes a struct, closure, tuple or slice by value, which only an
  * Aether importer declares (struct layouts are in the catalog's
@@ -2707,6 +2740,9 @@ const void* aether_std_log__init(const char* filename, int32_t min_level);
  * Aether importer declares (struct layouts are in the catalog's
  * struct records); it is not in this header. */
 const void* aether_std_longarr__set(AetherValue* arr, int32_t i, int64_t value);
+/* aether_std_longarr__array passes a struct, closure, tuple or slice by value, which only an
+ * Aether importer declares (struct layouts are in the catalog's
+ * struct records); it is not in this header. */
 /* aether_std_lzf__compress passes a struct, closure, tuple or slice by value, which only an
  * Aether importer declares (struct layouts are in the catalog's
  * struct records); it is not in this header. */
@@ -3499,6 +3535,9 @@ const void* aether_std_strarr__push(AetherValue* arr, const char* s);
 const void* aether_std_strarr__push_copy(AetherValue* arr, const char* s);
 const void* aether_std_strarr__get(AetherValue* arr, int32_t i);
 void aether_std_strarr__set(AetherValue* arr, int32_t i, const char* s);
+/* aether_std_strarr__array passes a struct, closure, tuple or slice by value, which only an
+ * Aether importer declares (struct layouts are in the catalog's
+ * struct records); it is not in this header. */
 AetherValue* aether_std_strbuilder__new(int32_t cap_hint);
 int32_t aether_std_strbuilder__append(AetherValue* b, const char* s);
 int32_t aether_std_strbuilder__append_n(AetherValue* b, const char* s, int32_t n);
@@ -3516,6 +3555,9 @@ int32_t aether_std_strbuilder__reserve(AetherValue* b, int32_t additional);
 int32_t aether_std_strbuilder__truncate(AetherValue* b, int32_t new_length);
 int32_t aether_std_strbuilder__clear(AetherValue* b);
 const void* aether_std_strbuilder__finish(AetherValue* b);
+/* aether_std_strbuilder__finish_with_length passes a struct, closure, tuple or slice by value, which only an
+ * Aether importer declares (struct layouts are in the catalog's
+ * struct records); it is not in this header. */
 void aether_std_strbuilder__free(AetherValue* b);
 int32_t aether_std_stream__offer(AetherValue* s, const char* data);
 int32_t aether_std_stream__write(AetherValue* s, const char* data, int32_t at, int32_t chunk);
@@ -3560,7 +3602,16 @@ void aether_std_string__release_kept(AetherValue* p);
 /* aether_std_string__from_ptr passes a struct, closure, tuple or slice by value, which only an
  * Aether importer declares (struct layouts are in the catalog's
  * struct records); it is not in this header. */
+/* aether_std_string__bytes passes a struct, closure, tuple or slice by value, which only an
+ * Aether importer declares (struct layouts are in the catalog's
+ * struct records); it is not in this header. */
+/* aether_std_string__array_view passes a struct, closure, tuple or slice by value, which only an
+ * Aether importer declares (struct layouts are in the catalog's
+ * struct records); it is not in this header. */
 /* aether_std_string__seq_from_strings passes a struct, closure, tuple or slice by value, which only an
+ * Aether importer declares (struct layouts are in the catalog's
+ * struct records); it is not in this header. */
+/* aether_std_string__seq_to_strings passes a struct, closure, tuple or slice by value, which only an
  * Aether importer declares (struct layouts are in the catalog's
  * struct records); it is not in this header. */
 /* aether_std_supervise__child passes a struct, closure, tuple or slice by value, which only an
