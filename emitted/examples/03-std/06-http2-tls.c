@@ -1186,6 +1186,9 @@ _tuple_int_string os_spawn_raw(const char*, void*, void*);
 // Extern C function: os_spawn_to_raw
 _tuple_int_string os_spawn_to_raw(const char*, void*, void*, const char*);
 
+// Extern C function: os_spawn_detached_raw
+_tuple_int_string os_spawn_detached_raw(const char*, void*, void*, const char*);
+
 // Extern C function: os_spawn_tree_to_raw
 _tuple_ptr_string os_spawn_tree_to_raw(const char*, void*, void*, const char*, int);
 

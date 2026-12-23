@@ -865,6 +865,9 @@ _tuple_int_string os_spawn_raw(const char*, void*, void*);
 // Extern C function: os_spawn_to_raw
 _tuple_int_string os_spawn_to_raw(const char*, void*, void*, const char*);
 
+// Extern C function: os_spawn_detached_raw
+_tuple_int_string os_spawn_detached_raw(const char*, void*, void*, const char*);
+
 // Extern C function: os_spawn_tree_to_raw
 _tuple_ptr_string os_spawn_tree_to_raw(const char*, void*, void*, const char*, int);
 
@@ -1078,25 +1081,25 @@ _aether_interp_print("%s: %s (code %d)\n", (const void*)(label), (const void*)(o
     /* deferred */ aether_unwind_forget((const void*)&outcome); aether_heap_str_free(outcome); outcome = NULL;
 }
 
-#line 312 "std/os/module.ae"
+#line 317 "std/os/module.ae"
 static inline AETHER_MAYBE_UNUSED int os_args_count(void) {
-#line 313 "std/os/module.ae"
+#line 318 "std/os/module.ae"
     {
         int _builder_ret = aether_args_count();
         return _builder_ret;
     }
 }
 
-#line 319 "std/os/module.ae"
+#line 324 "std/os/module.ae"
 static inline AETHER_MAYBE_UNUSED const char* os_args_get(int index) {
     const char* raw = NULL;
     aether_unwind_track_str_place((const void*)&raw, NULL);
-#line 320 "std/os/module.ae"
+#line 325 "std/os/module.ae"
 { const char* _ae_new = aether_uniform_heap_str((const char*)(aether_args_get(index)), 0); const char* _tmp_old = raw; raw = _ae_new; aether_heap_str_free(_tmp_old); }
-#line 321 "std/os/module.ae"
+#line 326 "std/os/module.ae"
 if (raw == NULL) {
         {
-#line 322 "std/os/module.ae"
+#line 327 "std/os/module.ae"
             {
                 const char* _builder_ret = ((const char*)&_ae_slit_cbf29ce484222325);
                 /* deferred */ aether_unwind_forget((const void*)&raw); aether_heap_str_free(raw); raw = NULL;
@@ -1104,7 +1107,7 @@ if (raw == NULL) {
             }
         }
     }
-#line 324 "std/os/module.ae"
+#line 329 "std/os/module.ae"
     {
         const char* _builder_ret = (const char*)(aether_string_adopt(string_concat(raw, ((const char*)&_ae_slit_cbf29ce484222325))));
         /* deferred */ aether_unwind_forget((const void*)&raw); aether_heap_str_free(raw); raw = NULL;
@@ -1113,26 +1116,26 @@ if (raw == NULL) {
     /* deferred */ aether_unwind_forget((const void*)&raw); aether_heap_str_free(raw); raw = NULL;
 }
 
-#line 692 "std/os/module.ae"
+#line 720 "std/os/module.ae"
 static inline AETHER_MAYBE_UNUSED _tuple_int_string os_run_supervised(const char* prog, void* argv, void* env, int new_process_group, int forward_signals, int timeout_secs, int reap_group) {
 _tuple_int_string _ae_ct0; 
-#line 695 "std/os/module.ae"
+#line 723 "std/os/module.ae"
     {
         _tuple_int_string _builder_ret = (_ae_ct0 = os_run_supervised_raw(aether_string_data(prog), argv, env, new_process_group, forward_signals, timeout_secs, reap_group), _ae_ct0._1 = aether_uniform_heap_str(_ae_ct0._1, 0), _ae_ct0);
         return _builder_ret;
     }
 }
 
-#line 824 "std/os/module.ae"
+#line 852 "std/os/module.ae"
 static inline AETHER_MAYBE_UNUSED const char* os_argv0(void) {
     const char* raw = NULL;
     aether_unwind_track_str_place((const void*)&raw, NULL);
-#line 825 "std/os/module.ae"
+#line 853 "std/os/module.ae"
 { const char* _ae_new = aether_uniform_heap_str((const char*)(aether_argv0()), 0); const char* _tmp_old = raw; raw = _ae_new; aether_heap_str_free(_tmp_old); }
-#line 826 "std/os/module.ae"
+#line 854 "std/os/module.ae"
 if (raw == NULL) {
         {
-#line 827 "std/os/module.ae"
+#line 855 "std/os/module.ae"
             {
                 const char* _builder_ret = ((const char*)&_ae_slit_cbf29ce484222325);
                 /* deferred */ aether_unwind_forget((const void*)&raw); aether_heap_str_free(raw); raw = NULL;
@@ -1140,7 +1143,7 @@ if (raw == NULL) {
             }
         }
     }
-#line 829 "std/os/module.ae"
+#line 857 "std/os/module.ae"
     {
         const char* _builder_ret = (const char*)(aether_string_adopt(string_concat(raw, ((const char*)&_ae_slit_cbf29ce484222325))));
         /* deferred */ aether_unwind_forget((const void*)&raw); aether_heap_str_free(raw); raw = NULL;

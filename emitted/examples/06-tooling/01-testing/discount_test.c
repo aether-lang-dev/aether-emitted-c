@@ -1405,6 +1405,9 @@ _tuple_int_string os_spawn_raw(const char*, void*, void*);
 // Extern C function: os_spawn_to_raw
 _tuple_int_string os_spawn_to_raw(const char*, void*, void*, const char*);
 
+// Extern C function: os_spawn_detached_raw
+_tuple_int_string os_spawn_detached_raw(const char*, void*, void*, const char*);
+
 // Extern C function: os_spawn_tree_to_raw
 _tuple_ptr_string os_spawn_tree_to_raw(const char*, void*, void*, const char*, int);
 
@@ -2934,9 +2937,9 @@ static inline AETHER_MAYBE_UNUSED const char* strbuilder_finish(void* b) {
     }
 }
 
-#line 1089 "std/os/module.ae"
+#line 1117 "std/os/module.ae"
 static inline AETHER_MAYBE_UNUSED int64_t os_now_monotonic_ns(void) {
-#line 1090 "std/os/module.ae"
+#line 1118 "std/os/module.ae"
     {
         int64_t _builder_ret = os_now_monotonic_ns_raw();
         return _builder_ret;

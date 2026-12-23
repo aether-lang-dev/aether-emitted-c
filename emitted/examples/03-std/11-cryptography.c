@@ -1887,9 +1887,9 @@ static inline AETHER_MAYBE_UNUSED void bytes_wipe_free(void* b) {
 aether_bytes_wipe_free(b);
 }
 
-#line 38 "std/encoding/module.ae"
-static inline AETHER_MAYBE_UNUSED int encoding_hex_digit(int nibble) {
 #line 39 "std/encoding/module.ae"
+static inline AETHER_MAYBE_UNUSED int encoding_hex_digit(int nibble) {
+#line 40 "std/encoding/module.ae"
 if (nibble < 10) {
         {
             {
@@ -1898,31 +1898,31 @@ if (nibble < 10) {
             }
         }
     }
-#line 40 "std/encoding/module.ae"
+#line 41 "std/encoding/module.ae"
     {
         int _builder_ret = (87 + nibble);
         return _builder_ret;
     }
 }
 
-#line 53 "std/encoding/module.ae"
-static inline AETHER_MAYBE_UNUSED void encoding_unbounded(const char* fname) {
 #line 54 "std/encoding/module.ae"
+static inline AETHER_MAYBE_UNUSED void encoding_unbounded(const char* fname) {
+#line 55 "std/encoding/module.ae"
     aether_panic_capture_stack();
     aether_panic_owned(_aether_interp("encoding.%s: the slice has no bound (.len -1); give it one, as `(p as byte[])[0..n]`", (const void*)(fname)), aether_unwind_free_str);
 }
 
-#line 59 "std/encoding/module.ae"
-static AETHER_MAYBE_UNUSED const char* encoding_hex_encode__aether_view(AetherSlice data) {
 #line 60 "std/encoding/module.ae"
+static AETHER_MAYBE_UNUSED const char* encoding_hex_encode__aether_view(AetherSlice data) {
+#line 61 "std/encoding/module.ae"
 if ((aether_slice_len_int(data)) < 0) {
         {
 encoding_unbounded(((const char*)&_ae_slit_618de1d6b4ff6e05));
         }
     }
-#line 61 "std/encoding/module.ae"
-int length = (aether_slice_len_int(data));
 #line 62 "std/encoding/module.ae"
+int length = (aether_slice_len_int(data));
+#line 63 "std/encoding/module.ae"
 if (length <= 0) {
         {
             {
@@ -1931,42 +1931,42 @@ if (length <= 0) {
             }
         }
     }
-#line 63 "std/encoding/module.ae"
-void* buf = bytes_new((length * 2));
 #line 64 "std/encoding/module.ae"
+void* buf = bytes_new((length * 2));
+#line 65 "std/encoding/module.ae"
 int i = 0;
     int c = 0;
 while (i < length) {
         {
-#line 66 "std/encoding/module.ae"
-c = ((*(unsigned char*)aether_slice_view_at(data, (int64_t)(i), sizeof(unsigned char))) & 255);
 #line 67 "std/encoding/module.ae"
-bytes_set(buf, (i * 2), encoding_hex_digit(((c >> 4) & 15)));
+c = ((*(unsigned char*)aether_slice_view_at(data, (int64_t)(i), sizeof(unsigned char))) & 255);
 #line 68 "std/encoding/module.ae"
-bytes_set(buf, ((i * 2) + 1), encoding_hex_digit((c & 15)));
+bytes_set(buf, (i * 2), encoding_hex_digit(((c >> 4) & 15)));
 #line 69 "std/encoding/module.ae"
+bytes_set(buf, ((i * 2) + 1), encoding_hex_digit((c & 15)));
+#line 70 "std/encoding/module.ae"
 i = (i + 1);
         }
     }
-#line 71 "std/encoding/module.ae"
+#line 72 "std/encoding/module.ae"
     {
         const char* _builder_ret = (const char*)(bytes_finish(buf, (length * 2)));
         return _builder_ret;
     }
 }
 
-#line 59 "std/encoding/module.ae"
+#line 60 "std/encoding/module.ae"
 static AETHER_MAYBE_UNUSED const char* encoding_hex_encode(AetherSlice data) {
     if (data.len == AETHER_SLICE_UNBOUNDED) return encoding_hex_encode__aether_view(data);
-#line 60 "std/encoding/module.ae"
+#line 61 "std/encoding/module.ae"
 if ((aether_slice_len_int(data)) < 0) {
         {
 encoding_unbounded(((const char*)&_ae_slit_618de1d6b4ff6e05));
         }
     }
-#line 61 "std/encoding/module.ae"
-int length = (aether_slice_len_int(data));
 #line 62 "std/encoding/module.ae"
+int length = (aether_slice_len_int(data));
+#line 63 "std/encoding/module.ae"
 if (length <= 0) {
         {
             {
@@ -1975,33 +1975,33 @@ if (length <= 0) {
             }
         }
     }
-#line 63 "std/encoding/module.ae"
-void* buf = bytes_new((length * 2));
 #line 64 "std/encoding/module.ae"
+void* buf = bytes_new((length * 2));
+#line 65 "std/encoding/module.ae"
 int i = 0;
     int c = 0;
 while (i < length) {
         {
-#line 66 "std/encoding/module.ae"
-c = ((*(unsigned char*)aether_slice_view_at(data, (int64_t)(i), sizeof(unsigned char))) & 255);
 #line 67 "std/encoding/module.ae"
-bytes_set(buf, (i * 2), encoding_hex_digit(((c >> 4) & 15)));
+c = ((*(unsigned char*)aether_slice_view_at(data, (int64_t)(i), sizeof(unsigned char))) & 255);
 #line 68 "std/encoding/module.ae"
-bytes_set(buf, ((i * 2) + 1), encoding_hex_digit((c & 15)));
+bytes_set(buf, (i * 2), encoding_hex_digit(((c >> 4) & 15)));
 #line 69 "std/encoding/module.ae"
+bytes_set(buf, ((i * 2) + 1), encoding_hex_digit((c & 15)));
+#line 70 "std/encoding/module.ae"
 i = (i + 1);
         }
     }
-#line 71 "std/encoding/module.ae"
+#line 72 "std/encoding/module.ae"
     {
         const char* _builder_ret = (const char*)(bytes_finish(buf, (length * 2)));
         return _builder_ret;
     }
 }
 
-#line 350 "std/encoding/module.ae"
-static inline AETHER_MAYBE_UNUSED void encoding_csv_free(void* handle) {
 #line 351 "std/encoding/module.ae"
+static inline AETHER_MAYBE_UNUSED void encoding_csv_free(void* handle) {
+#line 352 "std/encoding/module.ae"
 string_array_free(handle);
 }
 

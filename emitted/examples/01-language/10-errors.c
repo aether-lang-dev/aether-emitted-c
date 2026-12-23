@@ -1215,7 +1215,7 @@ const char* err = _oe1._1; (void)err;
 _aether_interp_print("using the default: %s\n", (const void*)(err));
         _oer1 = 80;
 
-aether_heap_str_free((void*)_oe1._1);
+        /* deferred */ aether_unwind_forget((const void*)&_oe1._1); aether_heap_str_free(_oe1._1); _oe1._1 = NULL;
 } else { _oer1 = _oe1._0; aether_heap_str_free((void*)_oe1._1); }
 #line 57 "examples/01-language/10-errors.ae"
 int p = _oer1;

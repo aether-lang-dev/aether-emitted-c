@@ -1963,6 +1963,15 @@ AetherValue* aether_std_encoding__csv_split(const char* record, const char* sep)
 int32_t aether_std_encoding__csv_count(AetherValue* handle);
 const void* aether_std_encoding__csv_field(AetherValue* handle, int32_t i);
 void aether_std_encoding__csv_free(AetherValue* handle);
+/* aether_std_encoding__text_detect passes a struct, closure, tuple or slice by value, which only an
+ * Aether importer declares (struct layouts are in the catalog's
+ * struct records); it is not in this header. */
+/* aether_std_encoding__text_decode passes a struct, closure, tuple or slice by value, which only an
+ * Aether importer declares (struct layouts are in the catalog's
+ * struct records); it is not in this header. */
+/* aether_std_encoding__text_to_utf8 passes a struct, closure, tuple or slice by value, which only an
+ * Aether importer declares (struct layouts are in the catalog's
+ * struct records); it is not in this header. */
 /* aether_std_file__open passes a struct, closure, tuple or slice by value, which only an
  * Aether importer declares (struct layouts are in the catalog's
  * struct records); it is not in this header. */
@@ -2026,6 +2035,18 @@ const void* aether_std_fs__hard_link(const char* target, const char* link_path);
  * Aether importer declares (struct layouts are in the catalog's
  * struct records); it is not in this header. */
 /* aether_std_fs__make_temp_file passes a struct, closure, tuple or slice by value, which only an
+ * Aether importer declares (struct layouts are in the catalog's
+ * struct records); it is not in this header. */
+/* aether_std_fs__getxattr passes a struct, closure, tuple or slice by value, which only an
+ * Aether importer declares (struct layouts are in the catalog's
+ * struct records); it is not in this header. */
+/* aether_std_fs__setxattr passes a struct, closure, tuple or slice by value, which only an
+ * Aether importer declares (struct layouts are in the catalog's
+ * struct records); it is not in this header. */
+/* aether_std_fs__removexattr passes a struct, closure, tuple or slice by value, which only an
+ * Aether importer declares (struct layouts are in the catalog's
+ * struct records); it is not in this header. */
+/* aether_std_fs__listxattr passes a struct, closure, tuple or slice by value, which only an
  * Aether importer declares (struct layouts are in the catalog's
  * struct records); it is not in this header. */
 /* aether_std_fs__unlink passes a struct, closure, tuple or slice by value, which only an
@@ -3018,6 +3039,9 @@ const void* aether_std_os__args_get(int32_t index);
  * Aether importer declares (struct layouts are in the catalog's
  * struct records); it is not in this header. */
 /* aether_std_os__spawn_proc_to passes a struct, closure, tuple or slice by value, which only an
+ * Aether importer declares (struct layouts are in the catalog's
+ * struct records); it is not in this header. */
+/* aether_std_os__spawn_detached passes a struct, closure, tuple or slice by value, which only an
  * Aether importer declares (struct layouts are in the catalog's
  * struct records); it is not in this header. */
 /* aether_std_os__spawn_tree_to passes a struct, closure, tuple or slice by value, which only an
