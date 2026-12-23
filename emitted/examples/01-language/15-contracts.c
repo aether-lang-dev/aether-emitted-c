@@ -709,14 +709,18 @@ if (x < lo) {
         {
 #line 21 "examples/01-language/15-contracts.ae"
             {
-                int result = lo;
+                int _ae_returned = lo;
                 {
-                if (!((result >= lo))) aether_panic("postcondition_violation: result >= lo in clamp");
+                    int result = _ae_returned;
+                    (void)result;
+                    {
+                    if (!((result >= lo))) aether_panic("postcondition_violation: result >= lo in clamp");
+                    }
+                    {
+                    if (!((result <= hi))) aether_panic("postcondition_violation: result <= hi in clamp");
+                    }
                 }
-                {
-                if (!((result <= hi))) aether_panic("postcondition_violation: result <= hi in clamp");
-                }
-                return result;
+                return _ae_returned;
             }
         }
     }
@@ -725,27 +729,35 @@ if (x > hi) {
         {
 #line 24 "examples/01-language/15-contracts.ae"
             {
-                int result = hi;
+                int _ae_returned = hi;
                 {
-                if (!((result >= lo))) aether_panic("postcondition_violation: result >= lo in clamp");
+                    int result = _ae_returned;
+                    (void)result;
+                    {
+                    if (!((result >= lo))) aether_panic("postcondition_violation: result >= lo in clamp");
+                    }
+                    {
+                    if (!((result <= hi))) aether_panic("postcondition_violation: result <= hi in clamp");
+                    }
                 }
-                {
-                if (!((result <= hi))) aether_panic("postcondition_violation: result <= hi in clamp");
-                }
-                return result;
+                return _ae_returned;
             }
         }
     }
 #line 26 "examples/01-language/15-contracts.ae"
     {
-        int result = x;
+        int _ae_returned = x;
         {
-        if (!((result >= lo))) aether_panic("postcondition_violation: result >= lo in clamp");
+            int result = _ae_returned;
+            (void)result;
+            {
+            if (!((result >= lo))) aether_panic("postcondition_violation: result >= lo in clamp");
+            }
+            {
+            if (!((result <= hi))) aether_panic("postcondition_violation: result <= hi in clamp");
+            }
         }
-        {
-        if (!((result <= hi))) aether_panic("postcondition_violation: result <= hi in clamp");
-        }
-        return result;
+        return _ae_returned;
     }
 }
 
@@ -768,11 +780,15 @@ if (x < (-(100))) {
         {
 #line 39 "examples/01-language/15-contracts.ae"
             {
-                int result = x;
+                int _ae_returned = x;
                 {
-                if (!((result >= 0))) aether_panic("postcondition_violation: result >= 0 in absolute");
+                    int result = _ae_returned;
+                    (void)result;
+                    {
+                    if (!((result >= 0))) aether_panic("postcondition_violation: result >= 0 in absolute");
+                    }
                 }
-                return result;
+                return _ae_returned;
             }
         }
     }
@@ -781,21 +797,29 @@ if (x < 0) {
         {
 #line 42 "examples/01-language/15-contracts.ae"
             {
-                int result = (-(x));
+                int _ae_returned = (-(x));
                 {
-                if (!((result >= 0))) aether_panic("postcondition_violation: result >= 0 in absolute");
+                    int result = _ae_returned;
+                    (void)result;
+                    {
+                    if (!((result >= 0))) aether_panic("postcondition_violation: result >= 0 in absolute");
+                    }
                 }
-                return result;
+                return _ae_returned;
             }
         }
     }
 #line 44 "examples/01-language/15-contracts.ae"
     {
-        int result = x;
+        int _ae_returned = x;
         {
-        if (!((result >= 0))) aether_panic("postcondition_violation: result >= 0 in absolute");
+            int result = _ae_returned;
+            (void)result;
+            {
+            if (!((result >= 0))) aether_panic("postcondition_violation: result >= 0 in absolute");
+            }
         }
-        return result;
+        return _ae_returned;
     }
 }
 
