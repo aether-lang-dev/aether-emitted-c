@@ -1808,6 +1808,24 @@ void aether_std_cryptography_xoodyak__free_ctx(AetherValue* ctx);
 /* aether_std_cryptography_xoodyak__xoodyak_bytes passes a struct, closure, tuple or slice by value, which only an
  * Aether importer declares (struct layouts are in the catalog's
  * struct records); it is not in this header. */
+/* aether_std_csv__reader passes a struct, closure, tuple or slice by value, which only an
+ * Aether importer declares (struct layouts are in the catalog's
+ * struct records); it is not in this header. */
+/* aether_std_csv__reader_within passes a struct, closure, tuple or slice by value, which only an
+ * Aether importer declares (struct layouts are in the catalog's
+ * struct records); it is not in this header. */
+/* aether_std_csv__write_row passes a struct, closure, tuple or slice by value, which only an
+ * Aether importer declares (struct layouts are in the catalog's
+ * struct records); it is not in this header. */
+/* aether_std_csv__write_row_by passes a struct, closure, tuple or slice by value, which only an
+ * Aether importer declares (struct layouts are in the catalog's
+ * struct records); it is not in this header. */
+/* aether_std_csv__write_safe_row passes a struct, closure, tuple or slice by value, which only an
+ * Aether importer declares (struct layouts are in the catalog's
+ * struct records); it is not in this header. */
+/* aether_std_csv__write_safe_row_by passes a struct, closure, tuple or slice by value, which only an
+ * Aether importer declares (struct layouts are in the catalog's
+ * struct records); it is not in this header. */
 int32_t aether_std_decimal__division_precision(void);
 AetherValue* aether_std_decimal__new(int64_t coef, int32_t exp);
 AetherValue* aether_std_decimal__from_int(int64_t v);
