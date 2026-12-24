@@ -1638,9 +1638,9 @@ const char* _ae_mv0;
     /* deferred */ aether_unwind_forget((const void*)&content); aether_heap_str_free(content); content = NULL;
 }
 
-#line 1372 "std/fs/module.ae"
-static inline AETHER_MAYBE_UNUSED int fs_fd(void* file) {
 #line 1373 "std/fs/module.ae"
+static inline AETHER_MAYBE_UNUSED int fs_fd(void* file) {
+#line 1374 "std/fs/module.ae"
     {
         int _builder_ret = file_fd_raw(file);
         return _builder_ret;

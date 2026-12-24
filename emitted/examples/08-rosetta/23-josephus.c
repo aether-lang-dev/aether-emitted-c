@@ -740,7 +740,7 @@ AetherSlice order = aether_slice_make((void*)0, 0);
     (void)_ae_dt1;
 #line 17 "examples/08-rosetta/23-josephus.ae"
 int at = (n - 1);
-int _ae_puv0; AetherSlice* _ae_pup1;     int living = 0;
+int _ae_puv0; AetherSlice* _ae_pup1; int* _ae_pue2;     int living = 0;
 while ((aether_slice_len_int(order)) < n) {
         {
 #line 19 "examples/08-rosetta/23-josephus.ae"
@@ -761,7 +761,7 @@ living += 1;
 #line 26 "examples/08-rosetta/23-josephus.ae"
 ((*(int*)aether_slice_at_w(dead, (int64_t)(at), sizeof(int), "examples/08-rosetta/23-josephus.ae", 26)) = true);
 #line 27 "examples/08-rosetta/23-josephus.ae"
-(_ae_puv0 = at, _ae_pup1 = (AetherSlice*)&(order), *_ae_pup1 = aether_slice_grow1(*_ae_pup1, sizeof(int), NULL, 0, "examples/08-rosetta/23-josephus.ae", 27), ((int*)_ae_pup1->ptr)[_ae_pup1->len - 1] = _ae_puv0);
+(_ae_puv0 = at, _ae_pup1 = (AetherSlice*)&(order), _ae_pue2 = (int*)aether_slice_push_at(_ae_pup1, sizeof(int), NULL, 0, "examples/08-rosetta/23-josephus.ae", 27), *_ae_pue2 = _ae_puv0);
         }
     }
 #line 29 "examples/08-rosetta/23-josephus.ae"

@@ -1901,7 +1901,7 @@ AetherSlice factors = aether_slice_make((void*)0, 0);
     { void* _ae_on = (void*)(((void*)(bignum_from_int(2)))); void* _ae_oo = d; d = _ae_on; if (_ae_oo) bignum_free(_ae_oo); }
 #line 22 "examples/08-rosetta/25-prime-decomposition.ae"
     { void* _ae_on = (void*)(((void*)(bignum_from_int(1)))); void* _ae_oo = one; one = _ae_on; if (_ae_oo) bignum_free(_ae_oo); }
-const char* _ae_puv0; AetherSlice* _ae_pup1; while (true) {
+const char* _ae_puv0; AetherSlice* _ae_pup1; const char** _ae_pue2; while (true) {
         {
 #line 24 "examples/08-rosetta/25-prime-decomposition.ae"
             { void* _ae_on = (void*)(((void*)(bignum_multiply(d, d)))); void* _ae_oo = square; square = _ae_on; if (_ae_oo) bignum_free(_ae_oo); }
@@ -1918,7 +1918,7 @@ if (bignum_compare(square, rest) > 0) {
 if (bignum_is_zero(r) == 1) {
                 {
 #line 30 "examples/08-rosetta/25-prime-decomposition.ae"
-(_ae_puv0 = (const char*)(bignum_to_decimal(d)), _ae_pup1 = (AetherSlice*)&(factors), *_ae_pup1 = aether_slice_grow1(*_ae_pup1, sizeof(const char*), &_ae_sops_str, 0, "examples/08-rosetta/25-prime-decomposition.ae", 30), ((const char**)_ae_pup1->ptr)[_ae_pup1->len - 1] = _ae_puv0, aether_string_publish(((const char**)_ae_pup1->ptr)[_ae_pup1->len - 1]));
+(_ae_puv0 = (const char*)(bignum_to_decimal(d)), _ae_pup1 = (AetherSlice*)&(factors), _ae_pue2 = (const char**)aether_slice_push_at(_ae_pup1, sizeof(const char*), &_ae_sops_str, 0, "examples/08-rosetta/25-prime-decomposition.ae", 30), *_ae_pue2 = _ae_puv0, aether_string_publish((*_ae_pue2)));
 #line 31 "examples/08-rosetta/25-prime-decomposition.ae"
                     { void* _ae_on = (void*)(((void*)(bignum_divide(rest, d)))); void* _ae_oo = rest; rest = _ae_on; if (_ae_oo) bignum_free(_ae_oo); }
                 }
@@ -1931,12 +1931,12 @@ if (bignum_is_zero(r) == 1) {
             }
         }
     }
-const char* _ae_puv2; AetherSlice* _ae_pup3; 
+const char* _ae_puv3; AetherSlice* _ae_pup4; const char** _ae_pue5; 
 #line 36 "examples/08-rosetta/25-prime-decomposition.ae"
 if (bignum_compare(rest, one) > 0) {
         {
 #line 37 "examples/08-rosetta/25-prime-decomposition.ae"
-(_ae_puv2 = (const char*)(bignum_to_decimal(rest)), _ae_pup3 = (AetherSlice*)&(factors), *_ae_pup3 = aether_slice_grow1(*_ae_pup3, sizeof(const char*), &_ae_sops_str, 0, "examples/08-rosetta/25-prime-decomposition.ae", 37), ((const char**)_ae_pup3->ptr)[_ae_pup3->len - 1] = _ae_puv2, aether_string_publish(((const char**)_ae_pup3->ptr)[_ae_pup3->len - 1]));
+(_ae_puv3 = (const char*)(bignum_to_decimal(rest)), _ae_pup4 = (AetherSlice*)&(factors), _ae_pue5 = (const char**)aether_slice_push_at(_ae_pup4, sizeof(const char*), &_ae_sops_str, 0, "examples/08-rosetta/25-prime-decomposition.ae", 37), *_ae_pue5 = _ae_puv3, aether_string_publish((*_ae_pue5)));
         }
     }
 #line 39 "examples/08-rosetta/25-prime-decomposition.ae"
@@ -2617,13 +2617,13 @@ if (ba->sign == 0) {
 
 #line 494 "std/bignum/module.ae"
 static AETHER_MAYBE_UNUSED _tuple_AetherSlice_int bignum_mag_add(AetherSlice x, int xlen, AetherSlice y, int ylen) {
-_tuple_AetherSlice_int _ae_ct4; 
+_tuple_AetherSlice_int _ae_ct6; 
 #line 496 "std/bignum/module.ae"
 if (xlen < ylen) {
         {
 #line 497 "std/bignum/module.ae"
             {
-                _tuple_AetherSlice_int _builder_ret = (_ae_ct4 = bignum_mag_add(y, ylen, x, xlen), _ae_ct4);
+                _tuple_AetherSlice_int _builder_ret = (_ae_ct6 = bignum_mag_add(y, ylen, x, xlen), _ae_ct6);
                 return _builder_ret;
             }
         }

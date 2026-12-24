@@ -712,7 +712,7 @@ AetherSlice primes = aether_slice_make((void*)0, 0);
     (void)primes;
     void* _ae_dfc1[1] = { (void*)&primes }; int _ae_dt1 = aether_unwind_track((const void*)_ae_dfc1, _ae_defer_1);
     (void)_ae_dt1;
-int _ae_puv0; AetherSlice* _ae_pup1; 
+int _ae_puv0; AetherSlice* _ae_pup1; int* _ae_pue2; 
 #line 14 "examples/08-rosetta/06-sieve.ae"
     {
 int n = 2;
@@ -722,7 +722,7 @@ int n = 2;
 if ((!((*(int*)aether_slice_at(crossed, (int64_t)(n), sizeof(int), "examples/08-rosetta/06-sieve.ae", 15))))) {
                     {
 #line 16 "examples/08-rosetta/06-sieve.ae"
-(_ae_puv0 = n, _ae_pup1 = (AetherSlice*)&(primes), *_ae_pup1 = aether_slice_grow1(*_ae_pup1, sizeof(int), NULL, 0, "examples/08-rosetta/06-sieve.ae", 16), ((int*)_ae_pup1->ptr)[_ae_pup1->len - 1] = _ae_puv0);
+(_ae_puv0 = n, _ae_pup1 = (AetherSlice*)&(primes), _ae_pue2 = (int*)aether_slice_push_at(_ae_pup1, sizeof(int), NULL, 0, "examples/08-rosetta/06-sieve.ae", 16), *_ae_pue2 = _ae_puv0);
                         {
 #line 17 "examples/08-rosetta/06-sieve.ae"
 int m = (n * n);
@@ -797,7 +797,7 @@ int64_t _fi_i_0 = 0;
                 (void)_fi_i_0;
                 for (; (_fi_i_0 < _fi_n_0); (++(_fi_i_0))) {
                     {
-int p = (*(int*)aether_slice_at(primes, (int64_t)(_fi_i_0), sizeof(int), "examples/08-rosetta/06-sieve.ae", 28));
+int p = (*(int*)aether_slice_view_at(primes, (int64_t)(_fi_i_0), sizeof(int)));
 #line 29 "examples/08-rosetta/06-sieve.ae"
 { const char* _ae_new = (const char*)(_aether_interp("%s %d", (const void*)(line), (int)p)); const char* _tmp_old = line; line = _ae_new; aether_heap_str_free(_tmp_old); }
                     }

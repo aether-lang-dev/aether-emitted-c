@@ -1509,6 +1509,9 @@ void os_now_local_fill_raw(void*);
 const char* os_now_local_iso8601_raw(void);
 
 // Extern C function: malloc (libc-provided, declaration skipped)
+// Extern C function: os_local_offset_raw
+int os_local_offset_raw(int64_t);
+
 // Extern C function: os_platform_raw
 const char* os_platform_raw(void);
 
@@ -2937,9 +2940,9 @@ static inline AETHER_MAYBE_UNUSED const char* strbuilder_finish(void* b) {
     }
 }
 
-#line 1117 "std/os/module.ae"
+#line 1129 "std/os/module.ae"
 static inline AETHER_MAYBE_UNUSED int64_t os_now_monotonic_ns(void) {
-#line 1118 "std/os/module.ae"
+#line 1130 "std/os/module.ae"
     {
         int64_t _builder_ret = os_now_monotonic_ns_raw();
         return _builder_ret;

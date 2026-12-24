@@ -707,15 +707,15 @@ AetherSlice seq = aether_slice_make((void*)0, 0);
     (void)seq;
     void* _ae_dfc0[1] = { (void*)&seq }; int _ae_dt0 = aether_unwind_track((const void*)_ae_dfc0, _ae_defer_0);
     (void)_ae_dt0;
-int64_t _ae_puv0; AetherSlice* _ae_pup1; 
+int64_t _ae_puv0; AetherSlice* _ae_pup1; int64_t* _ae_pue2; 
 #line 13 "examples/08-rosetta/16-hailstone.ae"
-(_ae_puv0 = n, _ae_pup1 = (AetherSlice*)&(seq), *_ae_pup1 = aether_slice_grow1(*_ae_pup1, sizeof(int64_t), NULL, 0, "examples/08-rosetta/16-hailstone.ae", 13), ((int64_t*)_ae_pup1->ptr)[_ae_pup1->len - 1] = _ae_puv0);
-int64_t _ae_puv2; AetherSlice* _ae_pup3; while (n != 1) {
+(_ae_puv0 = n, _ae_pup1 = (AetherSlice*)&(seq), _ae_pue2 = (int64_t*)aether_slice_push_at(_ae_pup1, sizeof(int64_t), NULL, 0, "examples/08-rosetta/16-hailstone.ae", 13), *_ae_pue2 = _ae_puv0);
+int64_t _ae_puv3; AetherSlice* _ae_pup4; int64_t* _ae_pue5; while (n != 1) {
         {
 #line 15 "examples/08-rosetta/16-hailstone.ae"
 n = ((((n % (int64_t)2) == 0)) ? ((n / (int64_t)2)) : ((((int64_t)3 * n) + (int64_t)1)));
 #line 16 "examples/08-rosetta/16-hailstone.ae"
-(_ae_puv2 = n, _ae_pup3 = (AetherSlice*)&(seq), *_ae_pup3 = aether_slice_grow1(*_ae_pup3, sizeof(int64_t), NULL, 0, "examples/08-rosetta/16-hailstone.ae", 16), ((int64_t*)_ae_pup3->ptr)[_ae_pup3->len - 1] = _ae_puv2);
+(_ae_puv3 = n, _ae_pup4 = (AetherSlice*)&(seq), _ae_pue5 = (int64_t*)aether_slice_push_at(_ae_pup4, sizeof(int64_t), NULL, 0, "examples/08-rosetta/16-hailstone.ae", 16), *_ae_pue5 = _ae_puv3);
         }
     }
 #line 18 "examples/08-rosetta/16-hailstone.ae"

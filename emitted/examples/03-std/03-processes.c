@@ -1086,6 +1086,9 @@ void os_now_local_fill_raw(void*);
 const char* os_now_local_iso8601_raw(void);
 
 // Extern C function: malloc (libc-provided, declaration skipped)
+// Extern C function: os_local_offset_raw
+int os_local_offset_raw(int64_t);
+
 // Extern C function: os_platform_raw
 const char* os_platform_raw(void);
 

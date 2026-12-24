@@ -3100,6 +3100,7 @@ const void* aether_std_os__argv0(void);
 const void* aether_std_os__now_utc_iso8601(void);
 AetherValue* aether_std_os__now_local(void);
 const void* aether_std_os__now_local_iso8601(void);
+int32_t aether_std_os__local_offset(int64_t epoch);
 const void* aether_std_os__platform(void);
 const void* aether_std_os__arch(void);
 const void* aether_std_os__temp_dir(void);
@@ -3790,6 +3791,7 @@ void aether_std_tcp__cancel_free(AetherValue* c);
  * Aether importer declares (struct layouts are in the catalog's
  * struct records); it is not in this header. */
 int64_t aether_std_time__now_ms(void);
+int32_t aether_std_time__local_offset(int64_t epoch);
 /* aether_std_time__from_unix passes a struct, closure, tuple or slice by value, which only an
  * Aether importer declares (struct layouts are in the catalog's
  * struct records); it is not in this header. */
@@ -3896,6 +3898,26 @@ int32_t aether_std_time_calendar__days_in_month(int32_t y, int32_t m);
 /* aether_std_time_calendar__strftime_at passes a struct, closure, tuple or slice by value, which only an
  * Aether importer declares (struct layouts are in the catalog's
  * struct records); it is not in this header. */
+int32_t aether_std_time_jalali__is_leap_year(int32_t y);
+int32_t aether_std_time_jalali__days_in_month(int32_t y, int32_t m);
+int32_t aether_std_time_jalali__is_valid(int32_t y, int32_t m, int32_t d);
+/* aether_std_time_jalali__from_date passes a struct, closure, tuple or slice by value, which only an
+ * Aether importer declares (struct layouts are in the catalog's
+ * struct records); it is not in this header. */
+/* aether_std_time_jalali__from_unix passes a struct, closure, tuple or slice by value, which only an
+ * Aether importer declares (struct layouts are in the catalog's
+ * struct records); it is not in this header. */
+/* aether_std_time_jalali__to_date passes a struct, closure, tuple or slice by value, which only an
+ * Aether importer declares (struct layouts are in the catalog's
+ * struct records); it is not in this header. */
+/* aether_std_time_jalali__to_unix passes a struct, closure, tuple or slice by value, which only an
+ * Aether importer declares (struct layouts are in the catalog's
+ * struct records); it is not in this header. */
+/* aether_std_time_jalali__to_string passes a struct, closure, tuple or slice by value, which only an
+ * Aether importer declares (struct layouts are in the catalog's
+ * struct records); it is not in this header. */
+const void* aether_std_time_jalali__month_name(int32_t m);
+const void* aether_std_time_jalali__month_name_fa(int32_t m);
 AetherValue* aether_std_tracking__wrap(AetherValue* inner);
 int32_t aether_std_tracking__count(AetherValue* t);
 int64_t aether_std_tracking__bytes(AetherValue* t);

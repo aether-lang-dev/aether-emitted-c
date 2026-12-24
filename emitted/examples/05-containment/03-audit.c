@@ -977,6 +977,9 @@ void os_now_local_fill_raw(void*);
 const char* os_now_local_iso8601_raw(void);
 
 // Extern C function: malloc (libc-provided, declaration skipped)
+// Extern C function: os_local_offset_raw
+int os_local_offset_raw(int64_t);
+
 // Extern C function: os_platform_raw
 const char* os_platform_raw(void);
 
@@ -1500,21 +1503,21 @@ const char* _ae_mv2;
     /* deferred */ aether_unwind_forget((const void*)&output); aether_heap_str_free(output); output = NULL;
 }
 
-#line 1132 "std/os/module.ae"
+#line 1144 "std/os/module.ae"
 static inline AETHER_MAYBE_UNUSED const char* os_setenv(const char* name, const char* value) {
-#line 1133 "std/os/module.ae"
+#line 1145 "std/os/module.ae"
 int ok = io_setenv_raw(aether_string_data(name), aether_string_data(value));
-#line 1134 "std/os/module.ae"
+#line 1146 "std/os/module.ae"
 if (ok == 0) {
         {
-#line 1135 "std/os/module.ae"
+#line 1147 "std/os/module.ae"
             {
                 const char* _builder_ret = ((const char*)&_ae_slit_eb818f5722690794);
                 return _builder_ret;
             }
         }
     }
-#line 1137 "std/os/module.ae"
+#line 1149 "std/os/module.ae"
     {
         const char* _builder_ret = ((const char*)&_ae_slit_cbf29ce484222325);
         return _builder_ret;

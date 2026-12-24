@@ -739,7 +739,7 @@ AetherSlice row = aether_slice_make((void*)0, 0);
     (void)row;
     void* _ae_dfc0[1] = { (void*)&row }; int _ae_dt0 = aether_unwind_track((const void*)_ae_dfc0, _ae_defer_0);
     (void)_ae_dt0;
-int _ae_puv2; AetherSlice* _ae_pup3; char* _ad_2; int _ad_2_j; 
+int _ae_puv2; AetherSlice* _ae_pup3; int* _ae_pue4; char* _ad_2; int _ad_2_j; 
 #line 21 "examples/08-rosetta/24-pascals-triangle.ae"
     {
 int r = 0;
@@ -758,7 +758,7 @@ j -= 1;
                     }
                 }
 #line 25 "examples/08-rosetta/24-pascals-triangle.ae"
-(_ae_puv2 = 1, _ae_pup3 = (AetherSlice*)&(row), *_ae_pup3 = aether_slice_grow1(*_ae_pup3, sizeof(int), NULL, 0, "examples/08-rosetta/24-pascals-triangle.ae", 25), ((int*)_ae_pup3->ptr)[_ae_pup3->len - 1] = _ae_puv2);
+(_ae_puv2 = 1, _ae_pup3 = (AetherSlice*)&(row), _ae_pue4 = (int*)aether_slice_push_at(_ae_pup3, sizeof(int), NULL, 0, "examples/08-rosetta/24-pascals-triangle.ae", 25), *_ae_pue4 = _ae_puv2);
 #line 26 "examples/08-rosetta/24-pascals-triangle.ae"
 (_ad_2 = (char*)(show(row)), _ad_2_j = aether_unwind_track_str_place((const void*)&_ad_2, NULL), _aether_println_str(_ad_2), aether_unwind_forget_tok(_ad_2_j, (const void*)&_ad_2), aether_heap_str_free(_ad_2));
             }
