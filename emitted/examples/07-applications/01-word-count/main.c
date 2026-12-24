@@ -723,6 +723,7 @@ typedef struct fs_Stat {
     int64_t dev;
     int64_t size;
     int64_t mtime_ns;
+    int64_t allocated;
 } fs_Stat;
 
 typedef struct os_LocalTime {

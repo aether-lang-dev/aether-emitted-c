@@ -1111,9 +1111,9 @@ _aether_interp_print("%s%s: \"%s\"\n", (const void*)(pad), (const void*)(label),
 
 // Import: std.bytes
 #line 128 "std/json/module.ae"
-static inline AETHER_MAYBE_UNUSED _tuple_ptr_string json_parse(const char* json_str) {
+static inline AETHER_MAYBE_UNUSED _tuple_ptr_string json_parse(const char* ae_local_json_str) {
 #line 129 "std/json/module.ae"
-void* value = json_parse_raw(json_str);
+void* value = json_parse_raw(ae_local_json_str);
 #line 130 "std/json/module.ae"
 if (value == NULL) {
         {
