@@ -120,6 +120,7 @@ import std.plural
 import std.posix.regex
 import std.pqueue
 import std.quote
+import std.recoverable
 import std.reflect
 import std.regex
 import std.resp

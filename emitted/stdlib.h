@@ -3199,6 +3199,13 @@ AetherValue* aether_std_quote__get_ptr(AetherValue* c);
 AeF32x4 aether_std_quote__get_f32x4(AetherValue* c);
 const void* aether_std_quote__to_source(AetherValue* t);
 const void* aether_std_quote__dump(AetherValue* t);
+const void* aether_std_recoverable__previous_path(const char* path);
+/* aether_std_recoverable__read passes a struct, closure, tuple or slice by value, which only an
+ * Aether importer declares (struct layouts are in the catalog's
+ * struct records); it is not in this header. */
+/* aether_std_recoverable__write passes a struct, closure, tuple or slice by value, which only an
+ * Aether importer declares (struct layouts are in the catalog's
+ * struct records); it is not in this header. */
 const void* aether_std_reflect__name(AetherValue* s);
 int32_t aether_std_reflect__size(AetherValue* s);
 int32_t aether_std_reflect__field_count(AetherValue* s);
