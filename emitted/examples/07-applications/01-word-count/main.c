@@ -39,6 +39,12 @@ extern void aether_exec_reraise(void);
 #    define AETHER_MAYBE_UNUSED
 #  endif
 #endif
+#ifdef __OPTIMIZE__
+#    define AETHER_OWN_BODIES 1
+#    define AETHER_OWN_BODY static
+#else
+#    define AETHER_OWN_BODY
+#endif
 #ifndef AETHER_ALWAYS_INLINE
 #  if defined(__GNUC__) || defined(__clang__)
 #    define AETHER_ALWAYS_INLINE inline __attribute__((always_inline))
@@ -2207,7 +2213,7 @@ if (n < 2) {
 void* base = ((void*)(((const char**)(xs).ptr)));
 #line 335 "std/sort/module.ae"
 int gap = sort_first_gap(n);
-char* _ad_0; int _ad_0_j; char* _ad_1; int _ad_1_j; int _ad_r3;     int i = 0;
+    int i = 0;
     int j = 0;
 while (gap >= 1) {
         {
@@ -2217,7 +2223,7 @@ while (i < n) {
                 {
 #line 339 "std/sort/module.ae"
 j = i;
-while ((j >= gap) && ((_ad_0 = (char*)aether_uniform_heap_str((const char*)((*(const char**)aether_slice_view_at(xs, (int64_t)((j - gap)), sizeof(const char*)))), 0), _ad_0_j = aether_unwind_track_str_place((const void*)&_ad_0, NULL), _ad_1 = (char*)aether_uniform_heap_str((const char*)((*(const char**)aether_slice_view_at(xs, (int64_t)(j), sizeof(const char*)))), 0), _ad_1_j = aether_unwind_track_str_place((const void*)&_ad_1, NULL), _ad_r3 = string_compare(_ad_0, _ad_1), aether_unwind_forget_tok(_ad_0_j, (const void*)&_ad_0), aether_heap_str_free(_ad_0), aether_unwind_forget_tok(_ad_1_j, (const void*)&_ad_1), aether_heap_str_free(_ad_1), _ad_r3) > 0)) {
+while ((j >= gap) && (string_compare((*(const char**)aether_slice_view_at(xs, (int64_t)((j - gap)), sizeof(const char*))), (*(const char**)aether_slice_view_at(xs, (int64_t)(j), sizeof(const char*)))) > 0)) {
                         {
 #line 341 "std/sort/module.ae"
 mem_swap_ptrs(base, (j - gap), j);
@@ -2258,7 +2264,7 @@ if (n < 2) {
 void* base = ((void*)(((const char**)(xs).ptr)));
 #line 335 "std/sort/module.ae"
 int gap = sort_first_gap(n);
-char* _ad_2; int _ad_2_j; char* _ad_3; int _ad_3_j; int _ad_r4;     int i = 0;
+    int i = 0;
     int j = 0;
 while (gap >= 1) {
         {
@@ -2268,7 +2274,7 @@ while (i < n) {
                 {
 #line 339 "std/sort/module.ae"
 j = i;
-while ((j >= gap) && ((_ad_2 = (char*)aether_uniform_heap_str((const char*)((*(const char**)aether_slice_at(xs, (int64_t)((j - gap)), sizeof(const char*), "std/sort/module.ae", 340))), 0), _ad_2_j = aether_unwind_track_str_place((const void*)&_ad_2, NULL), _ad_3 = (char*)aether_uniform_heap_str((const char*)((*(const char**)aether_slice_at(xs, (int64_t)(j), sizeof(const char*), "std/sort/module.ae", 340))), 0), _ad_3_j = aether_unwind_track_str_place((const void*)&_ad_3, NULL), _ad_r4 = string_compare(_ad_2, _ad_3), aether_unwind_forget_tok(_ad_2_j, (const void*)&_ad_2), aether_heap_str_free(_ad_2), aether_unwind_forget_tok(_ad_3_j, (const void*)&_ad_3), aether_heap_str_free(_ad_3), _ad_r4) > 0)) {
+while ((j >= gap) && (string_compare((*(const char**)aether_slice_at(xs, (int64_t)((j - gap)), sizeof(const char*), "std/sort/module.ae", 340)), (*(const char**)aether_slice_at(xs, (int64_t)(j), sizeof(const char*), "std/sort/module.ae", 340))) > 0)) {
                         {
 #line 341 "std/sort/module.ae"
 mem_swap_ptrs(base, (j - gap), j);
@@ -2328,7 +2334,7 @@ int main(int argc, char** argv) {
     aether_unwind_track_str_place((const void*)&text, NULL);
     aether_unwind_track_str_place((const void*)&err, NULL);
     aether_unwind_track_str_place((const void*)&w, NULL);
-StringSeq* _ae_cat0 = {0}; char* _ad_4 = NULL; StringSeq* _ad_r5;     {
+StringSeq* _ae_cat0 = {0}; char* _ad_0 = NULL; StringSeq* _ad_r3;     {
 #line 44 "examples/07-applications/01-word-count/main.ae"
 if (os_args_count() < 2) {
             {
@@ -2439,9 +2445,9 @@ kinds = (kinds + 1);
             }
         }
 #line 79 "examples/07-applications/01-word-count/main.ae"
-int lines = string_seq_length((aether_unwind_track((const void*)&_ae_cat0, _aether_seq_drop_unwind), string_seq_free(_ae_cat0), _ae_cat0 = (aether_unwind_track_str_place((const void*)&_ad_4, NULL), aether_heap_str_free(_ad_4), _ad_4 = (char*)(aether_string_adopt(string_trim(text))), _ad_r5 = string_lines(_ad_4), _ad_r5), _ae_cat0));
+int lines = string_seq_length((aether_unwind_track((const void*)&_ae_cat0, _aether_seq_drop_unwind), string_seq_free(_ae_cat0), _ae_cat0 = (aether_unwind_track_str_place((const void*)&_ad_0, NULL), aether_heap_str_free(_ad_0), _ad_0 = (char*)(aether_string_adopt(string_trim(text))), _ad_r3 = string_lines(_ad_0), _ad_r3), _ae_cat0));
 #line 80 "examples/07-applications/01-word-count/main.ae"
-{ int _ad_5 = (int)(lines); int _ad_6 = (int)((aether_slice_len_int(words))); int _ad_7 = (int)(kinds); int _ad_8 = (int)(aether_string_length_inline(text)); _aether_interp_print("%d lines, %d words, %d distinct, %d bytes\n", (int)_ad_5, (int)_ad_6, (int)_ad_7, (int)_ad_8); };
+{ int _ad_1 = (int)(lines); int _ad_2 = (int)((aether_slice_len_int(words))); int _ad_3 = (int)(kinds); int _ad_4 = (int)(aether_string_length_inline(text)); _aether_interp_print("%d lines, %d words, %d distinct, %d bytes\n", (int)_ad_1, (int)_ad_2, (int)_ad_3, (int)_ad_4); };
 #line 81 "examples/07-applications/01-word-count/main.ae"
 puts("most common:");
 #line 82 "examples/07-applications/01-word-count/main.ae"
@@ -2483,7 +2489,7 @@ _aether_interp_print("  %d  %s\n", (int)(*(int*)aether_slice_at(counts, (int64_t
         aether_unwind_forget((const void*)&_ae_cat0);
         /* deferred */
     string_seq_free((*(StringSeq**)&_ae_cat0)); (*(StringSeq**)&_ae_cat0) = (StringSeq*)0;
-        /* deferred */ aether_unwind_forget((const void*)&_ad_4); aether_heap_str_free(_ad_4); _ad_4 = NULL;
+        /* deferred */ aether_unwind_forget((const void*)&_ad_0); aether_heap_str_free(_ad_0); _ad_0 = NULL;
         /* deferred */ {
             aether_unwind_forget_tok(_ae_dt3, (const void*)_ae_dfc3);
 #line 67 "examples/07-applications/01-word-count/main.ae"

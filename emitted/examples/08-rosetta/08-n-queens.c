@@ -36,6 +36,12 @@ extern void aether_exec_reraise(void);
 #    define AETHER_MAYBE_UNUSED
 #  endif
 #endif
+#ifdef __OPTIMIZE__
+#    define AETHER_OWN_BODIES 1
+#    define AETHER_OWN_BODY static
+#else
+#    define AETHER_OWN_BODY
+#endif
 #ifndef AETHER_ALWAYS_INLINE
 #  if defined(__GNUC__) || defined(__clang__)
 #    define AETHER_ALWAYS_INLINE inline __attribute__((always_inline))
@@ -703,6 +709,11 @@ static const char _ae_slit_af63a34c86018bb1_bytes[] = ".";
 static const _AeStaticStr _ae_slit_af63a34c86018bb1 = { 0xAE57C0DEu, 0x7FFFFFFF, 1, 2, (char*)_ae_slit_af63a34c86018bb1_bytes };
 // Forward declarations
 int safe(AetherSlice, int, int);
+#ifndef AETHER_OWN_BODIES
+#define place__aether_body place
+#else
+AETHER_OWN_BODY int place__aether_body(AetherSlice, int, AetherSlice);
+#endif
 int place(AetherSlice, int, AetherSlice);
 void draw(AetherSlice);
 
@@ -808,7 +819,7 @@ if (safe(cols, row, col)) {
 #line 36 "examples/08-rosetta/08-n-queens.ae"
 ((*(int*)aether_slice_view_at_w(cols, (int64_t)(row), sizeof(int), "examples/08-rosetta/08-n-queens.ae", 36)) = col);
 #line 37 "examples/08-rosetta/08-n-queens.ae"
-count += place(cols, (row + 1), first);
+count += place__aether_body(cols, (row + 1), first);
                     }
                 }
             }
@@ -822,7 +833,7 @@ count += place(cols, (row + 1), first);
 }
 
 #line 24 "examples/08-rosetta/08-n-queens.ae"
-int place(AetherSlice cols, int row, AetherSlice first) {
+AETHER_OWN_BODY int place__aether_body(AetherSlice cols, int row, AetherSlice first) {
     if (cols.len == AETHER_SLICE_UNBOUNDED && first.len == AETHER_SLICE_UNBOUNDED) return place__aether_view(cols, row, first);
 #line 25 "examples/08-rosetta/08-n-queens.ae"
 if (row == (aether_slice_len_int(cols))) {
@@ -862,7 +873,7 @@ if (safe(cols, row, col)) {
 #line 36 "examples/08-rosetta/08-n-queens.ae"
 ((*(int*)aether_slice_at_w(cols, (int64_t)(row), sizeof(int), "examples/08-rosetta/08-n-queens.ae", 36)) = col);
 #line 37 "examples/08-rosetta/08-n-queens.ae"
-count += place(cols, (row + 1), first);
+count += place__aether_body(cols, (row + 1), first);
                     }
                 }
             }
@@ -874,6 +885,12 @@ count += place(cols, (row + 1), first);
         return _builder_ret;
     }
 }
+
+#ifdef AETHER_OWN_BODIES
+int place(AetherSlice _arg0, int _arg1, AetherSlice _arg2) {
+    return place__aether_body(_arg0, _arg1, _arg2);
+}
+#endif
 
 #line 43 "examples/08-rosetta/08-n-queens.ae"
 static AETHER_MAYBE_UNUSED void draw__aether_view(AetherSlice cols) {
@@ -974,7 +991,7 @@ AetherSlice first = aether_slice_alloc((int64_t)(n), sizeof(int), NULL);
 #line 58 "examples/08-rosetta/08-n-queens.ae"
 ((*(int*)aether_slice_at_w(first, (int64_t)(0), sizeof(int), "examples/08-rosetta/08-n-queens.ae", 58)) = (-(1)));
 #line 59 "examples/08-rosetta/08-n-queens.ae"
-{ int _ad_0 = (int)(n); int _ad_1 = (int)(n); int _ad_2 = (int)(place(cols, 0, first)); _aether_interp_print("%d x %d: %d\n", (int)_ad_0, (int)_ad_1, (int)_ad_2); };
+{ int _ad_0 = (int)(n); int _ad_1 = (int)(n); int _ad_2 = (int)(place__aether_body(cols, 0, first)); _aether_interp_print("%d x %d: %d\n", (int)_ad_0, (int)_ad_1, (int)_ad_2); };
 #line 60 "examples/08-rosetta/08-n-queens.ae"
 if (n == 8) {
                         {

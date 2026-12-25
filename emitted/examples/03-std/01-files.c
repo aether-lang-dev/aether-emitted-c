@@ -38,6 +38,12 @@ extern void aether_exec_reraise(void);
 #    define AETHER_MAYBE_UNUSED
 #  endif
 #endif
+#ifdef __OPTIMIZE__
+#    define AETHER_OWN_BODIES 1
+#    define AETHER_OWN_BODY static
+#else
+#    define AETHER_OWN_BODY
+#endif
 #ifndef AETHER_ALWAYS_INLINE
 #  if defined(__GNUC__) || defined(__clang__)
 #    define AETHER_ALWAYS_INLINE inline __attribute__((always_inline))
@@ -2594,7 +2600,7 @@ if (n < 2) {
 void* base = ((void*)(((const char**)(xs).ptr)));
 #line 335 "std/sort/module.ae"
 int gap = sort_first_gap(n);
-char* _ad_2; int _ad_2_j; char* _ad_3; int _ad_3_j; int _ad_r6;     int i = 0;
+    int i = 0;
     int j = 0;
 while (gap >= 1) {
         {
@@ -2604,7 +2610,7 @@ while (i < n) {
                 {
 #line 339 "std/sort/module.ae"
 j = i;
-while ((j >= gap) && ((_ad_2 = (char*)aether_uniform_heap_str((const char*)((*(const char**)aether_slice_view_at(xs, (int64_t)((j - gap)), sizeof(const char*)))), 0), _ad_2_j = aether_unwind_track_str_place((const void*)&_ad_2, NULL), _ad_3 = (char*)aether_uniform_heap_str((const char*)((*(const char**)aether_slice_view_at(xs, (int64_t)(j), sizeof(const char*)))), 0), _ad_3_j = aether_unwind_track_str_place((const void*)&_ad_3, NULL), _ad_r6 = string_compare(_ad_2, _ad_3), aether_unwind_forget_tok(_ad_2_j, (const void*)&_ad_2), aether_heap_str_free(_ad_2), aether_unwind_forget_tok(_ad_3_j, (const void*)&_ad_3), aether_heap_str_free(_ad_3), _ad_r6) > 0)) {
+while ((j >= gap) && (string_compare((*(const char**)aether_slice_view_at(xs, (int64_t)((j - gap)), sizeof(const char*))), (*(const char**)aether_slice_view_at(xs, (int64_t)(j), sizeof(const char*)))) > 0)) {
                         {
 #line 341 "std/sort/module.ae"
 mem_swap_ptrs(base, (j - gap), j);
@@ -2645,7 +2651,7 @@ if (n < 2) {
 void* base = ((void*)(((const char**)(xs).ptr)));
 #line 335 "std/sort/module.ae"
 int gap = sort_first_gap(n);
-char* _ad_4; int _ad_4_j; char* _ad_5; int _ad_5_j; int _ad_r7;     int i = 0;
+    int i = 0;
     int j = 0;
 while (gap >= 1) {
         {
@@ -2655,7 +2661,7 @@ while (i < n) {
                 {
 #line 339 "std/sort/module.ae"
 j = i;
-while ((j >= gap) && ((_ad_4 = (char*)aether_uniform_heap_str((const char*)((*(const char**)aether_slice_at(xs, (int64_t)((j - gap)), sizeof(const char*), "std/sort/module.ae", 340))), 0), _ad_4_j = aether_unwind_track_str_place((const void*)&_ad_4, NULL), _ad_5 = (char*)aether_uniform_heap_str((const char*)((*(const char**)aether_slice_at(xs, (int64_t)(j), sizeof(const char*), "std/sort/module.ae", 340))), 0), _ad_5_j = aether_unwind_track_str_place((const void*)&_ad_5, NULL), _ad_r7 = string_compare(_ad_4, _ad_5), aether_unwind_forget_tok(_ad_4_j, (const void*)&_ad_4), aether_heap_str_free(_ad_4), aether_unwind_forget_tok(_ad_5_j, (const void*)&_ad_5), aether_heap_str_free(_ad_5), _ad_r7) > 0)) {
+while ((j >= gap) && (string_compare((*(const char**)aether_slice_at(xs, (int64_t)((j - gap)), sizeof(const char*), "std/sort/module.ae", 340)), (*(const char**)aether_slice_at(xs, (int64_t)(j), sizeof(const char*), "std/sort/module.ae", 340))) > 0)) {
                         {
 #line 341 "std/sort/module.ae"
 mem_swap_ptrs(base, (j - gap), j);
@@ -2726,7 +2732,7 @@ int main(int argc, char** argv) {
     aether_unwind_track_str_place((const void*)&missing, NULL);
     aether_unwind_track_str_place((const void*)&name, NULL);
     aether_unwind_track_str_place((const void*)&tag, NULL);
-char* _ad_6 = NULL; StringSeq* _ad_r8; char* _ad_10; int _ad_10_j; _tuple_string_string _ad_r9; char* _ad_11; int _ad_11_j; const char* _ad_r10; char* _ad_12; int _ad_12_j; const char* _ad_r11; char* _ad_13; int _ad_13_j; const char* _ad_r12; _AeClosure _ad_14; int _ad_14_j; _tuple_int_string _ad_r13;     {
+char* _ad_2 = NULL; StringSeq* _ad_r6; char* _ad_6; int _ad_6_j; _tuple_string_string _ad_r7; char* _ad_7; int _ad_7_j; const char* _ad_r8; char* _ad_8; int _ad_8_j; const char* _ad_r9; char* _ad_9; int _ad_9_j; const char* _ad_r10; _AeClosure _ad_10; int _ad_10_j; _tuple_int_string _ad_r11;     {
 #line 21 "examples/03-std/01-files.ae"
         _tuple_string_string _tup2 = fs_make_temp_dir(((const char*)&_ae_slit_cbf29ce484222325), ((const char*)&_ae_slit_a95965d0c148532d));
         { const char* _tmp_old = root; root = _tup2._0; aether_heap_str_free(_tmp_old); }
@@ -2790,37 +2796,37 @@ aether_heap_str_free((void*)(fs_remove_tree(root)));
         int64_t size = _tup4._0;
         if (_tup4._1) aether_heap_str_free(_tup4._1);
 #line 36 "examples/03-std/01-files.ae"
-        StringSeq* lines = (aether_unwind_track_str_place((const void*)&_ad_6, NULL), aether_heap_str_free(_ad_6), _ad_6 = (char*)(aether_string_adopt(string_trim(text))), _ad_r8 = string_lines(_ad_6), _ad_r8);
+        StringSeq* lines = (aether_unwind_track_str_place((const void*)&_ad_2, NULL), aether_heap_str_free(_ad_2), _ad_2 = (char*)(aether_string_adopt(string_trim(text))), _ad_r6 = string_lines(_ad_2), _ad_r6);
         aether_unwind_track((const void*)&lines, _aether_seq_drop_unwind);
 #line 37 "examples/03-std/01-files.ae"
-{ long long _ad_7 = (long long)(size); int _ad_8 = (int)(string_seq_length(lines)); const char* _ad_9 = (const char*)(rerr); _aether_interp_print("notes.txt: %lld bytes, %d lines, read error [%s]\n", (long long)_ad_7, (int)_ad_8, (const void*)(_ad_9)); };
+{ long long _ad_3 = (long long)(size); int _ad_4 = (int)(string_seq_length(lines)); const char* _ad_5 = (const char*)(rerr); _aether_interp_print("notes.txt: %lld bytes, %d lines, read error [%s]\n", (long long)_ad_3, (int)_ad_4, (const void*)(_ad_5)); };
 #line 38 "examples/03-std/01-files.ae"
 _aether_interp_print("first line: %s\n", (const void*)(string_seq_head(lines)));
 #line 40 "examples/03-std/01-files.ae"
-        _tuple_string_string _tup5 = (_ad_10 = (char*)(fs_join_clean(root, ((const char*)&_ae_slit_ef56c803aab2cde1))), _ad_10_j = aether_unwind_track_str_place((const void*)&_ad_10, NULL), _ad_r9 = fs_read(_ad_10), aether_unwind_forget_tok(_ad_10_j, (const void*)&_ad_10), aether_heap_str_free(_ad_10), _ad_r9);
+        _tuple_string_string _tup5 = (_ad_6 = (char*)(fs_join_clean(root, ((const char*)&_ae_slit_ef56c803aab2cde1))), _ad_6_j = aether_unwind_track_str_place((const void*)&_ad_6, NULL), _ad_r7 = fs_read(_ad_6), aether_unwind_forget_tok(_ad_6_j, (const void*)&_ad_6), aether_heap_str_free(_ad_6), _ad_r7);
         if (_tup5._0) aether_heap_str_free(_tup5._0);
         { const char* _tmp_old = missing; missing = _tup5._1; aether_heap_str_free(_tmp_old); }
 #line 41 "examples/03-std/01-files.ae"
 _aether_interp_print("reading a missing file fails: %s\n", (!string_equals(missing, ((const char*)&_ae_slit_cbf29ce484222325))) ? "true" : "false");
 #line 44 "examples/03-std/01-files.ae"
-aether_heap_str_free((void*)((_ad_11 = (char*)(fs_join_clean(root, ((const char*)&_ae_slit_cc19f5b0d7b24c76))), _ad_11_j = aether_unwind_track_str_place((const void*)&_ad_11, NULL), _ad_r10 = fs_mkdir_p(_ad_11), aether_unwind_forget_tok(_ad_11_j, (const void*)&_ad_11), aether_heap_str_free(_ad_11), _ad_r10)));
+aether_heap_str_free((void*)((_ad_7 = (char*)(fs_join_clean(root, ((const char*)&_ae_slit_cc19f5b0d7b24c76))), _ad_7_j = aether_unwind_track_str_place((const void*)&_ad_7, NULL), _ad_r8 = fs_mkdir_p(_ad_7), aether_unwind_forget_tok(_ad_7_j, (const void*)&_ad_7), aether_heap_str_free(_ad_7), _ad_r8)));
 #line 45 "examples/03-std/01-files.ae"
-aether_heap_str_free((void*)((_ad_12 = (char*)(fs_join_clean(root, ((const char*)&_ae_slit_df6c8b2d8e85d19d))), _ad_12_j = aether_unwind_track_str_place((const void*)&_ad_12, NULL), _ad_r11 = fs_write(_ad_12, ((const char*)&_ae_slit_bb312fb45d4aef69)), aether_unwind_forget_tok(_ad_12_j, (const void*)&_ad_12), aether_heap_str_free(_ad_12), _ad_r11)));
+aether_heap_str_free((void*)((_ad_8 = (char*)(fs_join_clean(root, ((const char*)&_ae_slit_df6c8b2d8e85d19d))), _ad_8_j = aether_unwind_track_str_place((const void*)&_ad_8, NULL), _ad_r9 = fs_write(_ad_8, ((const char*)&_ae_slit_bb312fb45d4aef69)), aether_unwind_forget_tok(_ad_8_j, (const void*)&_ad_8), aether_heap_str_free(_ad_8), _ad_r9)));
 #line 46 "examples/03-std/01-files.ae"
-aether_heap_str_free((void*)((_ad_13 = (char*)(fs_join_clean(root, ((const char*)&_ae_slit_d982d82b722b37b1))), _ad_13_j = aether_unwind_track_str_place((const void*)&_ad_13, NULL), _ad_r12 = fs_write(_ad_13, ((const char*)&_ae_slit_af63c74c8601c8dd)), aether_unwind_forget_tok(_ad_13_j, (const void*)&_ad_13), aether_heap_str_free(_ad_13), _ad_r12)));
+aether_heap_str_free((void*)((_ad_9 = (char*)(fs_join_clean(root, ((const char*)&_ae_slit_d982d82b722b37b1))), _ad_9_j = aether_unwind_track_str_place((const void*)&_ad_9, NULL), _ad_r10 = fs_write(_ad_9, ((const char*)&_ae_slit_af63c74c8601c8dd)), aether_unwind_forget_tok(_ad_9_j, (const void*)&_ad_9), aether_heap_str_free(_ad_9), _ad_r10)));
 #line 47 "examples/03-std/01-files.ae"
 void* found = list_new();
 #line 48 "examples/03-std/01-files.ae"
         void* _ae_dfc1[1] = { (void*)&found }; int _ae_dt1 = aether_unwind_track((const void*)_ae_dfc1, _ae_defer_1);
         (void)_ae_dt1;
 #line 49 "examples/03-std/01-files.ae"
-{ _tuple_int_string _ae_td0 = (_ad_14 = 
+{ _tuple_int_string _ae_td0 = (_ad_10 = 
 #if AETHER_GCC_COMPAT
 ({ _closure_env_0* _e = (_closure_env_0*)_aether_alloc(sizeof(_closure_env_0), 0, "out of memory allocating a closure environment"); _e->_dtor = _closure_env_0_free; atomic_init(&_e->_refs, 1); _e->root = (const char*)aether_str_capture(root); _e->found = found; (_AeClosure){ .fn = (void(*)(void))_closure_fn_0, .env = _e }; })
 #else
 (_AeClosure){ .fn = (void(*)(void))_closure_fn_0, .env = _aether_make_env_0(root, found) }
 #endif
-, _ad_14_j = aether_unwind_track((const void*)&_ad_14, _aether_closure_drop_unwind), _ad_r13 = fs_walk(root, _ad_14), aether_unwind_forget_tok(_ad_14_j, (const void*)&_ad_14), _aether_closure_env_release(_ad_14.env), _ad_r13); if (_ae_td0._1) aether_heap_str_free(_ae_td0._1); }
+, _ad_10_j = aether_unwind_track((const void*)&_ad_10, _aether_closure_drop_unwind), _ad_r11 = fs_walk(root, _ad_10), aether_unwind_forget_tok(_ad_10_j, (const void*)&_ad_10), _aether_closure_env_release(_ad_10.env), _ad_r11); if (_ae_td0._1) aether_heap_str_free(_ae_td0._1); }
 #line 57 "examples/03-std/01-files.ae"
 AetherSlice names = aether_slice_alloc((int64_t)(list_size(found)), sizeof(const char*), &_ae_sops_str);
         (void)names;
@@ -2874,7 +2880,7 @@ list_free(found);
         aether_unwind_forget((const void*)&lines);
         /* deferred */
     string_seq_free((*(StringSeq**)&lines)); (*(StringSeq**)&lines) = (StringSeq*)0;
-        /* deferred */ aether_unwind_forget((const void*)&_ad_6); aether_heap_str_free(_ad_6); _ad_6 = NULL;
+        /* deferred */ aether_unwind_forget((const void*)&_ad_2); aether_heap_str_free(_ad_2); _ad_2 = NULL;
         /* deferred */ {
             aether_unwind_forget_tok(_ae_dt0, (const void*)_ae_dfc0);
 #line 26 "examples/03-std/01-files.ae"
@@ -2900,16 +2906,16 @@ static int _closure_fn_0(_closure_env_0* _env, const char* path, int kind, int d
     const char* tag = NULL;
     aether_unwind_track_str_place((const void*)&name, NULL);
     aether_unwind_track_str_place((const void*)&tag, NULL);
-char* _ad_15; int _ad_15_j; const char* _ad_r14; void* _ae_cc15; void* _ae_cv16; 
+char* _ad_11; int _ad_11_j; const char* _ad_r12; void* _ae_cc13; void* _ae_cv14; 
 #line 50 "examples/03-std/01-files.ae"
 if (depth > 0) {
         {
 #line 51 "examples/03-std/01-files.ae"
-{ const char* _ae_new = (const char*)((_ad_15 = (char*)(fs_rel(root, path)), _ad_15_j = aether_unwind_track_str_place((const void*)&_ad_15, NULL), _ad_r14 = aether_string_adopt(string_replace_all(_ad_15, ((const char*)&_ae_slit_af64114c8602469b), ((const char*)&_ae_slit_af63a24c860189fe))), aether_unwind_forget_tok(_ad_15_j, (const void*)&_ad_15), aether_heap_str_free(_ad_15), _ad_r14)); const char* _tmp_old = name; name = _ae_new; aether_heap_str_free(_tmp_old); }
+{ const char* _ae_new = (const char*)((_ad_11 = (char*)(fs_rel(root, path)), _ad_11_j = aether_unwind_track_str_place((const void*)&_ad_11, NULL), _ad_r12 = aether_string_adopt(string_replace_all(_ad_11, ((const char*)&_ae_slit_af64114c8602469b), ((const char*)&_ae_slit_af63a24c860189fe))), aether_unwind_forget_tok(_ad_11_j, (const void*)&_ad_11), aether_heap_str_free(_ad_11), _ad_r12)); const char* _tmp_old = name; name = _ae_new; aether_heap_str_free(_tmp_old); }
 #line 52 "examples/03-std/01-files.ae"
 { const char* _ae_new = (((kind == ae_const_fs_STAT_KIND_DIR)) ? ((const char*)&_ae_slit_af63a24c860189fe) : ((const char*)&_ae_slit_cbf29ce484222325)); const char* _tmp_old = tag; tag = _ae_new; aether_heap_str_free(_tmp_old); }
 #line 53 "examples/03-std/01-files.ae"
-(_ae_cc15 = (void*)(found), _ae_cv16 = (void*)(const char*)(_aether_interp("%s%s", (const void*)(name), (const void*)(tag))), _aether_list_add_adopted(_ae_cc15, _ae_cv16));
+(_ae_cc13 = (void*)(found), _ae_cv14 = (void*)(const char*)(_aether_interp("%s%s", (const void*)(name), (const void*)(tag))), _aether_list_add_adopted(_ae_cc13, _ae_cv14));
         }
     }
 #line 55 "examples/03-std/01-files.ae"

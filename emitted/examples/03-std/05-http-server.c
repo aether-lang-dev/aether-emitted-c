@@ -41,6 +41,12 @@ extern void aether_exec_reraise(void);
 #    define AETHER_MAYBE_UNUSED
 #  endif
 #endif
+#ifdef __OPTIMIZE__
+#    define AETHER_OWN_BODIES 1
+#    define AETHER_OWN_BODY static
+#else
+#    define AETHER_OWN_BODY
+#endif
 #ifndef AETHER_ALWAYS_INLINE
 #  if defined(__GNUC__) || defined(__clang__)
 #    define AETHER_ALWAYS_INLINE inline __attribute__((always_inline))

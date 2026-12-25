@@ -36,6 +36,12 @@ extern void aether_exec_reraise(void);
 #    define AETHER_MAYBE_UNUSED
 #  endif
 #endif
+#ifdef __OPTIMIZE__
+#    define AETHER_OWN_BODIES 1
+#    define AETHER_OWN_BODY static
+#else
+#    define AETHER_OWN_BODY
+#endif
 #ifndef AETHER_ALWAYS_INLINE
 #  if defined(__GNUC__) || defined(__clang__)
 #    define AETHER_ALWAYS_INLINE inline __attribute__((always_inline))
@@ -792,6 +798,11 @@ static const int ae_const_LIMIT = (100);
 const char* classify(int);
 const char* command(const char*);
 const char* summary(AetherSlice);
+#ifndef AETHER_OWN_BODIES
+#define total__aether_body total
+#else
+AETHER_OWN_BODY int total__aether_body(AetherSlice);
+#endif
 int total(AetherSlice);
 const char* route(Request);
 
@@ -887,7 +898,7 @@ const char* _ae_mv2;
 }
 
 #line 45 "examples/01-language/08-match.ae"
-int total(AetherSlice xs) {
+AETHER_OWN_BODY int total__aether_body(AetherSlice xs) {
 #line 46 "examples/01-language/08-match.ae"
     int _ret_match3;
     {
@@ -900,7 +911,7 @@ int total(AetherSlice xs) {
             int* _match_arr = (int*)(((int*)(_match_subj).ptr));
             int h = _match_arr[0];
             AetherSlice t = aether_slice_borrowed(aether_slice_derive(_match_subj, &_match_arr[1], (uint64_t)(_match_len - 1)));
-            _ret_match3 = (h + total(t));
+            _ret_match3 = (h + total__aether_body(t));
         }
     }
     {
@@ -908,6 +919,12 @@ int total(AetherSlice xs) {
         return _builder_ret;
     }
 }
+
+#ifdef AETHER_OWN_BODIES
+int total(AetherSlice _arg0) {
+    return total__aether_body(_arg0);
+}
+#endif
 
 #line 57 "examples/01-language/08-match.ae"
 const char* route(Request r) {
@@ -971,7 +988,7 @@ int nums[6] = {4, 8, 15, 16, 23, 42};
 #line 75 "examples/01-language/08-match.ae"
 (_ad_6 = (char*)(summary(aether_slice_sub(aether_slice_borrowed(aether_slice_make((void*)(nums), 6)), (int64_t)(0), (int64_t)(2), sizeof(int), "examples/01-language/08-match.ae", 75))), _ad_6_j = aether_unwind_track_str_place((const void*)&_ad_6, NULL), _aether_println_str(_ad_6), aether_unwind_forget_tok(_ad_6_j, (const void*)&_ad_6), aether_heap_str_free(_ad_6));
 #line 76 "examples/01-language/08-match.ae"
-{ const char* _ad_7 = (const char*)(summary(aether_slice_borrowed(aether_slice_make((void*)(nums), 6)))); int _ad_8 = (int)(total(aether_slice_borrowed(aether_slice_make((void*)(nums), 6)))); _aether_interp_print("%s, total %d\n", (const void*)(_ad_7), (int)_ad_8); aether_heap_str_free(_ad_7); };
+{ const char* _ad_7 = (const char*)(summary(aether_slice_borrowed(aether_slice_make((void*)(nums), 6)))); int _ad_8 = (int)(total__aether_body(aether_slice_borrowed(aether_slice_make((void*)(nums), 6)))); _aether_interp_print("%s, total %d\n", (const void*)(_ad_7), (int)_ad_8); aether_heap_str_free(_ad_7); };
 #line 78 "examples/01-language/08-match.ae"
 { Request _ae_stmp0 = {0}; (_ad_9 = (char*)(route((_ae_stmp0 = (Request){.method = ((const char*)&_ae_slit_ea7e631998067e17), .path = ((const char*)&_ae_slit_af63a24c860189fe)}))), _ad_9_j = aether_unwind_track_str_place((const void*)&_ad_9, NULL), _aether_println_str(_ad_9), aether_unwind_forget_tok(_ad_9_j, (const void*)&_ad_9), aether_heap_str_free(_ad_9)); _aether_drop_Request(&_ae_stmp0); }
 #line 79 "examples/01-language/08-match.ae"

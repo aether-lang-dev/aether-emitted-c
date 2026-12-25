@@ -36,6 +36,12 @@ extern void aether_exec_reraise(void);
 #    define AETHER_MAYBE_UNUSED
 #  endif
 #endif
+#ifdef __OPTIMIZE__
+#    define AETHER_OWN_BODIES 1
+#    define AETHER_OWN_BODY static
+#else
+#    define AETHER_OWN_BODY
+#endif
 #ifndef AETHER_ALWAYS_INLINE
 #  if defined(__GNUC__) || defined(__clang__)
 #    define AETHER_ALWAYS_INLINE inline __attribute__((always_inline))
@@ -698,13 +704,18 @@ typedef struct { unsigned int magic; int ref_count; size_t length; size_t capaci
 static const char _ae_slit_cbf29ce484222325_bytes[] = "";
 static const _AeStaticStr _ae_slit_cbf29ce484222325 = { 0xAE57C0DEu, 0x7FFFFFFF, 0, 1, (char*)_ae_slit_cbf29ce484222325_bytes };
 // Forward declarations
+#ifndef AETHER_OWN_BODIES
+#define show__aether_body show
+#else
+AETHER_OWN_BODY const char* show__aether_body(AetherSlice);
+#endif
 const char* show(AetherSlice);
 void pascal(int);
 
 
 static void _ae_defer_0(const void* _p);
 #line 11 "examples/08-rosetta/24-pascals-triangle.ae"
-const char* show(AetherSlice xs) {
+AETHER_OWN_BODY const char* show__aether_body(AetherSlice xs) {
 int _ad_0; const char* _ad_1; const char* _it_r0; const char* _ae_mv1; 
 #line 12 "examples/08-rosetta/24-pascals-triangle.ae"
     const char* _ret_match0 = NULL;
@@ -723,7 +734,7 @@ int _ad_0; const char* _ad_1; const char* _it_r0; const char* _ae_mv1;
             int* _match_arr = (int*)(((int*)(_match_subj).ptr));
             int x = _match_arr[0];
             AetherSlice rest = aether_slice_borrowed(aether_slice_derive(_match_subj, &_match_arr[1], (uint64_t)(_match_len - 1)));
-            { const char* _ae_new = (const char*)((_ad_0 = (int)(x), _ad_1 = (const char*)(show(rest)), _it_r0 = _aether_interp("%d %s", (int)_ad_0, (const void*)(_ad_1)), aether_heap_str_free(_ad_1), _it_r0)); const char* _tmp_old = _ret_match0; _ret_match0 = _ae_new; aether_heap_str_free(_tmp_old); }
+            { const char* _ae_new = (const char*)((_ad_0 = (int)(x), _ad_1 = (const char*)(show__aether_body(rest)), _it_r0 = _aether_interp("%d %s", (int)_ad_0, (const void*)(_ad_1)), aether_heap_str_free(_ad_1), _it_r0)); const char* _tmp_old = _ret_match0; _ret_match0 = _ae_new; aether_heap_str_free(_tmp_old); }
         }
     }
     {
@@ -731,6 +742,12 @@ int _ad_0; const char* _ad_1; const char* _it_r0; const char* _ae_mv1;
         return _builder_ret;
     }
 }
+
+#ifdef AETHER_OWN_BODIES
+const char* show(AetherSlice _arg0) {
+    return show__aether_body(_arg0);
+}
+#endif
 
 #line 19 "examples/08-rosetta/24-pascals-triangle.ae"
 void pascal(int n) {
@@ -760,7 +777,7 @@ j -= 1;
 #line 25 "examples/08-rosetta/24-pascals-triangle.ae"
 (_ae_puv2 = 1, _ae_pup3 = (AetherSlice*)&(row), _ae_pue4 = (int*)aether_slice_push_at(_ae_pup3, sizeof(int), NULL, 0, "examples/08-rosetta/24-pascals-triangle.ae", 25), *_ae_pue4 = _ae_puv2);
 #line 26 "examples/08-rosetta/24-pascals-triangle.ae"
-(_ad_2 = (char*)(show(row)), _ad_2_j = aether_unwind_track_str_place((const void*)&_ad_2, NULL), _aether_println_str(_ad_2), aether_unwind_forget_tok(_ad_2_j, (const void*)&_ad_2), aether_heap_str_free(_ad_2));
+(_ad_2 = (char*)(show__aether_body(row)), _ad_2_j = aether_unwind_track_str_place((const void*)&_ad_2, NULL), _aether_println_str(_ad_2), aether_unwind_forget_tok(_ad_2_j, (const void*)&_ad_2), aether_heap_str_free(_ad_2));
             }
         }
     }

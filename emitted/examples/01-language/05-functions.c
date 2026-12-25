@@ -36,6 +36,12 @@ extern void aether_exec_reraise(void);
 #    define AETHER_MAYBE_UNUSED
 #  endif
 #endif
+#ifdef __OPTIMIZE__
+#    define AETHER_OWN_BODIES 1
+#    define AETHER_OWN_BODY static
+#else
+#    define AETHER_OWN_BODY
+#endif
 #ifndef AETHER_ALWAYS_INLINE
 #  if defined(__GNUC__) || defined(__clang__)
 #    define AETHER_ALWAYS_INLINE inline __attribute__((always_inline))
@@ -723,6 +729,11 @@ _tuple_int_int divide(int, int);
 int square(int);
 int factorial(int);
 const char* grade(int);
+#ifndef AETHER_OWN_BODIES
+#define gcd__aether_body gcd
+#else
+AETHER_OWN_BODY int gcd__aether_body(int, int);
+#endif
 int gcd(int, int);
 void log_line(const char*);
 
@@ -841,7 +852,7 @@ const char* grade(int _arg0) {
 }
 
 #line 41 "examples/01-language/05-functions.ae"
-int gcd(int a, int b) {
+AETHER_OWN_BODY int gcd__aether_body(int a, int b) {
 #line 42 "examples/01-language/05-functions.ae"
 if (b == 0) {
         {
@@ -854,10 +865,16 @@ if (b == 0) {
     }
 #line 45 "examples/01-language/05-functions.ae"
     {
-        int _builder_ret = gcd(b, _ae_mod_i32(a, b, "division_by_zero: division by zero at " "examples/01-language/05-functions.ae" ":45:21"));
+        int _builder_ret = gcd__aether_body(b, _ae_mod_i32(a, b, "division_by_zero: division by zero at " "examples/01-language/05-functions.ae" ":45:21"));
         return _builder_ret;
     }
 }
+
+#ifdef AETHER_OWN_BODIES
+int gcd(int _arg0, int _arg1) {
+    return gcd__aether_body(_arg0, _arg1);
+}
+#endif
 
 #line 48 "examples/01-language/05-functions.ae"
 void log_line(const char* text) {
@@ -897,7 +914,7 @@ _aether_interp_print("17 = 5 * %d + %d\n", (int)q, (int)r);
 #line 61 "examples/01-language/05-functions.ae"
 _aether_interp_print("9 %% 4 = %d\n", (int)rest);
 #line 63 "examples/01-language/05-functions.ae"
-{ int _ad_3 = (int)(square(12)); int _ad_4 = (int)(factorial(10)); int _ad_5 = (int)(gcd(84, 36)); _aether_interp_print("%d %d %d\n", (int)_ad_3, (int)_ad_4, (int)_ad_5); };
+{ int _ad_3 = (int)(square(12)); int _ad_4 = (int)(factorial(10)); int _ad_5 = (int)(gcd__aether_body(84, 36)); _aether_interp_print("%d %d %d\n", (int)_ad_3, (int)_ad_4, (int)_ad_5); };
 #line 64 "examples/01-language/05-functions.ae"
 { const char* _ad_6 = (const char*)(grade(95)); const char* _ad_7 = (const char*)(grade(80)); const char* _ad_8 = (const char*)(grade(51)); const char* _ad_9 = (const char*)(grade(10)); _aether_interp_print("%s %s %s %s\n", (const void*)(_ad_6), (const void*)(_ad_7), (const void*)(_ad_8), (const void*)(_ad_9)); aether_heap_str_free(_ad_6); aether_heap_str_free(_ad_7); aether_heap_str_free(_ad_8); aether_heap_str_free(_ad_9); };
 #line 65 "examples/01-language/05-functions.ae"

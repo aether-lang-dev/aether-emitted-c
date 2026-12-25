@@ -36,6 +36,12 @@ extern void aether_exec_reraise(void);
 #    define AETHER_MAYBE_UNUSED
 #  endif
 #endif
+#ifdef __OPTIMIZE__
+#    define AETHER_OWN_BODIES 1
+#    define AETHER_OWN_BODY static
+#else
+#    define AETHER_OWN_BODY
+#endif
 #ifndef AETHER_ALWAYS_INLINE
 #  if defined(__GNUC__) || defined(__clang__)
 #    define AETHER_ALWAYS_INLINE inline __attribute__((always_inline))
@@ -802,6 +808,11 @@ static const int ae_const_json_JSON_STRING = (3);
 static const int ae_const_json_JSON_ARRAY = (4);
 static const int ae_const_json_JSON_OBJECT = (5);
 // Forward declarations
+#ifndef AETHER_OWN_BODIES
+#define show__aether_body show
+#else
+AETHER_OWN_BODY void show__aether_body(void*, const char*, int);
+#endif
 void show(void*, const char*, int);
 static inline AETHER_MAYBE_UNUSED _tuple_ptr_string json_parse(const char*);
 static inline AETHER_MAYBE_UNUSED _tuple_string_string json_stringify(void*);
@@ -1028,7 +1039,7 @@ static void _ae_defer_0(const void* _p);
 static void _ae_defer_1(const void* _p);
 // Import: std.json
 #line 19 "examples/03-std/02-json.ae"
-void show(void* v, const char* label, int depth) {
+AETHER_OWN_BODY void show__aether_body(void* v, const char* label, int depth) {
     const char* pad = NULL;
     const char* key = NULL;
     const char* s = NULL;
@@ -1063,7 +1074,7 @@ int i = 0;
                         void* child = _tup0._1;
                         if (_tup0._2) aether_heap_str_free(_tup0._2);
 #line 29 "examples/03-std/02-json.ae"
-show(child, key, (depth + 1));
+show__aether_body(child, key, (depth + 1));
                     }
                 }
             }
@@ -1081,7 +1092,7 @@ int i = 0;
                         void* child = _tup1._0;
                         if (_tup1._1) aether_heap_str_free(_tup1._1);
 #line 36 "examples/03-std/02-json.ae"
-(_ad_6 = (char*)(_aether_interp("[%d]", (int)i)), _ad_6_j = aether_unwind_track_str_place((const void*)&_ad_6, NULL), show(child, _ad_6, (depth + 1)), aether_unwind_forget_tok(_ad_6_j, (const void*)&_ad_6), aether_heap_str_free(_ad_6));
+(_ad_6 = (char*)(_aether_interp("[%d]", (int)i)), _ad_6_j = aether_unwind_track_str_place((const void*)&_ad_6, NULL), show__aether_body(child, _ad_6, (depth + 1)), aether_unwind_forget_tok(_ad_6_j, (const void*)&_ad_6), aether_heap_str_free(_ad_6));
                     }
                 }
             }
@@ -1108,6 +1119,12 @@ _aether_interp_print("%s%s: \"%s\"\n", (const void*)(pad), (const void*)(label),
     /* deferred */ aether_unwind_forget((const void*)&key); aether_heap_str_free(key); key = NULL;
     /* deferred */ aether_unwind_forget((const void*)&pad); aether_heap_str_free(pad); pad = NULL;
 }
+
+#ifdef AETHER_OWN_BODIES
+void show(void* _arg0, const char* _arg1, int _arg2) {
+    show__aether_body(_arg0, _arg1, _arg2);
+}
+#endif
 
 // Import: std.bytes
 #line 128 "std/json/module.ae"
@@ -1438,7 +1455,7 @@ _aether_interp_print("bad config: %s\n", (const void*)(err));
         void* _ae_dfc0[1] = { (void*)&doc }; int _ae_dt0 = aether_unwind_track((const void*)_ae_dfc0, _ae_defer_0);
         (void)_ae_dt0;
 #line 65 "examples/03-std/02-json.ae"
-show(doc, ((const char*)&_ae_slit_78039475c6a50527), 0);
+show__aether_body(doc, ((const char*)&_ae_slit_78039475c6a50527), 0);
 #line 67 "examples/03-std/02-json.ae"
         _tuple_ptr_string _tup4 = json_object_get(doc, ((const char*)&_ae_slit_8c2cdb0da8933fa6));
         void* port = _tup4._0;

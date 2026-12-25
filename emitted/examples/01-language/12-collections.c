@@ -37,6 +37,12 @@ extern void aether_exec_reraise(void);
 #    define AETHER_MAYBE_UNUSED
 #  endif
 #endif
+#ifdef __OPTIMIZE__
+#    define AETHER_OWN_BODIES 1
+#    define AETHER_OWN_BODY static
+#else
+#    define AETHER_OWN_BODY
+#endif
 #ifndef AETHER_ALWAYS_INLINE
 #  if defined(__GNUC__) || defined(__clang__)
 #    define AETHER_ALWAYS_INLINE inline __attribute__((always_inline))
@@ -1767,7 +1773,7 @@ if (n < 2) {
 void* base = ((void*)(((const char**)(xs).ptr)));
 #line 335 "std/sort/module.ae"
 int gap = sort_first_gap(n);
-char* _ad_0; int _ad_0_j; char* _ad_1; int _ad_1_j; int _ad_r0;     int i = 0;
+    int i = 0;
     int j = 0;
 while (gap >= 1) {
         {
@@ -1777,7 +1783,7 @@ while (i < n) {
                 {
 #line 339 "std/sort/module.ae"
 j = i;
-while ((j >= gap) && ((_ad_0 = (char*)aether_uniform_heap_str((const char*)((*(const char**)aether_slice_view_at(xs, (int64_t)((j - gap)), sizeof(const char*)))), 0), _ad_0_j = aether_unwind_track_str_place((const void*)&_ad_0, NULL), _ad_1 = (char*)aether_uniform_heap_str((const char*)((*(const char**)aether_slice_view_at(xs, (int64_t)(j), sizeof(const char*)))), 0), _ad_1_j = aether_unwind_track_str_place((const void*)&_ad_1, NULL), _ad_r0 = string_compare(_ad_0, _ad_1), aether_unwind_forget_tok(_ad_0_j, (const void*)&_ad_0), aether_heap_str_free(_ad_0), aether_unwind_forget_tok(_ad_1_j, (const void*)&_ad_1), aether_heap_str_free(_ad_1), _ad_r0) > 0)) {
+while ((j >= gap) && (string_compare((*(const char**)aether_slice_view_at(xs, (int64_t)((j - gap)), sizeof(const char*))), (*(const char**)aether_slice_view_at(xs, (int64_t)(j), sizeof(const char*)))) > 0)) {
                         {
 #line 341 "std/sort/module.ae"
 mem_swap_ptrs(base, (j - gap), j);
@@ -1818,7 +1824,7 @@ if (n < 2) {
 void* base = ((void*)(((const char**)(xs).ptr)));
 #line 335 "std/sort/module.ae"
 int gap = sort_first_gap(n);
-char* _ad_2; int _ad_2_j; char* _ad_3; int _ad_3_j; int _ad_r1;     int i = 0;
+    int i = 0;
     int j = 0;
 while (gap >= 1) {
         {
@@ -1828,7 +1834,7 @@ while (i < n) {
                 {
 #line 339 "std/sort/module.ae"
 j = i;
-while ((j >= gap) && ((_ad_2 = (char*)aether_uniform_heap_str((const char*)((*(const char**)aether_slice_at(xs, (int64_t)((j - gap)), sizeof(const char*), "std/sort/module.ae", 340))), 0), _ad_2_j = aether_unwind_track_str_place((const void*)&_ad_2, NULL), _ad_3 = (char*)aether_uniform_heap_str((const char*)((*(const char**)aether_slice_at(xs, (int64_t)(j), sizeof(const char*), "std/sort/module.ae", 340))), 0), _ad_3_j = aether_unwind_track_str_place((const void*)&_ad_3, NULL), _ad_r1 = string_compare(_ad_2, _ad_3), aether_unwind_forget_tok(_ad_2_j, (const void*)&_ad_2), aether_heap_str_free(_ad_2), aether_unwind_forget_tok(_ad_3_j, (const void*)&_ad_3), aether_heap_str_free(_ad_3), _ad_r1) > 0)) {
+while ((j >= gap) && (string_compare((*(const char**)aether_slice_at(xs, (int64_t)((j - gap)), sizeof(const char*), "std/sort/module.ae", 340)), (*(const char**)aether_slice_at(xs, (int64_t)(j), sizeof(const char*), "std/sort/module.ae", 340))) > 0)) {
                         {
 #line 341 "std/sort/module.ae"
 mem_swap_ptrs(base, (j - gap), j);
@@ -1868,7 +1874,7 @@ int main(int argc, char** argv) {
     aether_unwind_track_str_place((const void*)&t, NULL);
     aether_unwind_track_str_place((const void*)&city, NULL);
     aether_unwind_track_str_place((const void*)&c, NULL);
-void* _ae_cc2; const char* _ae_ck3; void* _ae_cv4; void* _ae_cc5; const char* _ae_ck6; void* _ae_cv7; void* _ae_cc8; const char* _ae_ck9; void* _ae_cv10; char* _ad_7; int _ad_7_j; _tuple_string_string _ad_r11; char* _ad_8; int _ad_8_j; int _ad_r12;     {
+void* _ae_cc0; const char* _ae_ck1; void* _ae_cv2; void* _ae_cc3; const char* _ae_ck4; void* _ae_cv5; void* _ae_cc6; const char* _ae_ck7; void* _ae_cv8; char* _ad_3; int _ad_3_j; _tuple_string_string _ad_r9; char* _ad_4; int _ad_4_j; int _ad_r10;     {
 #line 23 "examples/01-language/12-collections.ae"
 void* tasks = list_new();
 #line 24 "examples/01-language/12-collections.ae"
@@ -1902,17 +1908,17 @@ void* capitals = map_new();
         void* _ae_dfc1[1] = { (void*)&capitals }; int _ae_dt1 = aether_unwind_track((const void*)_ae_dfc1, _ae_defer_1);
         (void)_ae_dt1;
 #line 37 "examples/01-language/12-collections.ae"
-(_ae_cc2 = (void*)(capitals), _ae_ck3 = (const char*)(((const char*)&_ae_slit_197fa224d16dfb3a)), _ae_cv4 = (void*)((const char*)&_ae_slit_cbb57d0e13c03ee0), _aether_map_put_adopted(_ae_cc2, _ae_ck3, _ae_cv4));
+(_ae_cc0 = (void*)(capitals), _ae_ck1 = (const char*)(((const char*)&_ae_slit_197fa224d16dfb3a)), _ae_cv2 = (void*)((const char*)&_ae_slit_cbb57d0e13c03ee0), _aether_map_put_adopted(_ae_cc0, _ae_ck1, _ae_cv2));
 #line 38 "examples/01-language/12-collections.ae"
-(_ae_cc5 = (void*)(capitals), _ae_ck6 = (const char*)(((const char*)&_ae_slit_79314939aba9dabb)), _ae_cv7 = (void*)((const char*)&_ae_slit_e63f99e3c28d9599), _aether_map_put_adopted(_ae_cc5, _ae_ck6, _ae_cv7));
+(_ae_cc3 = (void*)(capitals), _ae_ck4 = (const char*)(((const char*)&_ae_slit_79314939aba9dabb)), _ae_cv5 = (void*)((const char*)&_ae_slit_e63f99e3c28d9599), _aether_map_put_adopted(_ae_cc3, _ae_ck4, _ae_cv5));
 #line 39 "examples/01-language/12-collections.ae"
-(_ae_cc8 = (void*)(capitals), _ae_ck9 = (const char*)(((const char*)&_ae_slit_0a527319d880b443)), _ae_cv10 = (void*)((const char*)&_ae_slit_3d0292b47fe62b70), _aether_map_put_adopted(_ae_cc8, _ae_ck9, _ae_cv10));
+(_ae_cc6 = (void*)(capitals), _ae_ck7 = (const char*)(((const char*)&_ae_slit_0a527319d880b443)), _ae_cv8 = (void*)((const char*)&_ae_slit_3d0292b47fe62b70), _aether_map_put_adopted(_ae_cc6, _ae_ck7, _ae_cv8));
 #line 40 "examples/01-language/12-collections.ae"
         _tuple_string_string _tup1 = map_get_string(capitals, ((const char*)&_ae_slit_79314939aba9dabb));
         { const char* _tmp_old = city; city = _tup1._0; aether_heap_str_free(_tmp_old); }
         if (_tup1._1) aether_heap_str_free(_tup1._1);
 #line 41 "examples/01-language/12-collections.ae"
-{ const char* _ad_4 = (const char*)(city); int _ad_5 = (int)(map_has(capitals, ((const char*)&_ae_slit_21e31adc9713e64a))); int _ad_6 = (int)(map_size(capitals)); _aether_interp_print("Japan: %s, has Chile: %d, size %d\n", (const void*)(_ad_4), (int)_ad_5, (int)_ad_6); };
+{ const char* _ad_0 = (const char*)(city); int _ad_1 = (int)(map_has(capitals, ((const char*)&_ae_slit_21e31adc9713e64a))); int _ad_2 = (int)(map_size(capitals)); _aether_interp_print("Japan: %s, has Chile: %d, size %d\n", (const void*)(_ad_0), (int)_ad_1, (int)_ad_2); };
 #line 43 "examples/01-language/12-collections.ae"
         _tuple_ptr_string _tup2 = map_keys(capitals);
         void* keys = _tup2._0;
@@ -1947,7 +1953,7 @@ int i = 0;
             for (; (i < (aether_slice_len_int(countries))); (++(i))) {
                 {
 #line 51 "examples/01-language/12-collections.ae"
-                    _tuple_string_string _tup3 = (_ad_7 = (char*)aether_uniform_heap_str((const char*)((*(const char**)aether_slice_at(countries, (int64_t)(i), sizeof(const char*), "examples/01-language/12-collections.ae", 51))), 0), _ad_7_j = aether_unwind_track_str_place((const void*)&_ad_7, NULL), _ad_r11 = map_get_string(capitals, _ad_7), aether_unwind_forget_tok(_ad_7_j, (const void*)&_ad_7), aether_heap_str_free(_ad_7), _ad_r11);
+                    _tuple_string_string _tup3 = (_ad_3 = (char*)aether_uniform_heap_str((const char*)((*(const char**)aether_slice_at(countries, (int64_t)(i), sizeof(const char*), "examples/01-language/12-collections.ae", 51))), 0), _ad_3_j = aether_unwind_track_str_place((const void*)&_ad_3, NULL), _ad_r9 = map_get_string(capitals, _ad_3), aether_unwind_forget_tok(_ad_3_j, (const void*)&_ad_3), aether_heap_str_free(_ad_3), _ad_r9);
                     { const char* _tmp_old = c; c = _tup3._0; aether_heap_str_free(_tmp_old); }
                     if (_tup3._1) aether_heap_str_free(_tup3._1);
 #line 52 "examples/01-language/12-collections.ae"
@@ -1969,7 +1975,7 @@ int i = 0;
             for (; (i < (5)); (++(i))) {
                 {
 #line 60 "examples/01-language/12-collections.ae"
-if ((_ad_8 = (char*)aether_uniform_heap_str((const char*)(visits[aether_array_index((int64_t)(i), 5, "examples/01-language/12-collections.ae", 60)]), 0), _ad_8_j = aether_unwind_track_str_place((const void*)&_ad_8, NULL), _ad_r12 = set_add(seen, _ad_8), aether_unwind_forget_tok(_ad_8_j, (const void*)&_ad_8), aether_heap_str_free(_ad_8), _ad_r12)) {
+if ((_ad_4 = (char*)aether_uniform_heap_str((const char*)(visits[aether_array_index((int64_t)(i), 5, "examples/01-language/12-collections.ae", 60)]), 0), _ad_4_j = aether_unwind_track_str_place((const void*)&_ad_4, NULL), _ad_r10 = set_add(seen, _ad_4), aether_unwind_forget_tok(_ad_4_j, (const void*)&_ad_4), aether_heap_str_free(_ad_4), _ad_r10)) {
                         {
 #line 61 "examples/01-language/12-collections.ae"
 _aether_interp_print("first visit to %s\n", (const void*)(visits[aether_array_index((int64_t)(i), 5, "examples/01-language/12-collections.ae", 61)]));
