@@ -172,6 +172,22 @@ static inline AETHER_MAYBE_UNUSED int _ae_popcount64(unsigned long long x) {
 #  define _AE_CLZ64(x) _ae_clz64((unsigned long long)(x))
 #  define _AE_POPCOUNT64(x) _ae_popcount64((unsigned long long)(x))
 #endif
+#if defined(__x86_64__) && defined(__GNUC__) && !defined(__clang__)
+static inline AETHER_MAYBE_UNUSED int _ae_shift_add_i32(int x, int y, unsigned k) {
+    return (int32_t)((uint32_t)((int64_t)y - x) + ((uint32_t)x << k));
+}
+#else
+#define _ae_shift_add_i32(x,y,k) (((x) * (int)((1u << (k)) - 1u)) + (y))
+#endif
+static inline AETHER_MAYBE_UNUSED int _ae_serial_mod_i32(int x, int d, int64_t m, unsigned k) {
+#if defined(__x86_64__) && defined(__GNUC__) && !defined(__clang__)
+    int64_t q = ((int64_t)x * m) >> k;
+    int64_t y = (int64_t)x - ((x >> 31) & d);
+    return (int)(y - q * d);
+#else
+    (void)m; (void)k; return x % d;
+#endif
+}
 static inline AETHER_MAYBE_UNUSED int _ae_div_i32(int a, int b, const char* where) {
     if (b == 0) aether_panic(where);
     return b == -1 ? (int)((unsigned int)0 - (unsigned int)a) : a / b;
@@ -1299,6 +1315,8 @@ list_add(g, list_new());
 #line 44 "examples/07-applications/04-calculator.ae"
     {
         void* _builder_ret = g;
+#line 44 "examples/07-applications/04-calculator.ae"
+#line 44 "examples/07-applications/04-calculator.ae"
         return _builder_ret;
     }
 }
@@ -1331,6 +1349,8 @@ if (op == ae_const_PLUS) {
 #line 62 "examples/07-applications/04-calculator.ae"
             {
                 int _builder_ret = (prev + value);
+#line 62 "examples/07-applications/04-calculator.ae"
+#line 62 "examples/07-applications/04-calculator.ae"
                 return _builder_ret;
             }
         }
@@ -1341,6 +1361,8 @@ if (op == ae_const_MINUS) {
 #line 65 "examples/07-applications/04-calculator.ae"
             {
                 int _builder_ret = (prev - value);
+#line 65 "examples/07-applications/04-calculator.ae"
+#line 65 "examples/07-applications/04-calculator.ae"
                 return _builder_ret;
             }
         }
@@ -1351,6 +1373,8 @@ if (op == ae_const_STAR) {
 #line 68 "examples/07-applications/04-calculator.ae"
             {
                 int _builder_ret = (prev * value);
+#line 68 "examples/07-applications/04-calculator.ae"
+#line 68 "examples/07-applications/04-calculator.ae"
                 return _builder_ret;
             }
         }
@@ -1361,6 +1385,8 @@ if ((op == ae_const_SLASH) && (value != 0)) {
 #line 71 "examples/07-applications/04-calculator.ae"
             {
                 int _builder_ret = _ae_div_i32(prev, value, "division_by_zero: division by zero at " "examples/07-applications/04-calculator.ae" ":71:21");
+#line 71 "examples/07-applications/04-calculator.ae"
+#line 71 "examples/07-applications/04-calculator.ae"
                 return _builder_ret;
             }
         }
@@ -1368,6 +1394,8 @@ if ((op == ae_const_SLASH) && (value != 0)) {
 #line 73 "examples/07-applications/04-calculator.ae"
     {
         int _builder_ret = value;
+#line 73 "examples/07-applications/04-calculator.ae"
+#line 73 "examples/07-applications/04-calculator.ae"
         return _builder_ret;
     }
 }
@@ -1384,7 +1412,9 @@ fflush(stdout);
 _aether_interp_print("  \033[44;97;1m  %d                \033[0m\n\n", (int)value);
 #line 80 "examples/07-applications/04-calculator.ae"
     {
+#line 80 "examples/07-applications/04-calculator.ae"
 int i = 0;
+#line 80 "examples/07-applications/04-calculator.ae"
         for (; (i < list_size(labels)); (++(i))) {
             {
 #line 81 "examples/07-applications/04-calculator.ae"
@@ -1474,6 +1504,8 @@ if ((index < 0) || (index >= n)) {
 #line 69 "std/list/module.ae"
     {
         void* _builder_ret = list_get_raw(list, index);
+#line 69 "std/list/module.ae"
+#line 69 "std/list/module.ae"
         return _builder_ret;
     }
 }
@@ -1486,6 +1518,8 @@ if (list == NULL) {
 #line 82 "std/list/module.ae"
             {
                 _tuple_string_string _builder_ret = (_tuple_string_string){aether_uniform_heap_str((const char*)(NULL), 0), ((const char*)&_ae_slit_987b3535d2076c14)};
+#line 82 "std/list/module.ae"
+#line 82 "std/list/module.ae"
                 return _builder_ret;
             }
         }
@@ -1496,6 +1530,8 @@ if ((index < 0) || (index >= list_size(list))) {
 #line 85 "std/list/module.ae"
             {
                 _tuple_string_string _builder_ret = (_tuple_string_string){aether_uniform_heap_str((const char*)(NULL), 0), ((const char*)&_ae_slit_a8e0aadbc74149a1)};
+#line 85 "std/list/module.ae"
+#line 85 "std/list/module.ae"
                 return _builder_ret;
             }
         }
@@ -1508,6 +1544,8 @@ if (v == NULL) {
 #line 89 "std/list/module.ae"
             {
                 _tuple_string_string _builder_ret = (_tuple_string_string){aether_uniform_heap_str((const char*)(NULL), 0), ((const char*)&_ae_slit_cbf29ce484222325)};
+#line 89 "std/list/module.ae"
+#line 89 "std/list/module.ae"
                 return _builder_ret;
             }
         }
@@ -1518,6 +1556,8 @@ if (aether_string_is_string(v) == 0) {
 #line 92 "std/list/module.ae"
             {
                 _tuple_string_string _builder_ret = (_tuple_string_string){aether_uniform_heap_str((const char*)(NULL), 0), ((const char*)&_ae_slit_07605f1c8d2c9d62)};
+#line 92 "std/list/module.ae"
+#line 92 "std/list/module.ae"
                 return _builder_ret;
             }
         }
@@ -1525,6 +1565,8 @@ if (aether_string_is_string(v) == 0) {
 #line 94 "std/list/module.ae"
     {
         _tuple_string_string _builder_ret = (_tuple_string_string){aether_uniform_heap_str((const char*)(v), 0), ((const char*)&_ae_slit_cbf29ce484222325)};
+#line 94 "std/list/module.ae"
+#line 94 "std/list/module.ae"
         return _builder_ret;
     }
 }
@@ -1576,9 +1618,11 @@ _aether_ref_new((intptr_t)(0))
         (void)_ae_dt2;
 #line 115 "examples/07-applications/04-calculator.ae"
         _AeClosure digit = (_AeClosure){ .fn = (void(*)(void))_closure_fn_0, .env = NULL };
+#line 115 "examples/07-applications/04-calculator.ae"
         aether_unwind_track((const void*)&digit, _aether_closure_drop_unwind);
 #line 118 "examples/07-applications/04-calculator.ae"
         _AeClosure set_op = (_AeClosure){ .fn = (void(*)(void))_closure_fn_1, .env = NULL };
+#line 118 "examples/07-applications/04-calculator.ae"
         aether_unwind_track((const void*)&set_op, _aether_closure_drop_unwind);
 #line 125 "examples/07-applications/04-calculator.ae"
 void* g = grid();
@@ -1588,130 +1632,178 @@ void* g = grid();
 #line 126 "examples/07-applications/04-calculator.ae"
 (_ad_0 = 
 #if AETHER_GCC_COMPAT
+#line 126 "examples/07-applications/04-calculator.ae"
 ({ _closure_env_2* _e = (_closure_env_2*)_aether_alloc(sizeof(_closure_env_2), 0, "out of memory allocating a closure environment"); _e->_dtor = _closure_env_2_free; atomic_init(&_e->_refs, 1); _e->digit = digit; _aether_closure_env_retain(digit.env); _e->num = num; (_AeClosure){ .fn = (void(*)(void))_closure_fn_2, .env = _e }; })
 #else
+#line 126 "examples/07-applications/04-calculator.ae"
 (_AeClosure){ .fn = (void(*)(void))_closure_fn_2, .env = _aether_make_env_2(digit, num) }
 #endif
+#line 126 "examples/07-applications/04-calculator.ae"
 , _ad_0_j = aether_unwind_track((const void*)&_ad_0, _aether_closure_drop_unwind), btn(_aether_ctx_get(), ((const char*)&_ae_slit_af63aa4c86019796), _ad_0), aether_unwind_forget_tok(_ad_0_j, (const void*)&_ad_0), _aether_closure_env_release(_ad_0.env));
 #line 127 "examples/07-applications/04-calculator.ae"
 (_ad_1 = 
 #if AETHER_GCC_COMPAT
+#line 127 "examples/07-applications/04-calculator.ae"
 ({ _closure_env_3* _e = (_closure_env_3*)_aether_alloc(sizeof(_closure_env_3), 0, "out of memory allocating a closure environment"); _e->_dtor = _closure_env_3_free; atomic_init(&_e->_refs, 1); _e->digit = digit; _aether_closure_env_retain(digit.env); _e->num = num; (_AeClosure){ .fn = (void(*)(void))_closure_fn_3, .env = _e }; })
 #else
+#line 127 "examples/07-applications/04-calculator.ae"
 (_AeClosure){ .fn = (void(*)(void))_closure_fn_3, .env = _aether_make_env_3(digit, num) }
 #endif
+#line 127 "examples/07-applications/04-calculator.ae"
 , _ad_1_j = aether_unwind_track((const void*)&_ad_1, _aether_closure_drop_unwind), btn(_aether_ctx_get(), ((const char*)&_ae_slit_af63b54c8601aa47), _ad_1), aether_unwind_forget_tok(_ad_1_j, (const void*)&_ad_1), _aether_closure_env_release(_ad_1.env));
 #line 128 "examples/07-applications/04-calculator.ae"
 (_ad_2 = 
 #if AETHER_GCC_COMPAT
+#line 128 "examples/07-applications/04-calculator.ae"
 ({ _closure_env_4* _e = (_closure_env_4*)_aether_alloc(sizeof(_closure_env_4), 0, "out of memory allocating a closure environment"); _e->_dtor = _closure_env_4_free; atomic_init(&_e->_refs, 1); _e->digit = digit; _aether_closure_env_retain(digit.env); _e->num = num; (_AeClosure){ .fn = (void(*)(void))_closure_fn_4, .env = _e }; })
 #else
+#line 128 "examples/07-applications/04-calculator.ae"
 (_AeClosure){ .fn = (void(*)(void))_closure_fn_4, .env = _aether_make_env_4(digit, num) }
 #endif
+#line 128 "examples/07-applications/04-calculator.ae"
 , _ad_2_j = aether_unwind_track((const void*)&_ad_2, _aether_closure_drop_unwind), btn(_aether_ctx_get(), ((const char*)&_ae_slit_af63b44c8601a894), _ad_2), aether_unwind_forget_tok(_ad_2_j, (const void*)&_ad_2), _aether_closure_env_release(_ad_2.env));
 #line 129 "examples/07-applications/04-calculator.ae"
 (_ad_3 = 
 #if AETHER_GCC_COMPAT
+#line 129 "examples/07-applications/04-calculator.ae"
 ({ _closure_env_5* _e = (_closure_env_5*)_aether_alloc(sizeof(_closure_env_5), 0, "out of memory allocating a closure environment"); _e->_dtor = _closure_env_5_free; atomic_init(&_e->_refs, 1); _e->set_op = set_op; _aether_closure_env_retain(set_op.env); _e->num = num; _e->prev = prev; _e->op = op; (_AeClosure){ .fn = (void(*)(void))_closure_fn_5, .env = _e }; })
 #else
+#line 129 "examples/07-applications/04-calculator.ae"
 (_AeClosure){ .fn = (void(*)(void))_closure_fn_5, .env = _aether_make_env_5(set_op, num, prev, op) }
 #endif
+#line 129 "examples/07-applications/04-calculator.ae"
 , _ad_3_j = aether_unwind_track((const void*)&_ad_3, _aether_closure_drop_unwind), btn(_aether_ctx_get(), ((const char*)&_ae_slit_af63a64c860190ca), _ad_3), aether_unwind_forget_tok(_ad_3_j, (const void*)&_ad_3), _aether_closure_env_release(_ad_3.env));
 #line 131 "examples/07-applications/04-calculator.ae"
 (_ad_4 = 
 #if AETHER_GCC_COMPAT
+#line 131 "examples/07-applications/04-calculator.ae"
 ({ _closure_env_6* _e = (_closure_env_6*)_aether_alloc(sizeof(_closure_env_6), 0, "out of memory allocating a closure environment"); _e->_dtor = _closure_env_6_free; atomic_init(&_e->_refs, 1); _e->digit = digit; _aether_closure_env_retain(digit.env); _e->num = num; (_AeClosure){ .fn = (void(*)(void))_closure_fn_6, .env = _e }; })
 #else
+#line 131 "examples/07-applications/04-calculator.ae"
 (_AeClosure){ .fn = (void(*)(void))_closure_fn_6, .env = _aether_make_env_6(digit, num) }
 #endif
+#line 131 "examples/07-applications/04-calculator.ae"
 , _ad_4_j = aether_unwind_track((const void*)&_ad_4, _aether_closure_drop_unwind), btn(_aether_ctx_get(), ((const char*)&_ae_slit_af63a94c860195e3), _ad_4), aether_unwind_forget_tok(_ad_4_j, (const void*)&_ad_4), _aether_closure_env_release(_ad_4.env));
 #line 132 "examples/07-applications/04-calculator.ae"
 (_ad_5 = 
 #if AETHER_GCC_COMPAT
+#line 132 "examples/07-applications/04-calculator.ae"
 ({ _closure_env_7* _e = (_closure_env_7*)_aether_alloc(sizeof(_closure_env_7), 0, "out of memory allocating a closure environment"); _e->_dtor = _closure_env_7_free; atomic_init(&_e->_refs, 1); _e->digit = digit; _aether_closure_env_retain(digit.env); _e->num = num; (_AeClosure){ .fn = (void(*)(void))_closure_fn_7, .env = _e }; })
 #else
+#line 132 "examples/07-applications/04-calculator.ae"
 (_AeClosure){ .fn = (void(*)(void))_closure_fn_7, .env = _aether_make_env_7(digit, num) }
 #endif
+#line 132 "examples/07-applications/04-calculator.ae"
 , _ad_5_j = aether_unwind_track((const void*)&_ad_5, _aether_closure_drop_unwind), btn(_aether_ctx_get(), ((const char*)&_ae_slit_af63a84c86019430), _ad_5), aether_unwind_forget_tok(_ad_5_j, (const void*)&_ad_5), _aether_closure_env_release(_ad_5.env));
 #line 133 "examples/07-applications/04-calculator.ae"
 (_ad_6 = 
 #if AETHER_GCC_COMPAT
+#line 133 "examples/07-applications/04-calculator.ae"
 ({ _closure_env_8* _e = (_closure_env_8*)_aether_alloc(sizeof(_closure_env_8), 0, "out of memory allocating a closure environment"); _e->_dtor = _closure_env_8_free; atomic_init(&_e->_refs, 1); _e->digit = digit; _aether_closure_env_retain(digit.env); _e->num = num; (_AeClosure){ .fn = (void(*)(void))_closure_fn_8, .env = _e }; })
 #else
+#line 133 "examples/07-applications/04-calculator.ae"
 (_AeClosure){ .fn = (void(*)(void))_closure_fn_8, .env = _aether_make_env_8(digit, num) }
 #endif
+#line 133 "examples/07-applications/04-calculator.ae"
 , _ad_6_j = aether_unwind_track((const void*)&_ad_6, _aether_closure_drop_unwind), btn(_aether_ctx_get(), ((const char*)&_ae_slit_af63ab4c86019949), _ad_6), aether_unwind_forget_tok(_ad_6_j, (const void*)&_ad_6), _aether_closure_env_release(_ad_6.env));
 #line 134 "examples/07-applications/04-calculator.ae"
 (_ad_7 = 
 #if AETHER_GCC_COMPAT
+#line 134 "examples/07-applications/04-calculator.ae"
 ({ _closure_env_9* _e = (_closure_env_9*)_aether_alloc(sizeof(_closure_env_9), 0, "out of memory allocating a closure environment"); _e->_dtor = _closure_env_9_free; atomic_init(&_e->_refs, 1); _e->set_op = set_op; _aether_closure_env_retain(set_op.env); _e->num = num; _e->prev = prev; _e->op = op; (_AeClosure){ .fn = (void(*)(void))_closure_fn_9, .env = _e }; })
 #else
+#line 134 "examples/07-applications/04-calculator.ae"
 (_AeClosure){ .fn = (void(*)(void))_closure_fn_9, .env = _aether_make_env_9(set_op, num, prev, op) }
 #endif
+#line 134 "examples/07-applications/04-calculator.ae"
 , _ad_7_j = aether_unwind_track((const void*)&_ad_7, _aether_closure_drop_unwind), btn(_aether_ctx_get(), ((const char*)&_ae_slit_af63a04c86018698), _ad_7), aether_unwind_forget_tok(_ad_7_j, (const void*)&_ad_7), _aether_closure_env_release(_ad_7.env));
 #line 136 "examples/07-applications/04-calculator.ae"
 (_ad_8 = 
 #if AETHER_GCC_COMPAT
+#line 136 "examples/07-applications/04-calculator.ae"
 ({ _closure_env_10* _e = (_closure_env_10*)_aether_alloc(sizeof(_closure_env_10), 0, "out of memory allocating a closure environment"); _e->_dtor = _closure_env_10_free; atomic_init(&_e->_refs, 1); _e->digit = digit; _aether_closure_env_retain(digit.env); _e->num = num; (_AeClosure){ .fn = (void(*)(void))_closure_fn_10, .env = _e }; })
 #else
+#line 136 "examples/07-applications/04-calculator.ae"
 (_AeClosure){ .fn = (void(*)(void))_closure_fn_10, .env = _aether_make_env_10(digit, num) }
 #endif
+#line 136 "examples/07-applications/04-calculator.ae"
 , _ad_8_j = aether_unwind_track((const void*)&_ad_8, _aether_closure_drop_unwind), btn(_aether_ctx_get(), ((const char*)&_ae_slit_af63ac4c86019afc), _ad_8), aether_unwind_forget_tok(_ad_8_j, (const void*)&_ad_8), _aether_closure_env_release(_ad_8.env));
 #line 137 "examples/07-applications/04-calculator.ae"
 (_ad_9 = 
 #if AETHER_GCC_COMPAT
+#line 137 "examples/07-applications/04-calculator.ae"
 ({ _closure_env_11* _e = (_closure_env_11*)_aether_alloc(sizeof(_closure_env_11), 0, "out of memory allocating a closure environment"); _e->_dtor = _closure_env_11_free; atomic_init(&_e->_refs, 1); _e->digit = digit; _aether_closure_env_retain(digit.env); _e->num = num; (_AeClosure){ .fn = (void(*)(void))_closure_fn_11, .env = _e }; })
 #else
+#line 137 "examples/07-applications/04-calculator.ae"
 (_AeClosure){ .fn = (void(*)(void))_closure_fn_11, .env = _aether_make_env_11(digit, num) }
 #endif
+#line 137 "examples/07-applications/04-calculator.ae"
 , _ad_9_j = aether_unwind_track((const void*)&_ad_9, _aether_closure_drop_unwind), btn(_aether_ctx_get(), ((const char*)&_ae_slit_af63af4c8601a015), _ad_9), aether_unwind_forget_tok(_ad_9_j, (const void*)&_ad_9), _aether_closure_env_release(_ad_9.env));
 #line 138 "examples/07-applications/04-calculator.ae"
 (_ad_10 = 
 #if AETHER_GCC_COMPAT
+#line 138 "examples/07-applications/04-calculator.ae"
 ({ _closure_env_12* _e = (_closure_env_12*)_aether_alloc(sizeof(_closure_env_12), 0, "out of memory allocating a closure environment"); _e->_dtor = _closure_env_12_free; atomic_init(&_e->_refs, 1); _e->digit = digit; _aether_closure_env_retain(digit.env); _e->num = num; (_AeClosure){ .fn = (void(*)(void))_closure_fn_12, .env = _e }; })
 #else
+#line 138 "examples/07-applications/04-calculator.ae"
 (_AeClosure){ .fn = (void(*)(void))_closure_fn_12, .env = _aether_make_env_12(digit, num) }
 #endif
+#line 138 "examples/07-applications/04-calculator.ae"
 , _ad_10_j = aether_unwind_track((const void*)&_ad_10, _aether_closure_drop_unwind), btn(_aether_ctx_get(), ((const char*)&_ae_slit_af63ae4c86019e62), _ad_10), aether_unwind_forget_tok(_ad_10_j, (const void*)&_ad_10), _aether_closure_env_release(_ad_10.env));
 #line 139 "examples/07-applications/04-calculator.ae"
 (_ad_11 = 
 #if AETHER_GCC_COMPAT
+#line 139 "examples/07-applications/04-calculator.ae"
 ({ _closure_env_13* _e = (_closure_env_13*)_aether_alloc(sizeof(_closure_env_13), 0, "out of memory allocating a closure environment"); _e->_dtor = _closure_env_13_free; atomic_init(&_e->_refs, 1); _e->set_op = set_op; _aether_closure_env_retain(set_op.env); _e->num = num; _e->prev = prev; _e->op = op; (_AeClosure){ .fn = (void(*)(void))_closure_fn_13, .env = _e }; })
 #else
+#line 139 "examples/07-applications/04-calculator.ae"
 (_AeClosure){ .fn = (void(*)(void))_closure_fn_13, .env = _aether_make_env_13(set_op, num, prev, op) }
 #endif
+#line 139 "examples/07-applications/04-calculator.ae"
 , _ad_11_j = aether_unwind_track((const void*)&_ad_11, _aether_closure_drop_unwind), btn(_aether_ctx_get(), ((const char*)&_ae_slit_af63a74c8601927d), _ad_11), aether_unwind_forget_tok(_ad_11_j, (const void*)&_ad_11), _aether_closure_env_release(_ad_11.env));
 #line 141 "examples/07-applications/04-calculator.ae"
 (_ad_12 = 
 #if AETHER_GCC_COMPAT
+#line 141 "examples/07-applications/04-calculator.ae"
 ({ _closure_env_14* _e = (_closure_env_14*)_aether_alloc(sizeof(_closure_env_14), 0, "out of memory allocating a closure environment"); _e->_dtor = _closure_env_14_free; atomic_init(&_e->_refs, 1); _e->digit = digit; _aether_closure_env_retain(digit.env); _e->num = num; (_AeClosure){ .fn = (void(*)(void))_closure_fn_14, .env = _e }; })
 #else
+#line 141 "examples/07-applications/04-calculator.ae"
 (_AeClosure){ .fn = (void(*)(void))_closure_fn_14, .env = _aether_make_env_14(digit, num) }
 #endif
+#line 141 "examples/07-applications/04-calculator.ae"
 , _ad_12_j = aether_unwind_track((const void*)&_ad_12, _aether_closure_drop_unwind), btn(_aether_ctx_get(), ((const char*)&_ae_slit_af63ad4c86019caf), _ad_12), aether_unwind_forget_tok(_ad_12_j, (const void*)&_ad_12), _aether_closure_env_release(_ad_12.env));
 #line 142 "examples/07-applications/04-calculator.ae"
 (_ad_13 = 
 #if AETHER_GCC_COMPAT
+#line 142 "examples/07-applications/04-calculator.ae"
 ({ _closure_env_15* _e = (_closure_env_15*)_aether_alloc(sizeof(_closure_env_15), 0, "out of memory allocating a closure environment"); _e->_dtor = _closure_env_15_free; atomic_init(&_e->_refs, 1); _e->num = num; _e->prev = prev; _e->op = op; (_AeClosure){ .fn = (void(*)(void))_closure_fn_15, .env = _e }; })
 #else
+#line 142 "examples/07-applications/04-calculator.ae"
 (_AeClosure){ .fn = (void(*)(void))_closure_fn_15, .env = _aether_make_env_15(num, prev, op) }
 #endif
+#line 142 "examples/07-applications/04-calculator.ae"
 , _ad_13_j = aether_unwind_track((const void*)&_ad_13, _aether_closure_drop_unwind), btn(_aether_ctx_get(), ((const char*)&_ae_slit_af63de4c8601eff2), _ad_13), aether_unwind_forget_tok(_ad_13_j, (const void*)&_ad_13), _aether_closure_env_release(_ad_13.env));
 #line 147 "examples/07-applications/04-calculator.ae"
 (_ad_14 = 
 #if AETHER_GCC_COMPAT
+#line 147 "examples/07-applications/04-calculator.ae"
 ({ _closure_env_16* _e = (_closure_env_16*)_aether_alloc(sizeof(_closure_env_16), 0, "out of memory allocating a closure environment"); _e->_dtor = _closure_env_16_free; atomic_init(&_e->_refs, 1); _e->num = num; _e->prev = prev; _e->op = op; (_AeClosure){ .fn = (void(*)(void))_closure_fn_16, .env = _e }; })
 #else
+#line 147 "examples/07-applications/04-calculator.ae"
 (_AeClosure){ .fn = (void(*)(void))_closure_fn_16, .env = _aether_make_env_16(num, prev, op) }
 #endif
+#line 147 "examples/07-applications/04-calculator.ae"
 , _ad_14_j = aether_unwind_track((const void*)&_ad_14, _aether_closure_drop_unwind), btn(_aether_ctx_get(), ((const char*)&_ae_slit_af63b04c8601a1c8), _ad_14), aether_unwind_forget_tok(_ad_14_j, (const void*)&_ad_14), _aether_closure_env_release(_ad_14.env));
 #line 152 "examples/07-applications/04-calculator.ae"
 (_ad_15 = 
 #if AETHER_GCC_COMPAT
+#line 152 "examples/07-applications/04-calculator.ae"
 ({ _closure_env_17* _e = (_closure_env_17*)_aether_alloc(sizeof(_closure_env_17), 0, "out of memory allocating a closure environment"); _e->_dtor = _closure_env_17_free; atomic_init(&_e->_refs, 1); _e->set_op = set_op; _aether_closure_env_retain(set_op.env); _e->num = num; _e->prev = prev; _e->op = op; (_AeClosure){ .fn = (void(*)(void))_closure_fn_17, .env = _e }; })
 #else
+#line 152 "examples/07-applications/04-calculator.ae"
 (_AeClosure){ .fn = (void(*)(void))_closure_fn_17, .env = _aether_make_env_17(set_op, num, prev, op) }
 #endif
+#line 152 "examples/07-applications/04-calculator.ae"
 , _ad_15_j = aether_unwind_track((const void*)&_ad_15, _aether_closure_drop_unwind), btn(_aether_ctx_get(), ((const char*)&_ae_slit_af63a24c860189fe), _ad_15), aether_unwind_forget_tok(_ad_15_j, (const void*)&_ad_15), _aether_closure_env_release(_ad_15.env));
             aether_unwind_forget((const void*)&_ae_ctxd0); _aether_ctx_pop();
         }

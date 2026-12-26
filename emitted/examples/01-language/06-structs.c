@@ -172,6 +172,22 @@ static inline AETHER_MAYBE_UNUSED int _ae_popcount64(unsigned long long x) {
 #  define _AE_CLZ64(x) _ae_clz64((unsigned long long)(x))
 #  define _AE_POPCOUNT64(x) _ae_popcount64((unsigned long long)(x))
 #endif
+#if defined(__x86_64__) && defined(__GNUC__) && !defined(__clang__)
+static inline AETHER_MAYBE_UNUSED int _ae_shift_add_i32(int x, int y, unsigned k) {
+    return (int32_t)((uint32_t)((int64_t)y - x) + ((uint32_t)x << k));
+}
+#else
+#define _ae_shift_add_i32(x,y,k) (((x) * (int)((1u << (k)) - 1u)) + (y))
+#endif
+static inline AETHER_MAYBE_UNUSED int _ae_serial_mod_i32(int x, int d, int64_t m, unsigned k) {
+#if defined(__x86_64__) && defined(__GNUC__) && !defined(__clang__)
+    int64_t q = ((int64_t)x * m) >> k;
+    int64_t y = (int64_t)x - ((x >> 31) & d);
+    return (int)(y - q * d);
+#else
+    (void)m; (void)k; return x % d;
+#endif
+}
 static inline AETHER_MAYBE_UNUSED int _ae_div_i32(int a, int b, const char* where) {
     if (b == 0) aether_panic(where);
     return b == -1 ? (int)((unsigned int)0 - (unsigned int)a) : a / b;
@@ -787,6 +803,8 @@ Point moved(Point p, int dx, int dy) {
 #line 34 "examples/01-language/06-structs.ae"
     {
         Point _builder_ret = (Point){.x = (p.x + dx), .y = (p.y + dy)};
+#line 34 "examples/01-language/06-structs.ae"
+#line 34 "examples/01-language/06-structs.ae"
         return _builder_ret;
     }
 }
@@ -804,6 +822,8 @@ static inline AETHER_MAYBE_UNUSED const char* _aether_clause0_quadrant(Point _pa
 #line 45 "examples/01-language/06-structs.ae"
     {
         const char* _builder_ret = ((const char*)&_ae_slit_b9eae4fe785a14cf);
+#line 45 "examples/01-language/06-structs.ae"
+#line 45 "examples/01-language/06-structs.ae"
         return _builder_ret;
     }
 }
@@ -818,6 +838,8 @@ if ((a >= 0) && (b >= 0)) {
 #line 50 "examples/01-language/06-structs.ae"
             {
                 const char* _builder_ret = ((const char*)&_ae_slit_321014889be6bd05);
+#line 50 "examples/01-language/06-structs.ae"
+#line 50 "examples/01-language/06-structs.ae"
                 return _builder_ret;
             }
         }
@@ -825,6 +847,8 @@ if ((a >= 0) && (b >= 0)) {
 #line 52 "examples/01-language/06-structs.ae"
     {
         const char* _builder_ret = ((const char*)&_ae_slit_dafd1c63f1c83cab);
+#line 52 "examples/01-language/06-structs.ae"
+#line 52 "examples/01-language/06-structs.ae"
         return _builder_ret;
     }
 }

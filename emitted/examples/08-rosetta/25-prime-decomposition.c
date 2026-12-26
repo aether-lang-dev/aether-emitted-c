@@ -175,6 +175,22 @@ static inline AETHER_MAYBE_UNUSED int _ae_popcount64(unsigned long long x) {
 #  define _AE_CLZ64(x) _ae_clz64((unsigned long long)(x))
 #  define _AE_POPCOUNT64(x) _ae_popcount64((unsigned long long)(x))
 #endif
+#if defined(__x86_64__) && defined(__GNUC__) && !defined(__clang__)
+static inline AETHER_MAYBE_UNUSED int _ae_shift_add_i32(int x, int y, unsigned k) {
+    return (int32_t)((uint32_t)((int64_t)y - x) + ((uint32_t)x << k));
+}
+#else
+#define _ae_shift_add_i32(x,y,k) (((x) * (int)((1u << (k)) - 1u)) + (y))
+#endif
+static inline AETHER_MAYBE_UNUSED int _ae_serial_mod_i32(int x, int d, int64_t m, unsigned k) {
+#if defined(__x86_64__) && defined(__GNUC__) && !defined(__clang__)
+    int64_t q = ((int64_t)x * m) >> k;
+    int64_t y = (int64_t)x - ((x >> 31) & d);
+    return (int)(y - q * d);
+#else
+    (void)m; (void)k; return x % d;
+#endif
+}
 static inline AETHER_MAYBE_UNUSED int _ae_div_i32(int a, int b, const char* where) {
     if (b == 0) aether_panic(where);
     return b == -1 ? (int)((unsigned int)0 - (unsigned int)a) : a / b;
@@ -1948,6 +1964,7 @@ if (bignum_compare(rest, one) > 0) {
 #line 39 "examples/08-rosetta/25-prime-decomposition.ae"
     {
         AetherSlice _builder_ret = aether_slice_take((AetherSlice*)&(factors));
+#line 39 "examples/08-rosetta/25-prime-decomposition.ae"
         /* deferred */ {
             aether_unwind_forget_tok(_ae_dt0, (const void*)_ae_dfc0);
 #line 19 "examples/08-rosetta/25-prime-decomposition.ae"
@@ -1958,10 +1975,12 @@ aether_slice_release((AetherSlice*)&(factors));
         /* deferred */ if (_aeo_one) aether_unwind_forget((const void*)&one); if (one) { bignum_free((void*)one); one = NULL; }
         /* deferred */ if (_aeo_d) aether_unwind_forget((const void*)&d); if (d) { bignum_free((void*)d); d = NULL; }
         /* deferred */ if (_aeo_rest) aether_unwind_forget((const void*)&rest); if (rest) { bignum_free((void*)rest); rest = NULL; }
+#line 39 "examples/08-rosetta/25-prime-decomposition.ae"
         return _builder_ret;
     }
     /* deferred */ {
         aether_unwind_forget_tok(_ae_dt0, (const void*)_ae_dfc0);
+#line 19 "examples/08-rosetta/25-prime-decomposition.ae"
 aether_slice_release((AetherSlice*)&(factors));
     }
     /* deferred */ if (_aeo_r) aether_unwind_forget((const void*)&r); if (r) { bignum_free((void*)r); r = NULL; }
@@ -1990,10 +2009,12 @@ bignum_BN* n = ((bignum_BN*)(calloc(1, ((int)sizeof(struct bignum_BN)))));
 #line 85 "std/bignum/module.ae"
     {
         bignum_BN* _builder_ret = n;
+#line 85 "std/bignum/module.ae"
         /* deferred */ {
             aether_unwind_forget_tok(_ae_dt1, (const void*)_ae_dfc1);
 aether_slice_release((AetherSlice*)&(mag));
         }
+#line 85 "std/bignum/module.ae"
         return _builder_ret;
     }
     /* deferred */ {
@@ -2007,6 +2028,8 @@ static inline AETHER_MAYBE_UNUSED bignum_BN* bignum_bn_zero(void) {
 #line 90 "std/bignum/module.ae"
     {
         bignum_BN* _builder_ret = bignum_bn_alloc(0, aether_slice_make((void*)0, 0), 0);
+#line 90 "std/bignum/module.ae"
+#line 90 "std/bignum/module.ae"
         return _builder_ret;
     }
 }
@@ -2016,6 +2039,8 @@ static AETHER_MAYBE_UNUSED int64_t bignum_limb__aether_view(AetherSlice mag, int
 #line 95 "std/bignum/module.ae"
     {
         int64_t _builder_ret = ((int64_t)(*(int*)aether_slice_view_at(mag, (int64_t)(i), sizeof(int))) & 0xFFFFFFFF);
+#line 95 "std/bignum/module.ae"
+#line 95 "std/bignum/module.ae"
         return _builder_ret;
     }
 }
@@ -2026,6 +2051,8 @@ static inline AETHER_MAYBE_UNUSED int64_t bignum_limb(AetherSlice mag, int i) {
 #line 95 "std/bignum/module.ae"
     {
         int64_t _builder_ret = ((int64_t)(*(int*)aether_slice_at(mag, (int64_t)(i), sizeof(int), "std/bignum/module.ae", 95)) & 0xFFFFFFFF);
+#line 95 "std/bignum/module.ae"
+#line 95 "std/bignum/module.ae"
         return _builder_ret;
     }
 }
@@ -2057,10 +2084,12 @@ aether_slice_free(aether_slice_take((AetherSlice*)&(mag)), "std/bignum/module.ae
 #line 114 "std/bignum/module.ae"
             {
                 bignum_BN* _builder_ret = bignum_bn_zero();
+#line 114 "std/bignum/module.ae"
                 /* deferred */ {
                     aether_unwind_forget_tok(_ae_dt2, (const void*)_ae_dfc2);
 aether_slice_release((AetherSlice*)&(mag));
                 }
+#line 114 "std/bignum/module.ae"
                 return _builder_ret;
             }
         }
@@ -2071,10 +2100,12 @@ if (i == 0) {
 #line 118 "std/bignum/module.ae"
             {
                 bignum_BN* _builder_ret = bignum_bn_alloc(signum, aether_slice_take((AetherSlice*)&(mag)), len);
+#line 118 "std/bignum/module.ae"
                 /* deferred */ {
                     aether_unwind_forget_tok(_ae_dt2, (const void*)_ae_dfc2);
 aether_slice_release((AetherSlice*)&(mag));
                 }
+#line 118 "std/bignum/module.ae"
                 return _builder_ret;
             }
         }
@@ -2101,6 +2132,7 @@ aether_slice_free(aether_slice_take((AetherSlice*)&(mag)), "std/bignum/module.ae
 #line 129 "std/bignum/module.ae"
     {
         bignum_BN* _builder_ret = bignum_bn_alloc(signum, aether_slice_take((AetherSlice*)&(nm)), newlen);
+#line 129 "std/bignum/module.ae"
         /* deferred */ {
             aether_unwind_forget_tok(_ae_dt3, (const void*)_ae_dfc3);
 #line 122 "std/bignum/module.ae"
@@ -2110,10 +2142,12 @@ aether_slice_release((AetherSlice*)&(nm));
             aether_unwind_forget_tok(_ae_dt2, (const void*)_ae_dfc2);
 aether_slice_release((AetherSlice*)&(mag));
         }
+#line 129 "std/bignum/module.ae"
         return _builder_ret;
     }
     /* deferred */ {
         aether_unwind_forget_tok(_ae_dt3, (const void*)_ae_dfc3);
+#line 122 "std/bignum/module.ae"
 aether_slice_release((AetherSlice*)&(nm));
     }
     /* deferred */ {
@@ -2150,10 +2184,12 @@ aether_slice_free(aether_slice_take((AetherSlice*)&(mag)), "std/bignum/module.ae
 #line 114 "std/bignum/module.ae"
             {
                 bignum_BN* _builder_ret = bignum_bn_zero();
+#line 114 "std/bignum/module.ae"
                 /* deferred */ {
                     aether_unwind_forget_tok(_ae_dt4, (const void*)_ae_dfc4);
 aether_slice_release((AetherSlice*)&(mag));
                 }
+#line 114 "std/bignum/module.ae"
                 return _builder_ret;
             }
         }
@@ -2164,10 +2200,12 @@ if (i == 0) {
 #line 118 "std/bignum/module.ae"
             {
                 bignum_BN* _builder_ret = bignum_bn_alloc(signum, aether_slice_take((AetherSlice*)&(mag)), len);
+#line 118 "std/bignum/module.ae"
                 /* deferred */ {
                     aether_unwind_forget_tok(_ae_dt4, (const void*)_ae_dfc4);
 aether_slice_release((AetherSlice*)&(mag));
                 }
+#line 118 "std/bignum/module.ae"
                 return _builder_ret;
             }
         }
@@ -2194,6 +2232,7 @@ aether_slice_free(aether_slice_take((AetherSlice*)&(mag)), "std/bignum/module.ae
 #line 129 "std/bignum/module.ae"
     {
         bignum_BN* _builder_ret = bignum_bn_alloc(signum, aether_slice_take((AetherSlice*)&(nm)), newlen);
+#line 129 "std/bignum/module.ae"
         /* deferred */ {
             aether_unwind_forget_tok(_ae_dt5, (const void*)_ae_dfc5);
 #line 122 "std/bignum/module.ae"
@@ -2203,10 +2242,12 @@ aether_slice_release((AetherSlice*)&(nm));
             aether_unwind_forget_tok(_ae_dt4, (const void*)_ae_dfc4);
 aether_slice_release((AetherSlice*)&(mag));
         }
+#line 129 "std/bignum/module.ae"
         return _builder_ret;
     }
     /* deferred */ {
         aether_unwind_forget_tok(_ae_dt5, (const void*)_ae_dfc5);
+#line 122 "std/bignum/module.ae"
 aether_slice_release((AetherSlice*)&(nm));
     }
     /* deferred */ {
@@ -2235,15 +2276,18 @@ i = (i + 1);
 #line 140 "std/bignum/module.ae"
     {
         AetherSlice _builder_ret = aether_slice_take((AetherSlice*)&(nm));
+#line 140 "std/bignum/module.ae"
         /* deferred */ {
             aether_unwind_forget_tok(_ae_dt6, (const void*)_ae_dfc6);
 #line 134 "std/bignum/module.ae"
 aether_slice_release((AetherSlice*)&(nm));
         }
+#line 140 "std/bignum/module.ae"
         return _builder_ret;
     }
     /* deferred */ {
         aether_unwind_forget_tok(_ae_dt6, (const void*)_ae_dfc6);
+#line 134 "std/bignum/module.ae"
 aether_slice_release((AetherSlice*)&(nm));
     }
 }
@@ -2269,15 +2313,18 @@ i = (i + 1);
 #line 140 "std/bignum/module.ae"
     {
         AetherSlice _builder_ret = aether_slice_take((AetherSlice*)&(nm));
+#line 140 "std/bignum/module.ae"
         /* deferred */ {
             aether_unwind_forget_tok(_ae_dt7, (const void*)_ae_dfc7);
 #line 134 "std/bignum/module.ae"
 aether_slice_release((AetherSlice*)&(nm));
         }
+#line 140 "std/bignum/module.ae"
         return _builder_ret;
     }
     /* deferred */ {
         aether_unwind_forget_tok(_ae_dt7, (const void*)_ae_dfc7);
+#line 134 "std/bignum/module.ae"
 aether_slice_release((AetherSlice*)&(nm));
     }
 }
@@ -2290,6 +2337,8 @@ if (v == 0) {
 #line 330 "std/bignum/module.ae"
             {
                 void* _builder_ret = bignum_bn_zero();
+#line 330 "std/bignum/module.ae"
+#line 330 "std/bignum/module.ae"
                 return _builder_ret;
             }
         }
@@ -2326,15 +2375,18 @@ AetherSlice mag = aether_slice_alloc((int64_t)(2), sizeof(int), NULL);
 #line 348 "std/bignum/module.ae"
             {
                 void* _builder_ret = bignum_bn_alloc(s, aether_slice_take((AetherSlice*)&(mag)), 2);
+#line 348 "std/bignum/module.ae"
                 /* deferred */ {
                     aether_unwind_forget_tok(_ae_dt8, (const void*)_ae_dfc8);
 #line 345 "std/bignum/module.ae"
 aether_slice_release((AetherSlice*)&(mag));
                 }
+#line 348 "std/bignum/module.ae"
                 return _builder_ret;
             }
             /* deferred */ {
                 aether_unwind_forget_tok(_ae_dt8, (const void*)_ae_dfc8);
+#line 345 "std/bignum/module.ae"
 aether_slice_release((AetherSlice*)&(mag));
             }
         }
@@ -2349,15 +2401,18 @@ AetherSlice mag = aether_slice_alloc((int64_t)(1), sizeof(int), NULL);
 #line 352 "std/bignum/module.ae"
     {
         void* _builder_ret = bignum_bn_alloc(s, aether_slice_take((AetherSlice*)&(mag)), 1);
+#line 352 "std/bignum/module.ae"
         /* deferred */ {
             aether_unwind_forget_tok(_ae_dt9, (const void*)_ae_dfc9);
 #line 350 "std/bignum/module.ae"
 aether_slice_release((AetherSlice*)&(mag));
         }
+#line 352 "std/bignum/module.ae"
         return _builder_ret;
     }
     /* deferred */ {
         aether_unwind_forget_tok(_ae_dt9, (const void*)_ae_dfc9);
+#line 350 "std/bignum/module.ae"
 aether_slice_release((AetherSlice*)&(mag));
     }
 }
@@ -2372,6 +2427,8 @@ if (bn->sign == 0) {
 #line 360 "std/bignum/module.ae"
             {
                 int _builder_ret = 1;
+#line 360 "std/bignum/module.ae"
+#line 360 "std/bignum/module.ae"
                 return _builder_ret;
             }
         }
@@ -2379,6 +2436,8 @@ if (bn->sign == 0) {
 #line 362 "std/bignum/module.ae"
     {
         int _builder_ret = 0;
+#line 362 "std/bignum/module.ae"
+#line 362 "std/bignum/module.ae"
         return _builder_ret;
     }
 }
@@ -2393,6 +2452,8 @@ if (u == 0) {
 #line 374 "std/bignum/module.ae"
             {
                 int _builder_ret = 0;
+#line 374 "std/bignum/module.ae"
+#line 374 "std/bignum/module.ae"
                 return _builder_ret;
             }
         }
@@ -2400,6 +2461,8 @@ if (u == 0) {
 #line 377 "std/bignum/module.ae"
     {
         int _builder_ret = (32 - bits_clz32((u & 0xFFFFFFFF)));
+#line 377 "std/bignum/module.ae"
+#line 377 "std/bignum/module.ae"
         return _builder_ret;
     }
 }
@@ -2414,6 +2477,8 @@ if (bn->sign == 0) {
 #line 409 "std/bignum/module.ae"
             {
                 int _builder_ret = 0;
+#line 409 "std/bignum/module.ae"
+#line 409 "std/bignum/module.ae"
                 return _builder_ret;
             }
         }
@@ -2446,11 +2511,13 @@ if (indx >= len) {
 #line 421 "std/bignum/module.ae"
             {
                 int _builder_ret = 0;
+#line 421 "std/bignum/module.ae"
                 /* deferred */ {
                     aether_unwind_forget_tok(_ae_dt10, (const void*)_ae_dfc10);
 #line 411 "std/bignum/module.ae"
 aether_slice_release((AetherSlice*)&(mag));
                 }
+#line 421 "std/bignum/module.ae"
                 return _builder_ret;
             }
         }
@@ -2502,15 +2569,18 @@ bitlength = (bitlength - 1);
 #line 446 "std/bignum/module.ae"
     {
         int _builder_ret = bitlength;
+#line 446 "std/bignum/module.ae"
         /* deferred */ {
             aether_unwind_forget_tok(_ae_dt10, (const void*)_ae_dfc10);
 #line 411 "std/bignum/module.ae"
 aether_slice_release((AetherSlice*)&(mag));
         }
+#line 446 "std/bignum/module.ae"
         return _builder_ret;
     }
     /* deferred */ {
         aether_unwind_forget_tok(_ae_dt10, (const void*)_ae_dfc10);
+#line 411 "std/bignum/module.ae"
 aether_slice_release((AetherSlice*)&(mag));
     }
 }
@@ -2526,6 +2596,8 @@ if (xlen < ylen) {
 #line 456 "std/bignum/module.ae"
                     {
                         int _builder_ret = (-(1));
+#line 456 "std/bignum/module.ae"
+#line 456 "std/bignum/module.ae"
                         return _builder_ret;
                     }
                 }
@@ -2533,6 +2605,8 @@ if (xlen < ylen) {
 #line 458 "std/bignum/module.ae"
             {
                 int _builder_ret = 1;
+#line 458 "std/bignum/module.ae"
+#line 458 "std/bignum/module.ae"
                 return _builder_ret;
             }
         }
@@ -2556,6 +2630,8 @@ if (v1 < v2) {
 #line 466 "std/bignum/module.ae"
                             {
                                 int _builder_ret = (-(1));
+#line 466 "std/bignum/module.ae"
+#line 466 "std/bignum/module.ae"
                                 return _builder_ret;
                             }
                         }
@@ -2563,6 +2639,8 @@ if (v1 < v2) {
 #line 468 "std/bignum/module.ae"
                     {
                         int _builder_ret = 1;
+#line 468 "std/bignum/module.ae"
+#line 468 "std/bignum/module.ae"
                         return _builder_ret;
                     }
                 }
@@ -2574,6 +2652,8 @@ i = (i + 1);
 #line 472 "std/bignum/module.ae"
     {
         int _builder_ret = 0;
+#line 472 "std/bignum/module.ae"
+#line 472 "std/bignum/module.ae"
         return _builder_ret;
     }
 }
@@ -2590,6 +2670,8 @@ if (ba->sign < bb->sign) {
 #line 479 "std/bignum/module.ae"
             {
                 int _builder_ret = (-(1));
+#line 479 "std/bignum/module.ae"
+#line 479 "std/bignum/module.ae"
                 return _builder_ret;
             }
         }
@@ -2600,6 +2682,8 @@ if (ba->sign > bb->sign) {
 #line 482 "std/bignum/module.ae"
             {
                 int _builder_ret = 1;
+#line 482 "std/bignum/module.ae"
+#line 482 "std/bignum/module.ae"
                 return _builder_ret;
             }
         }
@@ -2610,6 +2694,8 @@ if (ba->sign == 0) {
 #line 485 "std/bignum/module.ae"
             {
                 int _builder_ret = 0;
+#line 485 "std/bignum/module.ae"
+#line 485 "std/bignum/module.ae"
                 return _builder_ret;
             }
         }
@@ -2617,6 +2703,8 @@ if (ba->sign == 0) {
 #line 487 "std/bignum/module.ae"
     {
         int _builder_ret = (ba->sign * bignum_compare_mag(ba->mag, ba->len, bb->mag, bb->len));
+#line 487 "std/bignum/module.ae"
+#line 487 "std/bignum/module.ae"
         return _builder_ret;
     }
 }
@@ -2630,6 +2718,8 @@ if (xlen < ylen) {
 #line 497 "std/bignum/module.ae"
             {
                 _tuple_AetherSlice_int _builder_ret = (_ae_ct6 = bignum_mag_add(y, ylen, x, xlen), _ae_ct6);
+#line 497 "std/bignum/module.ae"
+#line 497 "std/bignum/module.ae"
                 return _builder_ret;
             }
         }
@@ -2682,15 +2772,18 @@ ri = (ri - 1);
 #line 521 "std/bignum/module.ae"
     {
         _tuple_AetherSlice_int _builder_ret = (_tuple_AetherSlice_int){aether_slice_take((AetherSlice*)&(res)), (xlen + 1)};
+#line 521 "std/bignum/module.ae"
         /* deferred */ {
             aether_unwind_forget_tok(_ae_dt11, (const void*)_ae_dfc11);
 #line 499 "std/bignum/module.ae"
 aether_slice_release((AetherSlice*)&(res));
         }
+#line 521 "std/bignum/module.ae"
         return _builder_ret;
     }
     /* deferred */ {
         aether_unwind_forget_tok(_ae_dt11, (const void*)_ae_dfc11);
+#line 499 "std/bignum/module.ae"
 aether_slice_release((AetherSlice*)&(res));
     }
 }
@@ -2760,15 +2853,18 @@ ti = (ti - 1);
 #line 553 "std/bignum/module.ae"
     {
         _tuple_AetherSlice_int _builder_ret = (_tuple_AetherSlice_int){aether_slice_take((AetherSlice*)&(res)), xlen};
+#line 553 "std/bignum/module.ae"
         /* deferred */ {
             aether_unwind_forget_tok(_ae_dt12, (const void*)_ae_dfc12);
 #line 527 "std/bignum/module.ae"
 aether_slice_release((AetherSlice*)&(res));
         }
+#line 553 "std/bignum/module.ae"
         return _builder_ret;
     }
     /* deferred */ {
         aether_unwind_forget_tok(_ae_dt12, (const void*)_ae_dfc12);
+#line 527 "std/bignum/module.ae"
 aether_slice_release((AetherSlice*)&(res));
     }
 }
@@ -2785,6 +2881,8 @@ if (ba->sign == 0) {
 #line 562 "std/bignum/module.ae"
             {
                 void* _builder_ret = bignum_clone(b);
+#line 562 "std/bignum/module.ae"
+#line 562 "std/bignum/module.ae"
                 return _builder_ret;
             }
         }
@@ -2795,6 +2893,8 @@ if (bb->sign == 0) {
 #line 565 "std/bignum/module.ae"
             {
                 void* _builder_ret = bignum_clone(a);
+#line 565 "std/bignum/module.ae"
+#line 565 "std/bignum/module.ae"
                 return _builder_ret;
             }
         }
@@ -2812,15 +2912,18 @@ if (ba->sign == bb->sign) {
 #line 569 "std/bignum/module.ae"
             {
                 void* _builder_ret = _AE_SEQ_OPEN _AE_SEQ_LET(_eo0) (ba->sign) _AE_SEQ_NEXT bignum_bn_from_mag_checked(_eo0, aether_slice_copy(mag), len) _AE_SEQ_CLOSE;
+#line 569 "std/bignum/module.ae"
                 /* deferred */ {
                     aether_unwind_forget_tok(_ae_dt13, (const void*)_ae_dfc13);
 #line 568 "std/bignum/module.ae"
 aether_slice_release((AetherSlice*)&(mag));
                 }
+#line 569 "std/bignum/module.ae"
                 return _builder_ret;
             }
             /* deferred */ {
                 aether_unwind_forget_tok(_ae_dt13, (const void*)_ae_dfc13);
+#line 568 "std/bignum/module.ae"
 aether_slice_release((AetherSlice*)&(mag));
             }
         }
@@ -2833,6 +2936,8 @@ if (c == 0) {
 #line 574 "std/bignum/module.ae"
             {
                 void* _builder_ret = bignum_bn_zero();
+#line 574 "std/bignum/module.ae"
+#line 574 "std/bignum/module.ae"
                 return _builder_ret;
             }
         }
@@ -2850,15 +2955,18 @@ if (c > 0) {
 #line 578 "std/bignum/module.ae"
             {
                 void* _builder_ret = _AE_SEQ_OPEN _AE_SEQ_LET(_eo1) (ba->sign) _AE_SEQ_NEXT bignum_bn_from_mag_checked(_eo1, aether_slice_copy(mag), len) _AE_SEQ_CLOSE;
+#line 578 "std/bignum/module.ae"
                 /* deferred */ {
                     aether_unwind_forget_tok(_ae_dt14, (const void*)_ae_dfc14);
 #line 577 "std/bignum/module.ae"
 aether_slice_release((AetherSlice*)&(mag));
                 }
+#line 578 "std/bignum/module.ae"
                 return _builder_ret;
             }
             /* deferred */ {
                 aether_unwind_forget_tok(_ae_dt14, (const void*)_ae_dfc14);
+#line 577 "std/bignum/module.ae"
 aether_slice_release((AetherSlice*)&(mag));
             }
         }
@@ -2873,15 +2981,18 @@ _AE_C11_ONLY(int _eo2;)
 #line 581 "std/bignum/module.ae"
     {
         void* _builder_ret = _AE_SEQ_OPEN _AE_SEQ_LET(_eo2) (bb->sign) _AE_SEQ_NEXT bignum_bn_from_mag_checked(_eo2, aether_slice_copy(mag), len) _AE_SEQ_CLOSE;
+#line 581 "std/bignum/module.ae"
         /* deferred */ {
             aether_unwind_forget_tok(_ae_dt15, (const void*)_ae_dfc15);
 #line 580 "std/bignum/module.ae"
 aether_slice_release((AetherSlice*)&(mag));
         }
+#line 581 "std/bignum/module.ae"
         return _builder_ret;
     }
     /* deferred */ {
         aether_unwind_forget_tok(_ae_dt15, (const void*)_ae_dfc15);
+#line 580 "std/bignum/module.ae"
 aether_slice_release((AetherSlice*)&(mag));
     }
 }
@@ -2896,6 +3007,8 @@ if (bb->sign == 0) {
 #line 587 "std/bignum/module.ae"
             {
                 void* _builder_ret = bignum_clone(a);
+#line 587 "std/bignum/module.ae"
+#line 587 "std/bignum/module.ae"
                 return _builder_ret;
             }
         }
@@ -2908,6 +3021,8 @@ if (ba->sign == 0) {
 #line 592 "std/bignum/module.ae"
             {
                 void* _builder_ret = bignum_negate(b);
+#line 592 "std/bignum/module.ae"
+#line 592 "std/bignum/module.ae"
                 return _builder_ret;
             }
         }
@@ -2925,15 +3040,18 @@ if (ba->sign != bb->sign) {
 #line 597 "std/bignum/module.ae"
             {
                 void* _builder_ret = _AE_SEQ_OPEN _AE_SEQ_LET(_eo3) (ba->sign) _AE_SEQ_NEXT bignum_bn_from_mag_checked(_eo3, aether_slice_copy(mag), len) _AE_SEQ_CLOSE;
+#line 597 "std/bignum/module.ae"
                 /* deferred */ {
                     aether_unwind_forget_tok(_ae_dt16, (const void*)_ae_dfc16);
 #line 596 "std/bignum/module.ae"
 aether_slice_release((AetherSlice*)&(mag));
                 }
+#line 597 "std/bignum/module.ae"
                 return _builder_ret;
             }
             /* deferred */ {
                 aether_unwind_forget_tok(_ae_dt16, (const void*)_ae_dfc16);
+#line 596 "std/bignum/module.ae"
 aether_slice_release((AetherSlice*)&(mag));
             }
         }
@@ -2946,6 +3064,8 @@ if (c == 0) {
 #line 602 "std/bignum/module.ae"
             {
                 void* _builder_ret = bignum_bn_zero();
+#line 602 "std/bignum/module.ae"
+#line 602 "std/bignum/module.ae"
                 return _builder_ret;
             }
         }
@@ -2963,15 +3083,18 @@ if (c > 0) {
 #line 606 "std/bignum/module.ae"
             {
                 void* _builder_ret = _AE_SEQ_OPEN _AE_SEQ_LET(_eo4) (ba->sign) _AE_SEQ_NEXT bignum_bn_from_mag_checked(_eo4, aether_slice_copy(mag), len) _AE_SEQ_CLOSE;
+#line 606 "std/bignum/module.ae"
                 /* deferred */ {
                     aether_unwind_forget_tok(_ae_dt17, (const void*)_ae_dfc17);
 #line 605 "std/bignum/module.ae"
 aether_slice_release((AetherSlice*)&(mag));
                 }
+#line 606 "std/bignum/module.ae"
                 return _builder_ret;
             }
             /* deferred */ {
                 aether_unwind_forget_tok(_ae_dt17, (const void*)_ae_dfc17);
+#line 605 "std/bignum/module.ae"
 aether_slice_release((AetherSlice*)&(mag));
             }
         }
@@ -2986,15 +3109,18 @@ _AE_C11_ONLY(int _eo5;)
 #line 609 "std/bignum/module.ae"
     {
         void* _builder_ret = _AE_SEQ_OPEN _AE_SEQ_LET(_eo5) ((-(ba->sign))) _AE_SEQ_NEXT bignum_bn_from_mag_checked(_eo5, aether_slice_copy(mag), len) _AE_SEQ_CLOSE;
+#line 609 "std/bignum/module.ae"
         /* deferred */ {
             aether_unwind_forget_tok(_ae_dt18, (const void*)_ae_dfc18);
 #line 608 "std/bignum/module.ae"
 aether_slice_release((AetherSlice*)&(mag));
         }
+#line 609 "std/bignum/module.ae"
         return _builder_ret;
     }
     /* deferred */ {
         aether_unwind_forget_tok(_ae_dt18, (const void*)_ae_dfc18);
+#line 608 "std/bignum/module.ae"
 aether_slice_release((AetherSlice*)&(mag));
     }
 }
@@ -3009,6 +3135,8 @@ if (bn->sign == 0) {
 #line 615 "std/bignum/module.ae"
             {
                 void* _builder_ret = bignum_bn_zero();
+#line 615 "std/bignum/module.ae"
+#line 615 "std/bignum/module.ae"
                 return _builder_ret;
             }
         }
@@ -3017,6 +3145,8 @@ _AE_C11_ONLY(int _eo6;) _AE_C11_ONLY(AetherSlice _eo7;)
 #line 617 "std/bignum/module.ae"
     {
         void* _builder_ret = _AE_SEQ_OPEN _AE_SEQ_LET(_eo6) ((-(bn->sign))) _AE_SEQ_NEXT _AE_SEQ_LET(_eo7) (bignum_mag_clone(bn->mag, bn->len)) _AE_SEQ_NEXT bignum_bn_alloc(_eo6, _eo7, bn->len) _AE_SEQ_CLOSE;
+#line 617 "std/bignum/module.ae"
+#line 617 "std/bignum/module.ae"
         return _builder_ret;
     }
 }
@@ -3031,6 +3161,8 @@ if (bn->sign >= 0) {
 #line 623 "std/bignum/module.ae"
             {
                 void* _builder_ret = bignum_clone(n);
+#line 623 "std/bignum/module.ae"
+#line 623 "std/bignum/module.ae"
                 return _builder_ret;
             }
         }
@@ -3038,6 +3170,8 @@ if (bn->sign >= 0) {
 #line 625 "std/bignum/module.ae"
     {
         void* _builder_ret = bignum_negate(n);
+#line 625 "std/bignum/module.ae"
+#line 625 "std/bignum/module.ae"
         return _builder_ret;
     }
 }
@@ -3052,6 +3186,8 @@ if (bn->sign == 0) {
 #line 632 "std/bignum/module.ae"
             {
                 void* _builder_ret = bignum_bn_zero();
+#line 632 "std/bignum/module.ae"
+#line 632 "std/bignum/module.ae"
                 return _builder_ret;
             }
         }
@@ -3060,6 +3196,8 @@ _AE_C11_ONLY(int _eo8;) _AE_C11_ONLY(AetherSlice _eo9;)
 #line 634 "std/bignum/module.ae"
     {
         void* _builder_ret = _AE_SEQ_OPEN _AE_SEQ_LET(_eo8) (bn->sign) _AE_SEQ_NEXT _AE_SEQ_LET(_eo9) (bignum_mag_clone(bn->mag, bn->len)) _AE_SEQ_NEXT bignum_bn_alloc(_eo8, _eo9, bn->len) _AE_SEQ_CLOSE;
+#line 634 "std/bignum/module.ae"
+#line 634 "std/bignum/module.ae"
         return _builder_ret;
     }
 }
@@ -3168,6 +3306,8 @@ static inline AETHER_MAYBE_UNUSED int bignum_karatsuba_threshold(void) {
 #line 681 "std/bignum/module.ae"
     {
         int _builder_ret = 40;
+#line 681 "std/bignum/module.ae"
+#line 681 "std/bignum/module.ae"
         return _builder_ret;
     }
 }
@@ -3192,15 +3332,18 @@ i = (i + 1);
 #line 693 "std/bignum/module.ae"
     {
         AetherSlice _builder_ret = aether_slice_take((AetherSlice*)&(out));
+#line 693 "std/bignum/module.ae"
         /* deferred */ {
             aether_unwind_forget_tok(_ae_dt19, (const void*)_ae_dfc19);
 #line 687 "std/bignum/module.ae"
 aether_slice_release((AetherSlice*)&(out));
         }
+#line 693 "std/bignum/module.ae"
         return _builder_ret;
     }
     /* deferred */ {
         aether_unwind_forget_tok(_ae_dt19, (const void*)_ae_dfc19);
+#line 687 "std/bignum/module.ae"
 aether_slice_release((AetherSlice*)&(out));
     }
 }
@@ -3226,15 +3369,18 @@ i = (i + 1);
 #line 693 "std/bignum/module.ae"
     {
         AetherSlice _builder_ret = aether_slice_take((AetherSlice*)&(out));
+#line 693 "std/bignum/module.ae"
         /* deferred */ {
             aether_unwind_forget_tok(_ae_dt20, (const void*)_ae_dfc20);
 #line 687 "std/bignum/module.ae"
 aether_slice_release((AetherSlice*)&(out));
         }
+#line 693 "std/bignum/module.ae"
         return _builder_ret;
     }
     /* deferred */ {
         aether_unwind_forget_tok(_ae_dt20, (const void*)_ae_dfc20);
+#line 687 "std/bignum/module.ae"
 aether_slice_release((AetherSlice*)&(out));
     }
 }
@@ -3259,15 +3405,18 @@ i = (i + 1);
 #line 705 "std/bignum/module.ae"
     {
         AetherSlice _builder_ret = aether_slice_take((AetherSlice*)&(out));
+#line 705 "std/bignum/module.ae"
         /* deferred */ {
             aether_unwind_forget_tok(_ae_dt21, (const void*)_ae_dfc21);
 #line 699 "std/bignum/module.ae"
 aether_slice_release((AetherSlice*)&(out));
         }
+#line 705 "std/bignum/module.ae"
         return _builder_ret;
     }
     /* deferred */ {
         aether_unwind_forget_tok(_ae_dt21, (const void*)_ae_dfc21);
+#line 699 "std/bignum/module.ae"
 aether_slice_release((AetherSlice*)&(out));
     }
 }
@@ -3293,15 +3442,18 @@ i = (i + 1);
 #line 705 "std/bignum/module.ae"
     {
         AetherSlice _builder_ret = aether_slice_take((AetherSlice*)&(out));
+#line 705 "std/bignum/module.ae"
         /* deferred */ {
             aether_unwind_forget_tok(_ae_dt22, (const void*)_ae_dfc22);
 #line 699 "std/bignum/module.ae"
 aether_slice_release((AetherSlice*)&(out));
         }
+#line 705 "std/bignum/module.ae"
         return _builder_ret;
     }
     /* deferred */ {
         aether_unwind_forget_tok(_ae_dt22, (const void*)_ae_dfc22);
+#line 699 "std/bignum/module.ae"
 aether_slice_release((AetherSlice*)&(out));
     }
 }
@@ -3314,6 +3466,8 @@ if (i < 0) {
 #line 711 "std/bignum/module.ae"
             {
                 int64_t _builder_ret = 0;
+#line 711 "std/bignum/module.ae"
+#line 711 "std/bignum/module.ae"
                 return _builder_ret;
             }
         }
@@ -3324,6 +3478,8 @@ if (i >= alen) {
 #line 714 "std/bignum/module.ae"
             {
                 int64_t _builder_ret = 0;
+#line 714 "std/bignum/module.ae"
+#line 714 "std/bignum/module.ae"
                 return _builder_ret;
             }
         }
@@ -3331,6 +3487,8 @@ if (i >= alen) {
 #line 716 "std/bignum/module.ae"
     {
         int64_t _builder_ret = ((int64_t)(*(int*)aether_slice_view_at(a, (int64_t)(i), sizeof(int))) & 0xFFFFFFFF);
+#line 716 "std/bignum/module.ae"
+#line 716 "std/bignum/module.ae"
         return _builder_ret;
     }
 }
@@ -3344,6 +3502,8 @@ if (i < 0) {
 #line 711 "std/bignum/module.ae"
             {
                 int64_t _builder_ret = 0;
+#line 711 "std/bignum/module.ae"
+#line 711 "std/bignum/module.ae"
                 return _builder_ret;
             }
         }
@@ -3354,6 +3514,8 @@ if (i >= alen) {
 #line 714 "std/bignum/module.ae"
             {
                 int64_t _builder_ret = 0;
+#line 714 "std/bignum/module.ae"
+#line 714 "std/bignum/module.ae"
                 return _builder_ret;
             }
         }
@@ -3361,6 +3523,8 @@ if (i >= alen) {
 #line 716 "std/bignum/module.ae"
     {
         int64_t _builder_ret = ((int64_t)(*(int*)aether_slice_at(a, (int64_t)(i), sizeof(int), "std/bignum/module.ae", 716)) & 0xFFFFFFFF);
+#line 716 "std/bignum/module.ae"
+#line 716 "std/bignum/module.ae"
         return _builder_ret;
     }
 }
@@ -3412,15 +3576,18 @@ i = (i + 1);
 #line 738 "std/bignum/module.ae"
     {
         AetherSlice _builder_ret = aether_slice_take((AetherSlice*)&(res));
+#line 738 "std/bignum/module.ae"
         /* deferred */ {
             aether_unwind_forget_tok(_ae_dt23, (const void*)_ae_dfc23);
 #line 721 "std/bignum/module.ae"
 aether_slice_release((AetherSlice*)&(res));
         }
+#line 738 "std/bignum/module.ae"
         return _builder_ret;
     }
     /* deferred */ {
         aether_unwind_forget_tok(_ae_dt23, (const void*)_ae_dfc23);
+#line 721 "std/bignum/module.ae"
 aether_slice_release((AetherSlice*)&(res));
     }
 }
@@ -3468,6 +3635,8 @@ k = (k + 1);
 #line 762 "std/bignum/module.ae"
     {
         int64_t _builder_ret = carry;
+#line 762 "std/bignum/module.ae"
+#line 762 "std/bignum/module.ae"
         return _builder_ret;
     }
 }
@@ -3516,6 +3685,8 @@ k = (k + 1);
 #line 762 "std/bignum/module.ae"
     {
         int64_t _builder_ret = carry;
+#line 762 "std/bignum/module.ae"
+#line 762 "std/bignum/module.ae"
         return _builder_ret;
     }
 }
@@ -3537,6 +3708,8 @@ if (nmin < bignum_karatsuba_threshold()) {
 #line 773 "std/bignum/module.ae"
             {
                 AetherSlice _builder_ret = bignum_le_schoolbook(x, xn, y, yn);
+#line 773 "std/bignum/module.ae"
+#line 773 "std/bignum/module.ae"
                 return _builder_ret;
             }
         }
@@ -3739,6 +3912,7 @@ aether_slice_free(aether_slice_take((AetherSlice*)&(z2)), "std/bignum/module.ae"
 #line 873 "std/bignum/module.ae"
     {
         AetherSlice _builder_ret = aether_slice_copy(res);
+#line 873 "std/bignum/module.ae"
         /* deferred */ {
             aether_unwind_forget_tok(_ae_dt33, (const void*)_ae_dfc33);
 #line 865 "std/bignum/module.ae"
@@ -3789,6 +3963,7 @@ aether_slice_release((AetherSlice*)&(yl));
 #line 795 "std/bignum/module.ae"
 aether_slice_release((AetherSlice*)&(xl));
         }
+#line 873 "std/bignum/module.ae"
         return _builder_ret;
     }
     /* deferred */ {
@@ -3861,6 +4036,8 @@ if (nmin < bignum_karatsuba_threshold()) {
 #line 773 "std/bignum/module.ae"
             {
                 AetherSlice _builder_ret = bignum_le_schoolbook(x, xn, y, yn);
+#line 773 "std/bignum/module.ae"
+#line 773 "std/bignum/module.ae"
                 return _builder_ret;
             }
         }
@@ -4063,6 +4240,7 @@ aether_slice_free(aether_slice_take((AetherSlice*)&(z2)), "std/bignum/module.ae"
 #line 873 "std/bignum/module.ae"
     {
         AetherSlice _builder_ret = aether_slice_copy(res);
+#line 873 "std/bignum/module.ae"
         /* deferred */ {
             aether_unwind_forget_tok(_ae_dt43, (const void*)_ae_dfc43);
 #line 865 "std/bignum/module.ae"
@@ -4113,6 +4291,7 @@ aether_slice_release((AetherSlice*)&(yl));
 #line 795 "std/bignum/module.ae"
 aether_slice_release((AetherSlice*)&(xl));
         }
+#line 873 "std/bignum/module.ae"
         return _builder_ret;
     }
     /* deferred */ {
@@ -4180,6 +4359,8 @@ k = (k - 1);
 #line 882 "std/bignum/module.ae"
     {
         int _builder_ret = k;
+#line 882 "std/bignum/module.ae"
+#line 882 "std/bignum/module.ae"
         return _builder_ret;
     }
 }
@@ -4198,6 +4379,8 @@ k = (k - 1);
 #line 882 "std/bignum/module.ae"
     {
         int _builder_ret = k;
+#line 882 "std/bignum/module.ae"
+#line 882 "std/bignum/module.ae"
         return _builder_ret;
     }
 }
@@ -4210,6 +4393,8 @@ if (xn == 0) {
 #line 890 "std/bignum/module.ae"
             {
                 AetherSlice _builder_ret = aether_slice_alloc((int64_t)(yn), sizeof(int), NULL);
+#line 890 "std/bignum/module.ae"
+#line 890 "std/bignum/module.ae"
                 return _builder_ret;
             }
         }
@@ -4220,6 +4405,8 @@ if (yn == 0) {
 #line 893 "std/bignum/module.ae"
             {
                 AetherSlice _builder_ret = aether_slice_alloc((int64_t)(xn), sizeof(int), NULL);
+#line 893 "std/bignum/module.ae"
+#line 893 "std/bignum/module.ae"
                 return _builder_ret;
             }
         }
@@ -4227,6 +4414,8 @@ if (yn == 0) {
 #line 895 "std/bignum/module.ae"
     {
         AetherSlice _builder_ret = bignum_le_karatsuba(x, xn, y, yn);
+#line 895 "std/bignum/module.ae"
+#line 895 "std/bignum/module.ae"
         return _builder_ret;
     }
 }
@@ -4365,6 +4554,8 @@ static inline AETHER_MAYBE_UNUSED int bignum_toom3_threshold(void) {
 #line 949 "std/bignum/module.ae"
     {
         int _builder_ret = 1500;
+#line 949 "std/bignum/module.ae"
+#line 949 "std/bignum/module.ae"
         return _builder_ret;
     }
 }
@@ -4387,6 +4578,8 @@ bignum_free(hi);
 #line 960 "std/bignum/module.ae"
     {
         _tuple_ptr_ptr_ptr _builder_ret = (_tuple_ptr_ptr_ptr){x0, x1, x2};
+#line 960 "std/bignum/module.ae"
+#line 960 "std/bignum/module.ae"
         return _builder_ret;
     }
 }
@@ -4412,6 +4605,8 @@ bignum_free(t2);
 #line 972 "std/bignum/module.ae"
     {
         _tuple_ptr_ptr_ptr _builder_ret = (_tuple_ptr_ptr_ptr){v1, vm1, vm2};
+#line 972 "std/bignum/module.ae"
+#line 972 "std/bignum/module.ae"
         return _builder_ret;
     }
 }
@@ -4563,6 +4758,8 @@ bignum_free(res);
 #line 1031 "std/bignum/module.ae"
             {
                 void* _builder_ret = neg;
+#line 1031 "std/bignum/module.ae"
+#line 1031 "std/bignum/module.ae"
                 return _builder_ret;
             }
         }
@@ -4570,6 +4767,8 @@ bignum_free(res);
 #line 1033 "std/bignum/module.ae"
     {
         void* _builder_ret = res;
+#line 1033 "std/bignum/module.ae"
+#line 1033 "std/bignum/module.ae"
         return _builder_ret;
     }
 }
@@ -4586,6 +4785,8 @@ if (ba->sign == 0) {
 #line 1040 "std/bignum/module.ae"
             {
                 void* _builder_ret = bignum_bn_zero();
+#line 1040 "std/bignum/module.ae"
+#line 1040 "std/bignum/module.ae"
                 return _builder_ret;
             }
         }
@@ -4596,6 +4797,8 @@ if (bb->sign == 0) {
 #line 1043 "std/bignum/module.ae"
             {
                 void* _builder_ret = bignum_bn_zero();
+#line 1043 "std/bignum/module.ae"
+#line 1043 "std/bignum/module.ae"
                 return _builder_ret;
             }
         }
@@ -4624,6 +4827,8 @@ if (nmin >= bignum_toom3_threshold()) {
 #line 1057 "std/bignum/module.ae"
             {
                 void* _builder_ret = bignum_toom3_multiply(a, b);
+#line 1057 "std/bignum/module.ae"
+#line 1057 "std/bignum/module.ae"
                 return _builder_ret;
             }
         }
@@ -4660,6 +4865,7 @@ aether_slice_free(aether_slice_take((AetherSlice*)&(zle)), "std/bignum/module.ae
 #line 1066 "std/bignum/module.ae"
             {
                 void* _builder_ret = bignum_bn_from_mag_checked(rsign, aether_slice_take((AetherSlice*)&(res)), reslen);
+#line 1066 "std/bignum/module.ae"
                 /* deferred */ {
                     aether_unwind_forget_tok(_ae_dt47, (const void*)_ae_dfc47);
 #line 1064 "std/bignum/module.ae"
@@ -4680,6 +4886,7 @@ aether_slice_release((AetherSlice*)&(yle));
 #line 1060 "std/bignum/module.ae"
 aether_slice_release((AetherSlice*)&(xle));
                 }
+#line 1066 "std/bignum/module.ae"
                 return _builder_ret;
             }
             /* deferred */ {
@@ -4716,15 +4923,18 @@ bignum_mag_multiply(res, reslen, ba->mag, ba->len, bb->mag, bb->len);
 #line 1071 "std/bignum/module.ae"
     {
         void* _builder_ret = bignum_bn_from_mag_checked(rsign, aether_slice_copy(res), reslen);
+#line 1071 "std/bignum/module.ae"
         /* deferred */ {
             aether_unwind_forget_tok(_ae_dt48, (const void*)_ae_dfc48);
 #line 1069 "std/bignum/module.ae"
 aether_slice_release((AetherSlice*)&(res));
         }
+#line 1071 "std/bignum/module.ae"
         return _builder_ret;
     }
     /* deferred */ {
         aether_unwind_forget_tok(_ae_dt48, (const void*)_ae_dfc48);
+#line 1069 "std/bignum/module.ae"
 aether_slice_release((AetherSlice*)&(res));
     }
 }
@@ -4734,6 +4944,8 @@ static AETHER_MAYBE_UNUSED int64_t bignum_ul__aether_view(AetherSlice a, int i) 
 #line 1102 "std/bignum/module.ae"
     {
         int64_t _builder_ret = ((int64_t)(*(int*)aether_slice_view_at(a, (int64_t)(i), sizeof(int))) & 0xFFFFFFFF);
+#line 1102 "std/bignum/module.ae"
+#line 1102 "std/bignum/module.ae"
         return _builder_ret;
     }
 }
@@ -4744,6 +4956,8 @@ static inline AETHER_MAYBE_UNUSED int64_t bignum_ul(AetherSlice a, int i) {
 #line 1102 "std/bignum/module.ae"
     {
         int64_t _builder_ret = ((int64_t)(*(int*)aether_slice_at(a, (int64_t)(i), sizeof(int), "std/bignum/module.ae", 1102)) & 0xFFFFFFFF);
+#line 1102 "std/bignum/module.ae"
+#line 1102 "std/bignum/module.ae"
         return _builder_ret;
     }
 }
@@ -4756,6 +4970,8 @@ if (bits_ucmp64(qhat, 4294967296) >= 0) {
 #line 1110 "std/bignum/module.ae"
             {
                 int _builder_ret = 1;
+#line 1110 "std/bignum/module.ae"
+#line 1110 "std/bignum/module.ae"
                 return _builder_ret;
             }
         }
@@ -4767,6 +4983,8 @@ if (_AE_SEQ_OPEN _AE_SEQ_LET(_eo10) (bits_wrapping_mul64(qhat, vnext)) _AE_SEQ_N
 #line 1113 "std/bignum/module.ae"
             {
                 int _builder_ret = 1;
+#line 1113 "std/bignum/module.ae"
+#line 1113 "std/bignum/module.ae"
                 return _builder_ret;
             }
         }
@@ -4774,6 +4992,8 @@ if (_AE_SEQ_OPEN _AE_SEQ_LET(_eo10) (bits_wrapping_mul64(qhat, vnext)) _AE_SEQ_N
 #line 1115 "std/bignum/module.ae"
     {
         int _builder_ret = 0;
+#line 1115 "std/bignum/module.ae"
+#line 1115 "std/bignum/module.ae"
         return _builder_ret;
     }
 }
@@ -4783,6 +5003,8 @@ static inline AETHER_MAYBE_UNUSED int64_t bignum_join(int64_t hi, int64_t lo) {
 #line 1122 "std/bignum/module.ae"
     {
         int64_t _builder_ret = (bits_wrapping_mul64(hi, 4294967296) | lo);
+#line 1122 "std/bignum/module.ae"
+#line 1122 "std/bignum/module.ae"
         return _builder_ret;
     }
 }
@@ -5028,6 +5250,7 @@ aether_slice_free(aether_slice_take((AetherSlice*)&(r)), "std/bignum/module.ae",
 #line 1242 "std/bignum/module.ae"
     {
         _AE_AUTO(bignum_BN*) _eo14 = (bignum_bn_from_mag_checked(1, aether_slice_take((AetherSlice*)&(qbe)), qlen)); _tuple_ptr_ptr _builder_ret = (_tuple_ptr_ptr){_eo14, bignum_bn_from_mag_checked(1, aether_slice_take((AetherSlice*)&(rbe)), n)};
+#line 1242 "std/bignum/module.ae"
         /* deferred */ {
             aether_unwind_forget_tok(_ae_dt56, (const void*)_ae_dfc56);
 #line 1239 "std/bignum/module.ae"
@@ -5058,6 +5281,7 @@ aether_slice_release((AetherSlice*)&(v));
 #line 1132 "std/bignum/module.ae"
 aether_slice_release((AetherSlice*)&(u));
         }
+#line 1242 "std/bignum/module.ae"
         return _builder_ret;
     }
     /* deferred */ {
@@ -5102,6 +5326,8 @@ if (bb->sign == 0) {
 #line 1248 "std/bignum/module.ae"
             {
                 void* _builder_ret = bignum_bn_zero();
+#line 1248 "std/bignum/module.ae"
+#line 1248 "std/bignum/module.ae"
                 return _builder_ret;
             }
         }
@@ -5114,6 +5340,8 @@ if (ba->sign == 0) {
 #line 1252 "std/bignum/module.ae"
             {
                 void* _builder_ret = bignum_bn_zero();
+#line 1252 "std/bignum/module.ae"
+#line 1252 "std/bignum/module.ae"
                 return _builder_ret;
             }
         }
@@ -5124,6 +5352,8 @@ if (bignum_compare_mag(ba->mag, ba->len, bb->mag, bb->len) < 0) {
 #line 1255 "std/bignum/module.ae"
             {
                 void* _builder_ret = bignum_bn_zero();
+#line 1255 "std/bignum/module.ae"
+#line 1255 "std/bignum/module.ae"
                 return _builder_ret;
             }
         }
@@ -5151,6 +5381,8 @@ if (ba->sign != bb->sign) {
 #line 1265 "std/bignum/module.ae"
     {
         void* _builder_ret = q;
+#line 1265 "std/bignum/module.ae"
+#line 1265 "std/bignum/module.ae"
         return _builder_ret;
     }
 }
@@ -5165,6 +5397,8 @@ if (bb->sign == 0) {
 #line 1271 "std/bignum/module.ae"
             {
                 void* _builder_ret = bignum_bn_zero();
+#line 1271 "std/bignum/module.ae"
+#line 1271 "std/bignum/module.ae"
                 return _builder_ret;
             }
         }
@@ -5177,6 +5411,8 @@ if (ba->sign == 0) {
 #line 1275 "std/bignum/module.ae"
             {
                 void* _builder_ret = bignum_bn_zero();
+#line 1275 "std/bignum/module.ae"
+#line 1275 "std/bignum/module.ae"
                 return _builder_ret;
             }
         }
@@ -5187,6 +5423,8 @@ if (bignum_compare_mag(ba->mag, ba->len, bb->mag, bb->len) < 0) {
 #line 1278 "std/bignum/module.ae"
             {
                 void* _builder_ret = bignum_clone(a);
+#line 1278 "std/bignum/module.ae"
+#line 1278 "std/bignum/module.ae"
                 return _builder_ret;
             }
         }
@@ -5214,6 +5452,8 @@ if (ba->sign < 0) {
 #line 1289 "std/bignum/module.ae"
     {
         void* _builder_ret = r;
+#line 1289 "std/bignum/module.ae"
+#line 1289 "std/bignum/module.ae"
         return _builder_ret;
     }
 }
@@ -5228,6 +5468,8 @@ if (bn->sign == 0) {
 #line 1517 "std/bignum/module.ae"
             {
                 void* _builder_ret = bignum_bn_zero();
+#line 1517 "std/bignum/module.ae"
+#line 1517 "std/bignum/module.ae"
                 return _builder_ret;
             }
         }
@@ -5272,15 +5514,18 @@ int64_t mask = (((int64_t)(((uint64_t)(1)) << ((rem) & 63))) - (int64_t)1);
 #line 1535 "std/bignum/module.ae"
     {
         void* _builder_ret = bignum_bn_from_mag_checked(1, aether_slice_take((AetherSlice*)&(mag)), take);
+#line 1535 "std/bignum/module.ae"
         /* deferred */ {
             aether_unwind_forget_tok(_ae_dt57, (const void*)_ae_dfc57);
 #line 1524 "std/bignum/module.ae"
 aether_slice_release((AetherSlice*)&(mag));
         }
+#line 1535 "std/bignum/module.ae"
         return _builder_ret;
     }
     /* deferred */ {
         aether_unwind_forget_tok(_ae_dt57, (const void*)_ae_dfc57);
+#line 1524 "std/bignum/module.ae"
 aether_slice_release((AetherSlice*)&(mag));
     }
 }
@@ -5314,15 +5559,18 @@ i = (i + 1);
 #line 1864 "std/bignum/module.ae"
             {
                 _tuple_AetherSlice_int _builder_ret = (_tuple_AetherSlice_int){aether_slice_take((AetherSlice*)&(nm)), newlen};
+#line 1864 "std/bignum/module.ae"
                 /* deferred */ {
                     aether_unwind_forget_tok(_ae_dt58, (const void*)_ae_dfc58);
 #line 1857 "std/bignum/module.ae"
 aether_slice_release((AetherSlice*)&(nm));
                 }
+#line 1864 "std/bignum/module.ae"
                 return _builder_ret;
             }
             /* deferred */ {
                 aether_unwind_forget_tok(_ae_dt58, (const void*)_ae_dfc58);
+#line 1857 "std/bignum/module.ae"
 aether_slice_release((AetherSlice*)&(nm));
             }
         }
@@ -5389,15 +5637,18 @@ int64_t last = (((int64_t)(((uint64_t)(bignum_limb(mag, (maglen - 1)))) << ((nbi
 #line 1893 "std/bignum/module.ae"
     {
         _tuple_AetherSlice_int _builder_ret = (_tuple_AetherSlice_int){aether_slice_take((AetherSlice*)&(nm)), newlen};
+#line 1893 "std/bignum/module.ae"
         /* deferred */ {
             aether_unwind_forget_tok(_ae_dt59, (const void*)_ae_dfc59);
 #line 1874 "std/bignum/module.ae"
 aether_slice_release((AetherSlice*)&(nm));
         }
+#line 1893 "std/bignum/module.ae"
         return _builder_ret;
     }
     /* deferred */ {
         aether_unwind_forget_tok(_ae_dt59, (const void*)_ae_dfc59);
+#line 1874 "std/bignum/module.ae"
 aether_slice_release((AetherSlice*)&(nm));
     }
 }
@@ -5432,15 +5683,18 @@ i = (i + 1);
 #line 1864 "std/bignum/module.ae"
             {
                 _tuple_AetherSlice_int _builder_ret = (_tuple_AetherSlice_int){aether_slice_take((AetherSlice*)&(nm)), newlen};
+#line 1864 "std/bignum/module.ae"
                 /* deferred */ {
                     aether_unwind_forget_tok(_ae_dt60, (const void*)_ae_dfc60);
 #line 1857 "std/bignum/module.ae"
 aether_slice_release((AetherSlice*)&(nm));
                 }
+#line 1864 "std/bignum/module.ae"
                 return _builder_ret;
             }
             /* deferred */ {
                 aether_unwind_forget_tok(_ae_dt60, (const void*)_ae_dfc60);
+#line 1857 "std/bignum/module.ae"
 aether_slice_release((AetherSlice*)&(nm));
             }
         }
@@ -5507,15 +5761,18 @@ int64_t last = (((int64_t)(((uint64_t)(bignum_limb(mag, (maglen - 1)))) << ((nbi
 #line 1893 "std/bignum/module.ae"
     {
         _tuple_AetherSlice_int _builder_ret = (_tuple_AetherSlice_int){aether_slice_take((AetherSlice*)&(nm)), newlen};
+#line 1893 "std/bignum/module.ae"
         /* deferred */ {
             aether_unwind_forget_tok(_ae_dt61, (const void*)_ae_dfc61);
 #line 1874 "std/bignum/module.ae"
 aether_slice_release((AetherSlice*)&(nm));
         }
+#line 1893 "std/bignum/module.ae"
         return _builder_ret;
     }
     /* deferred */ {
         aether_unwind_forget_tok(_ae_dt61, (const void*)_ae_dfc61);
+#line 1874 "std/bignum/module.ae"
 aether_slice_release((AetherSlice*)&(nm));
     }
 }
@@ -5530,6 +5787,8 @@ if (bn->sign == 0) {
 #line 1901 "std/bignum/module.ae"
             {
                 void* _builder_ret = bignum_bn_zero();
+#line 1901 "std/bignum/module.ae"
+#line 1901 "std/bignum/module.ae"
                 return _builder_ret;
             }
         }
@@ -5540,6 +5799,8 @@ if (bits_to == 0) {
 #line 1904 "std/bignum/module.ae"
             {
                 void* _builder_ret = bignum_clone(n);
+#line 1904 "std/bignum/module.ae"
+#line 1904 "std/bignum/module.ae"
                 return _builder_ret;
             }
         }
@@ -5559,6 +5820,8 @@ bignum_free(part);
 #line 1913 "std/bignum/module.ae"
                     {
                         void* _builder_ret = res;
+#line 1913 "std/bignum/module.ae"
+#line 1913 "std/bignum/module.ae"
                         return _builder_ret;
                     }
                 }
@@ -5566,6 +5829,8 @@ bignum_free(part);
 #line 1915 "std/bignum/module.ae"
             {
                 void* _builder_ret = bignum_shift_right(n, (0 - bits_to));
+#line 1915 "std/bignum/module.ae"
+#line 1915 "std/bignum/module.ae"
                 return _builder_ret;
             }
         }
@@ -5580,15 +5845,18 @@ _AE_C11_ONLY(int _eo15;)
 #line 1918 "std/bignum/module.ae"
     {
         void* _builder_ret = _AE_SEQ_OPEN _AE_SEQ_LET(_eo15) (bn->sign) _AE_SEQ_NEXT bignum_bn_from_mag_checked(_eo15, aether_slice_copy(mag), len) _AE_SEQ_CLOSE;
+#line 1918 "std/bignum/module.ae"
         /* deferred */ {
             aether_unwind_forget_tok(_ae_dt62, (const void*)_ae_dfc62);
 #line 1917 "std/bignum/module.ae"
 aether_slice_release((AetherSlice*)&(mag));
         }
+#line 1918 "std/bignum/module.ae"
         return _builder_ret;
     }
     /* deferred */ {
         aether_unwind_forget_tok(_ae_dt62, (const void*)_ae_dfc62);
+#line 1917 "std/bignum/module.ae"
 aether_slice_release((AetherSlice*)&(mag));
     }
 }
@@ -5603,6 +5871,8 @@ if (bits_to == 0) {
 #line 1924 "std/bignum/module.ae"
             {
                 void* _builder_ret = bignum_clone(n);
+#line 1924 "std/bignum/module.ae"
+#line 1924 "std/bignum/module.ae"
                 return _builder_ret;
             }
         }
@@ -5620,6 +5890,8 @@ if (bn->sign == 0) {
 #line 1932 "std/bignum/module.ae"
                             {
                                 void* _builder_ret = bignum_bn_zero();
+#line 1932 "std/bignum/module.ae"
+#line 1932 "std/bignum/module.ae"
                                 return _builder_ret;
                             }
                         }
@@ -5633,15 +5905,18 @@ if (bn->sign == 0) {
 #line 1935 "std/bignum/module.ae"
                     {
                         void* _builder_ret = _AE_SEQ_OPEN _AE_SEQ_LET(_eo16) (bn->sign) _AE_SEQ_NEXT bignum_bn_from_mag_checked(_eo16, aether_slice_copy(mag), len) _AE_SEQ_CLOSE;
+#line 1935 "std/bignum/module.ae"
                         /* deferred */ {
                             aether_unwind_forget_tok(_ae_dt63, (const void*)_ae_dfc63);
 #line 1934 "std/bignum/module.ae"
 aether_slice_release((AetherSlice*)&(mag));
                         }
+#line 1935 "std/bignum/module.ae"
                         return _builder_ret;
                     }
                     /* deferred */ {
                         aether_unwind_forget_tok(_ae_dt63, (const void*)_ae_dfc63);
+#line 1934 "std/bignum/module.ae"
 aether_slice_release((AetherSlice*)&(mag));
                     }
                 }
@@ -5649,6 +5924,8 @@ aether_slice_release((AetherSlice*)&(mag));
 #line 1937 "std/bignum/module.ae"
             {
                 void* _builder_ret = bignum_shift_left(n, (0 - bits_to));
+#line 1937 "std/bignum/module.ae"
+#line 1937 "std/bignum/module.ae"
                 return _builder_ret;
             }
         }
@@ -5671,15 +5948,18 @@ AetherSlice m = aether_slice_alloc((int64_t)(1), sizeof(int), NULL);
 #line 1945 "std/bignum/module.ae"
                     {
                         void* _builder_ret = bignum_bn_alloc((-(1)), aether_slice_take((AetherSlice*)&(m)), 1);
+#line 1945 "std/bignum/module.ae"
                         /* deferred */ {
                             aether_unwind_forget_tok(_ae_dt64, (const void*)_ae_dfc64);
 #line 1943 "std/bignum/module.ae"
 aether_slice_release((AetherSlice*)&(m));
                         }
+#line 1945 "std/bignum/module.ae"
                         return _builder_ret;
                     }
                     /* deferred */ {
                         aether_unwind_forget_tok(_ae_dt64, (const void*)_ae_dfc64);
+#line 1943 "std/bignum/module.ae"
 aether_slice_release((AetherSlice*)&(m));
                     }
                 }
@@ -5687,6 +5967,8 @@ aether_slice_release((AetherSlice*)&(m));
 #line 1947 "std/bignum/module.ae"
             {
                 void* _builder_ret = bignum_bn_zero();
+#line 1947 "std/bignum/module.ae"
+#line 1947 "std/bignum/module.ae"
                 return _builder_ret;
             }
         }
@@ -5770,11 +6052,13 @@ bignum_free(shifted);
 #line 1988 "std/bignum/module.ae"
                     {
                         void* _builder_ret = adjusted;
+#line 1988 "std/bignum/module.ae"
                         /* deferred */ {
                             aether_unwind_forget_tok(_ae_dt65, (const void*)_ae_dfc65);
 #line 1956 "std/bignum/module.ae"
 aether_slice_release((AetherSlice*)&(res));
                         }
+#line 1988 "std/bignum/module.ae"
                         return _builder_ret;
                     }
                 }
@@ -5784,15 +6068,18 @@ aether_slice_release((AetherSlice*)&(res));
 #line 1991 "std/bignum/module.ae"
     {
         void* _builder_ret = shifted;
+#line 1991 "std/bignum/module.ae"
         /* deferred */ {
             aether_unwind_forget_tok(_ae_dt65, (const void*)_ae_dfc65);
 #line 1956 "std/bignum/module.ae"
 aether_slice_release((AetherSlice*)&(res));
         }
+#line 1991 "std/bignum/module.ae"
         return _builder_ret;
     }
     /* deferred */ {
         aether_unwind_forget_tok(_ae_dt65, (const void*)_ae_dfc65);
+#line 1956 "std/bignum/module.ae"
 aether_slice_release((AetherSlice*)&(res));
     }
 }
@@ -5806,6 +6093,8 @@ if (nbits <= 0) {
 #line 1997 "std/bignum/module.ae"
             {
                 int _builder_ret = 0;
+#line 1997 "std/bignum/module.ae"
+#line 1997 "std/bignum/module.ae"
                 return _builder_ret;
             }
         }
@@ -5826,6 +6115,8 @@ if (idx < 0) {
 #line 2006 "std/bignum/module.ae"
                     {
                         int _builder_ret = 0;
+#line 2006 "std/bignum/module.ae"
+#line 2006 "std/bignum/module.ae"
                         return _builder_ret;
                     }
                 }
@@ -5836,6 +6127,8 @@ if (bignum_limb(mag, idx) != 0) {
 #line 2009 "std/bignum/module.ae"
                     {
                         int _builder_ret = 1;
+#line 2009 "std/bignum/module.ae"
+#line 2009 "std/bignum/module.ae"
                         return _builder_ret;
                     }
                 }
@@ -5860,6 +6153,8 @@ if ((bignum_limb(mag, idx) & (int64_t)mask) != 0) {
 #line 2018 "std/bignum/module.ae"
                             {
                                 int _builder_ret = 1;
+#line 2018 "std/bignum/module.ae"
+#line 2018 "std/bignum/module.ae"
                                 return _builder_ret;
                             }
                         }
@@ -5871,6 +6166,8 @@ if ((bignum_limb(mag, idx) & (int64_t)mask) != 0) {
 #line 2022 "std/bignum/module.ae"
     {
         int _builder_ret = 0;
+#line 2022 "std/bignum/module.ae"
+#line 2022 "std/bignum/module.ae"
         return _builder_ret;
     }
 }
@@ -5922,6 +6219,8 @@ i = (i + 1);
 #line 2272 "std/bignum/module.ae"
     {
         int64_t _builder_ret = rem;
+#line 2272 "std/bignum/module.ae"
+#line 2272 "std/bignum/module.ae"
         return _builder_ret;
     }
 }
@@ -5952,6 +6251,8 @@ i = (i + 1);
 #line 2272 "std/bignum/module.ae"
     {
         int64_t _builder_ret = rem;
+#line 2272 "std/bignum/module.ae"
+#line 2272 "std/bignum/module.ae"
         return _builder_ret;
     }
 }
@@ -5968,6 +6269,8 @@ if (bignum_limb(mag, i) != 0) {
 #line 2280 "std/bignum/module.ae"
                     {
                         int _builder_ret = 0;
+#line 2280 "std/bignum/module.ae"
+#line 2280 "std/bignum/module.ae"
                         return _builder_ret;
                     }
                 }
@@ -5979,6 +6282,8 @@ i = (i + 1);
 #line 2284 "std/bignum/module.ae"
     {
         int _builder_ret = 1;
+#line 2284 "std/bignum/module.ae"
+#line 2284 "std/bignum/module.ae"
         return _builder_ret;
     }
 }
@@ -5993,6 +6298,8 @@ if (bn->sign == 0) {
 #line 2293 "std/bignum/module.ae"
             {
                 const char* _builder_ret = ((const char*)&_ae_slit_af63ad4c86019caf);
+#line 2293 "std/bignum/module.ae"
+#line 2293 "std/bignum/module.ae"
                 return _builder_ret;
             }
         }
@@ -6062,6 +6369,7 @@ aether_slice_free(aether_slice_take((AetherSlice*)&(chunks)), "std/bignum/module
 #line 2328 "std/bignum/module.ae"
     {
         const char* _builder_ret = (const char*)(strbuilder_finish(sb));
+#line 2328 "std/bignum/module.ae"
         /* deferred */ {
             aether_unwind_forget_tok(_ae_dt67, (const void*)_ae_dfc67);
 #line 2302 "std/bignum/module.ae"
@@ -6072,6 +6380,7 @@ aether_slice_release((AetherSlice*)&(chunks));
 #line 2297 "std/bignum/module.ae"
 aether_slice_release((AetherSlice*)&(work));
         }
+#line 2328 "std/bignum/module.ae"
         return _builder_ret;
     }
     /* deferred */ {
@@ -6147,6 +6456,8 @@ if (n == 0) {
 #line 2370 "std/bignum/module.ae"
             {
                 _tuple_ptr_string _builder_ret = (_tuple_ptr_string){NULL, ((const char*)&_ae_slit_8b94d91efca6bc76)};
+#line 2370 "std/bignum/module.ae"
+#line 2370 "std/bignum/module.ae"
                 return _builder_ret;
             }
         }
@@ -6168,6 +6479,8 @@ if (n == 1) {
 #line 2378 "std/bignum/module.ae"
                     {
                         _tuple_ptr_string _builder_ret = (_tuple_ptr_string){NULL, ((const char*)&_ae_slit_98cdd83cf9454e49)};
+#line 2378 "std/bignum/module.ae"
+#line 2378 "std/bignum/module.ae"
                         return _builder_ret;
                     }
                 }
@@ -6204,6 +6517,8 @@ bignum_free(acc);
 #line 2392 "std/bignum/module.ae"
                             {
                                 _tuple_ptr_string _builder_ret = (_tuple_ptr_string){NULL, ((const char*)&_ae_slit_570a9a9bbd8346fe)};
+#line 2392 "std/bignum/module.ae"
+#line 2392 "std/bignum/module.ae"
                                 return _builder_ret;
                             }
                         }
@@ -6256,6 +6571,8 @@ bignum_free(acc);
 #line 2418 "std/bignum/module.ae"
             {
                 _tuple_ptr_string _builder_ret = (_tuple_ptr_string){neg_acc, ((const char*)&_ae_slit_cbf29ce484222325)};
+#line 2418 "std/bignum/module.ae"
+#line 2418 "std/bignum/module.ae"
                 return _builder_ret;
             }
         }
@@ -6263,6 +6580,8 @@ bignum_free(acc);
 #line 2420 "std/bignum/module.ae"
     {
         _tuple_ptr_string _builder_ret = (_tuple_ptr_string){acc, ((const char*)&_ae_slit_cbf29ce484222325)};
+#line 2420 "std/bignum/module.ae"
+#line 2420 "std/bignum/module.ae"
         return _builder_ret;
     }
 }
@@ -6272,6 +6591,8 @@ static inline AETHER_MAYBE_UNUSED const char* ae_string_join(StringSeq* s, const
 #line 527 "std/string/module.ae"
     {
         const char* _builder_ret = (const char*)(aether_string_adopt(string_seq_join(s, sep)));
+#line 527 "std/string/module.ae"
+#line 527 "std/string/module.ae"
         return _builder_ret;
     }
 }
@@ -6296,9 +6617,11 @@ i = (i - 1);
 #line 915 "std/string/module.ae"
     {
         StringSeq* _builder_ret = string_seq_retain(s);
+#line 915 "std/string/module.ae"
         aether_unwind_forget((const void*)&s);
         /* deferred */
     string_seq_free((*(StringSeq**)&s)); (*(StringSeq**)&s) = (StringSeq*)0;
+#line 915 "std/string/module.ae"
         return _builder_ret;
     }
     aether_unwind_forget((const void*)&s);
@@ -6327,9 +6650,11 @@ i = (i - 1);
 #line 915 "std/string/module.ae"
     {
         StringSeq* _builder_ret = string_seq_retain(s);
+#line 915 "std/string/module.ae"
         aether_unwind_forget((const void*)&s);
         /* deferred */
     string_seq_free((*(StringSeq**)&s)); (*(StringSeq**)&s) = (StringSeq*)0;
+#line 915 "std/string/module.ae"
         return _builder_ret;
     }
     aether_unwind_forget((const void*)&s);
@@ -6342,6 +6667,8 @@ static inline AETHER_MAYBE_UNUSED int bits_lsr32(int x, int n) {
 #line 54 "std/bits/module.ae"
     {
         int _builder_ret = aether_bits_lsr32(x, n);
+#line 54 "std/bits/module.ae"
+#line 54 "std/bits/module.ae"
         return _builder_ret;
     }
 }
@@ -6351,6 +6678,8 @@ static inline AETHER_MAYBE_UNUSED int64_t bits_lsr64(int64_t x, int n) {
 #line 57 "std/bits/module.ae"
     {
         int64_t _builder_ret = aether_bits_lsr64(x, n);
+#line 57 "std/bits/module.ae"
+#line 57 "std/bits/module.ae"
         return _builder_ret;
     }
 }
@@ -6360,6 +6689,8 @@ static inline AETHER_MAYBE_UNUSED int bits_clz32(int x) {
 #line 85 "std/bits/module.ae"
     {
         int _builder_ret = aether_bits_clz32(x);
+#line 85 "std/bits/module.ae"
+#line 85 "std/bits/module.ae"
         return _builder_ret;
     }
 }
@@ -6369,6 +6700,8 @@ static inline AETHER_MAYBE_UNUSED int64_t bits_udiv64(int64_t a, int64_t b) {
 #line 99 "std/bits/module.ae"
     {
         int64_t _builder_ret = aether_bits_udiv64(a, b);
+#line 99 "std/bits/module.ae"
+#line 99 "std/bits/module.ae"
         return _builder_ret;
     }
 }
@@ -6378,6 +6711,8 @@ static inline AETHER_MAYBE_UNUSED int64_t bits_urem64(int64_t a, int64_t b) {
 #line 102 "std/bits/module.ae"
     {
         int64_t _builder_ret = aether_bits_urem64(a, b);
+#line 102 "std/bits/module.ae"
+#line 102 "std/bits/module.ae"
         return _builder_ret;
     }
 }
@@ -6387,6 +6722,8 @@ static inline AETHER_MAYBE_UNUSED int bits_ucmp64(int64_t a, int64_t b) {
 #line 107 "std/bits/module.ae"
     {
         int _builder_ret = aether_bits_ucmp64(a, b);
+#line 107 "std/bits/module.ae"
+#line 107 "std/bits/module.ae"
         return _builder_ret;
     }
 }
@@ -6396,6 +6733,8 @@ static inline AETHER_MAYBE_UNUSED int64_t bits_wrapping_mul64(int64_t a, int64_t
 #line 120 "std/bits/module.ae"
     {
         int64_t _builder_ret = aether_bits_wrapping_mul64(a, b);
+#line 120 "std/bits/module.ae"
+#line 120 "std/bits/module.ae"
         return _builder_ret;
     }
 }
@@ -6405,6 +6744,8 @@ static inline AETHER_MAYBE_UNUSED void* strbuilder_new(int cap_hint) {
 #line 71 "std/strbuilder/module.ae"
     {
         void* _builder_ret = aether_strbuilder_new(cap_hint);
+#line 71 "std/strbuilder/module.ae"
+#line 71 "std/strbuilder/module.ae"
         return _builder_ret;
     }
 }
@@ -6414,6 +6755,8 @@ static inline AETHER_MAYBE_UNUSED int strbuilder_append_byte(void* b, int c) {
 #line 106 "std/strbuilder/module.ae"
     {
         int _builder_ret = aether_strbuilder_append_byte(b, c);
+#line 106 "std/strbuilder/module.ae"
+#line 106 "std/strbuilder/module.ae"
         return _builder_ret;
     }
 }
@@ -6423,6 +6766,8 @@ static inline AETHER_MAYBE_UNUSED const char* strbuilder_finish(void* b) {
 #line 194 "std/strbuilder/module.ae"
     {
         const char* _builder_ret = (const char*)(aether_string_adopt(aether_strbuilder_finish(b)));
+#line 194 "std/strbuilder/module.ae"
+#line 194 "std/strbuilder/module.ae"
         return _builder_ret;
     }
 }
@@ -6455,8 +6800,10 @@ const char* _fi_xs_0[4] = {((const char*)&_ae_slit_07f89407b4ba0c0a), ((const ch
 int64_t _fi_n_0 = (4);
             (void)_fi_n_0;
             {
+#line 43 "examples/08-rosetta/25-prime-decomposition.ae"
 int64_t _fi_i_0 = 0;
                 (void)_fi_i_0;
+#line 43 "examples/08-rosetta/25-prime-decomposition.ae"
                 for (; (_fi_i_0 < _fi_n_0); (++(_fi_i_0))) {
                     {
 { const char* _ae_new = aether_uniform_heap_str((const char*)(_fi_xs_0[aether_array_index((int64_t)(_fi_i_0), 4, "examples/08-rosetta/25-prime-decomposition.ae", 43)]), 0); const char* _tmp_old = text; text = _ae_new; aether_heap_str_free(_tmp_old); }

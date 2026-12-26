@@ -172,6 +172,22 @@ static inline AETHER_MAYBE_UNUSED int _ae_popcount64(unsigned long long x) {
 #  define _AE_CLZ64(x) _ae_clz64((unsigned long long)(x))
 #  define _AE_POPCOUNT64(x) _ae_popcount64((unsigned long long)(x))
 #endif
+#if defined(__x86_64__) && defined(__GNUC__) && !defined(__clang__)
+static inline AETHER_MAYBE_UNUSED int _ae_shift_add_i32(int x, int y, unsigned k) {
+    return (int32_t)((uint32_t)((int64_t)y - x) + ((uint32_t)x << k));
+}
+#else
+#define _ae_shift_add_i32(x,y,k) (((x) * (int)((1u << (k)) - 1u)) + (y))
+#endif
+static inline AETHER_MAYBE_UNUSED int _ae_serial_mod_i32(int x, int d, int64_t m, unsigned k) {
+#if defined(__x86_64__) && defined(__GNUC__) && !defined(__clang__)
+    int64_t q = ((int64_t)x * m) >> k;
+    int64_t y = (int64_t)x - ((x >> 31) & d);
+    return (int)(y - q * d);
+#else
+    (void)m; (void)k; return x % d;
+#endif
+}
 static inline AETHER_MAYBE_UNUSED int _ae_div_i32(int a, int b, const char* where) {
     if (b == 0) aether_panic(where);
     return b == -1 ? (int)((unsigned int)0 - (unsigned int)a) : a / b;
@@ -727,15 +743,18 @@ n = ((((n % (int64_t)2) == 0)) ? ((n / (int64_t)2)) : ((((int64_t)3 * n) + (int6
 #line 18 "examples/08-rosetta/16-hailstone.ae"
     {
         AetherSlice _builder_ret = aether_slice_take((AetherSlice*)&(seq));
+#line 18 "examples/08-rosetta/16-hailstone.ae"
         /* deferred */ {
             aether_unwind_forget_tok(_ae_dt0, (const void*)_ae_dfc0);
 #line 12 "examples/08-rosetta/16-hailstone.ae"
 aether_slice_release((AetherSlice*)&(seq));
         }
+#line 18 "examples/08-rosetta/16-hailstone.ae"
         return _builder_ret;
     }
     /* deferred */ {
         aether_unwind_forget_tok(_ae_dt0, (const void*)_ae_dfc0);
+#line 12 "examples/08-rosetta/16-hailstone.ae"
 aether_slice_release((AetherSlice*)&(seq));
     }
 }
@@ -765,7 +784,9 @@ int best = 1;
 int longest = 1;
 #line 26 "examples/08-rosetta/16-hailstone.ae"
         {
+#line 26 "examples/08-rosetta/16-hailstone.ae"
 int n = 1;
+#line 26 "examples/08-rosetta/16-hailstone.ae"
             for (; (n < 100000); (++(n))) {
                 {
 #line 27 "examples/08-rosetta/16-hailstone.ae"

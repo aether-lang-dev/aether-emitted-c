@@ -174,6 +174,22 @@ static inline AETHER_MAYBE_UNUSED int _ae_popcount64(unsigned long long x) {
 #  define _AE_CLZ64(x) _ae_clz64((unsigned long long)(x))
 #  define _AE_POPCOUNT64(x) _ae_popcount64((unsigned long long)(x))
 #endif
+#if defined(__x86_64__) && defined(__GNUC__) && !defined(__clang__)
+static inline AETHER_MAYBE_UNUSED int _ae_shift_add_i32(int x, int y, unsigned k) {
+    return (int32_t)((uint32_t)((int64_t)y - x) + ((uint32_t)x << k));
+}
+#else
+#define _ae_shift_add_i32(x,y,k) (((x) * (int)((1u << (k)) - 1u)) + (y))
+#endif
+static inline AETHER_MAYBE_UNUSED int _ae_serial_mod_i32(int x, int d, int64_t m, unsigned k) {
+#if defined(__x86_64__) && defined(__GNUC__) && !defined(__clang__)
+    int64_t q = ((int64_t)x * m) >> k;
+    int64_t y = (int64_t)x - ((x >> 31) & d);
+    return (int)(y - q * d);
+#else
+    (void)m; (void)k; return x % d;
+#endif
+}
 static inline AETHER_MAYBE_UNUSED int _ae_div_i32(int a, int b, const char* where) {
     if (b == 0) aether_panic(where);
     return b == -1 ? (int)((unsigned int)0 - (unsigned int)a) : a / b;
@@ -1007,7 +1023,9 @@ i = j;
 #line 25 "examples/08-rosetta/22-look-and-say.ae"
     {
         const char* _builder_ret = aether_uniform_heap_str((const char*)(out), 0);
+#line 25 "examples/08-rosetta/22-look-and-say.ae"
         /* deferred */ aether_unwind_forget((const void*)&out); aether_heap_str_free(out); out = NULL;
+#line 25 "examples/08-rosetta/22-look-and-say.ae"
         return _builder_ret;
     }
     /* deferred */ aether_unwind_forget((const void*)&out); aether_heap_str_free(out); out = NULL;
@@ -1031,7 +1049,9 @@ int main(int argc, char** argv) {
 { const char* _ae_new = ((const char*)&_ae_slit_af63ac4c86019afc); const char* _tmp_old = term; term = _ae_new; aether_heap_str_free(_tmp_old); }
 #line 30 "examples/08-rosetta/22-look-and-say.ae"
         {
+#line 30 "examples/08-rosetta/22-look-and-say.ae"
 int k = 0;
+#line 30 "examples/08-rosetta/22-look-and-say.ae"
             for (; (k < 10); (++(k))) {
                 {
 #line 31 "examples/08-rosetta/22-look-and-say.ae"

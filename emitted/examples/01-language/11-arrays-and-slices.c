@@ -172,6 +172,22 @@ static inline AETHER_MAYBE_UNUSED int _ae_popcount64(unsigned long long x) {
 #  define _AE_CLZ64(x) _ae_clz64((unsigned long long)(x))
 #  define _AE_POPCOUNT64(x) _ae_popcount64((unsigned long long)(x))
 #endif
+#if defined(__x86_64__) && defined(__GNUC__) && !defined(__clang__)
+static inline AETHER_MAYBE_UNUSED int _ae_shift_add_i32(int x, int y, unsigned k) {
+    return (int32_t)((uint32_t)((int64_t)y - x) + ((uint32_t)x << k));
+}
+#else
+#define _ae_shift_add_i32(x,y,k) (((x) * (int)((1u << (k)) - 1u)) + (y))
+#endif
+static inline AETHER_MAYBE_UNUSED int _ae_serial_mod_i32(int x, int d, int64_t m, unsigned k) {
+#if defined(__x86_64__) && defined(__GNUC__) && !defined(__clang__)
+    int64_t q = ((int64_t)x * m) >> k;
+    int64_t y = (int64_t)x - ((x >> 31) & d);
+    return (int)(y - q * d);
+#else
+    (void)m; (void)k; return x % d;
+#endif
+}
 static inline AETHER_MAYBE_UNUSED int _ae_div_i32(int a, int b, const char* where) {
     if (b == 0) aether_panic(where);
     return b == -1 ? (int)((unsigned int)0 - (unsigned int)a) : a / b;
@@ -751,7 +767,9 @@ static AETHER_MAYBE_UNUSED int sum__aether_view(AetherSlice xs) {
 int total = 0;
 #line 18 "examples/01-language/11-arrays-and-slices.ae"
     {
+#line 18 "examples/01-language/11-arrays-and-slices.ae"
 int i = 0;
+#line 18 "examples/01-language/11-arrays-and-slices.ae"
         for (; (i < (aether_slice_len_int(xs))); (++(i))) {
             {
 #line 19 "examples/01-language/11-arrays-and-slices.ae"
@@ -762,6 +780,8 @@ total = (total + (*(int*)aether_slice_view_at(xs, (int64_t)(i), sizeof(int))));
 #line 21 "examples/01-language/11-arrays-and-slices.ae"
     {
         int _builder_ret = total;
+#line 21 "examples/01-language/11-arrays-and-slices.ae"
+#line 21 "examples/01-language/11-arrays-and-slices.ae"
         return _builder_ret;
     }
 }
@@ -773,7 +793,9 @@ int sum(AetherSlice xs) {
 int total = 0;
 #line 18 "examples/01-language/11-arrays-and-slices.ae"
     {
+#line 18 "examples/01-language/11-arrays-and-slices.ae"
 int i = 0;
+#line 18 "examples/01-language/11-arrays-and-slices.ae"
         for (; (i < (aether_slice_len_int(xs))); (++(i))) {
             {
 #line 19 "examples/01-language/11-arrays-and-slices.ae"
@@ -784,6 +806,8 @@ total = (total + (*(int*)aether_slice_view_at(xs, (int64_t)(i), sizeof(int))));
 #line 21 "examples/01-language/11-arrays-and-slices.ae"
     {
         int _builder_ret = total;
+#line 21 "examples/01-language/11-arrays-and-slices.ae"
+#line 21 "examples/01-language/11-arrays-and-slices.ae"
         return _builder_ret;
     }
 }
@@ -796,6 +820,8 @@ int bump_copy(int _param_xs[3]) {
 #line 27 "examples/01-language/11-arrays-and-slices.ae"
     {
         int _builder_ret = xs[0];
+#line 27 "examples/01-language/11-arrays-and-slices.ae"
+#line 27 "examples/01-language/11-arrays-and-slices.ae"
         return _builder_ret;
     }
 }
@@ -804,7 +830,9 @@ int bump_copy(int _param_xs[3]) {
 static AETHER_MAYBE_UNUSED void double_all__aether_view(AetherSlice xs) {
 #line 32 "examples/01-language/11-arrays-and-slices.ae"
     {
+#line 32 "examples/01-language/11-arrays-and-slices.ae"
 int i = 0;
+#line 32 "examples/01-language/11-arrays-and-slices.ae"
         for (; (i < (aether_slice_len_int(xs))); (++(i))) {
             {
 #line 33 "examples/01-language/11-arrays-and-slices.ae"
@@ -819,7 +847,9 @@ void double_all(AetherSlice xs) {
     if (xs.len == AETHER_SLICE_UNBOUNDED) { double_all__aether_view(xs); return; }
 #line 32 "examples/01-language/11-arrays-and-slices.ae"
     {
+#line 32 "examples/01-language/11-arrays-and-slices.ae"
 int i = 0;
+#line 32 "examples/01-language/11-arrays-and-slices.ae"
         for (; (i < (aether_slice_len_int(xs))); (++(i))) {
             {
 #line 33 "examples/01-language/11-arrays-and-slices.ae"
@@ -837,7 +867,9 @@ static AETHER_MAYBE_UNUSED const char* show__aether_view(AetherSlice xs) {
 { const char* _ae_new = ((const char*)&_ae_slit_af64164c86024f1a); const char* _tmp_old = out; out = _ae_new; aether_heap_str_free(_tmp_old); }
 #line 39 "examples/01-language/11-arrays-and-slices.ae"
     {
+#line 39 "examples/01-language/11-arrays-and-slices.ae"
 int i = 0;
+#line 39 "examples/01-language/11-arrays-and-slices.ae"
         for (; (i < (aether_slice_len_int(xs))); (++(i))) {
             {
 #line 40 "examples/01-language/11-arrays-and-slices.ae"
@@ -855,7 +887,9 @@ if (i > 0) {
 #line 45 "examples/01-language/11-arrays-and-slices.ae"
     {
         const char* _builder_ret = (const char*)(_aether_interp("%s]", (const void*)(out)));
+#line 45 "examples/01-language/11-arrays-and-slices.ae"
         /* deferred */ aether_unwind_forget((const void*)&out); aether_heap_str_free(out); out = NULL;
+#line 45 "examples/01-language/11-arrays-and-slices.ae"
         return _builder_ret;
     }
     /* deferred */ aether_unwind_forget((const void*)&out); aether_heap_str_free(out); out = NULL;
@@ -870,7 +904,9 @@ const char* show(AetherSlice xs) {
 { const char* _ae_new = ((const char*)&_ae_slit_af64164c86024f1a); const char* _tmp_old = out; out = _ae_new; aether_heap_str_free(_tmp_old); }
 #line 39 "examples/01-language/11-arrays-and-slices.ae"
     {
+#line 39 "examples/01-language/11-arrays-and-slices.ae"
 int i = 0;
+#line 39 "examples/01-language/11-arrays-and-slices.ae"
         for (; (i < (aether_slice_len_int(xs))); (++(i))) {
             {
 #line 40 "examples/01-language/11-arrays-and-slices.ae"
@@ -888,7 +924,9 @@ if (i > 0) {
 #line 45 "examples/01-language/11-arrays-and-slices.ae"
     {
         const char* _builder_ret = (const char*)(_aether_interp("%s]", (const void*)(out)));
+#line 45 "examples/01-language/11-arrays-and-slices.ae"
         /* deferred */ aether_unwind_forget((const void*)&out); aether_heap_str_free(out); out = NULL;
+#line 45 "examples/01-language/11-arrays-and-slices.ae"
         return _builder_ret;
     }
     /* deferred */ aether_unwind_forget((const void*)&out); aether_heap_str_free(out); out = NULL;
@@ -935,7 +973,9 @@ AetherSlice squares = aether_slice_alloc((int64_t)(6), sizeof(int), NULL);
         (void)_ae_dt0;
 #line 62 "examples/01-language/11-arrays-and-slices.ae"
         {
+#line 62 "examples/01-language/11-arrays-and-slices.ae"
 int i = 0;
+#line 62 "examples/01-language/11-arrays-and-slices.ae"
             for (; (i < (aether_slice_len_int(squares))); (++(i))) {
                 {
 #line 63 "examples/01-language/11-arrays-and-slices.ae"

@@ -172,6 +172,22 @@ static inline AETHER_MAYBE_UNUSED int _ae_popcount64(unsigned long long x) {
 #  define _AE_CLZ64(x) _ae_clz64((unsigned long long)(x))
 #  define _AE_POPCOUNT64(x) _ae_popcount64((unsigned long long)(x))
 #endif
+#if defined(__x86_64__) && defined(__GNUC__) && !defined(__clang__)
+static inline AETHER_MAYBE_UNUSED int _ae_shift_add_i32(int x, int y, unsigned k) {
+    return (int32_t)((uint32_t)((int64_t)y - x) + ((uint32_t)x << k));
+}
+#else
+#define _ae_shift_add_i32(x,y,k) (((x) * (int)((1u << (k)) - 1u)) + (y))
+#endif
+static inline AETHER_MAYBE_UNUSED int _ae_serial_mod_i32(int x, int d, int64_t m, unsigned k) {
+#if defined(__x86_64__) && defined(__GNUC__) && !defined(__clang__)
+    int64_t q = ((int64_t)x * m) >> k;
+    int64_t y = (int64_t)x - ((x >> 31) & d);
+    return (int)(y - q * d);
+#else
+    (void)m; (void)k; return x % d;
+#endif
+}
 static inline AETHER_MAYBE_UNUSED int _ae_div_i32(int a, int b, const char* where) {
     if (b == 0) aether_panic(where);
     return b == -1 ? (int)((unsigned int)0 - (unsigned int)a) : a / b;
@@ -831,6 +847,8 @@ int apply_twice(_AeClosure f, int x) {
 #line 16 "examples/01-language/13-closures.ae"
     {
         int _builder_ret = ((int(*)(void*, int))_aether_callee_fn(f.fn, "empty_closure_call: call through an empty closure at " "examples/01-language/13-closures.ae" ":16:12"))(f.env, ((int(*)(void*, int))_aether_callee_fn(f.fn, "empty_closure_call: call through an empty closure at " "examples/01-language/13-closures.ae" ":16:14"))(f.env, x));
+#line 16 "examples/01-language/13-closures.ae"
+#line 16 "examples/01-language/13-closures.ae"
         return _builder_ret;
     }
 }
@@ -844,12 +862,17 @@ int* count = (int*)_aether_cell_new(sizeof(int)); *count = 0;
     {
         _AeClosure _builder_ret = 
 #if AETHER_GCC_COMPAT
+#line 22 "examples/01-language/13-closures.ae"
 ({ _closure_env_0* _e = (_closure_env_0*)_aether_alloc(sizeof(_closure_env_0), 0, "out of memory allocating a closure environment"); _e->_dtor = _closure_env_0_free; atomic_init(&_e->_refs, 1); _e->count = (int*)_aether_cell_retain(count); _e->step = step; (_AeClosure){ .fn = (void(*)(void))_closure_fn_0, .env = _e }; })
 #else
+#line 22 "examples/01-language/13-closures.ae"
 (_AeClosure){ .fn = (void(*)(void))_closure_fn_0, .env = _aether_make_env_0(count, step) }
 #endif
+#line 22 "examples/01-language/13-closures.ae"
 ;
+#line 22 "examples/01-language/13-closures.ae"
         aether_unwind_forget((const void*)&count); _aether_cell_release(count);
+#line 22 "examples/01-language/13-closures.ae"
         return _builder_ret;
     }
     aether_unwind_forget((const void*)&count); _aether_cell_release(count);
@@ -859,7 +882,9 @@ int* count = (int*)_aether_cell_new(sizeof(int)); *count = 0;
 void repeat(int times, _AeClosure body) {
 #line 30 "examples/01-language/13-closures.ae"
     {
+#line 30 "examples/01-language/13-closures.ae"
 int i = 0;
+#line 30 "examples/01-language/13-closures.ae"
         for (; (i < times); (++(i))) {
             {
 #line 31 "examples/01-language/13-closures.ae"
@@ -884,6 +909,7 @@ int main(int argc, char** argv) {
 _AeClosure _ad_2; int _ad_2_j; int _ad_r0; _AeClosure _ad_3; int _ad_3_j;     {
 #line 36 "examples/01-language/13-closures.ae"
         _AeClosure ae_double = (_AeClosure){ .fn = (void(*)(void))_closure_fn_1, .env = NULL };
+#line 36 "examples/01-language/13-closures.ae"
         aether_unwind_track((const void*)&ae_double, _aether_closure_drop_unwind);
 #line 37 "examples/01-language/13-closures.ae"
 { int _ad_0 = (int)(_closure_fn_1((_closure_env_1*)ae_double.env, 21)); int _ad_1 = (int)(apply_twice(ae_double, 5)); _aether_interp_print("%d %d\n", (int)_ad_0, (int)_ad_1); };
@@ -895,11 +921,15 @@ int* total = (int*)_aether_cell_new(sizeof(int)); *total = 0;
 #line 42 "examples/01-language/13-closures.ae"
         _AeClosure add = 
 #if AETHER_GCC_COMPAT
+#line 42 "examples/01-language/13-closures.ae"
 ({ _closure_env_3* _e = (_closure_env_3*)_aether_alloc(sizeof(_closure_env_3), 0, "out of memory allocating a closure environment"); _e->_dtor = _closure_env_3_free; atomic_init(&_e->_refs, 1); _e->total = (int*)_aether_cell_retain(total); (_AeClosure){ .fn = (void(*)(void))_closure_fn_3, .env = _e }; })
 #else
+#line 42 "examples/01-language/13-closures.ae"
 (_AeClosure){ .fn = (void(*)(void))_closure_fn_3, .env = _aether_make_env_3(total) }
 #endif
+#line 42 "examples/01-language/13-closures.ae"
 ;
+#line 42 "examples/01-language/13-closures.ae"
         aether_unwind_track((const void*)&add, _aether_closure_drop_unwind);
 #line 43 "examples/01-language/13-closures.ae"
 _closure_fn_3((_closure_env_3*)add.env, 5);
@@ -922,10 +952,13 @@ const char** line = (const char**)_aether_cell_new(sizeof(const char*)); *line =
 #line 53 "examples/01-language/13-closures.ae"
 (_ad_3 = 
 #if AETHER_GCC_COMPAT
+#line 53 "examples/01-language/13-closures.ae"
 ({ _closure_env_4* _e = (_closure_env_4*)_aether_alloc(sizeof(_closure_env_4), 0, "out of memory allocating a closure environment"); _e->_dtor = _closure_env_4_free; atomic_init(&_e->_refs, 1); _e->line = (const char**)_aether_cell_retain(line); (_AeClosure){ .fn = (void(*)(void))_closure_fn_4, .env = _e }; })
 #else
+#line 53 "examples/01-language/13-closures.ae"
 (_AeClosure){ .fn = (void(*)(void))_closure_fn_4, .env = _aether_make_env_4(line) }
 #endif
+#line 53 "examples/01-language/13-closures.ae"
 , _ad_3_j = aether_unwind_track((const void*)&_ad_3, _aether_closure_drop_unwind), repeat(4, _ad_3), aether_unwind_forget_tok(_ad_3_j, (const void*)&_ad_3), _aether_closure_env_release(_ad_3.env));
 #line 56 "examples/01-language/13-closures.ae"
 _aether_println_str((*line));
@@ -952,6 +985,8 @@ static int _closure_fn_0(_closure_env_0* _env) {
 #line 24 "examples/01-language/13-closures.ae"
     {
         int _builder_ret = (*count);
+#line 24 "examples/01-language/13-closures.ae"
+#line 24 "examples/01-language/13-closures.ae"
         return _builder_ret;
     }
 }
@@ -971,6 +1006,8 @@ static int _closure_fn_1(_closure_env_1* _env, int x) {
 #line 36 "examples/01-language/13-closures.ae"
     {
         int _builder_ret = (x * 2);
+#line 36 "examples/01-language/13-closures.ae"
+#line 36 "examples/01-language/13-closures.ae"
         return _builder_ret;
     }
 }
@@ -979,6 +1016,8 @@ static int _closure_fn_2(_closure_env_2* _env, int n) {
 #line 38 "examples/01-language/13-closures.ae"
     {
         int _builder_ret = (n + 10);
+#line 38 "examples/01-language/13-closures.ae"
+#line 38 "examples/01-language/13-closures.ae"
         return _builder_ret;
     }
 }

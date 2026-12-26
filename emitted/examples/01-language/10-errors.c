@@ -174,6 +174,22 @@ static inline AETHER_MAYBE_UNUSED int _ae_popcount64(unsigned long long x) {
 #  define _AE_CLZ64(x) _ae_clz64((unsigned long long)(x))
 #  define _AE_POPCOUNT64(x) _ae_popcount64((unsigned long long)(x))
 #endif
+#if defined(__x86_64__) && defined(__GNUC__) && !defined(__clang__)
+static inline AETHER_MAYBE_UNUSED int _ae_shift_add_i32(int x, int y, unsigned k) {
+    return (int32_t)((uint32_t)((int64_t)y - x) + ((uint32_t)x << k));
+}
+#else
+#define _ae_shift_add_i32(x,y,k) (((x) * (int)((1u << (k)) - 1u)) + (y))
+#endif
+static inline AETHER_MAYBE_UNUSED int _ae_serial_mod_i32(int x, int d, int64_t m, unsigned k) {
+#if defined(__x86_64__) && defined(__GNUC__) && !defined(__clang__)
+    int64_t q = ((int64_t)x * m) >> k;
+    int64_t y = (int64_t)x - ((x >> 31) & d);
+    return (int)(y - q * d);
+#else
+    (void)m; (void)k; return x % d;
+#endif
+}
 static inline AETHER_MAYBE_UNUSED int _ae_div_i32(int a, int b, const char* where) {
     if (b == 0) aether_panic(where);
     return b == -1 ? (int)((unsigned int)0 - (unsigned int)a) : a / b;
@@ -1057,7 +1073,9 @@ if (!string_equals(err, ((const char*)&_ae_slit_cbf29ce484222325))) {
 #line 23 "examples/01-language/10-errors.ae"
             {
                 _tuple_int_string _builder_ret = (_tuple_int_string){0, (const char*)(_aether_interp("'%s' is not a number", (const void*)(text)))};
+#line 23 "examples/01-language/10-errors.ae"
                 /* deferred */ aether_unwind_forget((const void*)&err); aether_heap_str_free(err); err = NULL;
+#line 23 "examples/01-language/10-errors.ae"
                 return _builder_ret;
             }
         }
@@ -1068,7 +1086,9 @@ if ((n < 1) || (n > 65535)) {
 #line 26 "examples/01-language/10-errors.ae"
             {
                 _tuple_int_string _builder_ret = (_tuple_int_string){0, (const char*)(_aether_interp("port %d is out of range", (int)n))};
+#line 26 "examples/01-language/10-errors.ae"
                 /* deferred */ aether_unwind_forget((const void*)&err); aether_heap_str_free(err); err = NULL;
+#line 26 "examples/01-language/10-errors.ae"
                 return _builder_ret;
             }
         }
@@ -1076,7 +1096,9 @@ if ((n < 1) || (n > 65535)) {
 #line 28 "examples/01-language/10-errors.ae"
     {
         _tuple_int_string _builder_ret = (_tuple_int_string){ ._0 = n, ._1 = aether_uniform_heap_str((const char*)(""), 0) };
+#line 28 "examples/01-language/10-errors.ae"
         /* deferred */ aether_unwind_forget((const void*)&err); aether_heap_str_free(err); err = NULL;
+#line 28 "examples/01-language/10-errors.ae"
         return _builder_ret;
     }
     /* deferred */ aether_unwind_forget((const void*)&err); aether_heap_str_free(err); err = NULL;
@@ -1094,6 +1116,8 @@ int p = _unw0._0;
 #line 34 "examples/01-language/10-errors.ae"
     {
         _tuple_string_string _builder_ret = (_tuple_string_string){ ._0 = (const char*)(_aether_interp("%s:%d", (const void*)(host), (int)p)), ._1 = aether_uniform_heap_str((const char*)(""), 0) };
+#line 34 "examples/01-language/10-errors.ae"
+#line 34 "examples/01-language/10-errors.ae"
         return _builder_ret;
     }
 }
@@ -1112,7 +1136,9 @@ if ((aether_slice_len_int(xs)) == 0) {
 int total = 0;
 #line 42 "examples/01-language/10-errors.ae"
     {
+#line 42 "examples/01-language/10-errors.ae"
 int i = 0;
+#line 42 "examples/01-language/10-errors.ae"
         for (; (i < (aether_slice_len_int(xs))); (++(i))) {
             {
 #line 43 "examples/01-language/10-errors.ae"
@@ -1123,6 +1149,8 @@ total = (total + (*(int*)aether_slice_view_at(xs, (int64_t)(i), sizeof(int))));
 #line 45 "examples/01-language/10-errors.ae"
     {
         int _builder_ret = _ae_div_i32(total, (aether_slice_len_int(xs)), "division_by_zero: division by zero at " "examples/01-language/10-errors.ae" ":45:18");
+#line 45 "examples/01-language/10-errors.ae"
+#line 45 "examples/01-language/10-errors.ae"
         return _builder_ret;
     }
 }
@@ -1142,7 +1170,9 @@ if ((aether_slice_len_int(xs)) == 0) {
 int total = 0;
 #line 42 "examples/01-language/10-errors.ae"
     {
+#line 42 "examples/01-language/10-errors.ae"
 int i = 0;
+#line 42 "examples/01-language/10-errors.ae"
         for (; (i < (aether_slice_len_int(xs))); (++(i))) {
             {
 #line 43 "examples/01-language/10-errors.ae"
@@ -1153,6 +1183,8 @@ total = (total + (*(int*)aether_slice_view_at(xs, (int64_t)(i), sizeof(int))));
 #line 45 "examples/01-language/10-errors.ae"
     {
         int _builder_ret = _ae_div_i32(total, (aether_slice_len_int(xs)), "division_by_zero: division by zero at " "examples/01-language/10-errors.ae" ":45:18");
+#line 45 "examples/01-language/10-errors.ae"
+#line 45 "examples/01-language/10-errors.ae"
         return _builder_ret;
     }
 }
@@ -1167,6 +1199,8 @@ if (ok == 0) {
 #line 416 "std/string/module.ae"
             {
                 _tuple_int_string _builder_ret = (_tuple_int_string){0, ((const char*)&_ae_slit_61074bca51aa180a)};
+#line 416 "std/string/module.ae"
+#line 416 "std/string/module.ae"
                 return _builder_ret;
             }
         }
@@ -1174,6 +1208,8 @@ if (ok == 0) {
 #line 418 "std/string/module.ae"
     {
         _tuple_int_string _builder_ret = (_tuple_int_string){string_get_int(s), ((const char*)&_ae_slit_cbf29ce484222325)};
+#line 418 "std/string/module.ae"
+#line 418 "std/string/module.ae"
         return _builder_ret;
     }
 }

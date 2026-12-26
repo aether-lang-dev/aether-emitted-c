@@ -172,6 +172,22 @@ static inline AETHER_MAYBE_UNUSED int _ae_popcount64(unsigned long long x) {
 #  define _AE_CLZ64(x) _ae_clz64((unsigned long long)(x))
 #  define _AE_POPCOUNT64(x) _ae_popcount64((unsigned long long)(x))
 #endif
+#if defined(__x86_64__) && defined(__GNUC__) && !defined(__clang__)
+static inline AETHER_MAYBE_UNUSED int _ae_shift_add_i32(int x, int y, unsigned k) {
+    return (int32_t)((uint32_t)((int64_t)y - x) + ((uint32_t)x << k));
+}
+#else
+#define _ae_shift_add_i32(x,y,k) (((x) * (int)((1u << (k)) - 1u)) + (y))
+#endif
+static inline AETHER_MAYBE_UNUSED int _ae_serial_mod_i32(int x, int d, int64_t m, unsigned k) {
+#if defined(__x86_64__) && defined(__GNUC__) && !defined(__clang__)
+    int64_t q = ((int64_t)x * m) >> k;
+    int64_t y = (int64_t)x - ((x >> 31) & d);
+    return (int)(y - q * d);
+#else
+    (void)m; (void)k; return x % d;
+#endif
+}
 static inline AETHER_MAYBE_UNUSED int _ae_div_i32(int a, int b, const char* where) {
     if (b == 0) aether_panic(where);
     return b == -1 ? (int)((unsigned int)0 - (unsigned int)a) : a / b;
@@ -715,6 +731,8 @@ const char* fizzbuzz(int);
 static inline AETHER_MAYBE_UNUSED const char* _aether_clause0_fizzbuzz(int n) {
     {
         const char* _builder_ret = ((const char*)&_ae_slit_d8137a408c1f103d);
+#line 11 "examples/08-rosetta/01-fizzbuzz.ae"
+#line 11 "examples/08-rosetta/01-fizzbuzz.ae"
         return _builder_ret;
     }
 }
@@ -723,6 +741,8 @@ static inline AETHER_MAYBE_UNUSED const char* _aether_clause0_fizzbuzz(int n) {
 static inline AETHER_MAYBE_UNUSED const char* _aether_clause1_fizzbuzz(int n) {
     {
         const char* _builder_ret = ((const char*)&_ae_slit_d1ba0f84ee824ecc);
+#line 12 "examples/08-rosetta/01-fizzbuzz.ae"
+#line 12 "examples/08-rosetta/01-fizzbuzz.ae"
         return _builder_ret;
     }
 }
@@ -731,6 +751,8 @@ static inline AETHER_MAYBE_UNUSED const char* _aether_clause1_fizzbuzz(int n) {
 static inline AETHER_MAYBE_UNUSED const char* _aether_clause2_fizzbuzz(int n) {
     {
         const char* _builder_ret = ((const char*)&_ae_slit_2a1adba7e432082c);
+#line 13 "examples/08-rosetta/01-fizzbuzz.ae"
+#line 13 "examples/08-rosetta/01-fizzbuzz.ae"
         return _builder_ret;
     }
 }
@@ -739,6 +761,8 @@ static inline AETHER_MAYBE_UNUSED const char* _aether_clause2_fizzbuzz(int n) {
 static inline AETHER_MAYBE_UNUSED const char* _aether_clause3_fizzbuzz(int n) {
     {
         const char* _builder_ret = (const char*)(_aether_interp("%d", (int)n));
+#line 14 "examples/08-rosetta/01-fizzbuzz.ae"
+#line 14 "examples/08-rosetta/01-fizzbuzz.ae"
         return _builder_ret;
     }
 }
@@ -776,14 +800,18 @@ int main(int argc, char** argv) {
 const char* _ad_0; const char* _ad_1; const char* _it_r0;     {
 #line 17 "examples/08-rosetta/01-fizzbuzz.ae"
         {
+#line 17 "examples/08-rosetta/01-fizzbuzz.ae"
 int row = 0;
+#line 17 "examples/08-rosetta/01-fizzbuzz.ae"
             for (; (row < 10); (++(row))) {
                 {
 #line 18 "examples/08-rosetta/01-fizzbuzz.ae"
 { const char* _ae_new = (const char*)(fizzbuzz(((row * 10) + 1))); const char* _tmp_old = line; line = _ae_new; aether_heap_str_free(_tmp_old); }
 #line 19 "examples/08-rosetta/01-fizzbuzz.ae"
                     {
+#line 19 "examples/08-rosetta/01-fizzbuzz.ae"
 int col = 2;
+#line 19 "examples/08-rosetta/01-fizzbuzz.ae"
                         for (; (col < 11); (++(col))) {
                             {
 #line 20 "examples/08-rosetta/01-fizzbuzz.ae"

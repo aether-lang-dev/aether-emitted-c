@@ -172,6 +172,22 @@ static inline AETHER_MAYBE_UNUSED int _ae_popcount64(unsigned long long x) {
 #  define _AE_CLZ64(x) _ae_clz64((unsigned long long)(x))
 #  define _AE_POPCOUNT64(x) _ae_popcount64((unsigned long long)(x))
 #endif
+#if defined(__x86_64__) && defined(__GNUC__) && !defined(__clang__)
+static inline AETHER_MAYBE_UNUSED int _ae_shift_add_i32(int x, int y, unsigned k) {
+    return (int32_t)((uint32_t)((int64_t)y - x) + ((uint32_t)x << k));
+}
+#else
+#define _ae_shift_add_i32(x,y,k) (((x) * (int)((1u << (k)) - 1u)) + (y))
+#endif
+static inline AETHER_MAYBE_UNUSED int _ae_serial_mod_i32(int x, int d, int64_t m, unsigned k) {
+#if defined(__x86_64__) && defined(__GNUC__) && !defined(__clang__)
+    int64_t q = ((int64_t)x * m) >> k;
+    int64_t y = (int64_t)x - ((x >> 31) & d);
+    return (int)(y - q * d);
+#else
+    (void)m; (void)k; return x % d;
+#endif
+}
 static inline AETHER_MAYBE_UNUSED int _ae_div_i32(int a, int b, const char* where) {
     if (b == 0) aether_panic(where);
     return b == -1 ? (int)((unsigned int)0 - (unsigned int)a) : a / b;
@@ -708,6 +724,8 @@ ae_opt_int search(AetherSlice, int, int, int);
 static inline AETHER_MAYBE_UNUSED ae_opt_int _aether_clause0_search(AetherSlice xs, int value, int low, int high) {
     {
         ae_opt_int _builder_ret = (ae_opt_int){0};
+#line 12 "examples/08-rosetta/15-binary-search.ae"
+#line 12 "examples/08-rosetta/15-binary-search.ae"
         return _builder_ret;
     }
 }
@@ -722,6 +740,8 @@ if ((*(int*)aether_slice_at(xs, (int64_t)(mid), sizeof(int), "examples/08-rosett
 #line 16 "examples/08-rosetta/15-binary-search.ae"
             {
                 ae_opt_int _builder_ret = search(xs, value, low, (mid - 1));
+#line 16 "examples/08-rosetta/15-binary-search.ae"
+#line 16 "examples/08-rosetta/15-binary-search.ae"
                 return _builder_ret;
             }
         }
@@ -732,6 +752,8 @@ if ((*(int*)aether_slice_at(xs, (int64_t)(mid), sizeof(int), "examples/08-rosett
 #line 19 "examples/08-rosetta/15-binary-search.ae"
             {
                 ae_opt_int _builder_ret = search(xs, value, (mid + 1), high);
+#line 19 "examples/08-rosetta/15-binary-search.ae"
+#line 19 "examples/08-rosetta/15-binary-search.ae"
                 return _builder_ret;
             }
         }
@@ -739,6 +761,8 @@ if ((*(int*)aether_slice_at(xs, (int64_t)(mid), sizeof(int), "examples/08-rosett
 #line 21 "examples/08-rosetta/15-binary-search.ae"
     {
         ae_opt_int _builder_ret = (ae_opt_int){ .has = 1, .val = mid };
+#line 21 "examples/08-rosetta/15-binary-search.ae"
+#line 21 "examples/08-rosetta/15-binary-search.ae"
         return _builder_ret;
     }
 }
@@ -776,8 +800,10 @@ int _fi_xs_0[5] = {2, 13, 29, 4, 30};
 int64_t _fi_n_0 = (5);
             (void)_fi_n_0;
             {
+#line 26 "examples/08-rosetta/15-binary-search.ae"
 int64_t _fi_i_0 = 0;
                 (void)_fi_i_0;
+#line 26 "examples/08-rosetta/15-binary-search.ae"
                 for (; (_fi_i_0 < _fi_n_0); (++(_fi_i_0))) {
                     {
 int value = _fi_xs_0[aether_array_index((int64_t)(_fi_i_0), 5, "examples/08-rosetta/15-binary-search.ae", 26)];

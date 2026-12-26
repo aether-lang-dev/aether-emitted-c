@@ -172,6 +172,22 @@ static inline AETHER_MAYBE_UNUSED int _ae_popcount64(unsigned long long x) {
 #  define _AE_CLZ64(x) _ae_clz64((unsigned long long)(x))
 #  define _AE_POPCOUNT64(x) _ae_popcount64((unsigned long long)(x))
 #endif
+#if defined(__x86_64__) && defined(__GNUC__) && !defined(__clang__)
+static inline AETHER_MAYBE_UNUSED int _ae_shift_add_i32(int x, int y, unsigned k) {
+    return (int32_t)((uint32_t)((int64_t)y - x) + ((uint32_t)x << k));
+}
+#else
+#define _ae_shift_add_i32(x,y,k) (((x) * (int)((1u << (k)) - 1u)) + (y))
+#endif
+static inline AETHER_MAYBE_UNUSED int _ae_serial_mod_i32(int x, int d, int64_t m, unsigned k) {
+#if defined(__x86_64__) && defined(__GNUC__) && !defined(__clang__)
+    int64_t q = ((int64_t)x * m) >> k;
+    int64_t y = (int64_t)x - ((x >> 31) & d);
+    return (int)(y - q * d);
+#else
+    (void)m; (void)k; return x % d;
+#endif
+}
 static inline AETHER_MAYBE_UNUSED int _ae_div_i32(int a, int b, const char* where) {
     if (b == 0) aether_panic(where);
     return b == -1 ? (int)((unsigned int)0 - (unsigned int)a) : a / b;
@@ -988,6 +1004,8 @@ bytes_set_length(b, (aether_slice_len_int(vals)));
 #line 34 "examples/03-std/12-verify.ae"
     {
         void* _builder_ret = b;
+#line 34 "examples/03-std/12-verify.ae"
+#line 34 "examples/03-std/12-verify.ae"
         return _builder_ret;
     }
 }
@@ -1012,6 +1030,8 @@ bytes_set_length(b, (aether_slice_len_int(vals)));
 #line 34 "examples/03-std/12-verify.ae"
     {
         void* _builder_ret = b;
+#line 34 "examples/03-std/12-verify.ae"
+#line 34 "examples/03-std/12-verify.ae"
         return _builder_ret;
     }
 }
@@ -1036,8 +1056,10 @@ bytes_free(b);
 #line 46 "examples/03-std/12-verify.ae"
             {
                 _tuple_int_string _builder_ret = (_tuple_int_string){false, aether_uniform_heap_str((const char*)(err), 0)};
+#line 46 "examples/03-std/12-verify.ae"
                 /* deferred */ aether_unwind_forget((const void*)&reason); aether_heap_str_free(reason); reason = NULL;
                 /* deferred */ aether_unwind_forget((const void*)&err); aether_heap_str_free(err); err = NULL;
+#line 46 "examples/03-std/12-verify.ae"
                 return _builder_ret;
             }
         }
@@ -1103,8 +1125,10 @@ const char* _ae_mv0;
 #line 76 "examples/03-std/12-verify.ae"
     {
         _tuple_int_string _builder_ret = (_tuple_int_string){ok, (_ae_mv0 = reason, reason = NULL, _ae_mv0)};
+#line 76 "examples/03-std/12-verify.ae"
         /* deferred */ aether_unwind_forget((const void*)&reason); aether_heap_str_free(reason); reason = NULL;
         /* deferred */ aether_unwind_forget((const void*)&err); aether_heap_str_free(err); err = NULL;
+#line 76 "examples/03-std/12-verify.ae"
         return _builder_ret;
     }
     /* deferred */ aether_unwind_forget((const void*)&reason); aether_heap_str_free(reason); reason = NULL;
@@ -1119,6 +1143,8 @@ if (len < 0) {
 #line 111 "std/verify/module.ae"
             {
                 _tuple_ptr_string _builder_ret = (_tuple_ptr_string){NULL, ((const char*)&_ae_slit_06c3927a6ef04555)};
+#line 111 "std/verify/module.ae"
+#line 111 "std/verify/module.ae"
                 return _builder_ret;
             }
         }
@@ -1129,6 +1155,8 @@ if ((data == NULL) && (len > 0)) {
 #line 114 "std/verify/module.ae"
             {
                 _tuple_ptr_string _builder_ret = (_tuple_ptr_string){NULL, ((const char*)&_ae_slit_50d7146851093bcb)};
+#line 114 "std/verify/module.ae"
+#line 114 "std/verify/module.ae"
                 return _builder_ret;
             }
         }
@@ -1141,6 +1169,8 @@ if (v == NULL) {
 #line 118 "std/verify/module.ae"
             {
                 _tuple_ptr_string _builder_ret = (_tuple_ptr_string){NULL, ((const char*)&_ae_slit_b9e086e32551d9d4)};
+#line 118 "std/verify/module.ae"
+#line 118 "std/verify/module.ae"
                 return _builder_ret;
             }
         }
@@ -1148,6 +1178,8 @@ if (v == NULL) {
 #line 120 "std/verify/module.ae"
     {
         _tuple_ptr_string _builder_ret = (_tuple_ptr_string){v, ((const char*)&_ae_slit_cbf29ce484222325)};
+#line 120 "std/verify/module.ae"
+#line 120 "std/verify/module.ae"
         return _builder_ret;
     }
 }
@@ -1162,7 +1194,9 @@ if (b == NULL) {
 #line 128 "std/verify/module.ae"
             {
                 _tuple_ptr_string _builder_ret = (_tuple_ptr_string){NULL, ((const char*)&_ae_slit_be44fc995198856f)};
+#line 128 "std/verify/module.ae"
                 /* deferred */ aether_unwind_forget((const void*)&e); aether_heap_str_free(e); e = NULL;
+#line 128 "std/verify/module.ae"
                 return _builder_ret;
             }
         }
@@ -1179,7 +1213,9 @@ const char* _ae_mv1;
 #line 133 "std/verify/module.ae"
     {
         _tuple_ptr_string _builder_ret = (_tuple_ptr_string){v, (_ae_mv1 = e, e = NULL, _ae_mv1)};
+#line 133 "std/verify/module.ae"
         /* deferred */ aether_unwind_forget((const void*)&e); aether_heap_str_free(e); e = NULL;
+#line 133 "std/verify/module.ae"
         return _builder_ret;
     }
     /* deferred */ aether_unwind_forget((const void*)&e); aether_heap_str_free(e); e = NULL;
@@ -1196,6 +1232,8 @@ static inline AETHER_MAYBE_UNUSED int verify_failed(void* v) {
 #line 148 "std/verify/module.ae"
     {
         int _builder_ret = (aether_verify_failed(v) == 1);
+#line 148 "std/verify/module.ae"
+#line 148 "std/verify/module.ae"
         return _builder_ret;
     }
 }
@@ -1205,6 +1243,8 @@ static inline AETHER_MAYBE_UNUSED int verify_done(void* v) {
 #line 159 "std/verify/module.ae"
     {
         int _builder_ret = (aether_verify_done(v) == 1);
+#line 159 "std/verify/module.ae"
+#line 159 "std/verify/module.ae"
         return _builder_ret;
     }
 }
@@ -1214,6 +1254,8 @@ static inline AETHER_MAYBE_UNUSED const char* verify_error(void* v) {
 #line 166 "std/verify/module.ae"
     {
         const char* _builder_ret = aether_uniform_heap_str((const char*)(aether_verify_error(v)), 0);
+#line 166 "std/verify/module.ae"
+#line 166 "std/verify/module.ae"
         return _builder_ret;
     }
 }
@@ -1223,6 +1265,8 @@ static inline AETHER_MAYBE_UNUSED int64_t verify_pos(void* v) {
 #line 171 "std/verify/module.ae"
     {
         int64_t _builder_ret = aether_verify_pos(v);
+#line 171 "std/verify/module.ae"
+#line 171 "std/verify/module.ae"
         return _builder_ret;
     }
 }
@@ -1232,6 +1276,8 @@ static inline AETHER_MAYBE_UNUSED int verify_read_u8(void* v) {
 #line 196 "std/verify/module.ae"
     {
         int _builder_ret = aether_verify_read_u8(v);
+#line 196 "std/verify/module.ae"
+#line 196 "std/verify/module.ae"
         return _builder_ret;
     }
 }
@@ -1241,6 +1287,8 @@ static inline AETHER_MAYBE_UNUSED int verify_read_be_u32(void* v) {
 #line 209 "std/verify/module.ae"
     {
         int _builder_ret = aether_verify_read_be_u32(v);
+#line 209 "std/verify/module.ae"
+#line 209 "std/verify/module.ae"
         return _builder_ret;
     }
 }
@@ -1250,6 +1298,8 @@ static inline AETHER_MAYBE_UNUSED int verify_read_le_u32(void* v) {
 #line 227 "std/verify/module.ae"
     {
         int _builder_ret = aether_verify_read_le_u32(v);
+#line 227 "std/verify/module.ae"
+#line 227 "std/verify/module.ae"
         return _builder_ret;
     }
 }
@@ -1259,6 +1309,8 @@ static inline AETHER_MAYBE_UNUSED int64_t verify_read_uleb(void* v) {
 #line 243 "std/verify/module.ae"
     {
         int64_t _builder_ret = aether_verify_read_uleb(v);
+#line 243 "std/verify/module.ae"
+#line 243 "std/verify/module.ae"
         return _builder_ret;
     }
 }
@@ -1268,6 +1320,8 @@ static inline AETHER_MAYBE_UNUSED int verify_read_u8_range(void* v, int lo, int 
 #line 275 "std/verify/module.ae"
     {
         int _builder_ret = aether_verify_read_u8_range(v, lo, hi);
+#line 275 "std/verify/module.ae"
+#line 275 "std/verify/module.ae"
         return _builder_ret;
     }
 }
@@ -1277,6 +1331,8 @@ static inline AETHER_MAYBE_UNUSED int verify_reject(void* v, const char* msg) {
 #line 284 "std/verify/module.ae"
     {
         int _builder_ret = (aether_verify_reject(v, aether_string_data(msg)) == 1);
+#line 284 "std/verify/module.ae"
+#line 284 "std/verify/module.ae"
         return _builder_ret;
     }
 }
@@ -1286,6 +1342,8 @@ static inline AETHER_MAYBE_UNUSED int64_t verify_declared(void* v, int64_t n, in
 #line 294 "std/verify/module.ae"
     {
         int64_t _builder_ret = aether_verify_declared(v, n, unit);
+#line 294 "std/verify/module.ae"
+#line 294 "std/verify/module.ae"
         return _builder_ret;
     }
 }
@@ -1295,6 +1353,8 @@ static inline AETHER_MAYBE_UNUSED int verify_seek(void* v, int64_t pos) {
 #line 317 "std/verify/module.ae"
     {
         int _builder_ret = (aether_verify_seek(v, pos) == 1);
+#line 317 "std/verify/module.ae"
+#line 317 "std/verify/module.ae"
         return _builder_ret;
     }
 }
@@ -1304,6 +1364,8 @@ static inline AETHER_MAYBE_UNUSED int verify_expect_end(void* v) {
 #line 325 "std/verify/module.ae"
     {
         int _builder_ret = (aether_verify_expect_end(v) == 1);
+#line 325 "std/verify/module.ae"
+#line 325 "std/verify/module.ae"
         return _builder_ret;
     }
 }
@@ -1313,6 +1375,8 @@ static inline AETHER_MAYBE_UNUSED int verify_mark(void* v, int64_t off) {
 #line 342 "std/verify/module.ae"
     {
         int _builder_ret = (aether_verify_mark(v, off) == 1);
+#line 342 "std/verify/module.ae"
+#line 342 "std/verify/module.ae"
         return _builder_ret;
     }
 }
@@ -1322,6 +1386,8 @@ static inline AETHER_MAYBE_UNUSED int verify_link_or_null(void* v, int64_t off) 
 #line 359 "std/verify/module.ae"
     {
         int _builder_ret = (aether_verify_link_or_null(v, off) == 1);
+#line 359 "std/verify/module.ae"
+#line 359 "std/verify/module.ae"
         return _builder_ret;
     }
 }
@@ -1330,6 +1396,8 @@ static inline AETHER_MAYBE_UNUSED int verify_link_or_null(void* v, int64_t off) 
 static inline AETHER_MAYBE_UNUSED void* bytes_data(void* b) {
     {
         void* _builder_ret = aether_bytes_data(b);
+#line 84 "std/bytes/module.ae"
+#line 84 "std/bytes/module.ae"
         return _builder_ret;
     }
 }
@@ -1338,6 +1406,8 @@ static inline AETHER_MAYBE_UNUSED void* bytes_data(void* b) {
 static inline AETHER_MAYBE_UNUSED int bytes_set_length(void* b, int length) {
     {
         int _builder_ret = aether_bytes_set_length(b, length);
+#line 91 "std/bytes/module.ae"
+#line 91 "std/bytes/module.ae"
         return _builder_ret;
     }
 }
@@ -1347,6 +1417,8 @@ static inline AETHER_MAYBE_UNUSED void* bytes_new(int initial_capacity) {
 #line 94 "std/bytes/module.ae"
     {
         void* _builder_ret = aether_bytes_new(initial_capacity);
+#line 94 "std/bytes/module.ae"
+#line 94 "std/bytes/module.ae"
         return _builder_ret;
     }
 }
@@ -1356,6 +1428,8 @@ static inline AETHER_MAYBE_UNUSED int bytes_length(void* b) {
 #line 173 "std/bytes/module.ae"
     {
         int _builder_ret = aether_bytes_length(b);
+#line 173 "std/bytes/module.ae"
+#line 173 "std/bytes/module.ae"
         return _builder_ret;
     }
 }
@@ -1365,6 +1439,8 @@ static inline AETHER_MAYBE_UNUSED int bytes_set(void* b, int index, int value) {
 #line 183 "std/bytes/module.ae"
     {
         int _builder_ret = aether_bytes_set(b, index, value);
+#line 183 "std/bytes/module.ae"
+#line 183 "std/bytes/module.ae"
         return _builder_ret;
     }
 }

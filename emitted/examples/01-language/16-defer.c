@@ -172,6 +172,22 @@ static inline AETHER_MAYBE_UNUSED int _ae_popcount64(unsigned long long x) {
 #  define _AE_CLZ64(x) _ae_clz64((unsigned long long)(x))
 #  define _AE_POPCOUNT64(x) _ae_popcount64((unsigned long long)(x))
 #endif
+#if defined(__x86_64__) && defined(__GNUC__) && !defined(__clang__)
+static inline AETHER_MAYBE_UNUSED int _ae_shift_add_i32(int x, int y, unsigned k) {
+    return (int32_t)((uint32_t)((int64_t)y - x) + ((uint32_t)x << k));
+}
+#else
+#define _ae_shift_add_i32(x,y,k) (((x) * (int)((1u << (k)) - 1u)) + (y))
+#endif
+static inline AETHER_MAYBE_UNUSED int _ae_serial_mod_i32(int x, int d, int64_t m, unsigned k) {
+#if defined(__x86_64__) && defined(__GNUC__) && !defined(__clang__)
+    int64_t q = ((int64_t)x * m) >> k;
+    int64_t y = (int64_t)x - ((x >> 31) & d);
+    return (int)(y - q * d);
+#else
+    (void)m; (void)k; return x % d;
+#endif
+}
 static inline AETHER_MAYBE_UNUSED int _ae_div_i32(int a, int b, const char* where) {
     if (b == 0) aether_panic(where);
     return b == -1 ? (int)((unsigned int)0 - (unsigned int)a) : a / b;
@@ -791,6 +807,8 @@ _aether_interp_print("  open %s\n", (const void*)(name));
 #line 17 "examples/01-language/16-defer.ae"
     {
         const char* _builder_ret = aether_uniform_heap_str((const char*)(name), 0);
+#line 17 "examples/01-language/16-defer.ae"
+#line 17 "examples/01-language/16-defer.ae"
         return _builder_ret;
     }
 }
@@ -818,6 +836,7 @@ if (rooms == 1) {
 #line 29 "examples/01-language/16-defer.ae"
             {
                 const char* _builder_ret = ((const char*)&_ae_slit_99d3e471816db9df);
+#line 29 "examples/01-language/16-defer.ae"
                 /* deferred */ {
                     aether_unwind_forget_tok(_ae_dt0, (const void*)_ae_dfc0);
 #line 27 "examples/01-language/16-defer.ae"
@@ -825,6 +844,7 @@ close_door(a);
                 }
                 /* deferred */ aether_unwind_forget((const void*)&b); aether_heap_str_free(b); b = NULL;
                 /* deferred */ aether_unwind_forget((const void*)&a); aether_heap_str_free(a); a = NULL;
+#line 29 "examples/01-language/16-defer.ae"
                 return _builder_ret;
             }
         }
@@ -837,6 +857,7 @@ close_door(a);
 #line 33 "examples/01-language/16-defer.ae"
     {
         const char* _builder_ret = ((const char*)&_ae_slit_4fab347fdd9c4496);
+#line 33 "examples/01-language/16-defer.ae"
         /* deferred */ {
             aether_unwind_forget_tok(_ae_dt1, (const void*)_ae_dfc1);
 #line 32 "examples/01-language/16-defer.ae"
@@ -849,6 +870,7 @@ close_door(a);
         }
         /* deferred */ aether_unwind_forget((const void*)&b); aether_heap_str_free(b); b = NULL;
         /* deferred */ aether_unwind_forget((const void*)&a); aether_heap_str_free(a); a = NULL;
+#line 33 "examples/01-language/16-defer.ae"
         return _builder_ret;
     }
     /* deferred */ {
@@ -875,6 +897,7 @@ if (amount > 100) {
 #line 41 "examples/01-language/16-defer.ae"
             {
                 _tuple_int_string _builder_ret = (_tuple_int_string){0, ((const char*)&_ae_slit_6bc8e5e0ef2de7a2)};
+#line 41 "examples/01-language/16-defer.ae"
                 if ((_builder_ret._1 && aether_string_data((const void*)_builder_ret._1)[0])) {
                     /* deferred (catch) */ {
 #line 39 "examples/01-language/16-defer.ae"
@@ -887,6 +910,7 @@ _aether_interp_print("  roll back %d\n", (int)amount);
 _aether_interp_print("  commit %d\n", (int)amount);
                     }
                 }
+#line 41 "examples/01-language/16-defer.ae"
                 return _builder_ret;
             }
         }
@@ -894,10 +918,12 @@ _aether_interp_print("  commit %d\n", (int)amount);
 #line 43 "examples/01-language/16-defer.ae"
     {
         _tuple_int_string _builder_ret = (_tuple_int_string){ ._0 = amount, ._1 = aether_uniform_heap_str((const char*)(""), 0) };
+#line 43 "examples/01-language/16-defer.ae"
         /* deferred (try) */ {
 #line 38 "examples/01-language/16-defer.ae"
 _aether_interp_print("  commit %d\n", (int)amount);
         }
+#line 43 "examples/01-language/16-defer.ae"
         return _builder_ret;
     }
 }
@@ -935,7 +961,9 @@ void* names = list_new();
 list_add((void*)(names), (void*)((const char*)&_ae_slit_8a02ab28893c0b2d));
 #line 58 "examples/01-language/16-defer.ae"
         {
+#line 58 "examples/01-language/16-defer.ae"
 int i = 0;
+#line 58 "examples/01-language/16-defer.ae"
             for (; (i < 3); (++(i))) {
                 {
 #line 59 "examples/01-language/16-defer.ae"

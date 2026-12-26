@@ -172,6 +172,22 @@ static inline AETHER_MAYBE_UNUSED int _ae_popcount64(unsigned long long x) {
 #  define _AE_CLZ64(x) _ae_clz64((unsigned long long)(x))
 #  define _AE_POPCOUNT64(x) _ae_popcount64((unsigned long long)(x))
 #endif
+#if defined(__x86_64__) && defined(__GNUC__) && !defined(__clang__)
+static inline AETHER_MAYBE_UNUSED int _ae_shift_add_i32(int x, int y, unsigned k) {
+    return (int32_t)((uint32_t)((int64_t)y - x) + ((uint32_t)x << k));
+}
+#else
+#define _ae_shift_add_i32(x,y,k) (((x) * (int)((1u << (k)) - 1u)) + (y))
+#endif
+static inline AETHER_MAYBE_UNUSED int _ae_serial_mod_i32(int x, int d, int64_t m, unsigned k) {
+#if defined(__x86_64__) && defined(__GNUC__) && !defined(__clang__)
+    int64_t q = ((int64_t)x * m) >> k;
+    int64_t y = (int64_t)x - ((x >> 31) & d);
+    return (int)(y - q * d);
+#else
+    (void)m; (void)k; return x % d;
+#endif
+}
 static inline AETHER_MAYBE_UNUSED int _ae_div_i32(int a, int b, const char* where) {
     if (b == 0) aether_panic(where);
     return b == -1 ? (int)((unsigned int)0 - (unsigned int)a) : a / b;
@@ -722,6 +738,8 @@ if (x < y) {
 #line 23 "examples/04-interop/03-callbacks.ae"
             {
                 int _builder_ret = (-(1));
+#line 23 "examples/04-interop/03-callbacks.ae"
+#line 23 "examples/04-interop/03-callbacks.ae"
                 return _builder_ret;
             }
         }
@@ -732,6 +750,8 @@ if (x > y) {
 #line 26 "examples/04-interop/03-callbacks.ae"
             {
                 int _builder_ret = 1;
+#line 26 "examples/04-interop/03-callbacks.ae"
+#line 26 "examples/04-interop/03-callbacks.ae"
                 return _builder_ret;
             }
         }
@@ -739,6 +759,8 @@ if (x > y) {
 #line 28 "examples/04-interop/03-callbacks.ae"
     {
         int _builder_ret = 0;
+#line 28 "examples/04-interop/03-callbacks.ae"
+#line 28 "examples/04-interop/03-callbacks.ae"
         return _builder_ret;
     }
 }
@@ -748,6 +770,8 @@ AETHER_WEAK_DEF int by_value_desc(void* a, void* b) {
 #line 34 "examples/04-interop/03-callbacks.ae"
     {
         int _builder_ret = by_value(b, a);
+#line 34 "examples/04-interop/03-callbacks.ae"
+#line 34 "examples/04-interop/03-callbacks.ae"
         return _builder_ret;
     }
 }
@@ -760,7 +784,9 @@ static AETHER_MAYBE_UNUSED const char* show__aether_view(AetherSlice xs) {
 { const char* _ae_new = ((const char*)&_ae_slit_cbf29ce484222325); const char* _tmp_old = out; out = _ae_new; aether_heap_str_free(_tmp_old); }
 #line 39 "examples/04-interop/03-callbacks.ae"
     {
+#line 39 "examples/04-interop/03-callbacks.ae"
 int i = 0;
+#line 39 "examples/04-interop/03-callbacks.ae"
         for (; (i < (aether_slice_len_int(xs))); (++(i))) {
             {
 #line 40 "examples/04-interop/03-callbacks.ae"
@@ -771,7 +797,9 @@ int i = 0;
 #line 42 "examples/04-interop/03-callbacks.ae"
     {
         const char* _builder_ret = aether_uniform_heap_str((const char*)(out), 0);
+#line 42 "examples/04-interop/03-callbacks.ae"
         /* deferred */ aether_unwind_forget((const void*)&out); aether_heap_str_free(out); out = NULL;
+#line 42 "examples/04-interop/03-callbacks.ae"
         return _builder_ret;
     }
     /* deferred */ aether_unwind_forget((const void*)&out); aether_heap_str_free(out); out = NULL;
@@ -786,7 +814,9 @@ const char* show(AetherSlice xs) {
 { const char* _ae_new = ((const char*)&_ae_slit_cbf29ce484222325); const char* _tmp_old = out; out = _ae_new; aether_heap_str_free(_tmp_old); }
 #line 39 "examples/04-interop/03-callbacks.ae"
     {
+#line 39 "examples/04-interop/03-callbacks.ae"
 int i = 0;
+#line 39 "examples/04-interop/03-callbacks.ae"
         for (; (i < (aether_slice_len_int(xs))); (++(i))) {
             {
 #line 40 "examples/04-interop/03-callbacks.ae"
@@ -797,7 +827,9 @@ int i = 0;
 #line 42 "examples/04-interop/03-callbacks.ae"
     {
         const char* _builder_ret = aether_uniform_heap_str((const char*)(out), 0);
+#line 42 "examples/04-interop/03-callbacks.ae"
         /* deferred */ aether_unwind_forget((const void*)&out); aether_heap_str_free(out); out = NULL;
+#line 42 "examples/04-interop/03-callbacks.ae"
         return _builder_ret;
     }
     /* deferred */ aether_unwind_forget((const void*)&out); aether_heap_str_free(out); out = NULL;

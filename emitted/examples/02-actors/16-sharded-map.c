@@ -174,6 +174,22 @@ static inline AETHER_MAYBE_UNUSED int _ae_popcount64(unsigned long long x) {
 #  define _AE_CLZ64(x) _ae_clz64((unsigned long long)(x))
 #  define _AE_POPCOUNT64(x) _ae_popcount64((unsigned long long)(x))
 #endif
+#if defined(__x86_64__) && defined(__GNUC__) && !defined(__clang__)
+static inline AETHER_MAYBE_UNUSED int _ae_shift_add_i32(int x, int y, unsigned k) {
+    return (int32_t)((uint32_t)((int64_t)y - x) + ((uint32_t)x << k));
+}
+#else
+#define _ae_shift_add_i32(x,y,k) (((x) * (int)((1u << (k)) - 1u)) + (y))
+#endif
+static inline AETHER_MAYBE_UNUSED int _ae_serial_mod_i32(int x, int d, int64_t m, unsigned k) {
+#if defined(__x86_64__) && defined(__GNUC__) && !defined(__clang__)
+    int64_t q = ((int64_t)x * m) >> k;
+    int64_t y = (int64_t)x - ((x >> 31) & d);
+    return (int)(y - q * d);
+#else
+    (void)m; (void)k; return x % d;
+#endif
+}
 static inline AETHER_MAYBE_UNUSED int _ae_div_i32(int a, int b, const char* where) {
     if (b == 0) aether_panic(where);
     return b == -1 ? (int)((unsigned int)0 - (unsigned int)a) : a / b;
@@ -1436,7 +1452,9 @@ int64_t h = 2166136261;
 int n = aether_string_length_inline(key);
 #line 63 "examples/02-actors/16-sharded-map.ae"
     {
+#line 63 "examples/02-actors/16-sharded-map.ae"
 int i = 0;
+#line 63 "examples/02-actors/16-sharded-map.ae"
         for (; (i < n); (++(i))) {
             {
 #line 64 "examples/02-actors/16-sharded-map.ae"
@@ -1449,6 +1467,8 @@ h = (h & (int64_t)0x7FFFFFFF);
 #line 67 "examples/02-actors/16-sharded-map.ae"
     {
         int _builder_ret = ((int)(_ae_mod_i64(h, ae_const_SHARDS, "division_by_zero: division by zero at " "examples/02-actors/16-sharded-map.ae" ":67:15")));
+#line 67 "examples/02-actors/16-sharded-map.ae"
+#line 67 "examples/02-actors/16-sharded-map.ae"
         return _builder_ret;
     }
 }
@@ -1461,6 +1481,8 @@ if (map == NULL) {
 #line 79 "std/map/module.ae"
             {
                 _tuple_string_string _builder_ret = (_tuple_string_string){aether_uniform_heap_str((const char*)(NULL), 0), ((const char*)&_ae_slit_0b26e6e9c6c16f32)};
+#line 79 "std/map/module.ae"
+#line 79 "std/map/module.ae"
                 return _builder_ret;
             }
         }
@@ -1473,6 +1495,8 @@ if (v == NULL) {
 #line 83 "std/map/module.ae"
             {
                 _tuple_string_string _builder_ret = (_tuple_string_string){aether_uniform_heap_str((const char*)(NULL), 0), ((const char*)&_ae_slit_cbf29ce484222325)};
+#line 83 "std/map/module.ae"
+#line 83 "std/map/module.ae"
                 return _builder_ret;
             }
         }
@@ -1483,6 +1507,8 @@ if (aether_string_is_string(v) == 0) {
 #line 86 "std/map/module.ae"
             {
                 _tuple_string_string _builder_ret = (_tuple_string_string){aether_uniform_heap_str((const char*)(NULL), 0), ((const char*)&_ae_slit_07605f1c8d2c9d62)};
+#line 86 "std/map/module.ae"
+#line 86 "std/map/module.ae"
                 return _builder_ret;
             }
         }
@@ -1490,6 +1516,8 @@ if (aether_string_is_string(v) == 0) {
 #line 88 "std/map/module.ae"
     {
         _tuple_string_string _builder_ret = (_tuple_string_string){aether_uniform_heap_str((const char*)(v), 0), ((const char*)&_ae_slit_cbf29ce484222325)};
+#line 88 "std/map/module.ae"
+#line 88 "std/map/module.ae"
         return _builder_ret;
     }
 }
@@ -1542,7 +1570,9 @@ const char* keys[6] = {((const char*)&_ae_slit_8ac625bb85ed202b), ((const char*)
         (void)keys;
 #line 74 "examples/02-actors/16-sharded-map.ae"
         {
+#line 74 "examples/02-actors/16-sharded-map.ae"
 int i = 0;
+#line 74 "examples/02-actors/16-sharded-map.ae"
             for (; (i < (6)); (++(i))) {
                 {
 #line 75 "examples/02-actors/16-sharded-map.ae"
@@ -1552,7 +1582,9 @@ int i = 0;
         }
 #line 79 "examples/02-actors/16-sharded-map.ae"
         {
+#line 79 "examples/02-actors/16-sharded-map.ae"
 int i = 0;
+#line 79 "examples/02-actors/16-sharded-map.ae"
             for (; (i < (6)); (++(i))) {
                 {
 #line 80 "examples/02-actors/16-sharded-map.ae"
@@ -1583,7 +1615,9 @@ _AE_SEQ_OPEN _AE_SEQ_LET(_ae_at7) (void*)(shards[aether_array_index((int64_t)(sh
 #line 88 "examples/02-actors/16-sharded-map.ae"
         scheduler_send_batch_start();
         {
+#line 88 "examples/02-actors/16-sharded-map.ae"
 int i = 0;
+#line 88 "examples/02-actors/16-sharded-map.ae"
             for (; (i < (4)); (++(i))) {
                 {
 #line 89 "examples/02-actors/16-sharded-map.ae"

@@ -172,6 +172,22 @@ static inline AETHER_MAYBE_UNUSED int _ae_popcount64(unsigned long long x) {
 #  define _AE_CLZ64(x) _ae_clz64((unsigned long long)(x))
 #  define _AE_POPCOUNT64(x) _ae_popcount64((unsigned long long)(x))
 #endif
+#if defined(__x86_64__) && defined(__GNUC__) && !defined(__clang__)
+static inline AETHER_MAYBE_UNUSED int _ae_shift_add_i32(int x, int y, unsigned k) {
+    return (int32_t)((uint32_t)((int64_t)y - x) + ((uint32_t)x << k));
+}
+#else
+#define _ae_shift_add_i32(x,y,k) (((x) * (int)((1u << (k)) - 1u)) + (y))
+#endif
+static inline AETHER_MAYBE_UNUSED int _ae_serial_mod_i32(int x, int d, int64_t m, unsigned k) {
+#if defined(__x86_64__) && defined(__GNUC__) && !defined(__clang__)
+    int64_t q = ((int64_t)x * m) >> k;
+    int64_t y = (int64_t)x - ((x >> 31) & d);
+    return (int)(y - q * d);
+#else
+    (void)m; (void)k; return x % d;
+#endif
+}
 static inline AETHER_MAYBE_UNUSED int _ae_div_i32(int a, int b, const char* where) {
     if (b == 0) aether_panic(where);
     return b == -1 ? (int)((unsigned int)0 - (unsigned int)a) : a / b;
@@ -1050,7 +1066,9 @@ AETHER_OWN_BODY void show__aether_body(void* v, const char* label, int depth) {
 { const char* _ae_new = ((const char*)&_ae_slit_cbf29ce484222325); const char* _tmp_old = pad; pad = _ae_new; aether_heap_str_free(_tmp_old); }
 #line 21 "examples/03-std/02-json.ae"
     {
+#line 21 "examples/03-std/02-json.ae"
 int i = 0;
+#line 21 "examples/03-std/02-json.ae"
         for (; (i < depth); (++(i))) {
             {
 #line 22 "examples/03-std/02-json.ae"
@@ -1065,7 +1083,9 @@ char* _ad_6; int _ad_6_j;     {
 { const char* _ad_0 = (const char*)(pad); const char* _ad_1 = (const char*)(label); int _ad_2 = (int)(json_object_size(v)); _aether_interp_print("%s%s: object of %d\n", (const void*)(_ad_0), (const void*)(_ad_1), (int)_ad_2); };
 #line 27 "examples/03-std/02-json.ae"
             {
+#line 27 "examples/03-std/02-json.ae"
 int i = 0;
+#line 27 "examples/03-std/02-json.ae"
                 for (; (i < json_object_size(v)); (++(i))) {
                     {
 #line 28 "examples/03-std/02-json.ae"
@@ -1084,7 +1104,9 @@ show__aether_body(child, key, (depth + 1));
 { const char* _ad_3 = (const char*)(pad); const char* _ad_4 = (const char*)(label); int _ad_5 = (int)(json_array_size(v)); _aether_interp_print("%s%s: array of %d\n", (const void*)(_ad_3), (const void*)(_ad_4), (int)_ad_5); };
 #line 34 "examples/03-std/02-json.ae"
             {
+#line 34 "examples/03-std/02-json.ae"
 int i = 0;
+#line 34 "examples/03-std/02-json.ae"
                 for (; (i < json_array_size(v)); (++(i))) {
                     {
 #line 35 "examples/03-std/02-json.ae"
@@ -1137,6 +1159,8 @@ if (value == NULL) {
 #line 131 "std/json/module.ae"
             {
                 _tuple_ptr_string _builder_ret = (_tuple_ptr_string){NULL, (const char*)(aether_string_adopt(string_concat(json_last_error(), ((const char*)&_ae_slit_cbf29ce484222325))))};
+#line 131 "std/json/module.ae"
+#line 131 "std/json/module.ae"
                 return _builder_ret;
             }
         }
@@ -1144,6 +1168,8 @@ if (value == NULL) {
 #line 133 "std/json/module.ae"
     {
         _tuple_ptr_string _builder_ret = (_tuple_ptr_string){value, ((const char*)&_ae_slit_cbf29ce484222325)};
+#line 133 "std/json/module.ae"
+#line 133 "std/json/module.ae"
         return _builder_ret;
     }
 }
@@ -1160,7 +1186,9 @@ if (raw == NULL) {
 #line 173 "std/json/module.ae"
             {
                 _tuple_string_string _builder_ret = (_tuple_string_string){((const char*)&_ae_slit_cbf29ce484222325), ((const char*)&_ae_slit_2f2a3c43029dd37e)};
+#line 173 "std/json/module.ae"
                 /* deferred */ aether_unwind_forget((const void*)&raw); aether_heap_str_free(raw); raw = NULL;
+#line 173 "std/json/module.ae"
                 return _builder_ret;
             }
         }
@@ -1168,7 +1196,9 @@ if (raw == NULL) {
 #line 175 "std/json/module.ae"
     {
         _tuple_string_string _builder_ret = (_tuple_string_string){(const char*)(aether_string_adopt(string_concat(raw, ((const char*)&_ae_slit_cbf29ce484222325)))), ((const char*)&_ae_slit_cbf29ce484222325)};
+#line 175 "std/json/module.ae"
         /* deferred */ aether_unwind_forget((const void*)&raw); aether_heap_str_free(raw); raw = NULL;
+#line 175 "std/json/module.ae"
         return _builder_ret;
     }
     /* deferred */ aether_unwind_forget((const void*)&raw); aether_heap_str_free(raw); raw = NULL;
@@ -1184,6 +1214,8 @@ if (raw == NULL) {
 #line 184 "std/json/module.ae"
             {
                 _tuple_string_string _builder_ret = (_tuple_string_string){((const char*)&_ae_slit_cbf29ce484222325), ((const char*)&_ae_slit_07605f1c8d2c9d62)};
+#line 184 "std/json/module.ae"
+#line 184 "std/json/module.ae"
                 return _builder_ret;
             }
         }
@@ -1191,6 +1223,8 @@ if (raw == NULL) {
 #line 187 "std/json/module.ae"
     {
         _tuple_string_string _builder_ret = (_tuple_string_string){(const char*)(bytes_string_from_ptr(raw, json_get_string_length(value))), ((const char*)&_ae_slit_cbf29ce484222325)};
+#line 187 "std/json/module.ae"
+#line 187 "std/json/module.ae"
         return _builder_ret;
     }
 }
@@ -1203,6 +1237,8 @@ if (json_type(obj) != ae_const_json_JSON_OBJECT) {
 #line 198 "std/json/module.ae"
             {
                 _tuple_ptr_string _builder_ret = (_tuple_ptr_string){NULL, ((const char*)&_ae_slit_dd63a28e8a957270)};
+#line 198 "std/json/module.ae"
+#line 198 "std/json/module.ae"
                 return _builder_ret;
             }
         }
@@ -1212,6 +1248,8 @@ void* v = json_object_get_raw(obj, key);
 #line 201 "std/json/module.ae"
     {
         _tuple_ptr_string _builder_ret = (_tuple_ptr_string){v, ((const char*)&_ae_slit_cbf29ce484222325)};
+#line 201 "std/json/module.ae"
+#line 201 "std/json/module.ae"
         return _builder_ret;
     }
 }
@@ -1224,6 +1262,8 @@ if (json_object_set_raw(obj, key, value) == 0) {
 #line 210 "std/json/module.ae"
             {
                 const char* _builder_ret = ((const char*)&_ae_slit_dd63a28e8a957270);
+#line 210 "std/json/module.ae"
+#line 210 "std/json/module.ae"
                 return _builder_ret;
             }
         }
@@ -1231,6 +1271,8 @@ if (json_object_set_raw(obj, key, value) == 0) {
 #line 212 "std/json/module.ae"
     {
         const char* _builder_ret = ((const char*)&_ae_slit_cbf29ce484222325);
+#line 212 "std/json/module.ae"
+#line 212 "std/json/module.ae"
         return _builder_ret;
     }
 }
@@ -1240,6 +1282,8 @@ static inline AETHER_MAYBE_UNUSED int json_object_size(void* obj) {
 #line 218 "std/json/module.ae"
     {
         int _builder_ret = json_object_size_raw(obj);
+#line 218 "std/json/module.ae"
+#line 218 "std/json/module.ae"
         return _builder_ret;
     }
 }
@@ -1252,6 +1296,8 @@ if (json_type(obj) != ae_const_json_JSON_OBJECT) {
 #line 235 "std/json/module.ae"
             {
                 _tuple_string_ptr_string _builder_ret = (_tuple_string_ptr_string){((const char*)&_ae_slit_cbf29ce484222325), NULL, ((const char*)&_ae_slit_dd63a28e8a957270)};
+#line 235 "std/json/module.ae"
+#line 235 "std/json/module.ae"
                 return _builder_ret;
             }
         }
@@ -1264,6 +1310,8 @@ if (i < 0) {
 #line 239 "std/json/module.ae"
             {
                 _tuple_string_ptr_string _builder_ret = (_tuple_string_ptr_string){((const char*)&_ae_slit_cbf29ce484222325), NULL, ((const char*)&_ae_slit_a8e0aadbc74149a1)};
+#line 239 "std/json/module.ae"
+#line 239 "std/json/module.ae"
                 return _builder_ret;
             }
         }
@@ -1274,6 +1322,8 @@ if (i >= n) {
 #line 242 "std/json/module.ae"
             {
                 _tuple_string_ptr_string _builder_ret = (_tuple_string_ptr_string){((const char*)&_ae_slit_cbf29ce484222325), NULL, ((const char*)&_ae_slit_a8e0aadbc74149a1)};
+#line 242 "std/json/module.ae"
+#line 242 "std/json/module.ae"
                 return _builder_ret;
             }
         }
@@ -1282,6 +1332,8 @@ _AE_C11_ONLY(void* _eo1;)
 #line 245 "std/json/module.ae"
     {
         _AE_AUTO(const char*) _eo0 = (_AE_SEQ_OPEN _AE_SEQ_LET(_eo1) (json_object_key_data_at(obj, i)) _AE_SEQ_NEXT bytes_string_from_ptr(_eo1, json_object_key_len_at(obj, i)) _AE_SEQ_CLOSE); _tuple_string_ptr_string _builder_ret = (_tuple_string_ptr_string){(const char*)(_eo0), json_object_value_at(obj, i), ((const char*)&_ae_slit_cbf29ce484222325)};
+#line 245 "std/json/module.ae"
+#line 245 "std/json/module.ae"
         return _builder_ret;
     }
 }
@@ -1294,6 +1346,8 @@ if (json_type(arr) != ae_const_json_JSON_ARRAY) {
 #line 258 "std/json/module.ae"
             {
                 _tuple_ptr_string _builder_ret = (_tuple_ptr_string){NULL, ((const char*)&_ae_slit_d3666f451f9936f0)};
+#line 258 "std/json/module.ae"
+#line 258 "std/json/module.ae"
                 return _builder_ret;
             }
         }
@@ -1304,6 +1358,8 @@ if ((index < 0) || (index >= json_array_size(arr))) {
 #line 261 "std/json/module.ae"
             {
                 _tuple_ptr_string _builder_ret = (_tuple_ptr_string){NULL, ((const char*)&_ae_slit_a8e0aadbc74149a1)};
+#line 261 "std/json/module.ae"
+#line 261 "std/json/module.ae"
                 return _builder_ret;
             }
         }
@@ -1311,6 +1367,8 @@ if ((index < 0) || (index >= json_array_size(arr))) {
 #line 263 "std/json/module.ae"
     {
         _tuple_ptr_string _builder_ret = (_tuple_ptr_string){json_array_get_raw(arr, index), ((const char*)&_ae_slit_cbf29ce484222325)};
+#line 263 "std/json/module.ae"
+#line 263 "std/json/module.ae"
         return _builder_ret;
     }
 }
@@ -1323,6 +1381,8 @@ if (json_array_add_raw(arr, value) == 0) {
 #line 272 "std/json/module.ae"
             {
                 const char* _builder_ret = ((const char*)&_ae_slit_d3666f451f9936f0);
+#line 272 "std/json/module.ae"
+#line 272 "std/json/module.ae"
                 return _builder_ret;
             }
         }
@@ -1330,6 +1390,8 @@ if (json_array_add_raw(arr, value) == 0) {
 #line 274 "std/json/module.ae"
     {
         const char* _builder_ret = ((const char*)&_ae_slit_cbf29ce484222325);
+#line 274 "std/json/module.ae"
+#line 274 "std/json/module.ae"
         return _builder_ret;
     }
 }
@@ -1338,6 +1400,8 @@ if (json_array_add_raw(arr, value) == 0) {
 static inline AETHER_MAYBE_UNUSED void* json_obj(void) {
     {
         void* _builder_ret = json_create_object();
+#line 321 "std/json/module.ae"
+#line 321 "std/json/module.ae"
         return _builder_ret;
     }
 }
@@ -1346,6 +1410,8 @@ static inline AETHER_MAYBE_UNUSED void* json_obj(void) {
 static inline AETHER_MAYBE_UNUSED void* json_arr(void) {
     {
         void* _builder_ret = json_create_array();
+#line 322 "std/json/module.ae"
+#line 322 "std/json/module.ae"
         return _builder_ret;
     }
 }
@@ -1354,6 +1420,8 @@ static inline AETHER_MAYBE_UNUSED void* json_arr(void) {
 static inline AETHER_MAYBE_UNUSED void* json_str(const char* value) {
     {
         void* _builder_ret = json_create_string(value);
+#line 330 "std/json/module.ae"
+#line 330 "std/json/module.ae"
         return _builder_ret;
     }
 }
@@ -1362,6 +1430,8 @@ static inline AETHER_MAYBE_UNUSED void* json_str(const char* value) {
 static inline AETHER_MAYBE_UNUSED void* json_from_int(int64_t value) {
     {
         void* _builder_ret = json_create_int(value);
+#line 332 "std/json/module.ae"
+#line 332 "std/json/module.ae"
         return _builder_ret;
     }
 }
@@ -1370,6 +1440,8 @@ static inline AETHER_MAYBE_UNUSED void* json_from_int(int64_t value) {
 static inline AETHER_MAYBE_UNUSED void* json_boolean(int value) {
     {
         void* _builder_ret = json_create_bool(value);
+#line 333 "std/json/module.ae"
+#line 333 "std/json/module.ae"
         return _builder_ret;
     }
 }
@@ -1379,6 +1451,8 @@ static inline AETHER_MAYBE_UNUSED const char* json_set(void* obj, const char* ke
 #line 341 "std/json/module.ae"
     {
         const char* _builder_ret = (const char*)(json_object_set(obj, key, value));
+#line 341 "std/json/module.ae"
+#line 341 "std/json/module.ae"
         return _builder_ret;
     }
 }
@@ -1388,6 +1462,8 @@ static inline AETHER_MAYBE_UNUSED const char* json_push(void* arr, void* value) 
 #line 344 "std/json/module.ae"
     {
         const char* _builder_ret = (const char*)(json_array_add(arr, value));
+#line 344 "std/json/module.ae"
+#line 344 "std/json/module.ae"
         return _builder_ret;
     }
 }
@@ -1398,6 +1474,8 @@ _tuple_string_string _ae_ct0;
 #line 351 "std/json/module.ae"
     {
         _tuple_string_string _builder_ret = (_ae_ct0 = json_stringify(value), _ae_ct0);
+#line 351 "std/json/module.ae"
+#line 351 "std/json/module.ae"
         return _builder_ret;
     }
 }
@@ -1407,6 +1485,8 @@ static inline AETHER_MAYBE_UNUSED const char* bytes_string_from_ptr(void* src, i
 #line 167 "std/bytes/module.ae"
     {
         const char* _builder_ret = (const char*)(aether_string_adopt(aether_bytes_string_from_ptr(src, length)));
+#line 167 "std/bytes/module.ae"
+#line 167 "std/bytes/module.ae"
         return _builder_ret;
     }
 }

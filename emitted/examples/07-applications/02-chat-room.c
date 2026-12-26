@@ -172,6 +172,22 @@ static inline AETHER_MAYBE_UNUSED int _ae_popcount64(unsigned long long x) {
 #  define _AE_CLZ64(x) _ae_clz64((unsigned long long)(x))
 #  define _AE_POPCOUNT64(x) _ae_popcount64((unsigned long long)(x))
 #endif
+#if defined(__x86_64__) && defined(__GNUC__) && !defined(__clang__)
+static inline AETHER_MAYBE_UNUSED int _ae_shift_add_i32(int x, int y, unsigned k) {
+    return (int32_t)((uint32_t)((int64_t)y - x) + ((uint32_t)x << k));
+}
+#else
+#define _ae_shift_add_i32(x,y,k) (((x) * (int)((1u << (k)) - 1u)) + (y))
+#endif
+static inline AETHER_MAYBE_UNUSED int _ae_serial_mod_i32(int x, int d, int64_t m, unsigned k) {
+#if defined(__x86_64__) && defined(__GNUC__) && !defined(__clang__)
+    int64_t q = ((int64_t)x * m) >> k;
+    int64_t y = (int64_t)x - ((x >> 31) & d);
+    return (int)(y - q * d);
+#else
+    (void)m; (void)k; return x % d;
+#endif
+}
 static inline AETHER_MAYBE_UNUSED int _ae_div_i32(int a, int b, const char* where) {
     if (b == 0) aether_panic(where);
     return b == -1 ? (int)((unsigned int)0 - (unsigned int)a) : a / b;
@@ -1113,8 +1129,10 @@ if (AETHER_STATE_LOAD(self->count) == ae_const_ROOM_SIZE) {
         {
 #line 62 "examples/07-applications/02-chat-room.ae"
             {
+#line 62 "examples/07-applications/02-chat-room.ae"
 int i = 0;
                 (void)i;
+#line 62 "examples/07-applications/02-chat-room.ae"
                 for (; (i < AETHER_STATE_LOAD(self->count)); (++(i))) {
                     {
 #line 63 "examples/07-applications/02-chat-room.ae"
@@ -1140,8 +1158,10 @@ static AETHER_HOT void Room_handle_Say(Room* self, void* _msg_data) {
     const char* text = _pattern->text;
 #line 72 "examples/07-applications/02-chat-room.ae"
     {
+#line 72 "examples/07-applications/02-chat-room.ae"
 int i = 0;
         (void)i;
+#line 72 "examples/07-applications/02-chat-room.ae"
         for (; (i < AETHER_STATE_LOAD(self->count)); (++(i))) {
             {
 #line 73 "examples/07-applications/02-chat-room.ae"
@@ -1164,8 +1184,10 @@ int gone = (-(1));
     (void)gone;
 #line 80 "examples/07-applications/02-chat-room.ae"
     {
+#line 80 "examples/07-applications/02-chat-room.ae"
 int i = 0;
         (void)i;
+#line 80 "examples/07-applications/02-chat-room.ae"
         for (; (i < AETHER_STATE_LOAD(self->count)); (++(i))) {
             {
 #line 81 "examples/07-applications/02-chat-room.ae"
@@ -1183,8 +1205,10 @@ if (gone >= 0) {
         {
 #line 86 "examples/07-applications/02-chat-room.ae"
             {
+#line 86 "examples/07-applications/02-chat-room.ae"
 int i = gone;
                 (void)i;
+#line 86 "examples/07-applications/02-chat-room.ae"
                 for (; (i < (AETHER_STATE_LOAD(self->count) - 1)); (++(i))) {
                     {
 #line 87 "examples/07-applications/02-chat-room.ae"
@@ -1198,8 +1222,10 @@ int i = gone;
 aether_state_store32(&self->count, (AETHER_STATE_LOAD(self->count) - 1));
 #line 91 "examples/07-applications/02-chat-room.ae"
             {
+#line 91 "examples/07-applications/02-chat-room.ae"
 int i = 0;
                 (void)i;
+#line 91 "examples/07-applications/02-chat-room.ae"
                 for (; (i < AETHER_STATE_LOAD(self->count)); (++(i))) {
                     {
 #line 92 "examples/07-applications/02-chat-room.ae"
@@ -1404,7 +1430,9 @@ Member* people[3] = {ada, bo, cy};
         (void)people;
 #line 117 "examples/07-applications/02-chat-room.ae"
         {
+#line 117 "examples/07-applications/02-chat-room.ae"
 int i = 0;
+#line 117 "examples/07-applications/02-chat-room.ae"
             for (; (i < (3)); (++(i))) {
                 {
 #line 118 "examples/07-applications/02-chat-room.ae"

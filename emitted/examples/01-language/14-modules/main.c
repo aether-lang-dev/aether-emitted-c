@@ -174,6 +174,22 @@ static inline AETHER_MAYBE_UNUSED int _ae_popcount64(unsigned long long x) {
 #  define _AE_CLZ64(x) _ae_clz64((unsigned long long)(x))
 #  define _AE_POPCOUNT64(x) _ae_popcount64((unsigned long long)(x))
 #endif
+#if defined(__x86_64__) && defined(__GNUC__) && !defined(__clang__)
+static inline AETHER_MAYBE_UNUSED int _ae_shift_add_i32(int x, int y, unsigned k) {
+    return (int32_t)((uint32_t)((int64_t)y - x) + ((uint32_t)x << k));
+}
+#else
+#define _ae_shift_add_i32(x,y,k) (((x) * (int)((1u << (k)) - 1u)) + (y))
+#endif
+static inline AETHER_MAYBE_UNUSED int _ae_serial_mod_i32(int x, int d, int64_t m, unsigned k) {
+#if defined(__x86_64__) && defined(__GNUC__) && !defined(__clang__)
+    int64_t q = ((int64_t)x * m) >> k;
+    int64_t y = (int64_t)x - ((x >> 31) & d);
+    return (int)(y - q * d);
+#else
+    (void)m; (void)k; return x % d;
+#endif
+}
 static inline AETHER_MAYBE_UNUSED int _ae_div_i32(int a, int b, const char* where) {
     if (b == 0) aether_panic(where);
     return b == -1 ? (int)((unsigned int)0 - (unsigned int)a) : a / b;
@@ -999,6 +1015,8 @@ static inline AETHER_MAYBE_UNUSED int geometry_area(geometry_Rect r) {
 #line 27 "examples/01-language/14-modules/lib/geometry/module.ae"
     {
         int _builder_ret = (r.w * r.h);
+#line 27 "examples/01-language/14-modules/lib/geometry/module.ae"
+#line 27 "examples/01-language/14-modules/lib/geometry/module.ae"
         return _builder_ret;
     }
 }
@@ -1008,6 +1026,8 @@ static inline AETHER_MAYBE_UNUSED int geometry_diagonal_squared(geometry_Rect r)
 #line 31 "examples/01-language/14-modules/lib/geometry/module.ae"
     {
         int _builder_ret = geometry__hypot2(r.w, r.h);
+#line 31 "examples/01-language/14-modules/lib/geometry/module.ae"
+#line 31 "examples/01-language/14-modules/lib/geometry/module.ae"
         return _builder_ret;
     }
 }
@@ -1017,6 +1037,8 @@ static inline AETHER_MAYBE_UNUSED geometry_Rect geometry_unit_square(void) {
 #line 35 "examples/01-language/14-modules/lib/geometry/module.ae"
     {
         geometry_Rect _builder_ret = (geometry_Rect){.corner = (geometry_Point){.x = 0, .y = 0}, .w = ae_const_geometry_UNIT, .h = ae_const_geometry_UNIT};
+#line 35 "examples/01-language/14-modules/lib/geometry/module.ae"
+#line 35 "examples/01-language/14-modules/lib/geometry/module.ae"
         return _builder_ret;
     }
 }
@@ -1026,6 +1048,8 @@ static inline AETHER_MAYBE_UNUSED int geometry__hypot2(int a, int b) {
 #line 39 "examples/01-language/14-modules/lib/geometry/module.ae"
     {
         int _builder_ret = ((a * a) + (b * b));
+#line 39 "examples/01-language/14-modules/lib/geometry/module.ae"
+#line 39 "examples/01-language/14-modules/lib/geometry/module.ae"
         return _builder_ret;
     }
 }

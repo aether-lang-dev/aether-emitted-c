@@ -172,6 +172,22 @@ static inline AETHER_MAYBE_UNUSED int _ae_popcount64(unsigned long long x) {
 #  define _AE_CLZ64(x) _ae_clz64((unsigned long long)(x))
 #  define _AE_POPCOUNT64(x) _ae_popcount64((unsigned long long)(x))
 #endif
+#if defined(__x86_64__) && defined(__GNUC__) && !defined(__clang__)
+static inline AETHER_MAYBE_UNUSED int _ae_shift_add_i32(int x, int y, unsigned k) {
+    return (int32_t)((uint32_t)((int64_t)y - x) + ((uint32_t)x << k));
+}
+#else
+#define _ae_shift_add_i32(x,y,k) (((x) * (int)((1u << (k)) - 1u)) + (y))
+#endif
+static inline AETHER_MAYBE_UNUSED int _ae_serial_mod_i32(int x, int d, int64_t m, unsigned k) {
+#if defined(__x86_64__) && defined(__GNUC__) && !defined(__clang__)
+    int64_t q = ((int64_t)x * m) >> k;
+    int64_t y = (int64_t)x - ((x >> 31) & d);
+    return (int)(y - q * d);
+#else
+    (void)m; (void)k; return x % d;
+#endif
+}
 static inline AETHER_MAYBE_UNUSED int _ae_div_i32(int a, int b, const char* where) {
     if (b == 0) aether_panic(where);
     return b == -1 ? (int)((unsigned int)0 - (unsigned int)a) : a / b;
@@ -903,8 +919,10 @@ static AETHER_HOT void Ingest_handle_Burst(Ingest* self, void* _msg_data) {
 const char* _ts0; 
 #line 31 "examples/02-actors/14-bounded-mailbox.ae"
     {
+#line 31 "examples/02-actors/14-bounded-mailbox.ae"
 int i = 1;
         (void)i;
+#line 31 "examples/02-actors/14-bounded-mailbox.ae"
         for (; (i < (n + 1)); (++(i))) {
             {
 #line 32 "examples/02-actors/14-bounded-mailbox.ae"
@@ -934,8 +952,10 @@ static AETHER_HOT void Ingest_handle_Flood(Ingest* self, void* _msg_data) {
     intptr_t n = _pattern->n;
 #line 41 "examples/02-actors/14-bounded-mailbox.ae"
     {
+#line 41 "examples/02-actors/14-bounded-mailbox.ae"
 int i = 1;
         (void)i;
+#line 41 "examples/02-actors/14-bounded-mailbox.ae"
         for (; (i < (n + 1)); (++(i))) {
             {
 #line 42 "examples/02-actors/14-bounded-mailbox.ae"
@@ -1113,6 +1133,8 @@ static inline AETHER_MAYBE_UNUSED int64_t actors_full_drops(void* ref) {
 #line 177 "std/actors/module.ae"
     {
         int64_t _builder_ret = aether_actor_full_drops(ref);
+#line 177 "std/actors/module.ae"
+#line 177 "std/actors/module.ae"
         return _builder_ret;
     }
 }

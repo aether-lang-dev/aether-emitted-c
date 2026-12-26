@@ -176,6 +176,22 @@ static inline AETHER_MAYBE_UNUSED int _ae_popcount64(unsigned long long x) {
 #  define _AE_CLZ64(x) _ae_clz64((unsigned long long)(x))
 #  define _AE_POPCOUNT64(x) _ae_popcount64((unsigned long long)(x))
 #endif
+#if defined(__x86_64__) && defined(__GNUC__) && !defined(__clang__)
+static inline AETHER_MAYBE_UNUSED int _ae_shift_add_i32(int x, int y, unsigned k) {
+    return (int32_t)((uint32_t)((int64_t)y - x) + ((uint32_t)x << k));
+}
+#else
+#define _ae_shift_add_i32(x,y,k) (((x) * (int)((1u << (k)) - 1u)) + (y))
+#endif
+static inline AETHER_MAYBE_UNUSED int _ae_serial_mod_i32(int x, int d, int64_t m, unsigned k) {
+#if defined(__x86_64__) && defined(__GNUC__) && !defined(__clang__)
+    int64_t q = ((int64_t)x * m) >> k;
+    int64_t y = (int64_t)x - ((x >> 31) & d);
+    return (int)(y - q * d);
+#else
+    (void)m; (void)k; return x % d;
+#endif
+}
 static inline AETHER_MAYBE_UNUSED int _ae_div_i32(int a, int b, const char* where) {
     if (b == 0) aether_panic(where);
     return b == -1 ? (int)((unsigned int)0 - (unsigned int)a) : a / b;
@@ -1474,6 +1490,8 @@ static inline AETHER_MAYBE_UNUSED int capsicum_available(void) {
 #line 126 "std/capsicum/module.ae"
     {
         int _builder_ret = aether_capsicum_available();
+#line 126 "std/capsicum/module.ae"
+#line 126 "std/capsicum/module.ae"
         return _builder_ret;
     }
 }
@@ -1483,6 +1501,8 @@ static inline AETHER_MAYBE_UNUSED int capsicum_enter(void) {
 #line 131 "std/capsicum/module.ae"
     {
         int _builder_ret = aether_capsicum_enter();
+#line 131 "std/capsicum/module.ae"
+#line 131 "std/capsicum/module.ae"
         return _builder_ret;
     }
 }
@@ -1492,6 +1512,8 @@ static inline AETHER_MAYBE_UNUSED int capsicum_in_mode(void) {
 #line 136 "std/capsicum/module.ae"
     {
         int _builder_ret = aether_capsicum_in_mode();
+#line 136 "std/capsicum/module.ae"
+#line 136 "std/capsicum/module.ae"
         return _builder_ret;
     }
 }
@@ -1501,6 +1523,8 @@ static inline AETHER_MAYBE_UNUSED int capsicum_rights_limit(int fd, int rights_m
 #line 141 "std/capsicum/module.ae"
     {
         int _builder_ret = aether_capsicum_rights_limit(fd, rights_mask);
+#line 141 "std/capsicum/module.ae"
+#line 141 "std/capsicum/module.ae"
         return _builder_ret;
     }
 }
@@ -1516,6 +1540,8 @@ if (handle == NULL) {
 #line 461 "std/fs/module.ae"
             {
                 _tuple_ptr_string _builder_ret = (_tuple_ptr_string){NULL, ((const char*)&_ae_slit_806920ba25d4811c)};
+#line 461 "std/fs/module.ae"
+#line 461 "std/fs/module.ae"
                 return _builder_ret;
             }
         }
@@ -1523,6 +1549,8 @@ if (handle == NULL) {
 #line 463 "std/fs/module.ae"
     {
         _tuple_ptr_string _builder_ret = (_tuple_ptr_string){handle, ((const char*)&_ae_slit_cbf29ce484222325)};
+#line 463 "std/fs/module.ae"
+#line 463 "std/fs/module.ae"
         return _builder_ret;
     }
 }
@@ -1535,6 +1563,8 @@ if (handle == NULL) {
 #line 472 "std/fs/module.ae"
             {
                 const char* _builder_ret = ((const char*)&_ae_slit_193cc3cae0763802);
+#line 472 "std/fs/module.ae"
+#line 472 "std/fs/module.ae"
                 return _builder_ret;
             }
         }
@@ -1545,6 +1575,8 @@ if (file_close_raw(handle) < 0) {
 #line 475 "std/fs/module.ae"
             {
                 const char* _builder_ret = ((const char*)&_ae_slit_f0d9808c73fdb88c);
+#line 475 "std/fs/module.ae"
+#line 475 "std/fs/module.ae"
                 return _builder_ret;
             }
         }
@@ -1552,6 +1584,8 @@ if (file_close_raw(handle) < 0) {
 #line 477 "std/fs/module.ae"
     {
         const char* _builder_ret = ((const char*)&_ae_slit_cbf29ce484222325);
+#line 477 "std/fs/module.ae"
+#line 477 "std/fs/module.ae"
         return _builder_ret;
     }
 }
@@ -1566,7 +1600,9 @@ if (handle == NULL) {
 #line 484 "std/fs/module.ae"
             {
                 _tuple_string_string _builder_ret = (_tuple_string_string){((const char*)&_ae_slit_cbf29ce484222325), ((const char*)&_ae_slit_193cc3cae0763802)};
+#line 484 "std/fs/module.ae"
                 /* deferred */ aether_unwind_forget((const void*)&text); aether_heap_str_free(text); text = NULL;
+#line 484 "std/fs/module.ae"
                 return _builder_ret;
             }
         }
@@ -1579,7 +1615,9 @@ if (text == NULL) {
 #line 488 "std/fs/module.ae"
             {
                 _tuple_string_string _builder_ret = (_tuple_string_string){((const char*)&_ae_slit_cbf29ce484222325), ((const char*)&_ae_slit_faac3bf6bb10bc2a)};
+#line 488 "std/fs/module.ae"
                 /* deferred */ aether_unwind_forget((const void*)&text); aether_heap_str_free(text); text = NULL;
+#line 488 "std/fs/module.ae"
                 return _builder_ret;
             }
         }
@@ -1587,7 +1625,9 @@ if (text == NULL) {
 #line 490 "std/fs/module.ae"
     {
         _tuple_string_string _builder_ret = (_tuple_string_string){aether_uniform_heap_str((const char*)(text), 0), ((const char*)&_ae_slit_cbf29ce484222325)};
+#line 490 "std/fs/module.ae"
         /* deferred */ aether_unwind_forget((const void*)&text); aether_heap_str_free(text); text = NULL;
+#line 490 "std/fs/module.ae"
         return _builder_ret;
     }
     /* deferred */ aether_unwind_forget((const void*)&text); aether_heap_str_free(text); text = NULL;
@@ -1607,8 +1647,10 @@ if ((intptr_t)handle == 0) {
 #line 515 "std/fs/module.ae"
             {
                 _tuple_string_string _builder_ret = (_tuple_string_string){((const char*)&_ae_slit_cbf29ce484222325), aether_uniform_heap_str((const char*)(fs_error_message(aether_string_data(path), "cannot open file")), 0)};
+#line 515 "std/fs/module.ae"
                 /* deferred */ aether_unwind_forget((const void*)&content_copy); aether_heap_str_free(content_copy); content_copy = NULL;
                 /* deferred */ aether_unwind_forget((const void*)&content); aether_heap_str_free(content); content = NULL;
+#line 515 "std/fs/module.ae"
                 return _builder_ret;
             }
         }
@@ -1623,8 +1665,10 @@ file_close_raw(handle);
 #line 520 "std/fs/module.ae"
             {
                 _tuple_string_string _builder_ret = (_tuple_string_string){((const char*)&_ae_slit_cbf29ce484222325), aether_uniform_heap_str((const char*)(fs_error_message(aether_string_data(path), "cannot read file")), 0)};
+#line 520 "std/fs/module.ae"
                 /* deferred */ aether_unwind_forget((const void*)&content_copy); aether_heap_str_free(content_copy); content_copy = NULL;
                 /* deferred */ aether_unwind_forget((const void*)&content); aether_heap_str_free(content); content = NULL;
+#line 520 "std/fs/module.ae"
                 return _builder_ret;
             }
         }
@@ -1637,8 +1681,10 @@ const char* _ae_mv0;
 #line 524 "std/fs/module.ae"
     {
         _tuple_string_string _builder_ret = (_tuple_string_string){(_ae_mv0 = content_copy, content_copy = NULL, _ae_mv0), ((const char*)&_ae_slit_cbf29ce484222325)};
+#line 524 "std/fs/module.ae"
         /* deferred */ aether_unwind_forget((const void*)&content_copy); aether_heap_str_free(content_copy); content_copy = NULL;
         /* deferred */ aether_unwind_forget((const void*)&content); aether_heap_str_free(content); content = NULL;
+#line 524 "std/fs/module.ae"
         return _builder_ret;
     }
     /* deferred */ aether_unwind_forget((const void*)&content_copy); aether_heap_str_free(content_copy); content_copy = NULL;
@@ -1650,6 +1696,8 @@ static inline AETHER_MAYBE_UNUSED int fs_fd(void* file) {
 #line 1374 "std/fs/module.ae"
     {
         int _builder_ret = file_fd_raw(file);
+#line 1374 "std/fs/module.ae"
+#line 1374 "std/fs/module.ae"
         return _builder_ret;
     }
 }

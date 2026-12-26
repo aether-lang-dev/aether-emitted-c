@@ -172,6 +172,22 @@ static inline AETHER_MAYBE_UNUSED int _ae_popcount64(unsigned long long x) {
 #  define _AE_CLZ64(x) _ae_clz64((unsigned long long)(x))
 #  define _AE_POPCOUNT64(x) _ae_popcount64((unsigned long long)(x))
 #endif
+#if defined(__x86_64__) && defined(__GNUC__) && !defined(__clang__)
+static inline AETHER_MAYBE_UNUSED int _ae_shift_add_i32(int x, int y, unsigned k) {
+    return (int32_t)((uint32_t)((int64_t)y - x) + ((uint32_t)x << k));
+}
+#else
+#define _ae_shift_add_i32(x,y,k) (((x) * (int)((1u << (k)) - 1u)) + (y))
+#endif
+static inline AETHER_MAYBE_UNUSED int _ae_serial_mod_i32(int x, int d, int64_t m, unsigned k) {
+#if defined(__x86_64__) && defined(__GNUC__) && !defined(__clang__)
+    int64_t q = ((int64_t)x * m) >> k;
+    int64_t y = (int64_t)x - ((x >> 31) & d);
+    return (int)(y - q * d);
+#else
+    (void)m; (void)k; return x % d;
+#endif
+}
 static inline AETHER_MAYBE_UNUSED int _ae_div_i32(int a, int b, const char* where) {
     if (b == 0) aether_panic(where);
     return b == -1 ? (int)((unsigned int)0 - (unsigned int)a) : a / b;
@@ -731,6 +747,8 @@ static inline AETHER_MAYBE_UNUSED _tuple_int64_t_string _aether_clause0_factoria
 #line 13 "examples/08-rosetta/04-factorial.ae"
     {
         _tuple_int64_t_string _builder_ret = (_tuple_int64_t_string){0, (const char*)(_aether_interp("no factorial of %d", (int)n))};
+#line 13 "examples/08-rosetta/04-factorial.ae"
+#line 13 "examples/08-rosetta/04-factorial.ae"
         return _builder_ret;
     }
 }
@@ -740,6 +758,8 @@ static inline AETHER_MAYBE_UNUSED _tuple_int64_t_string _aether_clause1_factoria
     (void)_pattern_0;
     {
         _tuple_int64_t_string _builder_ret = (_tuple_int64_t_string){ ._0 = 1, ._1 = aether_uniform_heap_str((const char*)(""), 0) };
+#line 15 "examples/08-rosetta/04-factorial.ae"
+#line 15 "examples/08-rosetta/04-factorial.ae"
         return _builder_ret;
     }
 }
@@ -753,6 +773,8 @@ if (_unw0._1 && aether_string_data((const void*)_unw0._1)[0]) {
 return (_tuple_int64_t_string){ ._1 = aether_uniform_heap_str((const char*)(_unw0._1), 1) }; } aether_heap_str_free((void*)_unw0._1); 
     {
         _tuple_int64_t_string _builder_ret = (_tuple_int64_t_string){ ._0 = ((int64_t)_eo0 * _unw0._0), ._1 = aether_uniform_heap_str((const char*)(""), 0) };
+#line 16 "examples/08-rosetta/04-factorial.ae"
+#line 16 "examples/08-rosetta/04-factorial.ae"
         return _builder_ret;
     }
 }
@@ -791,8 +813,10 @@ int _fi_xs_0[5] = {0, 1, 5, 10, 20};
 int64_t _fi_n_0 = (5);
             (void)_fi_n_0;
             {
+#line 19 "examples/08-rosetta/04-factorial.ae"
 int64_t _fi_i_0 = 0;
                 (void)_fi_i_0;
+#line 19 "examples/08-rosetta/04-factorial.ae"
                 for (; (_fi_i_0 < _fi_n_0); (++(_fi_i_0))) {
                     {
 int n = _fi_xs_0[_fi_i_0];

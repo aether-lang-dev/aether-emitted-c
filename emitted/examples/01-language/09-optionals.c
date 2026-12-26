@@ -172,6 +172,22 @@ static inline AETHER_MAYBE_UNUSED int _ae_popcount64(unsigned long long x) {
 #  define _AE_CLZ64(x) _ae_clz64((unsigned long long)(x))
 #  define _AE_POPCOUNT64(x) _ae_popcount64((unsigned long long)(x))
 #endif
+#if defined(__x86_64__) && defined(__GNUC__) && !defined(__clang__)
+static inline AETHER_MAYBE_UNUSED int _ae_shift_add_i32(int x, int y, unsigned k) {
+    return (int32_t)((uint32_t)((int64_t)y - x) + ((uint32_t)x << k));
+}
+#else
+#define _ae_shift_add_i32(x,y,k) (((x) * (int)((1u << (k)) - 1u)) + (y))
+#endif
+static inline AETHER_MAYBE_UNUSED int _ae_serial_mod_i32(int x, int d, int64_t m, unsigned k) {
+#if defined(__x86_64__) && defined(__GNUC__) && !defined(__clang__)
+    int64_t q = ((int64_t)x * m) >> k;
+    int64_t y = (int64_t)x - ((x >> 31) & d);
+    return (int)(y - q * d);
+#else
+    (void)m; (void)k; return x % d;
+#endif
+}
 static inline AETHER_MAYBE_UNUSED int _ae_div_i32(int a, int b, const char* where) {
     if (b == 0) aether_panic(where);
     return b == -1 ? (int)((unsigned int)0 - (unsigned int)a) : a / b;
@@ -885,7 +901,9 @@ const char* contact(User);
 static AETHER_MAYBE_UNUSED ae_opt_int find_index__aether_view(AetherSlice names, const char* wanted) {
 #line 22 "examples/01-language/09-optionals.ae"
     {
+#line 22 "examples/01-language/09-optionals.ae"
 int i = 0;
+#line 22 "examples/01-language/09-optionals.ae"
         for (; (i < (aether_slice_len_int(names))); (++(i))) {
             {
 #line 23 "examples/01-language/09-optionals.ae"
@@ -894,6 +912,8 @@ if (string_equals((*(const char**)aether_slice_view_at(names, (int64_t)(i), size
 #line 24 "examples/01-language/09-optionals.ae"
                         {
                             ae_opt_int _builder_ret = (ae_opt_int){ .has = 1, .val = i };
+#line 24 "examples/01-language/09-optionals.ae"
+#line 24 "examples/01-language/09-optionals.ae"
                             return _builder_ret;
                         }
                     }
@@ -904,6 +924,8 @@ if (string_equals((*(const char**)aether_slice_view_at(names, (int64_t)(i), size
 #line 27 "examples/01-language/09-optionals.ae"
     {
         ae_opt_int _builder_ret = (ae_opt_int){0};
+#line 27 "examples/01-language/09-optionals.ae"
+#line 27 "examples/01-language/09-optionals.ae"
         return _builder_ret;
     }
 }
@@ -913,7 +935,9 @@ ae_opt_int find_index(AetherSlice names, const char* wanted) {
     if (names.len == AETHER_SLICE_UNBOUNDED) return find_index__aether_view(names, wanted);
 #line 22 "examples/01-language/09-optionals.ae"
     {
+#line 22 "examples/01-language/09-optionals.ae"
 int i = 0;
+#line 22 "examples/01-language/09-optionals.ae"
         for (; (i < (aether_slice_len_int(names))); (++(i))) {
             {
 #line 23 "examples/01-language/09-optionals.ae"
@@ -922,6 +946,8 @@ if (string_equals((*(const char**)aether_slice_view_at(names, (int64_t)(i), size
 #line 24 "examples/01-language/09-optionals.ae"
                         {
                             ae_opt_int _builder_ret = (ae_opt_int){ .has = 1, .val = i };
+#line 24 "examples/01-language/09-optionals.ae"
+#line 24 "examples/01-language/09-optionals.ae"
                             return _builder_ret;
                         }
                     }
@@ -932,6 +958,8 @@ if (string_equals((*(const char**)aether_slice_view_at(names, (int64_t)(i), size
 #line 27 "examples/01-language/09-optionals.ae"
     {
         ae_opt_int _builder_ret = (ae_opt_int){0};
+#line 27 "examples/01-language/09-optionals.ae"
+#line 27 "examples/01-language/09-optionals.ae"
         return _builder_ret;
     }
 }
@@ -971,9 +999,11 @@ if (((email).has)) {
 #line 40 "examples/01-language/09-optionals.ae"
             {
                 const char* _builder_ret = (const char*)(_aether_interp("%s <%s>", (const void*)(u.name), (const void*)(email.val)));
+#line 40 "examples/01-language/09-optionals.ae"
                 aether_unwind_forget((const void*)&email);
                 /* deferred */
     _ae_drop_ae_opt_string(&(*(ae_opt_string*)&email));
+#line 40 "examples/01-language/09-optionals.ae"
                 return _builder_ret;
             }
         }
@@ -981,9 +1011,11 @@ if (((email).has)) {
 #line 42 "examples/01-language/09-optionals.ae"
     {
         const char* _builder_ret = (const char*)(_aether_interp("%s (no email)", (const void*)(u.name)));
+#line 42 "examples/01-language/09-optionals.ae"
         aether_unwind_forget((const void*)&email);
         /* deferred */
     _ae_drop_ae_opt_string(&(*(ae_opt_string*)&email));
+#line 42 "examples/01-language/09-optionals.ae"
         return _builder_ret;
     }
     aether_unwind_forget((const void*)&email);

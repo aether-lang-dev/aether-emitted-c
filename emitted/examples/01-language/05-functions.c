@@ -172,6 +172,22 @@ static inline AETHER_MAYBE_UNUSED int _ae_popcount64(unsigned long long x) {
 #  define _AE_CLZ64(x) _ae_clz64((unsigned long long)(x))
 #  define _AE_POPCOUNT64(x) _ae_popcount64((unsigned long long)(x))
 #endif
+#if defined(__x86_64__) && defined(__GNUC__) && !defined(__clang__)
+static inline AETHER_MAYBE_UNUSED int _ae_shift_add_i32(int x, int y, unsigned k) {
+    return (int32_t)((uint32_t)((int64_t)y - x) + ((uint32_t)x << k));
+}
+#else
+#define _ae_shift_add_i32(x,y,k) (((x) * (int)((1u << (k)) - 1u)) + (y))
+#endif
+static inline AETHER_MAYBE_UNUSED int _ae_serial_mod_i32(int x, int d, int64_t m, unsigned k) {
+#if defined(__x86_64__) && defined(__GNUC__) && !defined(__clang__)
+    int64_t q = ((int64_t)x * m) >> k;
+    int64_t y = (int64_t)x - ((x >> 31) & d);
+    return (int)(y - q * d);
+#else
+    (void)m; (void)k; return x % d;
+#endif
+}
 static inline AETHER_MAYBE_UNUSED int _ae_div_i32(int a, int b, const char* where) {
     if (b == 0) aether_panic(where);
     return b == -1 ? (int)((unsigned int)0 - (unsigned int)a) : a / b;
@@ -743,6 +759,8 @@ int area(int width, int height) {
 #line 16 "examples/01-language/05-functions.ae"
     {
         int _builder_ret = (width * height);
+#line 16 "examples/01-language/05-functions.ae"
+#line 16 "examples/01-language/05-functions.ae"
         return _builder_ret;
     }
 }
@@ -752,6 +770,8 @@ const char* greet(const char* name, const char* greeting) {
 #line 20 "examples/01-language/05-functions.ae"
     {
         const char* _builder_ret = (const char*)(_aether_interp("%s, %s!", (const void*)(greeting), (const void*)(name)));
+#line 20 "examples/01-language/05-functions.ae"
+#line 20 "examples/01-language/05-functions.ae"
         return _builder_ret;
     }
 }
@@ -761,6 +781,8 @@ _tuple_int_int divide(int a, int b) {
 #line 25 "examples/01-language/05-functions.ae"
     {
         _tuple_int_int _builder_ret = (_tuple_int_int){_ae_div_i32(a, b, "division_by_zero: division by zero at " "examples/01-language/05-functions.ae" ":25:14"), _ae_mod_i32(a, b, "division_by_zero: division by zero at " "examples/01-language/05-functions.ae" ":25:21")};
+#line 25 "examples/01-language/05-functions.ae"
+#line 25 "examples/01-language/05-functions.ae"
         return _builder_ret;
     }
 }
@@ -769,6 +791,8 @@ _tuple_int_int divide(int a, int b) {
 int square(int x) {
     {
         int _builder_ret = (x * x);
+#line 29 "examples/01-language/05-functions.ae"
+#line 29 "examples/01-language/05-functions.ae"
         return _builder_ret;
     }
 }
@@ -778,6 +802,8 @@ static inline AETHER_MAYBE_UNUSED int _aether_clause0_factorial(int _pattern_0) 
     (void)_pattern_0;
     {
         int _builder_ret = 1;
+#line 32 "examples/01-language/05-functions.ae"
+#line 32 "examples/01-language/05-functions.ae"
         return _builder_ret;
     }
 }
@@ -786,6 +812,8 @@ static inline AETHER_MAYBE_UNUSED int _aether_clause0_factorial(int _pattern_0) 
 static AETHER_MAYBE_UNUSED int _aether_clause1_factorial(int n) {
     {
         int _builder_ret = (n * factorial((n - 1)));
+#line 33 "examples/01-language/05-functions.ae"
+#line 33 "examples/01-language/05-functions.ae"
         return _builder_ret;
     }
 }
@@ -806,6 +834,8 @@ int factorial(int _arg0) {
 static inline AETHER_MAYBE_UNUSED const char* _aether_clause0_grade(int score) {
     {
         const char* _builder_ret = ((const char*)&_ae_slit_af63fc4c860222ec);
+#line 35 "examples/01-language/05-functions.ae"
+#line 35 "examples/01-language/05-functions.ae"
         return _builder_ret;
     }
 }
@@ -814,6 +844,8 @@ static inline AETHER_MAYBE_UNUSED const char* _aether_clause0_grade(int score) {
 static inline AETHER_MAYBE_UNUSED const char* _aether_clause1_grade(int score) {
     {
         const char* _builder_ret = ((const char*)&_ae_slit_af63ff4c86022805);
+#line 36 "examples/01-language/05-functions.ae"
+#line 36 "examples/01-language/05-functions.ae"
         return _builder_ret;
     }
 }
@@ -822,6 +854,8 @@ static inline AETHER_MAYBE_UNUSED const char* _aether_clause1_grade(int score) {
 static inline AETHER_MAYBE_UNUSED const char* _aether_clause2_grade(int score) {
     {
         const char* _builder_ret = ((const char*)&_ae_slit_af63fe4c86022652);
+#line 37 "examples/01-language/05-functions.ae"
+#line 37 "examples/01-language/05-functions.ae"
         return _builder_ret;
     }
 }
@@ -830,6 +864,8 @@ static inline AETHER_MAYBE_UNUSED const char* _aether_clause2_grade(int score) {
 static inline AETHER_MAYBE_UNUSED const char* _aether_clause3_grade(int score) {
     {
         const char* _builder_ret = ((const char*)&_ae_slit_af63fb4c86022139);
+#line 38 "examples/01-language/05-functions.ae"
+#line 38 "examples/01-language/05-functions.ae"
         return _builder_ret;
     }
 }
@@ -859,6 +895,8 @@ if (b == 0) {
 #line 43 "examples/01-language/05-functions.ae"
             {
                 int _builder_ret = a;
+#line 43 "examples/01-language/05-functions.ae"
+#line 43 "examples/01-language/05-functions.ae"
                 return _builder_ret;
             }
         }
@@ -866,6 +904,8 @@ if (b == 0) {
 #line 45 "examples/01-language/05-functions.ae"
     {
         int _builder_ret = gcd__aether_body(b, _ae_mod_i32(a, b, "division_by_zero: division by zero at " "examples/01-language/05-functions.ae" ":45:21"));
+#line 45 "examples/01-language/05-functions.ae"
+#line 45 "examples/01-language/05-functions.ae"
         return _builder_ret;
     }
 }

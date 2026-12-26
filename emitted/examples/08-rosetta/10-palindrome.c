@@ -174,6 +174,22 @@ static inline AETHER_MAYBE_UNUSED int _ae_popcount64(unsigned long long x) {
 #  define _AE_CLZ64(x) _ae_clz64((unsigned long long)(x))
 #  define _AE_POPCOUNT64(x) _ae_popcount64((unsigned long long)(x))
 #endif
+#if defined(__x86_64__) && defined(__GNUC__) && !defined(__clang__)
+static inline AETHER_MAYBE_UNUSED int _ae_shift_add_i32(int x, int y, unsigned k) {
+    return (int32_t)((uint32_t)((int64_t)y - x) + ((uint32_t)x << k));
+}
+#else
+#define _ae_shift_add_i32(x,y,k) (((x) * (int)((1u << (k)) - 1u)) + (y))
+#endif
+static inline AETHER_MAYBE_UNUSED int _ae_serial_mod_i32(int x, int d, int64_t m, unsigned k) {
+#if defined(__x86_64__) && defined(__GNUC__) && !defined(__clang__)
+    int64_t q = ((int64_t)x * m) >> k;
+    int64_t y = (int64_t)x - ((x >> 31) & d);
+    return (int)(y - q * d);
+#else
+    (void)m; (void)k; return x % d;
+#endif
+}
 static inline AETHER_MAYBE_UNUSED int _ae_div_i32(int a, int b, const char* where) {
     if (b == 0) aether_panic(where);
     return b == -1 ? (int)((unsigned int)0 - (unsigned int)a) : a / b;
@@ -1018,7 +1034,9 @@ int palindrome(const char* s) {
 int n = aether_string_length_inline(s);
 #line 16 "examples/08-rosetta/10-palindrome.ae"
     {
+#line 16 "examples/08-rosetta/10-palindrome.ae"
 int i = 0;
+#line 16 "examples/08-rosetta/10-palindrome.ae"
         for (; (i < (n / 2)); (++(i))) {
             {
 #line 17 "examples/08-rosetta/10-palindrome.ae"
@@ -1027,6 +1045,8 @@ if (_aether_str_at(s, (int64_t)(i), "examples/08-rosetta/10-palindrome.ae", 17) 
 #line 18 "examples/08-rosetta/10-palindrome.ae"
                         {
                             int _builder_ret = false;
+#line 18 "examples/08-rosetta/10-palindrome.ae"
+#line 18 "examples/08-rosetta/10-palindrome.ae"
                             return _builder_ret;
                         }
                     }
@@ -1037,6 +1057,8 @@ if (_aether_str_at(s, (int64_t)(i), "examples/08-rosetta/10-palindrome.ae", 17) 
 #line 21 "examples/08-rosetta/10-palindrome.ae"
     {
         int _builder_ret = true;
+#line 21 "examples/08-rosetta/10-palindrome.ae"
+#line 21 "examples/08-rosetta/10-palindrome.ae"
         return _builder_ret;
     }
 }
@@ -1054,7 +1076,9 @@ int inexact_palindrome(const char* s) {
 const char* _ad_0; const char* _ad_1; const char* _it_r0; 
 #line 27 "examples/08-rosetta/10-palindrome.ae"
     {
+#line 27 "examples/08-rosetta/10-palindrome.ae"
 int i = 0;
+#line 27 "examples/08-rosetta/10-palindrome.ae"
         for (; (i < aether_string_length_inline(lower)); (++(i))) {
             {
 #line 28 "examples/08-rosetta/10-palindrome.ae"
@@ -1072,8 +1096,10 @@ int i = 0;
 #line 33 "examples/08-rosetta/10-palindrome.ae"
     {
         int _builder_ret = palindrome(kept);
+#line 33 "examples/08-rosetta/10-palindrome.ae"
         /* deferred */ aether_unwind_forget((const void*)&kept); aether_heap_str_free(kept); kept = NULL;
         /* deferred */ aether_unwind_forget((const void*)&lower); aether_heap_str_free(lower); lower = NULL;
+#line 33 "examples/08-rosetta/10-palindrome.ae"
         return _builder_ret;
     }
     /* deferred */ aether_unwind_forget((const void*)&kept); aether_heap_str_free(kept); kept = NULL;
@@ -1102,8 +1128,10 @@ const char* _fi_xs_0[4] = {((const char*)&_ae_slit_3024d8af24e841f6), ((const ch
 int64_t _fi_n_0 = (4);
             (void)_fi_n_0;
             {
+#line 37 "examples/08-rosetta/10-palindrome.ae"
 int64_t _fi_i_0 = 0;
                 (void)_fi_i_0;
+#line 37 "examples/08-rosetta/10-palindrome.ae"
                 for (; (_fi_i_0 < _fi_n_0); (++(_fi_i_0))) {
                     {
 { const char* _ae_new = aether_uniform_heap_str((const char*)(_fi_xs_0[_fi_i_0]), 0); const char* _tmp_old = s; s = _ae_new; aether_heap_str_free(_tmp_old); }

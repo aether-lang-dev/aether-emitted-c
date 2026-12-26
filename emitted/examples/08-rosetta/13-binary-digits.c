@@ -172,6 +172,22 @@ static inline AETHER_MAYBE_UNUSED int _ae_popcount64(unsigned long long x) {
 #  define _AE_CLZ64(x) _ae_clz64((unsigned long long)(x))
 #  define _AE_POPCOUNT64(x) _ae_popcount64((unsigned long long)(x))
 #endif
+#if defined(__x86_64__) && defined(__GNUC__) && !defined(__clang__)
+static inline AETHER_MAYBE_UNUSED int _ae_shift_add_i32(int x, int y, unsigned k) {
+    return (int32_t)((uint32_t)((int64_t)y - x) + ((uint32_t)x << k));
+}
+#else
+#define _ae_shift_add_i32(x,y,k) (((x) * (int)((1u << (k)) - 1u)) + (y))
+#endif
+static inline AETHER_MAYBE_UNUSED int _ae_serial_mod_i32(int x, int d, int64_t m, unsigned k) {
+#if defined(__x86_64__) && defined(__GNUC__) && !defined(__clang__)
+    int64_t q = ((int64_t)x * m) >> k;
+    int64_t y = (int64_t)x - ((x >> 31) & d);
+    return (int)(y - q * d);
+#else
+    (void)m; (void)k; return x % d;
+#endif
+}
 static inline AETHER_MAYBE_UNUSED int _ae_div_i32(int a, int b, const char* where) {
     if (b == 0) aether_panic(where);
     return b == -1 ? (int)((unsigned int)0 - (unsigned int)a) : a / b;
@@ -707,6 +723,8 @@ const char* binary(int);
 static inline AETHER_MAYBE_UNUSED const char* _aether_clause0_binary(int n) {
     {
         const char* _builder_ret = (const char*)(_aether_interp("%d", (int)n));
+#line 11 "examples/08-rosetta/13-binary-digits.ae"
+#line 11 "examples/08-rosetta/13-binary-digits.ae"
         return _builder_ret;
     }
 }
@@ -715,6 +733,8 @@ static inline AETHER_MAYBE_UNUSED const char* _aether_clause0_binary(int n) {
 static AETHER_MAYBE_UNUSED const char* _aether_clause1_binary(int n) {
 const char* _ad_0; int _ad_1; const char* _it_r0;     {
         const char* _builder_ret = (const char*)((_ad_0 = (const char*)(binary((n / 2))), _ad_1 = (int)((n % 2)), _it_r0 = _aether_interp("%s%d", (const void*)(_ad_0), (int)_ad_1), aether_heap_str_free(_ad_0), _it_r0));
+#line 12 "examples/08-rosetta/13-binary-digits.ae"
+#line 12 "examples/08-rosetta/13-binary-digits.ae"
         return _builder_ret;
     }
 }
@@ -748,8 +768,10 @@ int _fi_xs_0[4] = {0, 5, 50, 9000};
 int64_t _fi_n_0 = (4);
             (void)_fi_n_0;
             {
+#line 15 "examples/08-rosetta/13-binary-digits.ae"
 int64_t _fi_i_0 = 0;
                 (void)_fi_i_0;
+#line 15 "examples/08-rosetta/13-binary-digits.ae"
                 for (; (_fi_i_0 < _fi_n_0); (++(_fi_i_0))) {
                     {
 int n = _fi_xs_0[_fi_i_0];

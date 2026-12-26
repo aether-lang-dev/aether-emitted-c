@@ -172,6 +172,22 @@ static inline AETHER_MAYBE_UNUSED int _ae_popcount64(unsigned long long x) {
 #  define _AE_CLZ64(x) _ae_clz64((unsigned long long)(x))
 #  define _AE_POPCOUNT64(x) _ae_popcount64((unsigned long long)(x))
 #endif
+#if defined(__x86_64__) && defined(__GNUC__) && !defined(__clang__)
+static inline AETHER_MAYBE_UNUSED int _ae_shift_add_i32(int x, int y, unsigned k) {
+    return (int32_t)((uint32_t)((int64_t)y - x) + ((uint32_t)x << k));
+}
+#else
+#define _ae_shift_add_i32(x,y,k) (((x) * (int)((1u << (k)) - 1u)) + (y))
+#endif
+static inline AETHER_MAYBE_UNUSED int _ae_serial_mod_i32(int x, int d, int64_t m, unsigned k) {
+#if defined(__x86_64__) && defined(__GNUC__) && !defined(__clang__)
+    int64_t q = ((int64_t)x * m) >> k;
+    int64_t y = (int64_t)x - ((x >> 31) & d);
+    return (int)(y - q * d);
+#else
+    (void)m; (void)k; return x % d;
+#endif
+}
 static inline AETHER_MAYBE_UNUSED int _ae_div_i32(int a, int b, const char* where) {
     if (b == 0) aether_panic(where);
     return b == -1 ? (int)((unsigned int)0 - (unsigned int)a) : a / b;
@@ -804,6 +820,8 @@ static inline AETHER_MAYBE_UNUSED int capsicum_enter(void) {
 #line 131 "std/capsicum/module.ae"
     {
         int _builder_ret = aether_capsicum_enter();
+#line 131 "std/capsicum/module.ae"
+#line 131 "std/capsicum/module.ae"
         return _builder_ret;
     }
 }
@@ -813,6 +831,8 @@ static inline AETHER_MAYBE_UNUSED int capsicum_in_mode(void) {
 #line 136 "std/capsicum/module.ae"
     {
         int _builder_ret = aether_capsicum_in_mode();
+#line 136 "std/capsicum/module.ae"
+#line 136 "std/capsicum/module.ae"
         return _builder_ret;
     }
 }
@@ -822,6 +842,8 @@ static inline AETHER_MAYBE_UNUSED int casper_available(void) {
 #line 73 "std/casper/module.ae"
     {
         int _builder_ret = aether_casper_available();
+#line 73 "std/casper/module.ae"
+#line 73 "std/casper/module.ae"
         return _builder_ret;
     }
 }
@@ -831,6 +853,8 @@ static inline AETHER_MAYBE_UNUSED void* casper_init(void) {
 #line 78 "std/casper/module.ae"
     {
         void* _builder_ret = aether_casper_init();
+#line 78 "std/casper/module.ae"
+#line 78 "std/casper/module.ae"
         return _builder_ret;
     }
 }
@@ -840,6 +864,8 @@ static inline AETHER_MAYBE_UNUSED void* casper_service(void* casper, const char*
 #line 83 "std/casper/module.ae"
     {
         void* _builder_ret = aether_casper_service_open(casper, aether_string_data(name));
+#line 83 "std/casper/module.ae"
+#line 83 "std/casper/module.ae"
         return _builder_ret;
     }
 }
@@ -862,7 +888,9 @@ if (ip == NULL) {
 #line 96 "std/casper/module.ae"
             {
                 _tuple_string_string _builder_ret = (_tuple_string_string){((const char*)&_ae_slit_cbf29ce484222325), ((const char*)&_ae_slit_aedf41e8348da8fa)};
+#line 96 "std/casper/module.ae"
                 /* deferred */ aether_unwind_forget((const void*)&ip); aether_heap_str_free(ip); ip = NULL;
+#line 96 "std/casper/module.ae"
                 return _builder_ret;
             }
         }
@@ -870,7 +898,9 @@ if (ip == NULL) {
 #line 98 "std/casper/module.ae"
     {
         _tuple_string_string _builder_ret = (_tuple_string_string){(const char*)(aether_string_adopt(string_concat(ip, ((const char*)&_ae_slit_cbf29ce484222325)))), ((const char*)&_ae_slit_cbf29ce484222325)};
+#line 98 "std/casper/module.ae"
         /* deferred */ aether_unwind_forget((const void*)&ip); aether_heap_str_free(ip); ip = NULL;
+#line 98 "std/casper/module.ae"
         return _builder_ret;
     }
     /* deferred */ aether_unwind_forget((const void*)&ip); aether_heap_str_free(ip); ip = NULL;
@@ -888,7 +918,9 @@ if (v == NULL) {
 #line 121 "std/casper/module.ae"
             {
                 _tuple_string_string _builder_ret = (_tuple_string_string){((const char*)&_ae_slit_cbf29ce484222325), ((const char*)&_ae_slit_c0a924bfa90bb156)};
+#line 121 "std/casper/module.ae"
                 /* deferred */ aether_unwind_forget((const void*)&v); aether_heap_str_free(v); v = NULL;
+#line 121 "std/casper/module.ae"
                 return _builder_ret;
             }
         }
@@ -896,7 +928,9 @@ if (v == NULL) {
 #line 123 "std/casper/module.ae"
     {
         _tuple_string_string _builder_ret = (_tuple_string_string){(const char*)(aether_string_adopt(string_concat(v, ((const char*)&_ae_slit_cbf29ce484222325)))), ((const char*)&_ae_slit_cbf29ce484222325)};
+#line 123 "std/casper/module.ae"
         /* deferred */ aether_unwind_forget((const void*)&v); aether_heap_str_free(v); v = NULL;
+#line 123 "std/casper/module.ae"
         return _builder_ret;
     }
     /* deferred */ aether_unwind_forget((const void*)&v); aether_heap_str_free(v); v = NULL;

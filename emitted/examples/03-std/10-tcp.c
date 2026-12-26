@@ -174,6 +174,22 @@ static inline AETHER_MAYBE_UNUSED int _ae_popcount64(unsigned long long x) {
 #  define _AE_CLZ64(x) _ae_clz64((unsigned long long)(x))
 #  define _AE_POPCOUNT64(x) _ae_popcount64((unsigned long long)(x))
 #endif
+#if defined(__x86_64__) && defined(__GNUC__) && !defined(__clang__)
+static inline AETHER_MAYBE_UNUSED int _ae_shift_add_i32(int x, int y, unsigned k) {
+    return (int32_t)((uint32_t)((int64_t)y - x) + ((uint32_t)x << k));
+}
+#else
+#define _ae_shift_add_i32(x,y,k) (((x) * (int)((1u << (k)) - 1u)) + (y))
+#endif
+static inline AETHER_MAYBE_UNUSED int _ae_serial_mod_i32(int x, int d, int64_t m, unsigned k) {
+#if defined(__x86_64__) && defined(__GNUC__) && !defined(__clang__)
+    int64_t q = ((int64_t)x * m) >> k;
+    int64_t y = (int64_t)x - ((x >> 31) & d);
+    return (int)(y - q * d);
+#else
+    (void)m; (void)k; return x % d;
+#endif
+}
 static inline AETHER_MAYBE_UNUSED int _ae_div_i32(int a, int b, const char* where) {
     if (b == 0) aether_panic(where);
     return b == -1 ? (int)((unsigned int)0 - (unsigned int)a) : a / b;
@@ -1286,10 +1302,12 @@ if (at >= 0) {
 #line 32 "examples/03-std/10-tcp.ae"
                     {
                         _tuple_string_string _builder_ret = (_tuple_string_string){(_ae_mv2 = line, line = NULL, _ae_mv2), ((const char*)&_ae_slit_cbf29ce484222325)};
+#line 32 "examples/03-std/10-tcp.ae"
                         /* deferred */ aether_unwind_forget((const void*)&_eo0); aether_heap_str_free(_eo0); _eo0 = NULL;
                         /* deferred */ aether_unwind_forget((const void*)&err); aether_heap_str_free(err); err = NULL;
                         /* deferred */ aether_unwind_forget((const void*)&part); aether_heap_str_free(part); part = NULL;
                         /* deferred */ aether_unwind_forget((const void*)&line); aether_heap_str_free(line); line = NULL;
+#line 32 "examples/03-std/10-tcp.ae"
                         return _builder_ret;
                     }
                     /* deferred */ aether_unwind_forget((const void*)&_eo0); aether_heap_str_free(_eo0); _eo0 = NULL;
@@ -1305,9 +1323,11 @@ if (!string_equals(err, ((const char*)&_ae_slit_cbf29ce484222325))) {
 #line 36 "examples/03-std/10-tcp.ae"
                     {
                         _tuple_string_string _builder_ret = (_tuple_string_string){((const char*)&_ae_slit_cbf29ce484222325), aether_uniform_heap_str((const char*)(err), 0)};
+#line 36 "examples/03-std/10-tcp.ae"
                         /* deferred */ aether_unwind_forget((const void*)&err); aether_heap_str_free(err); err = NULL;
                         /* deferred */ aether_unwind_forget((const void*)&part); aether_heap_str_free(part); part = NULL;
                         /* deferred */ aether_unwind_forget((const void*)&line); aether_heap_str_free(line); line = NULL;
+#line 36 "examples/03-std/10-tcp.ae"
                         return _builder_ret;
                     }
                 }
@@ -1344,6 +1364,8 @@ if (n <= 0) {
         {
             {
                 AetherSlice _builder_ret = aether_slice_make((void*)0, 0);
+#line 879 "std/string/module.ae"
+#line 879 "std/string/module.ae"
                 return _builder_ret;
             }
         }
@@ -1351,6 +1373,8 @@ if (n <= 0) {
 #line 880 "std/string/module.ae"
     {
         AetherSlice _builder_ret = aether_string_view(aether_slice_sub(aether_slice_view((void*)(aether_string_raw_ptr((void*)(s)))), (int64_t)(0), (int64_t)(n), sizeof(unsigned char), "std/string/module.ae", 880), (const void*)(s));
+#line 880 "std/string/module.ae"
+#line 880 "std/string/module.ae"
         return _builder_ret;
     }
 }
@@ -1365,6 +1389,8 @@ if (sock == NULL) {
 #line 88 "std/tcp/module.ae"
             {
                 _tuple_ptr_string _builder_ret = (_tuple_ptr_string){NULL, ((const char*)&_ae_slit_11882ffbbabb1ff6)};
+#line 88 "std/tcp/module.ae"
+#line 88 "std/tcp/module.ae"
                 return _builder_ret;
             }
         }
@@ -1372,6 +1398,8 @@ if (sock == NULL) {
 #line 90 "std/tcp/module.ae"
     {
         _tuple_ptr_string _builder_ret = (_tuple_ptr_string){sock, ((const char*)&_ae_slit_cbf29ce484222325)};
+#line 90 "std/tcp/module.ae"
+#line 90 "std/tcp/module.ae"
         return _builder_ret;
     }
 }
@@ -1388,7 +1416,9 @@ if (!string_equals(why, ((const char*)&_ae_slit_cbf29ce484222325))) {
 #line 185 "std/tcp/module.ae"
             {
                 const char* _builder_ret = aether_uniform_heap_str((const char*)(why), 0);
+#line 185 "std/tcp/module.ae"
                 /* deferred */ aether_unwind_forget((const void*)&why); aether_heap_str_free(why); why = NULL;
+#line 185 "std/tcp/module.ae"
                 return _builder_ret;
             }
         }
@@ -1396,7 +1426,9 @@ if (!string_equals(why, ((const char*)&_ae_slit_cbf29ce484222325))) {
 #line 187 "std/tcp/module.ae"
     {
         const char* _builder_ret = ((const char*)&_ae_slit_bba841071c6ee2ec);
+#line 187 "std/tcp/module.ae"
         /* deferred */ aether_unwind_forget((const void*)&why); aether_heap_str_free(why); why = NULL;
+#line 187 "std/tcp/module.ae"
         return _builder_ret;
     }
     /* deferred */ aether_unwind_forget((const void*)&why); aether_heap_str_free(why); why = NULL;
@@ -1421,8 +1453,10 @@ if (!string_equals(why, ((const char*)&_ae_slit_cbf29ce484222325))) {
 #line 221 "std/tcp/module.ae"
                     {
                         _tuple_string_string _builder_ret = (_tuple_string_string){((const char*)&_ae_slit_cbf29ce484222325), aether_uniform_heap_str((const char*)(why), 0)};
+#line 221 "std/tcp/module.ae"
                         /* deferred */ aether_unwind_forget((const void*)&why); aether_heap_str_free(why); why = NULL;
                         /* deferred */ aether_unwind_forget((const void*)&data); aether_heap_str_free(data); data = NULL;
+#line 221 "std/tcp/module.ae"
                         return _builder_ret;
                     }
                 }
@@ -1430,8 +1464,10 @@ if (!string_equals(why, ((const char*)&_ae_slit_cbf29ce484222325))) {
 #line 223 "std/tcp/module.ae"
             {
                 _tuple_string_string _builder_ret = (_tuple_string_string){((const char*)&_ae_slit_cbf29ce484222325), ((const char*)&_ae_slit_1cd5bb236c701f06)};
+#line 223 "std/tcp/module.ae"
                 /* deferred */ aether_unwind_forget((const void*)&why); aether_heap_str_free(why); why = NULL;
                 /* deferred */ aether_unwind_forget((const void*)&data); aether_heap_str_free(data); data = NULL;
+#line 223 "std/tcp/module.ae"
                 return _builder_ret;
             }
         }
@@ -1439,8 +1475,10 @@ if (!string_equals(why, ((const char*)&_ae_slit_cbf29ce484222325))) {
 #line 225 "std/tcp/module.ae"
     {
         _tuple_string_string _builder_ret = (_tuple_string_string){aether_uniform_heap_str((const char*)(data), 0), ((const char*)&_ae_slit_cbf29ce484222325)};
+#line 225 "std/tcp/module.ae"
         /* deferred */ aether_unwind_forget((const void*)&why); aether_heap_str_free(why); why = NULL;
         /* deferred */ aether_unwind_forget((const void*)&data); aether_heap_str_free(data); data = NULL;
+#line 225 "std/tcp/module.ae"
         return _builder_ret;
     }
     /* deferred */ aether_unwind_forget((const void*)&why); aether_heap_str_free(why); why = NULL;
@@ -1471,6 +1509,8 @@ if (n < (aether_slice_len_int(data))) {
 #line 281 "std/tcp/module.ae"
             {
                 _tuple_int_string _builder_ret = (_tuple_int_string){n, (const char*)(tcp_send_failure(sock))};
+#line 281 "std/tcp/module.ae"
+#line 281 "std/tcp/module.ae"
                 return _builder_ret;
             }
         }
@@ -1478,6 +1518,8 @@ if (n < (aether_slice_len_int(data))) {
 #line 283 "std/tcp/module.ae"
     {
         _tuple_int_string _builder_ret = (_tuple_int_string){n, ((const char*)&_ae_slit_cbf29ce484222325)};
+#line 283 "std/tcp/module.ae"
+#line 283 "std/tcp/module.ae"
         return _builder_ret;
     }
 }
@@ -1492,6 +1534,8 @@ if (server == NULL) {
 #line 438 "std/tcp/module.ae"
             {
                 _tuple_ptr_string _builder_ret = (_tuple_ptr_string){NULL, ((const char*)&_ae_slit_7ececd1a843f36c3)};
+#line 438 "std/tcp/module.ae"
+#line 438 "std/tcp/module.ae"
                 return _builder_ret;
             }
         }
@@ -1499,6 +1543,8 @@ if (server == NULL) {
 #line 440 "std/tcp/module.ae"
     {
         _tuple_ptr_string _builder_ret = (_tuple_ptr_string){server, ((const char*)&_ae_slit_cbf29ce484222325)};
+#line 440 "std/tcp/module.ae"
+#line 440 "std/tcp/module.ae"
         return _builder_ret;
     }
 }
@@ -1508,6 +1554,8 @@ static inline AETHER_MAYBE_UNUSED int tcp_server_port(void* server) {
 #line 446 "std/tcp/module.ae"
     {
         int _builder_ret = tcp_server_port_raw(server);
+#line 446 "std/tcp/module.ae"
+#line 446 "std/tcp/module.ae"
         return _builder_ret;
     }
 }
@@ -1522,6 +1570,8 @@ if (sock == NULL) {
 #line 496 "std/tcp/module.ae"
             {
                 _tuple_ptr_string _builder_ret = (_tuple_ptr_string){NULL, ((const char*)&_ae_slit_aa253d63b7ce30e6)};
+#line 496 "std/tcp/module.ae"
+#line 496 "std/tcp/module.ae"
                 return _builder_ret;
             }
         }
@@ -1529,6 +1579,8 @@ if (sock == NULL) {
 #line 498 "std/tcp/module.ae"
     {
         _tuple_ptr_string _builder_ret = (_tuple_ptr_string){sock, ((const char*)&_ae_slit_cbf29ce484222325)};
+#line 498 "std/tcp/module.ae"
+#line 498 "std/tcp/module.ae"
         return _builder_ret;
     }
 }
@@ -1543,6 +1595,8 @@ if (k == 1) {
 #line 590 "std/tcp/module.ae"
             {
                 const char* _builder_ret = aether_uniform_heap_str((const char*)(ae_const_tcp_DEADLINE_EXCEEDED), 0);
+#line 590 "std/tcp/module.ae"
+#line 590 "std/tcp/module.ae"
                 return _builder_ret;
             }
         }
@@ -1553,6 +1607,8 @@ if (k == 2) {
 #line 593 "std/tcp/module.ae"
             {
                 const char* _builder_ret = aether_uniform_heap_str((const char*)(ae_const_tcp_CANCELLED), 0);
+#line 593 "std/tcp/module.ae"
+#line 593 "std/tcp/module.ae"
                 return _builder_ret;
             }
         }
@@ -1560,6 +1616,8 @@ if (k == 2) {
 #line 595 "std/tcp/module.ae"
     {
         const char* _builder_ret = ((const char*)&_ae_slit_cbf29ce484222325);
+#line 595 "std/tcp/module.ae"
+#line 595 "std/tcp/module.ae"
         return _builder_ret;
     }
 }

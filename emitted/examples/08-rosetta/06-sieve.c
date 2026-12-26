@@ -172,6 +172,22 @@ static inline AETHER_MAYBE_UNUSED int _ae_popcount64(unsigned long long x) {
 #  define _AE_CLZ64(x) _ae_clz64((unsigned long long)(x))
 #  define _AE_POPCOUNT64(x) _ae_popcount64((unsigned long long)(x))
 #endif
+#if defined(__x86_64__) && defined(__GNUC__) && !defined(__clang__)
+static inline AETHER_MAYBE_UNUSED int _ae_shift_add_i32(int x, int y, unsigned k) {
+    return (int32_t)((uint32_t)((int64_t)y - x) + ((uint32_t)x << k));
+}
+#else
+#define _ae_shift_add_i32(x,y,k) (((x) * (int)((1u << (k)) - 1u)) + (y))
+#endif
+static inline AETHER_MAYBE_UNUSED int _ae_serial_mod_i32(int x, int d, int64_t m, unsigned k) {
+#if defined(__x86_64__) && defined(__GNUC__) && !defined(__clang__)
+    int64_t q = ((int64_t)x * m) >> k;
+    int64_t y = (int64_t)x - ((x >> 31) & d);
+    return (int)(y - q * d);
+#else
+    (void)m; (void)k; return x % d;
+#endif
+}
 static inline AETHER_MAYBE_UNUSED int _ae_div_i32(int a, int b, const char* where) {
     if (b == 0) aether_panic(where);
     return b == -1 ? (int)((unsigned int)0 - (unsigned int)a) : a / b;
@@ -721,7 +737,9 @@ AetherSlice primes = aether_slice_make((void*)0, 0);
 int _ae_puv0; AetherSlice* _ae_pup1; int* _ae_pue2; 
 #line 14 "examples/08-rosetta/06-sieve.ae"
     {
+#line 14 "examples/08-rosetta/06-sieve.ae"
 int n = 2;
+#line 14 "examples/08-rosetta/06-sieve.ae"
         for (; (n < (limit + 1)); (++(n))) {
             {
 #line 15 "examples/08-rosetta/06-sieve.ae"
@@ -749,6 +767,7 @@ m += n;
 #line 22 "examples/08-rosetta/06-sieve.ae"
     {
         AetherSlice _builder_ret = aether_slice_take((AetherSlice*)&(primes));
+#line 22 "examples/08-rosetta/06-sieve.ae"
         /* deferred */ {
             aether_unwind_forget_tok(_ae_dt1, (const void*)_ae_dfc1);
 #line 13 "examples/08-rosetta/06-sieve.ae"
@@ -759,6 +778,7 @@ aether_slice_release((AetherSlice*)&(primes));
 #line 12 "examples/08-rosetta/06-sieve.ae"
 aether_slice_release((AetherSlice*)&(crossed));
         }
+#line 22 "examples/08-rosetta/06-sieve.ae"
         return _builder_ret;
     }
     /* deferred */ {
@@ -799,8 +819,10 @@ AetherSlice primes = primes_up_to(100);
 int64_t _fi_n_0 = (aether_slice_len(primes));
             (void)_fi_n_0;
             {
+#line 28 "examples/08-rosetta/06-sieve.ae"
 int64_t _fi_i_0 = 0;
                 (void)_fi_i_0;
+#line 28 "examples/08-rosetta/06-sieve.ae"
                 for (; (_fi_i_0 < _fi_n_0); (++(_fi_i_0))) {
                     {
 int p = (*(int*)aether_slice_view_at(primes, (int64_t)(_fi_i_0), sizeof(int)));
