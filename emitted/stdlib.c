@@ -5248,8 +5248,6 @@ static const char _ae_slit_e46eda46ac058159_bytes[] = "not a font (shorter than 
 static const _AeStaticStr _ae_slit_e46eda46ac058159 = { 0xAE57C0DEu, 0x7FFFFFFF, 43, 44, (char*)_ae_slit_e46eda46ac058159_bytes };
 static const char _ae_slit_9d08459f6b2ca922_bytes[] = "font collection header points outside the file";
 static const _AeStaticStr _ae_slit_9d08459f6b2ca922 = { 0xAE57C0DEu, 0x7FFFFFFF, 46, 47, (char*)_ae_slit_9d08459f6b2ca922_bytes };
-static const char _ae_slit_8a77b60e9f84cbc3_bytes[] = "CFF outlines (an OpenType .otf) are not read; a TrueType font is needed";
-static const _AeStaticStr _ae_slit_8a77b60e9f84cbc3 = { 0xAE57C0DEu, 0x7FFFFFFF, 71, 72, (char*)_ae_slit_8a77b60e9f84cbc3_bytes };
 static const char _ae_slit_c21365b0b9644cc0_bytes[] = "not a TrueType font (unknown sfnt version)";
 static const _AeStaticStr _ae_slit_c21365b0b9644cc0 = { 0xAE57C0DEu, 0x7FFFFFFF, 42, 43, (char*)_ae_slit_c21365b0b9644cc0_bytes };
 static const char _ae_slit_347869dd5c50b16c_bytes[] = "table directory runs past the end of the file";
@@ -5280,6 +5278,14 @@ static const char _ae_slit_528c58cc89235dc2_bytes[] = "hmtx";
 static const _AeStaticStr _ae_slit_528c58cc89235dc2 = { 0xAE57C0DEu, 0x7FFFFFFF, 4, 5, (char*)_ae_slit_528c58cc89235dc2_bytes };
 static const char _ae_slit_8fd5bdaebb549e32_bytes[] = "hmtx table missing or shorter than its metrics";
 static const _AeStaticStr _ae_slit_8fd5bdaebb549e32 = { 0xAE57C0DEu, 0x7FFFFFFF, 46, 47, (char*)_ae_slit_8fd5bdaebb549e32_bytes };
+static const char _ae_slit_d1df2e9c5084ed2a_bytes[] = "CFF ";
+static const _AeStaticStr _ae_slit_d1df2e9c5084ed2a = { 0xAE57C0DEu, 0x7FFFFFFF, 4, 5, (char*)_ae_slit_d1df2e9c5084ed2a_bytes };
+static const char _ae_slit_d1df3c9c508504f4_bytes[] = "CFF2";
+static const _AeStaticStr _ae_slit_d1df3c9c508504f4 = { 0xAE57C0DEu, 0x7FFFFFFF, 4, 5, (char*)_ae_slit_d1df3c9c508504f4_bytes };
+static const char _ae_slit_a68bc5c1e7b36697_bytes[] = "CFF2 outlines (a variable OpenType .otf) are not read";
+static const _AeStaticStr _ae_slit_a68bc5c1e7b36697 = { 0xAE57C0DEu, 0x7FFFFFFF, 53, 54, (char*)_ae_slit_a68bc5c1e7b36697_bytes };
+static const char _ae_slit_9700f9474a29a4eb_bytes[] = "CFF table missing or outside the file";
+static const _AeStaticStr _ae_slit_9700f9474a29a4eb = { 0xAE57C0DEu, 0x7FFFFFFF, 37, 38, (char*)_ae_slit_9700f9474a29a4eb_bytes };
 static const char _ae_slit_ce14fbad70f6f714_bytes[] = "loca";
 static const _AeStaticStr _ae_slit_ce14fbad70f6f714 = { 0xAE57C0DEu, 0x7FFFFFFF, 4, 5, (char*)_ae_slit_ce14fbad70f6f714_bytes };
 static const char _ae_slit_5b9b65249cfb771a_bytes[] = "loca table missing or shorter than numGlyphs + 1 offsets";
@@ -5340,6 +5346,76 @@ static const char _ae_slit_128a4dbe95d4fce7_bytes[] = "compound glyph's transfor
 static const _AeStaticStr _ae_slit_128a4dbe95d4fce7 = { 0xAE57C0DEu, 0x7FFFFFFF, 39, 40, (char*)_ae_slit_128a4dbe95d4fce7_bytes };
 static const char _ae_slit_c96cc30a12b61a09_bytes[] = "compound glyph matches a point it does not have";
 static const _AeStaticStr _ae_slit_c96cc30a12b61a09 = { 0xAE57C0DEu, 0x7FFFFFFF, 47, 48, (char*)_ae_slit_c96cc30a12b61a09_bytes };
+static const char _ae_slit_d24ad9ef672c79d5_bytes[] = "CFF table missing or short";
+static const _AeStaticStr _ae_slit_d24ad9ef672c79d5 = { 0xAE57C0DEu, 0x7FFFFFFF, 26, 27, (char*)_ae_slit_d24ad9ef672c79d5_bytes };
+static const char _ae_slit_afac39078a8a2422_bytes[] = "CFF table's version is not 1";
+static const _AeStaticStr _ae_slit_afac39078a8a2422 = { 0xAE57C0DEu, 0x7FFFFFFF, 28, 29, (char*)_ae_slit_afac39078a8a2422_bytes };
+static const char _ae_slit_346d43f265bf9411_bytes[] = "CFF font names run past the table";
+static const _AeStaticStr _ae_slit_346d43f265bf9411 = { 0xAE57C0DEu, 0x7FFFFFFF, 33, 34, (char*)_ae_slit_346d43f265bf9411_bytes };
+static const char _ae_slit_8124e9f107f90cc6_bytes[] = "CFF Top DICT runs past the table";
+static const _AeStaticStr _ae_slit_8124e9f107f90cc6 = { 0xAE57C0DEu, 0x7FFFFFFF, 32, 33, (char*)_ae_slit_8124e9f107f90cc6_bytes };
+static const char _ae_slit_62eba98b89506cac_bytes[] = "CFF strings run past the table";
+static const _AeStaticStr _ae_slit_62eba98b89506cac = { 0xAE57C0DEu, 0x7FFFFFFF, 30, 31, (char*)_ae_slit_62eba98b89506cac_bytes };
+static const char _ae_slit_db4017464e3d15fe_bytes[] = "CFF global subroutines run past the table";
+static const _AeStaticStr _ae_slit_db4017464e3d15fe = { 0xAE57C0DEu, 0x7FFFFFFF, 41, 42, (char*)_ae_slit_db4017464e3d15fe_bytes };
+static const char _ae_slit_0f0b5ea6bebd62e6_bytes[] = "CFF table has no font";
+static const _AeStaticStr _ae_slit_0f0b5ea6bebd62e6 = { 0xAE57C0DEu, 0x7FFFFFFF, 21, 22, (char*)_ae_slit_0f0b5ea6bebd62e6_bytes };
+static const char _ae_slit_1fc354d4a337b620_bytes[] = "CFF Top DICT is malformed";
+static const _AeStaticStr _ae_slit_1fc354d4a337b620 = { 0xAE57C0DEu, 0x7FFFFFFF, 25, 26, (char*)_ae_slit_1fc354d4a337b620_bytes };
+static const char _ae_slit_2622c2d4cd683daf_bytes[] = "CFF charstrings are not Type 2";
+static const _AeStaticStr _ae_slit_2622c2d4cd683daf = { 0xAE57C0DEu, 0x7FFFFFFF, 30, 31, (char*)_ae_slit_2622c2d4cd683daf_bytes };
+static const char _ae_slit_4dbd1c917b935fd4_bytes[] = "CFF Top DICT has no CharStrings";
+static const _AeStaticStr _ae_slit_4dbd1c917b935fd4 = { 0xAE57C0DEu, 0x7FFFFFFF, 31, 32, (char*)_ae_slit_4dbd1c917b935fd4_bytes };
+static const char _ae_slit_a90b811256486e08_bytes[] = "CFF CharStrings run past the table";
+static const _AeStaticStr _ae_slit_a90b811256486e08 = { 0xAE57C0DEu, 0x7FFFFFFF, 34, 35, (char*)_ae_slit_a90b811256486e08_bytes };
+static const char _ae_slit_be98b1d6cec964dd_bytes[] = "CFF CharStrings has fewer glyphs than maxp says";
+static const _AeStaticStr _ae_slit_be98b1d6cec964dd = { 0xAE57C0DEu, 0x7FFFFFFF, 47, 48, (char*)_ae_slit_be98b1d6cec964dd_bytes };
+static const char _ae_slit_5c687473f1ca7282_bytes[] = "CFF charset is outside the table";
+static const _AeStaticStr _ae_slit_5c687473f1ca7282 = { 0xAE57C0DEu, 0x7FFFFFFF, 32, 33, (char*)_ae_slit_5c687473f1ca7282_bytes };
+static const char _ae_slit_7fd11f8a18450a07_bytes[] = "CFF Private DICT or its subroutines run past the table";
+static const _AeStaticStr _ae_slit_7fd11f8a18450a07 = { 0xAE57C0DEu, 0x7FFFFFFF, 54, 55, (char*)_ae_slit_7fd11f8a18450a07_bytes };
+static const char _ae_slit_f3dba2ed2de0bc76_bytes[] = "CID-keyed CFF font has no FDArray";
+static const _AeStaticStr _ae_slit_f3dba2ed2de0bc76 = { 0xAE57C0DEu, 0x7FFFFFFF, 33, 34, (char*)_ae_slit_f3dba2ed2de0bc76_bytes };
+static const char _ae_slit_2108729bec627988_bytes[] = "CFF FDArray runs past the table";
+static const _AeStaticStr _ae_slit_2108729bec627988 = { 0xAE57C0DEu, 0x7FFFFFFF, 31, 32, (char*)_ae_slit_2108729bec627988_bytes };
+static const char _ae_slit_1a7ebcd4f1e7c31d_bytes[] = "CID-keyed CFF font has no FDSelect";
+static const _AeStaticStr _ae_slit_1a7ebcd4f1e7c31d = { 0xAE57C0DEu, 0x7FFFFFFF, 34, 35, (char*)_ae_slit_1a7ebcd4f1e7c31d_bytes };
+static const char _ae_slit_7849bac1c6fb7825_bytes[] = "CFF FDSelect runs past the table";
+static const _AeStaticStr _ae_slit_7849bac1c6fb7825 = { 0xAE57C0DEu, 0x7FFFFFFF, 32, 33, (char*)_ae_slit_7849bac1c6fb7825_bytes };
+static const char _ae_slit_f85e68c391e22dfe_bytes[] = "CFF FDSelect's format is neither 0 nor 3";
+static const _AeStaticStr _ae_slit_f85e68c391e22dfe = { 0xAE57C0DEu, 0x7FFFFFFF, 40, 41, (char*)_ae_slit_f85e68c391e22dfe_bytes };
+static const char _ae_slit_d1ca53f3a0062049_bytes[] = "charstring's flex has too few operands";
+static const _AeStaticStr _ae_slit_d1ca53f3a0062049 = { 0xAE57C0DEu, 0x7FFFFFFF, 38, 39, (char*)_ae_slit_d1ca53f3a0062049_bytes };
+static const char _ae_slit_85d91a6fc09e2442_bytes[] = "charstring runs too long";
+static const _AeStaticStr _ae_slit_85d91a6fc09e2442 = { 0xAE57C0DEu, 0x7FFFFFFF, 24, 25, (char*)_ae_slit_85d91a6fc09e2442_bytes };
+static const char _ae_slit_5b6267b0ec0a82b2_bytes[] = "charstring's number runs past it";
+static const _AeStaticStr _ae_slit_5b6267b0ec0a82b2 = { 0xAE57C0DEu, 0x7FFFFFFF, 32, 33, (char*)_ae_slit_5b6267b0ec0a82b2_bytes };
+static const char _ae_slit_a1272ebdbfb6023d_bytes[] = "charstring has too many operands";
+static const _AeStaticStr _ae_slit_a1272ebdbfb6023d = { 0xAE57C0DEu, 0x7FFFFFFF, 32, 33, (char*)_ae_slit_a1272ebdbfb6023d_bytes };
+static const char _ae_slit_8ce5142ff85243c4_bytes[] = "charstring calls a subroutine without saying which";
+static const _AeStaticStr _ae_slit_8ce5142ff85243c4 = { 0xAE57C0DEu, 0x7FFFFFFF, 50, 51, (char*)_ae_slit_8ce5142ff85243c4_bytes };
+static const char _ae_slit_7caef17e518565a0_bytes[] = "charstring's subroutines nested too deep";
+static const _AeStaticStr _ae_slit_7caef17e518565a0 = { 0xAE57C0DEu, 0x7FFFFFFF, 40, 41, (char*)_ae_slit_7caef17e518565a0_bytes };
+static const char _ae_slit_a8e9acdef9e91d7a_bytes[] = "charstring calls a subroutine the font does not have";
+static const _AeStaticStr _ae_slit_a8e9acdef9e91d7a = { 0xAE57C0DEu, 0x7FFFFFFF, 52, 53, (char*)_ae_slit_a8e9acdef9e91d7a_bytes };
+static const char _ae_slit_76df7b77798797b9_bytes[] = "charstring's operator runs past it";
+static const _AeStaticStr _ae_slit_76df7b77798797b9 = { 0xAE57C0DEu, 0x7FFFFFFF, 34, 35, (char*)_ae_slit_76df7b77798797b9_bytes };
+static const char _ae_slit_8644dd6afb536fc9_bytes[] = "charstring's div has too few operands";
+static const _AeStaticStr _ae_slit_8644dd6afb536fc9 = { 0xAE57C0DEu, 0x7FFFFFFF, 37, 38, (char*)_ae_slit_8644dd6afb536fc9_bytes };
+static const char _ae_slit_a53abeeee4ad5e9b_bytes[] = "charstring divides by 0";
+static const _AeStaticStr _ae_slit_a53abeeee4ad5e9b = { 0xAE57C0DEu, 0x7FFFFFFF, 23, 24, (char*)_ae_slit_a53abeeee4ad5e9b_bytes };
+static const char _ae_slit_b1e265c859185d3b_bytes[] = "charstring's move has too few operands";
+static const _AeStaticStr _ae_slit_b1e265c859185d3b = { 0xAE57C0DEu, 0x7FFFFFFF, 38, 39, (char*)_ae_slit_b1e265c859185d3b_bytes };
+static const char _ae_slit_46c6e94c04334858_bytes[] = "charstring's hint mask runs past it";
+static const _AeStaticStr _ae_slit_46c6e94c04334858 = { 0xAE57C0DEu, 0x7FFFFFFF, 35, 36, (char*)_ae_slit_46c6e94c04334858_bytes };
+static const char _ae_slit_bab9cf6ae5bf3758_bytes[] = "accented glyph is made of accented glyphs";
+static const _AeStaticStr _ae_slit_bab9cf6ae5bf3758 = { 0xAE57C0DEu, 0x7FFFFFFF, 41, 42, (char*)_ae_slit_bab9cf6ae5bf3758_bytes };
+static const char _ae_slit_47e5478baea1f63c_bytes[] = "accented glyph is made of one the font does not have";
+static const _AeStaticStr _ae_slit_47e5478baea1f63c = { 0xAE57C0DEu, 0x7FFFFFFF, 52, 53, (char*)_ae_slit_47e5478baea1f63c_bytes };
+static const char _ae_slit_68ee380e2156caa7_bytes[] = "CFF CharStrings points outside itself";
+static const _AeStaticStr _ae_slit_68ee380e2156caa7 = { 0xAE57C0DEu, 0x7FFFFFFF, 37, 38, (char*)_ae_slit_68ee380e2156caa7_bytes };
+static const char _ae_slit_be5b869f3d86a500_bytes[] = "glyph goes by a Font DICT the font does not have";
+static const _AeStaticStr _ae_slit_be5b869f3d86a500 = { 0xAE57C0DEu, 0x7FFFFFFF, 48, 49, (char*)_ae_slit_be5b869f3d86a500_bytes };
 static const char _ae_slit_cdf019193e5cddda_bytes[] = "glyph reads outside the file";
 static const _AeStaticStr _ae_slit_cdf019193e5cddda = { 0xAE57C0DEu, 0x7FFFFFFF, 28, 29, (char*)_ae_slit_cdf019193e5cddda_bytes };
 static const char _ae_slit_0133fdba4d92d710_bytes[] = "0123456789ABCDEFGHJKMNPQRSTVWXYZ";
@@ -5744,6 +5820,7 @@ typedef struct std_time_jalali__JalaliDate std_time_jalali__JalaliDate;
 typedef struct std_truetype__Typeface std_truetype__Typeface;
 typedef struct std_truetype__GlyphPoints std_truetype__GlyphPoints;
 typedef struct std_truetype__GlyphOutline std_truetype__GlyphOutline;
+typedef struct std_truetype__Charstring std_truetype__Charstring;
 typedef struct std_zip__ZipEntry std_zip__ZipEntry;
 typedef struct std_zip__ZipArchive std_zip__ZipArchive;
 typedef struct std_zip__ZipWEntry std_zip__ZipWEntry;
@@ -9270,6 +9347,14 @@ typedef struct std_truetype__Typeface {
     int loca;
     int glyf;
     int glyf_length;
+    int cff;
+    int cff_end;
+    int cff_charstrings;
+    int cff_gsubrs;
+    int cff_subrs;
+    int cff_fd_array;
+    int cff_fd_select;
+    int cff_charset;
     int hmtx;
     int hmtx_length;
     int cmap;
@@ -9356,6 +9441,27 @@ typedef struct std_truetype__GlyphOutline {
     double x_max;
     double y_max;
 } std_truetype__GlyphOutline;
+
+typedef struct std_truetype__Charstring {
+    std_truetype__Typeface* f;
+    std_truetype__GlyphPoints* points;
+    void* operands;
+    int count;
+    double x;
+    double y;
+    int first;
+    int stems;
+    int steps;
+    int subrs;
+    int done;
+    int part;
+    double fit;
+    int boxed;
+    double x_min;
+    double y_min;
+    double x_max;
+    double y_max;
+} std_truetype__Charstring;
 
 typedef struct std_zip__ZipEntry {
     void* name;
@@ -9751,6 +9857,7 @@ typedef struct { std_time_calendar__DateTime _0; const char* _1; } _tuple_std_ti
 typedef struct { std_time_calendar__DateTime _0; int _1; const char* _2; } _tuple_std_time_calendar__DateTime_int_string;
 typedef struct { int _0; int _1; int _2; } _tuple_int_int_int;
 typedef struct { std_time_jalali__JalaliDate _0; const char* _1; } _tuple_std_time_jalali__JalaliDate_string;
+typedef struct { const char* _0; double _1; double _2; double _3; double _4; } _tuple_string_double_double_double_double;
 typedef struct { double _0; double _1; double _2; double _3; } _tuple_double_double_double_double;
 typedef struct { int has; std_csv__CsvError val; } ae_opt_std_csv__CsvError;
 
@@ -9893,6 +10000,9 @@ static inline AETHER_MAYBE_UNUSED void _ae_publish__tuple_std_time_calendar__Dat
 static inline AETHER_MAYBE_UNUSED void _ae_retain__tuple_std_time_jalali__JalaliDate_string(_tuple_std_time_jalali__JalaliDate_string* p);
 static inline AETHER_MAYBE_UNUSED void _ae_drop__tuple_std_time_jalali__JalaliDate_string(_tuple_std_time_jalali__JalaliDate_string* p);
 static inline AETHER_MAYBE_UNUSED void _ae_publish__tuple_std_time_jalali__JalaliDate_string(_tuple_std_time_jalali__JalaliDate_string* p);
+static inline AETHER_MAYBE_UNUSED void _ae_retain__tuple_string_double_double_double_double(_tuple_string_double_double_double_double* p);
+static inline AETHER_MAYBE_UNUSED void _ae_drop__tuple_string_double_double_double_double(_tuple_string_double_double_double_double* p);
+static inline AETHER_MAYBE_UNUSED void _ae_publish__tuple_string_double_double_double_double(_tuple_string_double_double_double_double* p);
 static inline AETHER_MAYBE_UNUSED void _ae_retain__tuple_ptr_string(_tuple_ptr_string* p) {
     p->_1 = aether_uniform_heap_str(p->_1, 0);
 }
@@ -10755,6 +10865,23 @@ static AETHER_MAYBE_UNUSED void _ae_cell_release__tuple_std_time_jalali__JalaliD
     _AeCellHeader* h = (_AeCellHeader*)cell - 1;
     if (_aether_cell_last(h)) { _ae_drop__tuple_std_time_jalali__JalaliDate_string((_tuple_std_time_jalali__JalaliDate_string*)(void*)cell); free(h); }
 }
+static inline AETHER_MAYBE_UNUSED void _ae_retain__tuple_string_double_double_double_double(_tuple_string_double_double_double_double* p) {
+    p->_0 = aether_uniform_heap_str(p->_0, 0);
+}
+static inline AETHER_MAYBE_UNUSED void _ae_drop__tuple_string_double_double_double_double(_tuple_string_double_double_double_double* p) {
+    aether_heap_str_free(p->_0); p->_0 = (const char*)0;
+}
+static inline AETHER_MAYBE_UNUSED void _ae_publish__tuple_string_double_double_double_double(_tuple_string_double_double_double_double* p) {
+    aether_string_publish(p->_0);
+}
+static AETHER_MAYBE_UNUSED void _ae_drop_unwind__tuple_string_double_double_double_double(const void* p) {
+    _ae_drop__tuple_string_double_double_double_double((_tuple_string_double_double_double_double*)(void*)p);
+}
+static AETHER_MAYBE_UNUSED void _ae_cell_release__tuple_string_double_double_double_double(const void* cell) {
+    if (!cell) return;
+    _AeCellHeader* h = (_AeCellHeader*)cell - 1;
+    if (_aether_cell_last(h)) { _ae_drop__tuple_string_double_double_double_double((_tuple_string_double_double_double_double*)(void*)cell); free(h); }
+}
 
 /* Counted slice buffers (#3568): each element type's drop and copy. */
 static AETHER_MAYBE_UNUSED void _ae_scopy_str(void* p) {
@@ -11289,6 +11416,10 @@ static const int ae_const_jalali_SECS_PER_DAY = (86400);
 static const int ae_const_truetype_MAX_POINTS = (1000000);
 static const int ae_const_truetype_MAX_VISITS = (10000);
 static const int ae_const_truetype_MAX_DEPTH = (8);
+static const int ae_const_truetype_MAX_OPERANDS = (48);
+static const int ae_const_truetype_MAX_SUBR_DEPTH = (10);
+static const int ae_const_truetype_MAX_STEPS = (1000000);
+static const int ae_const_truetype_MAX_PIECES = (64);
 static const int64_t ae_const_tsid_TSID_EPOCH_MS = (1577836800000);
 static const char* ae_const_tsid_ALPHA = (((const char*)&_ae_slit_0133fdba4d92d710));
 static const int ae_const_yaml_YAML_SCALAR = (1);
@@ -15019,6 +15150,7 @@ static inline AETHER_MAYBE_UNUSED int truetype_left_bearing(std_truetype__Typefa
 static AETHER_MAYBE_UNUSED int truetype_kerning(std_truetype__Typeface*, int, int);
 static inline AETHER_MAYBE_UNUSED _tuple_int_int truetype_glyph_range(std_truetype__Typeface*, int);
 static inline AETHER_MAYBE_UNUSED _tuple_int_int_int_int truetype_glyph_bounds(std_truetype__Typeface*, int);
+static inline AETHER_MAYBE_UNUSED _tuple_int_int_int_int truetype_cff_bounds(std_truetype__Typeface*, int);
 static inline AETHER_MAYBE_UNUSED int truetype_is_monospace(std_truetype__Typeface*);
 static inline AETHER_MAYBE_UNUSED int truetype_is_serif(std_truetype__Typeface*);
 static AETHER_MAYBE_UNUSED const char* truetype_full_name(std_truetype__Typeface*);
@@ -15033,7 +15165,31 @@ static inline AETHER_MAYBE_UNUSED int truetype_contour_end(std_truetype__GlyphPo
 static inline AETHER_MAYBE_UNUSED const char* truetype_decode(std_truetype__Typeface*, int, std_truetype__GlyphPoints*, int);
 static AETHER_MAYBE_UNUSED const char* truetype_decode_simple(std_truetype__Typeface*, int, int, int, std_truetype__GlyphPoints*);
 static AETHER_MAYBE_UNUSED const char* truetype_decode_compound(std_truetype__Typeface*, int, int, std_truetype__GlyphPoints*, int);
+static AETHER_MAYBE_UNUSED int truetype_sized(std_truetype__Typeface*, int, int);
+static inline AETHER_MAYBE_UNUSED int truetype_index_end(std_truetype__Typeface*, int);
+static inline AETHER_MAYBE_UNUSED _tuple_int_int truetype_index_item(std_truetype__Typeface*, int, int);
+static AETHER_MAYBE_UNUSED _tuple_int_int_int truetype_dict_find(std_truetype__Typeface*, int, int, int);
+static inline AETHER_MAYBE_UNUSED int truetype_local_subrs(std_truetype__Typeface*, int, int);
+static AETHER_MAYBE_UNUSED const char* truetype_parse_cff(std_truetype__Typeface*, int, int);
+static AETHER_MAYBE_UNUSED int truetype_font_dict_of(std_truetype__Typeface*, int);
+static AETHER_MAYBE_UNUSED int truetype_standard_glyph(std_truetype__Typeface*, int);
+static inline AETHER_MAYBE_UNUSED void truetype_box_take(std_truetype__Charstring*, double, double);
+static inline AETHER_MAYBE_UNUSED void truetype_close_contour(std_truetype__Charstring*);
+static inline AETHER_MAYBE_UNUSED void truetype_move_by(std_truetype__Charstring*, double, double);
+static inline AETHER_MAYBE_UNUSED void truetype_start_contour(std_truetype__Charstring*);
+static inline AETHER_MAYBE_UNUSED void truetype_line_by(std_truetype__Charstring*, double, double);
+static inline AETHER_MAYBE_UNUSED double truetype_cubic_turn(double, double, double, double, int);
+static inline AETHER_MAYBE_UNUSED double truetype_cubic_at(double, double, double, double, double);
+static AETHER_MAYBE_UNUSED void truetype_curve_by(std_truetype__Charstring*, double, double, double, double, double, double);
+static AETHER_MAYBE_UNUSED void truetype_draw(std_truetype__Charstring*, int);
+static AETHER_MAYBE_UNUSED const char* truetype_draw_flex(std_truetype__Charstring*, int);
+static AETHER_MAYBE_UNUSED const char* truetype_run_charstring(std_truetype__Charstring*, int, int, int);
+static inline AETHER_MAYBE_UNUSED const char* truetype_draw_accented(std_truetype__Charstring*);
+static inline AETHER_MAYBE_UNUSED const char* truetype_run_glyph(std_truetype__Charstring*, int, double, double);
+static inline AETHER_MAYBE_UNUSED _tuple_string_double_double_double_double truetype_decode_cff(std_truetype__Typeface*, int, std_truetype__GlyphPoints*, double);
+static inline AETHER_MAYBE_UNUSED double truetype_cubic_fit(std_truetype__Typeface*);
 static inline AETHER_MAYBE_UNUSED std_truetype__GlyphPoints* truetype_glyph_points(std_truetype__Typeface*, int);
+static inline AETHER_MAYBE_UNUSED std_truetype__GlyphPoints* truetype_points_within(std_truetype__Typeface*, int, double);
 static inline AETHER_MAYBE_UNUSED void truetype_refuse(std_truetype__Typeface*, const char*);
 static inline AETHER_MAYBE_UNUSED std_truetype__GlyphOutline* truetype_outline_new(void);
 static inline AETHER_MAYBE_UNUSED void truetype_outline_free(std_truetype__GlyphOutline*);
@@ -20272,6 +20428,9 @@ double sqrt(double);
 
 // Extern C function: ceil
 double ceil(double);
+
+// Extern C function: floor
+double floor(double);
 
 // Extern C function: string_contains
 int string_contains(const char*, const char*);
@@ -35127,17 +35286,17 @@ if (e > emax) {
         }
     }
 #line 989 "std/cbor/module.ae"
-int floor = (e - (prec - 1));
+int ae_local_floor = (e - (prec - 1));
 #line 990 "std/cbor/module.ae"
-if (floor < (emin - (prec - 1))) {
+if (ae_local_floor < (emin - (prec - 1))) {
         {
 #line 991 "std/cbor/module.ae"
-floor = (emin - (prec - 1));
+ae_local_floor = (emin - (prec - 1));
         }
     }
 #line 993 "std/cbor/module.ae"
     {
-        int _builder_ret = (low >= floor);
+        int _builder_ret = (low >= ae_local_floor);
 #line 993 "std/cbor/module.ae"
 #line 993 "std/cbor/module.ae"
         return _builder_ret;
@@ -201997,249 +202156,249 @@ aether_tracking_destroy(t);
 }
 
 // Import: std.heap
-#line 123 "std/truetype/module.ae"
+#line 139 "std/truetype/module.ae"
 static inline AETHER_MAYBE_UNUSED const char* truetype_last_error(void) {
 const char* _eo535 = NULL;     {
         const char* _builder_ret = aether_uniform_heap_str((const char*)((aether_unwind_track_str_place((const void*)&_eo535, NULL), aether_heap_str_free(_eo535), _eo535 = aether_string_var_take(&truetype_g_error, &_ae_lock_truetype_g_error))), 0);
-#line 123 "std/truetype/module.ae"
+#line 139 "std/truetype/module.ae"
         /* deferred */ aether_unwind_forget((const void*)&_eo535); aether_heap_str_free(_eo535); _eo535 = NULL;
-#line 123 "std/truetype/module.ae"
+#line 139 "std/truetype/module.ae"
         return _builder_ret;
     }
     /* deferred */ aether_unwind_forget((const void*)&_eo535); aether_heap_str_free(_eo535); _eo535 = NULL;
 }
 
-#line 125 "std/truetype/module.ae"
+#line 141 "std/truetype/module.ae"
 static inline AETHER_MAYBE_UNUSED void truetype_set_error(const char* reason, const char* detail) {
     const char* joined = NULL;
     aether_unwind_track_str_place((const void*)&joined, NULL);
-#line 126 "std/truetype/module.ae"
+#line 142 "std/truetype/module.ae"
 if (truetype_g_error_owned) {
         {
 (aether_string_var_store(&truetype_g_error, &_ae_lock_truetype_g_error, NULL), (void)0);
         }
     }
-#line 127 "std/truetype/module.ae"
+#line 143 "std/truetype/module.ae"
 { const char* _ae_new = (const char*)(aether_string_adopt(string_concat(reason, ((const char*)&_ae_slit_081e0407b4d9e697)))); const char* _tmp_old = joined; joined = _ae_new; aether_heap_str_free(_tmp_old); }
-#line 128 "std/truetype/module.ae"
+#line 144 "std/truetype/module.ae"
     aether_string_var_store(&truetype_g_error, &_ae_lock_truetype_g_error, (const char*)(aether_string_adopt(string_concat(joined, detail))));
-#line 129 "std/truetype/module.ae"
+#line 145 "std/truetype/module.ae"
 (aether_heap_str_free((void*)joined), joined = NULL, (void)0);
-#line 130 "std/truetype/module.ae"
+#line 146 "std/truetype/module.ae"
     truetype_g_error_owned = true;
     /* deferred */ aether_unwind_forget((const void*)&joined); aether_heap_str_free(joined); joined = NULL;
 }
 
-#line 133 "std/truetype/module.ae"
+#line 149 "std/truetype/module.ae"
 static inline AETHER_MAYBE_UNUSED double truetype_least(double a, double b) {
-#line 134 "std/truetype/module.ae"
+#line 150 "std/truetype/module.ae"
 if (a < b) {
         {
             {
                 double _builder_ret = a;
-#line 134 "std/truetype/module.ae"
-#line 134 "std/truetype/module.ae"
+#line 150 "std/truetype/module.ae"
+#line 150 "std/truetype/module.ae"
                 return _builder_ret;
             }
         }
     }
-#line 135 "std/truetype/module.ae"
+#line 151 "std/truetype/module.ae"
     {
         double _builder_ret = b;
-#line 135 "std/truetype/module.ae"
-#line 135 "std/truetype/module.ae"
+#line 151 "std/truetype/module.ae"
+#line 151 "std/truetype/module.ae"
         return _builder_ret;
     }
 }
 
-#line 138 "std/truetype/module.ae"
+#line 154 "std/truetype/module.ae"
 static inline AETHER_MAYBE_UNUSED double truetype_most(double a, double b) {
-#line 139 "std/truetype/module.ae"
+#line 155 "std/truetype/module.ae"
 if (a > b) {
         {
             {
                 double _builder_ret = a;
-#line 139 "std/truetype/module.ae"
-#line 139 "std/truetype/module.ae"
+#line 155 "std/truetype/module.ae"
+#line 155 "std/truetype/module.ae"
                 return _builder_ret;
             }
         }
     }
-#line 140 "std/truetype/module.ae"
+#line 156 "std/truetype/module.ae"
     {
         double _builder_ret = b;
-#line 140 "std/truetype/module.ae"
-#line 140 "std/truetype/module.ae"
+#line 156 "std/truetype/module.ae"
+#line 156 "std/truetype/module.ae"
         return _builder_ret;
     }
 }
 
-#line 145 "std/truetype/module.ae"
+#line 161 "std/truetype/module.ae"
 static inline AETHER_MAYBE_UNUSED int truetype_u8(std_truetype__Typeface* f, int at) {
-#line 146 "std/truetype/module.ae"
+#line 162 "std/truetype/module.ae"
 if ((at < 0) || ((at + 1) > f->size)) {
         {
 (f->bad = 1);
             {
                 int _builder_ret = 0;
-#line 146 "std/truetype/module.ae"
-#line 146 "std/truetype/module.ae"
+#line 162 "std/truetype/module.ae"
+#line 162 "std/truetype/module.ae"
                 return _builder_ret;
             }
         }
     }
-#line 147 "std/truetype/module.ae"
+#line 163 "std/truetype/module.ae"
 AetherSlice d = aether_slice_view((void*)(f->data));
     (void)d;
-#line 148 "std/truetype/module.ae"
+#line 164 "std/truetype/module.ae"
     {
-        int _builder_ret = ((int)((*(uint8_t*)aether_slice_at(d, (int64_t)(at), sizeof(uint8_t), "std/truetype/module.ae", 148))));
-#line 148 "std/truetype/module.ae"
-#line 148 "std/truetype/module.ae"
+        int _builder_ret = ((int)((*(uint8_t*)aether_slice_at(d, (int64_t)(at), sizeof(uint8_t), "std/truetype/module.ae", 164))));
+#line 164 "std/truetype/module.ae"
+#line 164 "std/truetype/module.ae"
         return _builder_ret;
     }
 }
 
-#line 151 "std/truetype/module.ae"
+#line 167 "std/truetype/module.ae"
 static inline AETHER_MAYBE_UNUSED int truetype_u16(std_truetype__Typeface* f, int at) {
-#line 152 "std/truetype/module.ae"
+#line 168 "std/truetype/module.ae"
 if ((at < 0) || ((at + 2) > f->size)) {
         {
 (f->bad = 1);
             {
                 int _builder_ret = 0;
-#line 152 "std/truetype/module.ae"
-#line 152 "std/truetype/module.ae"
+#line 168 "std/truetype/module.ae"
+#line 168 "std/truetype/module.ae"
                 return _builder_ret;
             }
         }
     }
-#line 153 "std/truetype/module.ae"
+#line 169 "std/truetype/module.ae"
 AetherSlice d = aether_slice_view((void*)(f->data));
     (void)d;
-#line 154 "std/truetype/module.ae"
+#line 170 "std/truetype/module.ae"
     {
-        int _builder_ret = ((((int)((*(uint8_t*)aether_slice_at(d, (int64_t)(at), sizeof(uint8_t), "std/truetype/module.ae", 154)))) * 256) + ((int)((*(uint8_t*)aether_slice_at(d, (int64_t)((at + 1)), sizeof(uint8_t), "std/truetype/module.ae", 154)))));
-#line 154 "std/truetype/module.ae"
-#line 154 "std/truetype/module.ae"
+        int _builder_ret = ((((int)((*(uint8_t*)aether_slice_at(d, (int64_t)(at), sizeof(uint8_t), "std/truetype/module.ae", 170)))) * 256) + ((int)((*(uint8_t*)aether_slice_at(d, (int64_t)((at + 1)), sizeof(uint8_t), "std/truetype/module.ae", 170)))));
+#line 170 "std/truetype/module.ae"
+#line 170 "std/truetype/module.ae"
         return _builder_ret;
     }
 }
 
-#line 157 "std/truetype/module.ae"
+#line 173 "std/truetype/module.ae"
 static inline AETHER_MAYBE_UNUSED int truetype_s16(std_truetype__Typeface* f, int at) {
-#line 158 "std/truetype/module.ae"
+#line 174 "std/truetype/module.ae"
 int v = truetype_u16(f, at);
-#line 159 "std/truetype/module.ae"
+#line 175 "std/truetype/module.ae"
 if (v >= 32768) {
         {
             {
                 int _builder_ret = (v - 65536);
-#line 159 "std/truetype/module.ae"
-#line 159 "std/truetype/module.ae"
+#line 175 "std/truetype/module.ae"
+#line 175 "std/truetype/module.ae"
                 return _builder_ret;
             }
         }
     }
-#line 160 "std/truetype/module.ae"
+#line 176 "std/truetype/module.ae"
     {
         int _builder_ret = v;
-#line 160 "std/truetype/module.ae"
-#line 160 "std/truetype/module.ae"
+#line 176 "std/truetype/module.ae"
+#line 176 "std/truetype/module.ae"
         return _builder_ret;
     }
 }
 
-#line 163 "std/truetype/module.ae"
+#line 179 "std/truetype/module.ae"
 static inline AETHER_MAYBE_UNUSED int truetype_s8(std_truetype__Typeface* f, int at) {
-#line 164 "std/truetype/module.ae"
+#line 180 "std/truetype/module.ae"
 int v = truetype_u8(f, at);
-#line 165 "std/truetype/module.ae"
+#line 181 "std/truetype/module.ae"
 if (v >= 128) {
         {
             {
                 int _builder_ret = (v - 256);
-#line 165 "std/truetype/module.ae"
-#line 165 "std/truetype/module.ae"
+#line 181 "std/truetype/module.ae"
+#line 181 "std/truetype/module.ae"
                 return _builder_ret;
             }
         }
     }
-#line 166 "std/truetype/module.ae"
+#line 182 "std/truetype/module.ae"
     {
         int _builder_ret = v;
-#line 166 "std/truetype/module.ae"
-#line 166 "std/truetype/module.ae"
+#line 182 "std/truetype/module.ae"
+#line 182 "std/truetype/module.ae"
         return _builder_ret;
     }
 }
 
-#line 169 "std/truetype/module.ae"
+#line 185 "std/truetype/module.ae"
 static inline AETHER_MAYBE_UNUSED int64_t truetype_u32(std_truetype__Typeface* f, int at) {
-#line 170 "std/truetype/module.ae"
+#line 186 "std/truetype/module.ae"
 if ((at < 0) || ((at + 4) > f->size)) {
         {
 (f->bad = 1);
             {
                 int64_t _builder_ret = ((int64_t)(0));
-#line 170 "std/truetype/module.ae"
-#line 170 "std/truetype/module.ae"
+#line 186 "std/truetype/module.ae"
+#line 186 "std/truetype/module.ae"
                 return _builder_ret;
             }
         }
     }
-#line 171 "std/truetype/module.ae"
+#line 187 "std/truetype/module.ae"
 AetherSlice d = aether_slice_view((void*)(f->data));
     (void)d;
-#line 172 "std/truetype/module.ae"
+#line 188 "std/truetype/module.ae"
     {
-        int64_t _builder_ret = ((((int64_t)((*(uint8_t*)aether_slice_at(d, (int64_t)(at), sizeof(uint8_t), "std/truetype/module.ae", 172)))) * ((int64_t)(16777216))) + (((int64_t)((*(uint8_t*)aether_slice_at(d, (int64_t)((at + 1)), sizeof(uint8_t), "std/truetype/module.ae", 172)))) * ((int64_t)(65536))) + (((int64_t)((*(uint8_t*)aether_slice_at(d, (int64_t)((at + 2)), sizeof(uint8_t), "std/truetype/module.ae", 173)))) * ((int64_t)(256))) + ((int64_t)((*(uint8_t*)aether_slice_at(d, (int64_t)((at + 3)), sizeof(uint8_t), "std/truetype/module.ae", 173)))));
-#line 172 "std/truetype/module.ae"
-#line 172 "std/truetype/module.ae"
-        return _builder_ret;
-    }
-}
-
-#line 177 "std/truetype/module.ae"
-static inline AETHER_MAYBE_UNUSED double truetype_f2dot14(std_truetype__Typeface* f, int at) {
-#line 178 "std/truetype/module.ae"
-    {
-        double _builder_ret = (((double)(truetype_s16(f, at))) / 16384.0);
-#line 178 "std/truetype/module.ae"
-#line 178 "std/truetype/module.ae"
-        return _builder_ret;
-    }
-}
-
-#line 183 "std/truetype/module.ae"
-static inline AETHER_MAYBE_UNUSED int truetype_offset32(std_truetype__Typeface* f, int at) {
-#line 184 "std/truetype/module.ae"
-int64_t v = truetype_u32(f, at);
-#line 185 "std/truetype/module.ae"
-if (v > ((int64_t)(f->size))) {
-        {
-            {
-                int _builder_ret = -1;
-#line 185 "std/truetype/module.ae"
-#line 185 "std/truetype/module.ae"
-                return _builder_ret;
-            }
-        }
-    }
-#line 186 "std/truetype/module.ae"
-    {
-        int _builder_ret = ((int)(v));
-#line 186 "std/truetype/module.ae"
-#line 186 "std/truetype/module.ae"
+        int64_t _builder_ret = ((((int64_t)((*(uint8_t*)aether_slice_at(d, (int64_t)(at), sizeof(uint8_t), "std/truetype/module.ae", 188)))) * ((int64_t)(16777216))) + (((int64_t)((*(uint8_t*)aether_slice_at(d, (int64_t)((at + 1)), sizeof(uint8_t), "std/truetype/module.ae", 188)))) * ((int64_t)(65536))) + (((int64_t)((*(uint8_t*)aether_slice_at(d, (int64_t)((at + 2)), sizeof(uint8_t), "std/truetype/module.ae", 189)))) * ((int64_t)(256))) + ((int64_t)((*(uint8_t*)aether_slice_at(d, (int64_t)((at + 3)), sizeof(uint8_t), "std/truetype/module.ae", 189)))));
+#line 188 "std/truetype/module.ae"
+#line 188 "std/truetype/module.ae"
         return _builder_ret;
     }
 }
 
 #line 193 "std/truetype/module.ae"
-static AETHER_MAYBE_UNUSED _tuple_int_int truetype_find_table(std_truetype__Typeface* f, int dir, const char* tag) {
+static inline AETHER_MAYBE_UNUSED double truetype_f2dot14(std_truetype__Typeface* f, int at) {
 #line 194 "std/truetype/module.ae"
+    {
+        double _builder_ret = (((double)(truetype_s16(f, at))) / 16384.0);
+#line 194 "std/truetype/module.ae"
+#line 194 "std/truetype/module.ae"
+        return _builder_ret;
+    }
+}
+
+#line 199 "std/truetype/module.ae"
+static inline AETHER_MAYBE_UNUSED int truetype_offset32(std_truetype__Typeface* f, int at) {
+#line 200 "std/truetype/module.ae"
+int64_t v = truetype_u32(f, at);
+#line 201 "std/truetype/module.ae"
+if (v > ((int64_t)(f->size))) {
+        {
+            {
+                int _builder_ret = -1;
+#line 201 "std/truetype/module.ae"
+#line 201 "std/truetype/module.ae"
+                return _builder_ret;
+            }
+        }
+    }
+#line 202 "std/truetype/module.ae"
+    {
+        int _builder_ret = ((int)(v));
+#line 202 "std/truetype/module.ae"
+#line 202 "std/truetype/module.ae"
+        return _builder_ret;
+    }
+}
+
+#line 209 "std/truetype/module.ae"
+static AETHER_MAYBE_UNUSED _tuple_int_int truetype_find_table(std_truetype__Typeface* f, int dir, const char* tag) {
+#line 210 "std/truetype/module.ae"
 int tables = truetype_u16(f, (dir + 4));
-#line 195 "std/truetype/module.ae"
+#line 211 "std/truetype/module.ae"
 int t = 0;
 _AE_C11_ONLY(int _eo536;)     int entry = 0;
     int same = 0;
@@ -202249,87 +202408,87 @@ _AE_C11_ONLY(int _eo536;)     int entry = 0;
 while (t < tables) {
         if (AETHER_RT_DATA_PRESENT(aether_caps_armed) && atomic_load_explicit(&aether_caps_armed, memory_order_relaxed) && aether_exec_poll()) { __aether_abort_call(); break; }
         {
-#line 197 "std/truetype/module.ae"
+#line 213 "std/truetype/module.ae"
 entry = (dir + 12 + (16 * t));
-#line 198 "std/truetype/module.ae"
+#line 214 "std/truetype/module.ae"
 same = true;
-#line 199 "std/truetype/module.ae"
+#line 215 "std/truetype/module.ae"
 k = 0;
 while (k < 4) {
                 if (AETHER_RT_DATA_PRESENT(aether_caps_armed) && atomic_load_explicit(&aether_caps_armed, memory_order_relaxed) && aether_exec_poll()) { __aether_abort_call(); break; }
                 {
-#line 201 "std/truetype/module.ae"
+#line 217 "std/truetype/module.ae"
 if (_AE_SEQ_OPEN _AE_SEQ_LET(_eo536) (truetype_u8(f, entry + k)) _AE_SEQ_NEXT (_eo536 != (aether_string_char_at_inline(tag, k) & 255)) _AE_SEQ_CLOSE) {
                         {
 same = false;
                         }
                     }
-#line 202 "std/truetype/module.ae"
+#line 218 "std/truetype/module.ae"
 k = (k + 1);
                 }
             }
-#line 204 "std/truetype/module.ae"
+#line 220 "std/truetype/module.ae"
 if (same) {
                 {
-#line 205 "std/truetype/module.ae"
+#line 221 "std/truetype/module.ae"
 offset = truetype_offset32(f, (entry + 8));
-#line 206 "std/truetype/module.ae"
+#line 222 "std/truetype/module.ae"
 length = truetype_offset32(f, (entry + 12));
-#line 207 "std/truetype/module.ae"
+#line 223 "std/truetype/module.ae"
 if ((offset < 0) || (length < 0) || ((offset + length) > f->size)) {
                         {
                             {
                                 _tuple_int_int _builder_ret = (_tuple_int_int){0, -2};
-#line 207 "std/truetype/module.ae"
-#line 207 "std/truetype/module.ae"
+#line 223 "std/truetype/module.ae"
+#line 223 "std/truetype/module.ae"
                                 return _builder_ret;
                             }
                         }
                     }
-#line 208 "std/truetype/module.ae"
+#line 224 "std/truetype/module.ae"
                     {
                         _tuple_int_int _builder_ret = (_tuple_int_int){offset, length};
-#line 208 "std/truetype/module.ae"
-#line 208 "std/truetype/module.ae"
+#line 224 "std/truetype/module.ae"
+#line 224 "std/truetype/module.ae"
                         return _builder_ret;
                     }
                 }
             }
-#line 210 "std/truetype/module.ae"
+#line 226 "std/truetype/module.ae"
 t = (t + 1);
         }
     }
-#line 212 "std/truetype/module.ae"
+#line 228 "std/truetype/module.ae"
     {
         _tuple_int_int _builder_ret = (_tuple_int_int){0, -1};
-#line 212 "std/truetype/module.ae"
-#line 212 "std/truetype/module.ae"
+#line 228 "std/truetype/module.ae"
+#line 228 "std/truetype/module.ae"
         return _builder_ret;
     }
 }
 
-#line 218 "std/truetype/module.ae"
+#line 234 "std/truetype/module.ae"
 static AETHER_MAYBE_UNUSED int truetype_choose_cmap(std_truetype__Typeface* f, int cmap, int cmap_length) {
-#line 219 "std/truetype/module.ae"
+#line 235 "std/truetype/module.ae"
 (f->cmap_end = (cmap + cmap_length));
-#line 220 "std/truetype/module.ae"
+#line 236 "std/truetype/module.ae"
 int tables = truetype_u16(f, (cmap + 2));
-#line 221 "std/truetype/module.ae"
+#line 237 "std/truetype/module.ae"
 if ((cmap + 4 + (8 * tables)) > f->cmap_end) {
         {
             {
                 int _builder_ret = false;
-#line 221 "std/truetype/module.ae"
-#line 221 "std/truetype/module.ae"
+#line 237 "std/truetype/module.ae"
+#line 237 "std/truetype/module.ae"
                 return _builder_ret;
             }
         }
     }
-#line 222 "std/truetype/module.ae"
+#line 238 "std/truetype/module.ae"
 int best = 0;
-#line 223 "std/truetype/module.ae"
+#line 239 "std/truetype/module.ae"
 (f->cmap_symbol = 0);
-#line 224 "std/truetype/module.ae"
+#line 240 "std/truetype/module.ae"
 int t = 0;
     int platform = 0;
     int encoding = 0;
@@ -202341,53 +202500,53 @@ int t = 0;
 while (t < tables) {
         if (AETHER_RT_DATA_PRESENT(aether_caps_armed) && atomic_load_explicit(&aether_caps_armed, memory_order_relaxed) && aether_exec_poll()) { __aether_abort_call(); break; }
         {
-#line 226 "std/truetype/module.ae"
+#line 242 "std/truetype/module.ae"
 platform = truetype_u16(f, (cmap + 4 + (8 * t)));
-#line 227 "std/truetype/module.ae"
+#line 243 "std/truetype/module.ae"
 encoding = truetype_u16(f, (cmap + 6 + (8 * t)));
-#line 228 "std/truetype/module.ae"
+#line 244 "std/truetype/module.ae"
 offset = truetype_offset32(f, (cmap + 8 + (8 * t)));
-#line 229 "std/truetype/module.ae"
+#line 245 "std/truetype/module.ae"
 at = (cmap + offset);
-#line 230 "std/truetype/module.ae"
+#line 246 "std/truetype/module.ae"
 if ((offset >= 0) && ((at + 4) <= f->cmap_end)) {
                 {
-#line 231 "std/truetype/module.ae"
+#line 247 "std/truetype/module.ae"
 format = truetype_u16(f, at);
-#line 232 "std/truetype/module.ae"
+#line 248 "std/truetype/module.ae"
 unicode = ((platform == 0) || ((platform == 3) && ((encoding == 1) || (encoding == 10))));
-#line 233 "std/truetype/module.ae"
+#line 249 "std/truetype/module.ae"
 score = 0;
-#line 234 "std/truetype/module.ae"
+#line 250 "std/truetype/module.ae"
 if (unicode && (format == 12)) {
                         {
 score = 3;
                         }
                     }
-#line 235 "std/truetype/module.ae"
+#line 251 "std/truetype/module.ae"
 if (unicode && (format == 4)) {
                         {
 score = 2;
                         }
                     }
-#line 236 "std/truetype/module.ae"
+#line 252 "std/truetype/module.ae"
 if ((platform == 3) && (encoding == 0) && (format == 4)) {
                         {
 score = 1;
                         }
                     }
-#line 237 "std/truetype/module.ae"
+#line 253 "std/truetype/module.ae"
 if ((score > best) && truetype_cmap_fits(f, at, format)) {
                         {
-#line 238 "std/truetype/module.ae"
+#line 254 "std/truetype/module.ae"
 best = score;
-#line 239 "std/truetype/module.ae"
+#line 255 "std/truetype/module.ae"
 (f->cmap = at);
-#line 240 "std/truetype/module.ae"
+#line 256 "std/truetype/module.ae"
 (f->cmap_format = format);
-#line 241 "std/truetype/module.ae"
+#line 257 "std/truetype/module.ae"
 (f->cmap_symbol = 0);
-#line 242 "std/truetype/module.ae"
+#line 258 "std/truetype/module.ae"
 if (score == 1) {
                                 {
 (f->cmap_symbol = 1);
@@ -202397,100 +202556,100 @@ if (score == 1) {
                     }
                 }
             }
-#line 245 "std/truetype/module.ae"
+#line 261 "std/truetype/module.ae"
 t = (t + 1);
         }
     }
-#line 247 "std/truetype/module.ae"
+#line 263 "std/truetype/module.ae"
     {
         int _builder_ret = (best > 0);
-#line 247 "std/truetype/module.ae"
-#line 247 "std/truetype/module.ae"
+#line 263 "std/truetype/module.ae"
+#line 263 "std/truetype/module.ae"
         return _builder_ret;
     }
 }
 
-#line 251 "std/truetype/module.ae"
+#line 267 "std/truetype/module.ae"
 static inline AETHER_MAYBE_UNUSED int truetype_cmap_fits(std_truetype__Typeface* f, int at, int format) {
-#line 252 "std/truetype/module.ae"
+#line 268 "std/truetype/module.ae"
 if (format == 4) {
         {
-#line 253 "std/truetype/module.ae"
+#line 269 "std/truetype/module.ae"
 if ((at + 14) > f->cmap_end) {
                 {
                     {
                         int _builder_ret = false;
-#line 253 "std/truetype/module.ae"
-#line 253 "std/truetype/module.ae"
+#line 269 "std/truetype/module.ae"
+#line 269 "std/truetype/module.ae"
                         return _builder_ret;
                     }
                 }
             }
-#line 254 "std/truetype/module.ae"
+#line 270 "std/truetype/module.ae"
 int segments_x2 = truetype_u16(f, (at + 6));
-#line 255 "std/truetype/module.ae"
+#line 271 "std/truetype/module.ae"
 if ((segments_x2 == 0) || ((segments_x2 % 2) != 0)) {
                 {
                     {
                         int _builder_ret = false;
-#line 255 "std/truetype/module.ae"
-#line 255 "std/truetype/module.ae"
+#line 271 "std/truetype/module.ae"
+#line 271 "std/truetype/module.ae"
                         return _builder_ret;
                     }
                 }
             }
-#line 256 "std/truetype/module.ae"
+#line 272 "std/truetype/module.ae"
             {
                 int _builder_ret = ((at + 16 + (4 * segments_x2)) <= f->cmap_end);
-#line 256 "std/truetype/module.ae"
-#line 256 "std/truetype/module.ae"
+#line 272 "std/truetype/module.ae"
+#line 272 "std/truetype/module.ae"
                 return _builder_ret;
             }
         }
     }
-#line 258 "std/truetype/module.ae"
+#line 274 "std/truetype/module.ae"
 if ((at + 16) > f->cmap_end) {
         {
             {
                 int _builder_ret = false;
-#line 258 "std/truetype/module.ae"
-#line 258 "std/truetype/module.ae"
+#line 274 "std/truetype/module.ae"
+#line 274 "std/truetype/module.ae"
                 return _builder_ret;
             }
         }
     }
-#line 259 "std/truetype/module.ae"
+#line 275 "std/truetype/module.ae"
 int64_t groups = truetype_u32(f, (at + 12));
-#line 260 "std/truetype/module.ae"
+#line 276 "std/truetype/module.ae"
     {
         int _builder_ret = ((((int64_t)(at)) + ((int64_t)(16)) + (((int64_t)(12)) * groups)) <= ((int64_t)(f->cmap_end)));
-#line 260 "std/truetype/module.ae"
-#line 260 "std/truetype/module.ae"
+#line 276 "std/truetype/module.ae"
+#line 276 "std/truetype/module.ae"
         return _builder_ret;
     }
 }
 
-#line 268 "std/truetype/module.ae"
+#line 284 "std/truetype/module.ae"
 static AETHER_MAYBE_UNUSED void truetype_read_kern(std_truetype__Typeface* f, int kern, int kern_length) {
-#line 269 "std/truetype/module.ae"
+#line 285 "std/truetype/module.ae"
 (f->kern_pairs = 0);
-#line 270 "std/truetype/module.ae"
+#line 286 "std/truetype/module.ae"
 (f->kern_count = 0);
-#line 271 "std/truetype/module.ae"
+#line 287 "std/truetype/module.ae"
 (f->kern_sorted = 1);
-#line 272 "std/truetype/module.ae"
+#line 288 "std/truetype/module.ae"
 int end = (kern + kern_length);
-#line 273 "std/truetype/module.ae"
+#line 289 "std/truetype/module.ae"
 if ((kern_length < 4) || (truetype_u16(f, kern) != 0)) {
         {
             return;
         }
     }
-#line 274 "std/truetype/module.ae"
+#line 290 "std/truetype/module.ae"
 int tables = truetype_u16(f, (kern + 2));
-#line 275 "std/truetype/module.ae"
+#line 291 "std/truetype/module.ae"
 int at = (kern + 4);
-#line 276 "std/truetype/module.ae"
+#line 292 "std/truetype/module.ae"
 int t = 0;
 _AE_C11_ONLY(int _eo537;)     int length = 0;
     int coverage = 0;
@@ -202503,699 +202662,684 @@ _AE_C11_ONLY(int _eo537;)     int length = 0;
 while ((t < tables) && ((at + 14) <= end)) {
         if (AETHER_RT_DATA_PRESENT(aether_caps_armed) && atomic_load_explicit(&aether_caps_armed, memory_order_relaxed) && aether_exec_poll()) { __aether_abort_call(); break; }
         {
-#line 278 "std/truetype/module.ae"
+#line 294 "std/truetype/module.ae"
 length = truetype_u16(f, (at + 2));
-#line 279 "std/truetype/module.ae"
+#line 295 "std/truetype/module.ae"
 coverage = truetype_u16(f, (at + 4));
-#line 280 "std/truetype/module.ae"
+#line 296 "std/truetype/module.ae"
 format = (coverage / 256);
-#line 281 "std/truetype/module.ae"
+#line 297 "std/truetype/module.ae"
 if (format == 0) {
                 {
-#line 282 "std/truetype/module.ae"
+#line 298 "std/truetype/module.ae"
 pairs = truetype_u16(f, (at + 6));
-#line 284 "std/truetype/module.ae"
+#line 300 "std/truetype/module.ae"
 if (((coverage & 1) == 1) && ((coverage & 6) == 0)) {
                         {
-#line 285 "std/truetype/module.ae"
+#line 301 "std/truetype/module.ae"
 fit = ((end - at - 14) / 6);
-#line 286 "std/truetype/module.ae"
+#line 302 "std/truetype/module.ae"
 if (pairs > fit) {
                                 {
 pairs = fit;
                                 }
                             }
-#line 287 "std/truetype/module.ae"
+#line 303 "std/truetype/module.ae"
 (f->kern_pairs = (at + 14));
-#line 288 "std/truetype/module.ae"
+#line 304 "std/truetype/module.ae"
 (f->kern_count = pairs);
-#line 289 "std/truetype/module.ae"
+#line 305 "std/truetype/module.ae"
 previous = -1;
-#line 290 "std/truetype/module.ae"
+#line 306 "std/truetype/module.ae"
 i = 0;
 while (i < pairs) {
                                 if (AETHER_RT_DATA_PRESENT(aether_caps_armed) && atomic_load_explicit(&aether_caps_armed, memory_order_relaxed) && aether_exec_poll()) { __aether_abort_call(); break; }
                                 {
-#line 292 "std/truetype/module.ae"
+#line 308 "std/truetype/module.ae"
 key = _AE_SEQ_OPEN _AE_SEQ_LET(_eo537) ((truetype_u16(f, (at + 14 + (6 * i))) * 65536)) _AE_SEQ_NEXT (_eo537 + truetype_u16(f, (at + 16 + (6 * i)))) _AE_SEQ_CLOSE;
-#line 293 "std/truetype/module.ae"
+#line 309 "std/truetype/module.ae"
 if (key <= previous) {
                                         {
 (f->kern_sorted = 0);
                                         }
                                     }
-#line 294 "std/truetype/module.ae"
+#line 310 "std/truetype/module.ae"
 previous = key;
-#line 295 "std/truetype/module.ae"
+#line 311 "std/truetype/module.ae"
 i = (i + 1);
                                 }
                             }
-#line 297 "std/truetype/module.ae"
+#line 313 "std/truetype/module.ae"
                             return;
                         }
                     }
-#line 299 "std/truetype/module.ae"
+#line 315 "std/truetype/module.ae"
 length = (14 + (6 * pairs));
                 }
             }
-#line 301 "std/truetype/module.ae"
+#line 317 "std/truetype/module.ae"
 if (length < 6) {
                 {
                     return;
                 }
             }
-#line 302 "std/truetype/module.ae"
+#line 318 "std/truetype/module.ae"
 at = (at + length);
-#line 303 "std/truetype/module.ae"
+#line 319 "std/truetype/module.ae"
 t = (t + 1);
         }
     }
 }
 
-#line 308 "std/truetype/module.ae"
+#line 324 "std/truetype/module.ae"
 static AETHER_MAYBE_UNUSED const char* truetype_parse(std_truetype__Typeface* f) {
-#line 309 "std/truetype/module.ae"
+    const char* why = NULL;
+    aether_unwind_track_str_place((const void*)&why, NULL);
+#line 325 "std/truetype/module.ae"
 if (f->size < 12) {
         {
             {
                 const char* _builder_ret = ((const char*)&_ae_slit_e46eda46ac058159);
-#line 309 "std/truetype/module.ae"
-#line 309 "std/truetype/module.ae"
-                return _builder_ret;
-            }
-        }
-    }
-#line 310 "std/truetype/module.ae"
-int dir = 0;
-#line 311 "std/truetype/module.ae"
-int64_t version = truetype_u32(f, 0);
-#line 312 "std/truetype/module.ae"
-if (version == ((int64_t)(1953784678))) {
-        {
-#line 313 "std/truetype/module.ae"
-dir = truetype_offset32(f, 12);
-#line 314 "std/truetype/module.ae"
-if (dir < 0) {
-                {
-                    {
-                        const char* _builder_ret = ((const char*)&_ae_slit_9d08459f6b2ca922);
-#line 314 "std/truetype/module.ae"
-#line 314 "std/truetype/module.ae"
-                        return _builder_ret;
-                    }
-                }
-            }
-#line 315 "std/truetype/module.ae"
-version = truetype_u32(f, dir);
-        }
-    }
-#line 317 "std/truetype/module.ae"
-if (version == ((int64_t)(1330926671))) {
-        {
-            {
-                const char* _builder_ret = ((const char*)&_ae_slit_8a77b60e9f84cbc3);
-#line 317 "std/truetype/module.ae"
-#line 317 "std/truetype/module.ae"
-                return _builder_ret;
-            }
-        }
-    }
-#line 318 "std/truetype/module.ae"
-if ((version != ((int64_t)(65536))) && (version != ((int64_t)(1953658213)))) {
-        {
-            {
-                const char* _builder_ret = ((const char*)&_ae_slit_c21365b0b9644cc0);
-#line 318 "std/truetype/module.ae"
-#line 318 "std/truetype/module.ae"
-                return _builder_ret;
-            }
-        }
-    }
-_AE_C11_ONLY(int _eo538;) 
-#line 319 "std/truetype/module.ae"
-if (_AE_SEQ_OPEN _AE_SEQ_LET(_eo538) (dir + 12 + (16 * truetype_u16(f, (dir + 4)))) _AE_SEQ_NEXT (_eo538 > f->size) _AE_SEQ_CLOSE) {
-        {
-            {
-                const char* _builder_ret = ((const char*)&_ae_slit_347869dd5c50b16c);
-#line 319 "std/truetype/module.ae"
-#line 319 "std/truetype/module.ae"
-                return _builder_ret;
-            }
-        }
-    }
-#line 321 "std/truetype/module.ae"
-    _tuple_int_int _tup800 = truetype_find_table(f, dir, ((const char*)&_ae_slit_0a8f12cc5f9a0c03));
-    int head = _tup800._0;
-    int head_length = _tup800._1;
-#line 322 "std/truetype/module.ae"
-if (head_length < 54) {
-        {
-            {
-                const char* _builder_ret = ((const char*)&_ae_slit_35cbb55d5fa7662a);
-#line 322 "std/truetype/module.ae"
-#line 322 "std/truetype/module.ae"
-                return _builder_ret;
-            }
-        }
-    }
-#line 323 "std/truetype/module.ae"
-if (truetype_u32(f, (head + 12)) != ((int64_t)(1594834165))) {
-        {
-            {
-                const char* _builder_ret = ((const char*)&_ae_slit_bf7413fafe083344);
-#line 323 "std/truetype/module.ae"
-#line 323 "std/truetype/module.ae"
-                return _builder_ret;
-            }
-        }
-    }
-#line 324 "std/truetype/module.ae"
-(f->units_per_em = truetype_u16(f, (head + 18)));
 #line 325 "std/truetype/module.ae"
-if ((f->units_per_em < 16) || (f->units_per_em > 16384)) {
-        {
-            {
-                const char* _builder_ret = ((const char*)&_ae_slit_950f951e246f2f29);
-#line 325 "std/truetype/module.ae"
+                /* deferred */ aether_unwind_forget((const void*)&why); aether_heap_str_free(why); why = NULL;
 #line 325 "std/truetype/module.ae"
                 return _builder_ret;
             }
         }
     }
 #line 326 "std/truetype/module.ae"
-(f->index_to_loc = truetype_s16(f, (head + 50)));
+int dir = 0;
 #line 327 "std/truetype/module.ae"
-if ((f->index_to_loc != 0) && (f->index_to_loc != 1)) {
+int64_t version = truetype_u32(f, 0);
+#line 328 "std/truetype/module.ae"
+if (version == ((int64_t)(1953784678))) {
         {
-            {
-                const char* _builder_ret = ((const char*)&_ae_slit_353702cf0a580e2c);
-#line 327 "std/truetype/module.ae"
-#line 327 "std/truetype/module.ae"
-                return _builder_ret;
-            }
-        }
-    }
 #line 329 "std/truetype/module.ae"
-    _tuple_int_int _tup801 = truetype_find_table(f, dir, ((const char*)&_ae_slit_1f2656a2ce6c95cb));
-    int maxp = _tup801._0;
-    int maxp_length = _tup801._1;
+dir = truetype_offset32(f, 12);
 #line 330 "std/truetype/module.ae"
-if (maxp_length < 6) {
-        {
-            {
-                const char* _builder_ret = ((const char*)&_ae_slit_8743009fe263e842);
+if (dir < 0) {
+                {
+                    {
+                        const char* _builder_ret = ((const char*)&_ae_slit_9d08459f6b2ca922);
 #line 330 "std/truetype/module.ae"
+                        /* deferred */ aether_unwind_forget((const void*)&why); aether_heap_str_free(why); why = NULL;
 #line 330 "std/truetype/module.ae"
-                return _builder_ret;
+                        return _builder_ret;
+                    }
+                }
             }
-        }
-    }
 #line 331 "std/truetype/module.ae"
-(f->glyph_count = truetype_u16(f, (maxp + 4)));
-#line 332 "std/truetype/module.ae"
-if (f->glyph_count == 0) {
-        {
-            {
-                const char* _builder_ret = ((const char*)&_ae_slit_1573a87b60457c11);
-#line 332 "std/truetype/module.ae"
-#line 332 "std/truetype/module.ae"
-                return _builder_ret;
-            }
+version = truetype_u32(f, dir);
         }
     }
+#line 333 "std/truetype/module.ae"
+int postscript = (version == ((int64_t)(1330926671)));
 #line 334 "std/truetype/module.ae"
-    _tuple_int_int _tup802 = truetype_find_table(f, dir, ((const char*)&_ae_slit_7da232cca17aa23b));
-    int hhea = _tup802._0;
-    int hhea_length = _tup802._1;
-#line 335 "std/truetype/module.ae"
-if (hhea_length < 36) {
+if ((!(postscript)) && (version != ((int64_t)(65536))) && (version != ((int64_t)(1953658213)))) {
         {
             {
-                const char* _builder_ret = ((const char*)&_ae_slit_69a5e9249983e1f2);
+                const char* _builder_ret = ((const char*)&_ae_slit_c21365b0b9644cc0);
+#line 334 "std/truetype/module.ae"
+                /* deferred */ aether_unwind_forget((const void*)&why); aether_heap_str_free(why); why = NULL;
+#line 334 "std/truetype/module.ae"
+                return _builder_ret;
+            }
+        }
+    }
+_AE_C11_ONLY(int _eo538;) 
 #line 335 "std/truetype/module.ae"
+if (_AE_SEQ_OPEN _AE_SEQ_LET(_eo538) (dir + 12 + (16 * truetype_u16(f, (dir + 4)))) _AE_SEQ_NEXT (_eo538 > f->size) _AE_SEQ_CLOSE) {
+        {
+            {
+                const char* _builder_ret = ((const char*)&_ae_slit_347869dd5c50b16c);
+#line 335 "std/truetype/module.ae"
+                /* deferred */ aether_unwind_forget((const void*)&why); aether_heap_str_free(why); why = NULL;
 #line 335 "std/truetype/module.ae"
                 return _builder_ret;
             }
         }
     }
-#line 336 "std/truetype/module.ae"
-(f->ascender = truetype_s16(f, (hhea + 4)));
 #line 337 "std/truetype/module.ae"
-(f->descender = truetype_s16(f, (hhea + 6)));
+    _tuple_int_int _tup800 = truetype_find_table(f, dir, ((const char*)&_ae_slit_0a8f12cc5f9a0c03));
+    int head = _tup800._0;
+    int head_length = _tup800._1;
 #line 338 "std/truetype/module.ae"
-(f->line_gap = truetype_s16(f, (hhea + 8)));
-#line 339 "std/truetype/module.ae"
-(f->metric_count = truetype_u16(f, (hhea + 34)));
-#line 340 "std/truetype/module.ae"
-if ((f->metric_count == 0) || (f->metric_count > f->glyph_count)) {
+if (head_length < 54) {
         {
             {
-                const char* _builder_ret = ((const char*)&_ae_slit_c0b5f92536c4051d);
+                const char* _builder_ret = ((const char*)&_ae_slit_35cbb55d5fa7662a);
+#line 338 "std/truetype/module.ae"
+                /* deferred */ aether_unwind_forget((const void*)&why); aether_heap_str_free(why); why = NULL;
+#line 338 "std/truetype/module.ae"
+                return _builder_ret;
+            }
+        }
+    }
+#line 339 "std/truetype/module.ae"
+if (truetype_u32(f, (head + 12)) != ((int64_t)(1594834165))) {
+        {
+            {
+                const char* _builder_ret = ((const char*)&_ae_slit_bf7413fafe083344);
+#line 339 "std/truetype/module.ae"
+                /* deferred */ aether_unwind_forget((const void*)&why); aether_heap_str_free(why); why = NULL;
+#line 339 "std/truetype/module.ae"
+                return _builder_ret;
+            }
+        }
+    }
 #line 340 "std/truetype/module.ae"
-#line 340 "std/truetype/module.ae"
+(f->units_per_em = truetype_u16(f, (head + 18)));
+#line 341 "std/truetype/module.ae"
+if ((f->units_per_em < 16) || (f->units_per_em > 16384)) {
+        {
+            {
+                const char* _builder_ret = ((const char*)&_ae_slit_950f951e246f2f29);
+#line 341 "std/truetype/module.ae"
+                /* deferred */ aether_unwind_forget((const void*)&why); aether_heap_str_free(why); why = NULL;
+#line 341 "std/truetype/module.ae"
                 return _builder_ret;
             }
         }
     }
 #line 342 "std/truetype/module.ae"
+(f->index_to_loc = truetype_s16(f, (head + 50)));
+#line 343 "std/truetype/module.ae"
+if ((f->index_to_loc != 0) && (f->index_to_loc != 1)) {
+        {
+            {
+                const char* _builder_ret = ((const char*)&_ae_slit_353702cf0a580e2c);
+#line 343 "std/truetype/module.ae"
+                /* deferred */ aether_unwind_forget((const void*)&why); aether_heap_str_free(why); why = NULL;
+#line 343 "std/truetype/module.ae"
+                return _builder_ret;
+            }
+        }
+    }
+#line 345 "std/truetype/module.ae"
+    _tuple_int_int _tup801 = truetype_find_table(f, dir, ((const char*)&_ae_slit_1f2656a2ce6c95cb));
+    int maxp = _tup801._0;
+    int maxp_length = _tup801._1;
+#line 346 "std/truetype/module.ae"
+if (maxp_length < 6) {
+        {
+            {
+                const char* _builder_ret = ((const char*)&_ae_slit_8743009fe263e842);
+#line 346 "std/truetype/module.ae"
+                /* deferred */ aether_unwind_forget((const void*)&why); aether_heap_str_free(why); why = NULL;
+#line 346 "std/truetype/module.ae"
+                return _builder_ret;
+            }
+        }
+    }
+#line 347 "std/truetype/module.ae"
+(f->glyph_count = truetype_u16(f, (maxp + 4)));
+#line 348 "std/truetype/module.ae"
+if (f->glyph_count == 0) {
+        {
+            {
+                const char* _builder_ret = ((const char*)&_ae_slit_1573a87b60457c11);
+#line 348 "std/truetype/module.ae"
+                /* deferred */ aether_unwind_forget((const void*)&why); aether_heap_str_free(why); why = NULL;
+#line 348 "std/truetype/module.ae"
+                return _builder_ret;
+            }
+        }
+    }
+#line 350 "std/truetype/module.ae"
+    _tuple_int_int _tup802 = truetype_find_table(f, dir, ((const char*)&_ae_slit_7da232cca17aa23b));
+    int hhea = _tup802._0;
+    int hhea_length = _tup802._1;
+#line 351 "std/truetype/module.ae"
+if (hhea_length < 36) {
+        {
+            {
+                const char* _builder_ret = ((const char*)&_ae_slit_69a5e9249983e1f2);
+#line 351 "std/truetype/module.ae"
+                /* deferred */ aether_unwind_forget((const void*)&why); aether_heap_str_free(why); why = NULL;
+#line 351 "std/truetype/module.ae"
+                return _builder_ret;
+            }
+        }
+    }
+#line 352 "std/truetype/module.ae"
+(f->ascender = truetype_s16(f, (hhea + 4)));
+#line 353 "std/truetype/module.ae"
+(f->descender = truetype_s16(f, (hhea + 6)));
+#line 354 "std/truetype/module.ae"
+(f->line_gap = truetype_s16(f, (hhea + 8)));
+#line 355 "std/truetype/module.ae"
+(f->metric_count = truetype_u16(f, (hhea + 34)));
+#line 356 "std/truetype/module.ae"
+if ((f->metric_count == 0) || (f->metric_count > f->glyph_count)) {
+        {
+            {
+                const char* _builder_ret = ((const char*)&_ae_slit_c0b5f92536c4051d);
+#line 356 "std/truetype/module.ae"
+                /* deferred */ aether_unwind_forget((const void*)&why); aether_heap_str_free(why); why = NULL;
+#line 356 "std/truetype/module.ae"
+                return _builder_ret;
+            }
+        }
+    }
+#line 358 "std/truetype/module.ae"
     _tuple_int_int _tup803 = truetype_find_table(f, dir, ((const char*)&_ae_slit_528c58cc89235dc2));
     int hmtx = _tup803._0;
     int hmtx_length = _tup803._1;
-#line 343 "std/truetype/module.ae"
+#line 359 "std/truetype/module.ae"
 if (hmtx_length < (4 * f->metric_count)) {
         {
             {
                 const char* _builder_ret = ((const char*)&_ae_slit_8fd5bdaebb549e32);
-#line 343 "std/truetype/module.ae"
-#line 343 "std/truetype/module.ae"
-                return _builder_ret;
-            }
-        }
-    }
-#line 344 "std/truetype/module.ae"
-(f->hmtx = hmtx);
-#line 345 "std/truetype/module.ae"
-(f->hmtx_length = hmtx_length);
-#line 347 "std/truetype/module.ae"
-    _tuple_int_int _tup804 = truetype_find_table(f, dir, ((const char*)&_ae_slit_ce14fbad70f6f714));
-    int loca = _tup804._0;
-    int loca_length = _tup804._1;
-#line 348 "std/truetype/module.ae"
-int entry = 2;
-#line 349 "std/truetype/module.ae"
-if (f->index_to_loc == 1) {
-        {
-entry = 4;
-        }
-    }
-#line 350 "std/truetype/module.ae"
-if (loca_length < (entry * (f->glyph_count + 1))) {
-        {
-            {
-                const char* _builder_ret = ((const char*)&_ae_slit_5b9b65249cfb771a);
-#line 350 "std/truetype/module.ae"
-#line 350 "std/truetype/module.ae"
-                return _builder_ret;
-            }
-        }
-    }
-#line 351 "std/truetype/module.ae"
-(f->loca = loca);
-#line 353 "std/truetype/module.ae"
-    _tuple_int_int _tup805 = truetype_find_table(f, dir, ((const char*)&_ae_slit_a47ef372129e6fd9));
-    int glyf = _tup805._0;
-    int glyf_length = _tup805._1;
-#line 354 "std/truetype/module.ae"
-if (glyf_length < 0) {
-        {
-            {
-                const char* _builder_ret = ((const char*)&_ae_slit_f05de76b811f9bf8);
-#line 354 "std/truetype/module.ae"
-#line 354 "std/truetype/module.ae"
-                return _builder_ret;
-            }
-        }
-    }
-#line 355 "std/truetype/module.ae"
-(f->glyf = glyf);
-#line 356 "std/truetype/module.ae"
-(f->glyf_length = glyf_length);
-#line 358 "std/truetype/module.ae"
-    _tuple_int_int _tup806 = truetype_find_table(f, dir, ((const char*)&_ae_slit_1dec4c9123dda4bc));
-    int cmap = _tup806._0;
-    int cmap_length = _tup806._1;
 #line 359 "std/truetype/module.ae"
+                /* deferred */ aether_unwind_forget((const void*)&why); aether_heap_str_free(why); why = NULL;
+#line 359 "std/truetype/module.ae"
+                return _builder_ret;
+            }
+        }
+    }
+#line 360 "std/truetype/module.ae"
+(f->hmtx = hmtx);
+#line 361 "std/truetype/module.ae"
+(f->hmtx_length = hmtx_length);
+#line 363 "std/truetype/module.ae"
+if (postscript) {
+        {
+#line 364 "std/truetype/module.ae"
+            _tuple_int_int _tup804 = truetype_find_table(f, dir, ((const char*)&_ae_slit_d1df2e9c5084ed2a));
+            int cff = _tup804._0;
+            int cff_length = _tup804._1;
+#line 365 "std/truetype/module.ae"
+if (cff_length < 0) {
+                {
+#line 366 "std/truetype/module.ae"
+                    _tuple_int_int _tup805 = truetype_find_table(f, dir, ((const char*)&_ae_slit_d1df3c9c508504f4));
+                    int cff2_length = _tup805._1;
+#line 367 "std/truetype/module.ae"
+if (cff2_length >= 0) {
+                        {
+                            {
+                                const char* _builder_ret = ((const char*)&_ae_slit_a68bc5c1e7b36697);
+#line 367 "std/truetype/module.ae"
+                                /* deferred */ aether_unwind_forget((const void*)&why); aether_heap_str_free(why); why = NULL;
+#line 367 "std/truetype/module.ae"
+                                return _builder_ret;
+                            }
+                        }
+                    }
+#line 368 "std/truetype/module.ae"
+                    {
+                        const char* _builder_ret = ((const char*)&_ae_slit_9700f9474a29a4eb);
+#line 368 "std/truetype/module.ae"
+                        /* deferred */ aether_unwind_forget((const void*)&why); aether_heap_str_free(why); why = NULL;
+#line 368 "std/truetype/module.ae"
+                        return _builder_ret;
+                    }
+                }
+            }
+#line 370 "std/truetype/module.ae"
+{ const char* _ae_new = (const char*)(truetype_parse_cff(f, cff, cff_length)); const char* _tmp_old = why; why = _ae_new; aether_heap_str_free(_tmp_old); }
+#line 371 "std/truetype/module.ae"
+if (!string_equals(why, ((const char*)&_ae_slit_cbf29ce484222325))) {
+                {
+                    {
+                        const char* _builder_ret = aether_uniform_heap_str((const char*)(why), 0);
+#line 371 "std/truetype/module.ae"
+                        /* deferred */ aether_unwind_forget((const void*)&why); aether_heap_str_free(why); why = NULL;
+#line 371 "std/truetype/module.ae"
+                        return _builder_ret;
+                    }
+                }
+            }
+        }
+#line 372 "std/truetype/module.ae"
+    } else {
+        {
+#line 373 "std/truetype/module.ae"
+            _tuple_int_int _tup806 = truetype_find_table(f, dir, ((const char*)&_ae_slit_ce14fbad70f6f714));
+            int loca = _tup806._0;
+            int loca_length = _tup806._1;
+#line 374 "std/truetype/module.ae"
+int entry = 2;
+#line 375 "std/truetype/module.ae"
+if (f->index_to_loc == 1) {
+                {
+entry = 4;
+                }
+            }
+#line 376 "std/truetype/module.ae"
+if (loca_length < (entry * (f->glyph_count + 1))) {
+                {
+                    {
+                        const char* _builder_ret = ((const char*)&_ae_slit_5b9b65249cfb771a);
+#line 376 "std/truetype/module.ae"
+                        /* deferred */ aether_unwind_forget((const void*)&why); aether_heap_str_free(why); why = NULL;
+#line 376 "std/truetype/module.ae"
+                        return _builder_ret;
+                    }
+                }
+            }
+#line 377 "std/truetype/module.ae"
+(f->loca = loca);
+#line 379 "std/truetype/module.ae"
+            _tuple_int_int _tup807 = truetype_find_table(f, dir, ((const char*)&_ae_slit_a47ef372129e6fd9));
+            int glyf = _tup807._0;
+            int glyf_length = _tup807._1;
+#line 380 "std/truetype/module.ae"
+if (glyf_length < 0) {
+                {
+                    {
+                        const char* _builder_ret = ((const char*)&_ae_slit_f05de76b811f9bf8);
+#line 380 "std/truetype/module.ae"
+                        /* deferred */ aether_unwind_forget((const void*)&why); aether_heap_str_free(why); why = NULL;
+#line 380 "std/truetype/module.ae"
+                        return _builder_ret;
+                    }
+                }
+            }
+#line 381 "std/truetype/module.ae"
+(f->glyf = glyf);
+#line 382 "std/truetype/module.ae"
+(f->glyf_length = glyf_length);
+        }
+    }
+#line 385 "std/truetype/module.ae"
+    _tuple_int_int _tup808 = truetype_find_table(f, dir, ((const char*)&_ae_slit_1dec4c9123dda4bc));
+    int cmap = _tup808._0;
+    int cmap_length = _tup808._1;
+#line 386 "std/truetype/module.ae"
 if (cmap_length < 4) {
         {
             {
                 const char* _builder_ret = ((const char*)&_ae_slit_b1836bde13211217);
-#line 359 "std/truetype/module.ae"
-#line 359 "std/truetype/module.ae"
+#line 386 "std/truetype/module.ae"
+                /* deferred */ aether_unwind_forget((const void*)&why); aether_heap_str_free(why); why = NULL;
+#line 386 "std/truetype/module.ae"
                 return _builder_ret;
             }
         }
     }
-#line 360 "std/truetype/module.ae"
+#line 387 "std/truetype/module.ae"
 if ((!(truetype_choose_cmap(f, cmap, cmap_length)))) {
         {
             {
                 const char* _builder_ret = ((const char*)&_ae_slit_9b80c1bef614c6fc);
-#line 360 "std/truetype/module.ae"
-#line 360 "std/truetype/module.ae"
+#line 387 "std/truetype/module.ae"
+                /* deferred */ aether_unwind_forget((const void*)&why); aether_heap_str_free(why); why = NULL;
+#line 387 "std/truetype/module.ae"
                 return _builder_ret;
             }
         }
     }
-#line 362 "std/truetype/module.ae"
-    _tuple_int_int _tup807 = truetype_find_table(f, dir, ((const char*)&_ae_slit_583f8cd75cde15e9));
-    int kern = _tup807._0;
-    int kern_length = _tup807._1;
-#line 363 "std/truetype/module.ae"
+#line 389 "std/truetype/module.ae"
+    _tuple_int_int _tup809 = truetype_find_table(f, dir, ((const char*)&_ae_slit_583f8cd75cde15e9));
+    int kern = _tup809._0;
+    int kern_length = _tup809._1;
+#line 390 "std/truetype/module.ae"
 if (kern_length > 0) {
         {
 truetype_read_kern(f, kern, kern_length);
         }
     }
-#line 366 "std/truetype/module.ae"
-    _tuple_int_int _tup808 = truetype_find_table(f, dir, ((const char*)&_ae_slit_c4bcadba8e631b86));
-    int name = _tup808._0;
-    int name_length = _tup808._1;
-#line 367 "std/truetype/module.ae"
+#line 393 "std/truetype/module.ae"
+    _tuple_int_int _tup810 = truetype_find_table(f, dir, ((const char*)&_ae_slit_c4bcadba8e631b86));
+    int name = _tup810._0;
+    int name_length = _tup810._1;
+#line 394 "std/truetype/module.ae"
 if (name_length > 0) {
         {
 (f->name = name);
 (f->name_length = name_length);
         }
     }
-#line 368 "std/truetype/module.ae"
-    _tuple_int_int _tup809 = truetype_find_table(f, dir, ((const char*)&_ae_slit_8c2fe90da8958d47));
-    int post = _tup809._0;
-    int post_length = _tup809._1;
-#line 369 "std/truetype/module.ae"
+#line 395 "std/truetype/module.ae"
+    _tuple_int_int _tup811 = truetype_find_table(f, dir, ((const char*)&_ae_slit_8c2fe90da8958d47));
+    int post = _tup811._0;
+    int post_length = _tup811._1;
+#line 396 "std/truetype/module.ae"
 if (post_length > 0) {
         {
 (f->post = post);
 (f->post_length = post_length);
         }
     }
-#line 370 "std/truetype/module.ae"
-    _tuple_int_int _tup810 = truetype_find_table(f, dir, ((const char*)&_ae_slit_034381bfc140d8ee));
-    int os2 = _tup810._0;
-    int os2_length = _tup810._1;
-#line 371 "std/truetype/module.ae"
+#line 397 "std/truetype/module.ae"
+    _tuple_int_int _tup812 = truetype_find_table(f, dir, ((const char*)&_ae_slit_034381bfc140d8ee));
+    int os2 = _tup812._0;
+    int os2_length = _tup812._1;
+#line 398 "std/truetype/module.ae"
 if (os2_length > 0) {
         {
 (f->os2 = os2);
 (f->os2_length = os2_length);
         }
     }
-#line 373 "std/truetype/module.ae"
+#line 400 "std/truetype/module.ae"
 if (f->bad != 0) {
         {
             {
                 const char* _builder_ret = ((const char*)&_ae_slit_032693676f6cd43b);
-#line 373 "std/truetype/module.ae"
-#line 373 "std/truetype/module.ae"
+#line 400 "std/truetype/module.ae"
+                /* deferred */ aether_unwind_forget((const void*)&why); aether_heap_str_free(why); why = NULL;
+#line 400 "std/truetype/module.ae"
                 return _builder_ret;
             }
         }
     }
-#line 374 "std/truetype/module.ae"
+#line 401 "std/truetype/module.ae"
     {
         const char* _builder_ret = ((const char*)&_ae_slit_cbf29ce484222325);
-#line 374 "std/truetype/module.ae"
-#line 374 "std/truetype/module.ae"
+#line 401 "std/truetype/module.ae"
+        /* deferred */ aether_unwind_forget((const void*)&why); aether_heap_str_free(why); why = NULL;
+#line 401 "std/truetype/module.ae"
         return _builder_ret;
     }
+    /* deferred */ aether_unwind_forget((const void*)&why); aether_heap_str_free(why); why = NULL;
 }
 
-#line 378 "std/truetype/module.ae"
+#line 405 "std/truetype/module.ae"
 static inline AETHER_MAYBE_UNUSED std_truetype__Typeface* truetype_load(const char* path) {
     const char* data = NULL;
     const char* err = NULL;
     aether_unwind_track_str_place((const void*)&data, NULL);
     aether_unwind_track_str_place((const void*)&err, NULL);
-#line 379 "std/truetype/module.ae"
-    _tuple_string_int_string _tup811 = fs_read_binary(path);
-    { const char* _tmp_old = data; data = _tup811._0; aether_heap_str_free(_tmp_old); }
-    int n = _tup811._1;
-    { const char* _tmp_old = err; err = _tup811._2; aether_heap_str_free(_tmp_old); }
-#line 380 "std/truetype/module.ae"
+#line 406 "std/truetype/module.ae"
+    _tuple_string_int_string _tup813 = fs_read_binary(path);
+    { const char* _tmp_old = data; data = _tup813._0; aether_heap_str_free(_tmp_old); }
+    int n = _tup813._1;
+    { const char* _tmp_old = err; err = _tup813._2; aether_heap_str_free(_tmp_old); }
+#line 407 "std/truetype/module.ae"
 if (!string_equals(err, ((const char*)&_ae_slit_cbf29ce484222325))) {
         {
-#line 381 "std/truetype/module.ae"
+#line 408 "std/truetype/module.ae"
 truetype_set_error(((const char*)&_ae_slit_55f3d6a16ddd54dc), path);
-#line 382 "std/truetype/module.ae"
+#line 409 "std/truetype/module.ae"
             {
                 std_truetype__Typeface* _builder_ret = NULL;
-#line 382 "std/truetype/module.ae"
+#line 409 "std/truetype/module.ae"
                 /* deferred */ aether_unwind_forget((const void*)&err); aether_heap_str_free(err); err = NULL;
                 /* deferred */ aether_unwind_forget((const void*)&data); aether_heap_str_free(data); data = NULL;
-#line 382 "std/truetype/module.ae"
+#line 409 "std/truetype/module.ae"
                 return _builder_ret;
             }
         }
     }
-#line 384 "std/truetype/module.ae"
+#line 411 "std/truetype/module.ae"
 void* blob = bytes_new((n + 1));
-#line 385 "std/truetype/module.ae"
+#line 412 "std/truetype/module.ae"
     (void)(bytes_copy_from_string(blob, 0, data, n));
-#line 386 "std/truetype/module.ae"
+#line 413 "std/truetype/module.ae"
 (aether_heap_str_free((void*)data), data = NULL, (void)0);
-#line 387 "std/truetype/module.ae"
+#line 414 "std/truetype/module.ae"
     {
         std_truetype__Typeface* _builder_ret = truetype_adopt(blob, n, path);
-#line 387 "std/truetype/module.ae"
+#line 414 "std/truetype/module.ae"
         /* deferred */ aether_unwind_forget((const void*)&err); aether_heap_str_free(err); err = NULL;
         /* deferred */ aether_unwind_forget((const void*)&data); aether_heap_str_free(data); data = NULL;
-#line 387 "std/truetype/module.ae"
+#line 414 "std/truetype/module.ae"
         return _builder_ret;
     }
     /* deferred */ aether_unwind_forget((const void*)&err); aether_heap_str_free(err); err = NULL;
     /* deferred */ aether_unwind_forget((const void*)&data); aether_heap_str_free(data); data = NULL;
 }
 
-#line 392 "std/truetype/module.ae"
+#line 419 "std/truetype/module.ae"
 static inline AETHER_MAYBE_UNUSED std_truetype__Typeface* truetype_load_bytes(void* data, int size, const char* name) {
-#line 393 "std/truetype/module.ae"
+#line 420 "std/truetype/module.ae"
 if ((data == NULL) || (size <= 0)) {
         {
-#line 394 "std/truetype/module.ae"
+#line 421 "std/truetype/module.ae"
 truetype_set_error(((const char*)&_ae_slit_75012b6a599dee04), name);
-#line 395 "std/truetype/module.ae"
+#line 422 "std/truetype/module.ae"
             {
                 std_truetype__Typeface* _builder_ret = NULL;
-#line 395 "std/truetype/module.ae"
-#line 395 "std/truetype/module.ae"
+#line 422 "std/truetype/module.ae"
+#line 422 "std/truetype/module.ae"
                 return _builder_ret;
             }
         }
     }
-#line 397 "std/truetype/module.ae"
+#line 424 "std/truetype/module.ae"
     {
         std_truetype__Typeface* _builder_ret = truetype_adopt(bytes_from_ptr(data, size), size, name);
-#line 397 "std/truetype/module.ae"
-#line 397 "std/truetype/module.ae"
+#line 424 "std/truetype/module.ae"
+#line 424 "std/truetype/module.ae"
         return _builder_ret;
     }
 }
 
-#line 400 "std/truetype/module.ae"
+#line 427 "std/truetype/module.ae"
 static inline AETHER_MAYBE_UNUSED std_truetype__Typeface* truetype_adopt(void* blob, int size, const char* path) {
     const char* why = NULL;
     const char* reason = NULL;
     aether_unwind_track_str_place((const void*)&why, NULL);
     aether_unwind_track_str_place((const void*)&reason, NULL);
-#line 401 "std/truetype/module.ae"
+#line 428 "std/truetype/module.ae"
 std_truetype__Typeface* f = ((std_truetype__Typeface*)_aether_alloc(sizeof(std_truetype__Typeface), 1, "out of memory in heap.new"));
-#line 402 "std/truetype/module.ae"
+#line 429 "std/truetype/module.ae"
 (f->blob = blob);
-#line 403 "std/truetype/module.ae"
+#line 430 "std/truetype/module.ae"
 (f->data = bytes_data(blob));
-#line 404 "std/truetype/module.ae"
+#line 431 "std/truetype/module.ae"
 (f->size = size);
-#line 405 "std/truetype/module.ae"
+#line 432 "std/truetype/module.ae"
     { const char* _tmp_old = f->path; f->path = (const char*)(aether_string_adopt(string_concat(path, ((const char*)&_ae_slit_cbf29ce484222325)))); aether_heap_str_free(_tmp_old); aether_string_publish(f->path); }
-#line 406 "std/truetype/module.ae"
+#line 433 "std/truetype/module.ae"
 (f->bad = 0);
-#line 407 "std/truetype/module.ae"
+#line 434 "std/truetype/module.ae"
 (f->kern_pairs = 0);
-#line 408 "std/truetype/module.ae"
+#line 435 "std/truetype/module.ae"
 (f->kern_count = 0);
-#line 409 "std/truetype/module.ae"
+#line 436 "std/truetype/module.ae"
 (f->name = 0);
-#line 410 "std/truetype/module.ae"
+#line 437 "std/truetype/module.ae"
 (f->post = 0);
-#line 411 "std/truetype/module.ae"
+#line 438 "std/truetype/module.ae"
 (f->os2 = 0);
-#line 412 "std/truetype/module.ae"
+#line 439 "std/truetype/module.ae"
+(f->cff = 0);
+#line 440 "std/truetype/module.ae"
+(f->cff_subrs = 0);
+#line 441 "std/truetype/module.ae"
+(f->cff_fd_select = 0);
+#line 442 "std/truetype/module.ae"
+(f->cff_charset = 0);
+#line 443 "std/truetype/module.ae"
 { const char* _ae_new = (const char*)(truetype_parse(f)); const char* _tmp_old = why; why = _ae_new; aether_heap_str_free(_tmp_old); }
-#line 413 "std/truetype/module.ae"
+#line 444 "std/truetype/module.ae"
 if (!string_equals(why, ((const char*)&_ae_slit_cbf29ce484222325))) {
         {
-#line 414 "std/truetype/module.ae"
+#line 445 "std/truetype/module.ae"
 { const char* _ae_new = (const char*)(aether_string_adopt(string_concat(((const char*)&_ae_slit_64be744789fa738f), why))); const char* _tmp_old = reason; reason = _ae_new; aether_heap_str_free(_tmp_old); }
-#line 415 "std/truetype/module.ae"
+#line 446 "std/truetype/module.ae"
 truetype_set_error(reason, path);
-#line 416 "std/truetype/module.ae"
+#line 447 "std/truetype/module.ae"
 (aether_heap_str_free((void*)reason), reason = NULL, (void)0);
-#line 417 "std/truetype/module.ae"
+#line 448 "std/truetype/module.ae"
 truetype_typeface_free(f);
-#line 418 "std/truetype/module.ae"
+#line 449 "std/truetype/module.ae"
             {
                 std_truetype__Typeface* _builder_ret = NULL;
-#line 418 "std/truetype/module.ae"
+#line 449 "std/truetype/module.ae"
                 /* deferred */ aether_unwind_forget((const void*)&reason); aether_heap_str_free(reason); reason = NULL;
                 /* deferred */ aether_unwind_forget((const void*)&why); aether_heap_str_free(why); why = NULL;
-#line 418 "std/truetype/module.ae"
+#line 449 "std/truetype/module.ae"
                 return _builder_ret;
             }
         }
     }
-#line 420 "std/truetype/module.ae"
+#line 451 "std/truetype/module.ae"
     {
         std_truetype__Typeface* _builder_ret = f;
-#line 420 "std/truetype/module.ae"
+#line 451 "std/truetype/module.ae"
         /* deferred */ aether_unwind_forget((const void*)&reason); aether_heap_str_free(reason); reason = NULL;
         /* deferred */ aether_unwind_forget((const void*)&why); aether_heap_str_free(why); why = NULL;
-#line 420 "std/truetype/module.ae"
+#line 451 "std/truetype/module.ae"
         return _builder_ret;
     }
     /* deferred */ aether_unwind_forget((const void*)&reason); aether_heap_str_free(reason); reason = NULL;
     /* deferred */ aether_unwind_forget((const void*)&why); aether_heap_str_free(why); why = NULL;
 }
 
-#line 423 "std/truetype/module.ae"
+#line 454 "std/truetype/module.ae"
 static inline AETHER_MAYBE_UNUSED void truetype_typeface_free(std_truetype__Typeface* f) {
-#line 424 "std/truetype/module.ae"
+#line 455 "std/truetype/module.ae"
 if (f == NULL) {
         {
             return;
         }
     }
-#line 425 "std/truetype/module.ae"
+#line 456 "std/truetype/module.ae"
 if (f->blob != NULL) {
         {
 bytes_free(f->blob);
         }
     }
-#line 426 "std/truetype/module.ae"
+#line 457 "std/truetype/module.ae"
 _aether_heap_free_std_truetype__Typeface(f);
 }
 
-#line 432 "std/truetype/module.ae"
+#line 463 "std/truetype/module.ae"
 static inline AETHER_MAYBE_UNUSED int truetype_glyph_index(std_truetype__Typeface* f, int codepoint) {
-#line 433 "std/truetype/module.ae"
+#line 464 "std/truetype/module.ae"
 if ((f == NULL) || (codepoint < 0)) {
         {
             {
                 int _builder_ret = 0;
-#line 433 "std/truetype/module.ae"
-#line 433 "std/truetype/module.ae"
+#line 464 "std/truetype/module.ae"
+#line 464 "std/truetype/module.ae"
                 return _builder_ret;
             }
         }
     }
-#line 434 "std/truetype/module.ae"
+#line 465 "std/truetype/module.ae"
 int g = 0;
-#line 435 "std/truetype/module.ae"
+#line 466 "std/truetype/module.ae"
 if (f->cmap_format == 12) {
         {
-#line 436 "std/truetype/module.ae"
+#line 467 "std/truetype/module.ae"
 g = truetype_glyph_index_12(f, codepoint);
         }
-#line 437 "std/truetype/module.ae"
+#line 468 "std/truetype/module.ae"
     } else {
 if (codepoint <= 65535) {
             {
-#line 438 "std/truetype/module.ae"
+#line 469 "std/truetype/module.ae"
 g = truetype_glyph_index_4(f, codepoint);
             }
         }
     }
-#line 443 "std/truetype/module.ae"
+#line 474 "std/truetype/module.ae"
 if ((g == 0) && (f->cmap_symbol == 1) && (codepoint < 256)) {
         {
-#line 444 "std/truetype/module.ae"
+#line 475 "std/truetype/module.ae"
 g = truetype_glyph_index_4(f, (61440 + codepoint));
         }
     }
-#line 446 "std/truetype/module.ae"
+#line 477 "std/truetype/module.ae"
 if ((g < 0) || (g >= f->glyph_count)) {
         {
             {
                 int _builder_ret = 0;
-#line 446 "std/truetype/module.ae"
-#line 446 "std/truetype/module.ae"
-                return _builder_ret;
-            }
-        }
-    }
-#line 447 "std/truetype/module.ae"
-    {
-        int _builder_ret = g;
-#line 447 "std/truetype/module.ae"
-#line 447 "std/truetype/module.ae"
-        return _builder_ret;
-    }
-}
-
-#line 452 "std/truetype/module.ae"
-static AETHER_MAYBE_UNUSED int truetype_glyph_index_4(std_truetype__Typeface* f, int c) {
-#line 453 "std/truetype/module.ae"
-int at = f->cmap;
-#line 454 "std/truetype/module.ae"
-int segments_x2 = truetype_u16(f, (at + 6));
-#line 455 "std/truetype/module.ae"
-int ends = (at + 14);
-#line 456 "std/truetype/module.ae"
-int starts = (ends + segments_x2 + 2);
-#line 457 "std/truetype/module.ae"
-int deltas = (starts + segments_x2);
-#line 458 "std/truetype/module.ae"
-int ranges = (deltas + segments_x2);
-#line 460 "std/truetype/module.ae"
-int lo = 0;
-#line 461 "std/truetype/module.ae"
-int hi = ((segments_x2 / 2) - 1);
-#line 462 "std/truetype/module.ae"
-int found = -1;
-    int mid = 0;
-while (lo <= hi) {
-        if (AETHER_RT_DATA_PRESENT(aether_caps_armed) && atomic_load_explicit(&aether_caps_armed, memory_order_relaxed) && aether_exec_poll()) { __aether_abort_call(); break; }
-        {
-#line 464 "std/truetype/module.ae"
-mid = ((lo + hi) / 2);
-#line 465 "std/truetype/module.ae"
-if (truetype_u16(f, (ends + (2 * mid))) >= c) {
-                {
-#line 466 "std/truetype/module.ae"
-found = mid;
-#line 467 "std/truetype/module.ae"
-hi = (mid - 1);
-                }
-#line 468 "std/truetype/module.ae"
-            } else {
-                {
-#line 469 "std/truetype/module.ae"
-lo = (mid + 1);
-                }
-            }
-        }
-    }
-#line 472 "std/truetype/module.ae"
-if (found < 0) {
-        {
-            {
-                int _builder_ret = 0;
-#line 472 "std/truetype/module.ae"
-#line 472 "std/truetype/module.ae"
-                return _builder_ret;
-            }
-        }
-    }
-#line 473 "std/truetype/module.ae"
-int start = truetype_u16(f, (starts + (2 * found)));
-#line 474 "std/truetype/module.ae"
-if (c < start) {
-        {
-            {
-                int _builder_ret = 0;
-#line 474 "std/truetype/module.ae"
-#line 474 "std/truetype/module.ae"
-                return _builder_ret;
-            }
-        }
-    }
-#line 475 "std/truetype/module.ae"
-int delta = truetype_u16(f, (deltas + (2 * found)));
-#line 476 "std/truetype/module.ae"
-int range = truetype_u16(f, (ranges + (2 * found)));
-#line 477 "std/truetype/module.ae"
-if (range == 0) {
-        {
-            {
-                int _builder_ret = ((c + delta) & 65535);
 #line 477 "std/truetype/module.ae"
 #line 477 "std/truetype/module.ae"
                 return _builder_ret;
@@ -203203,108 +203347,100 @@ if (range == 0) {
         }
     }
 #line 478 "std/truetype/module.ae"
-int slot = (ranges + (2 * found) + range + (2 * (c - start)));
-#line 479 "std/truetype/module.ae"
-if ((slot + 2) > f->cmap_end) {
-        {
-            {
-                int _builder_ret = 0;
-#line 479 "std/truetype/module.ae"
-#line 479 "std/truetype/module.ae"
-                return _builder_ret;
-            }
-        }
-    }
-#line 480 "std/truetype/module.ae"
-int g = truetype_u16(f, slot);
-#line 481 "std/truetype/module.ae"
-if (g == 0) {
-        {
-            {
-                int _builder_ret = 0;
-#line 481 "std/truetype/module.ae"
-#line 481 "std/truetype/module.ae"
-                return _builder_ret;
-            }
-        }
-    }
-#line 482 "std/truetype/module.ae"
     {
-        int _builder_ret = ((g + delta) & 65535);
-#line 482 "std/truetype/module.ae"
-#line 482 "std/truetype/module.ae"
+        int _builder_ret = g;
+#line 478 "std/truetype/module.ae"
+#line 478 "std/truetype/module.ae"
         return _builder_ret;
     }
 }
 
-#line 486 "std/truetype/module.ae"
-static AETHER_MAYBE_UNUSED int truetype_glyph_index_12(std_truetype__Typeface* f, int c) {
-#line 487 "std/truetype/module.ae"
+#line 483 "std/truetype/module.ae"
+static AETHER_MAYBE_UNUSED int truetype_glyph_index_4(std_truetype__Typeface* f, int c) {
+#line 484 "std/truetype/module.ae"
 int at = f->cmap;
+#line 485 "std/truetype/module.ae"
+int segments_x2 = truetype_u16(f, (at + 6));
+#line 486 "std/truetype/module.ae"
+int ends = (at + 14);
+#line 487 "std/truetype/module.ae"
+int starts = (ends + segments_x2 + 2);
 #line 488 "std/truetype/module.ae"
-int groups = ((int)(truetype_u32(f, (at + 12))));
+int deltas = (starts + segments_x2);
 #line 489 "std/truetype/module.ae"
-int64_t code = ((int64_t)(c));
-#line 490 "std/truetype/module.ae"
-int lo = 0;
+int ranges = (deltas + segments_x2);
 #line 491 "std/truetype/module.ae"
-int hi = (groups - 1);
+int lo = 0;
+#line 492 "std/truetype/module.ae"
+int hi = ((segments_x2 / 2) - 1);
+#line 493 "std/truetype/module.ae"
+int found = -1;
     int mid = 0;
-    int group = 0;
-    int64_t start = 0;
-    int64_t end = 0;
 while (lo <= hi) {
         if (AETHER_RT_DATA_PRESENT(aether_caps_armed) && atomic_load_explicit(&aether_caps_armed, memory_order_relaxed) && aether_exec_poll()) { __aether_abort_call(); break; }
         {
-#line 493 "std/truetype/module.ae"
-mid = ((lo + hi) / 2);
-#line 494 "std/truetype/module.ae"
-group = (at + 16 + (12 * mid));
 #line 495 "std/truetype/module.ae"
-start = truetype_u32(f, group);
+mid = ((lo + hi) / 2);
 #line 496 "std/truetype/module.ae"
-end = truetype_u32(f, (group + 4));
-#line 497 "std/truetype/module.ae"
-if (code < start) {
+if (truetype_u16(f, (ends + (2 * mid))) >= c) {
                 {
+#line 497 "std/truetype/module.ae"
+found = mid;
 #line 498 "std/truetype/module.ae"
 hi = (mid - 1);
                 }
 #line 499 "std/truetype/module.ae"
             } else {
-if (code > end) {
-                    {
+                {
 #line 500 "std/truetype/module.ae"
 lo = (mid + 1);
-                    }
-#line 501 "std/truetype/module.ae"
-                } else {
-                    {
-#line 502 "std/truetype/module.ae"
-                        {
-                            int _builder_ret = ((int)((truetype_u32(f, (group + 8)) + (code - start))));
-#line 502 "std/truetype/module.ae"
-#line 502 "std/truetype/module.ae"
-                            return _builder_ret;
-                        }
-                    }
                 }
             }
         }
     }
-#line 505 "std/truetype/module.ae"
-    {
-        int _builder_ret = 0;
-#line 505 "std/truetype/module.ae"
-#line 505 "std/truetype/module.ae"
-        return _builder_ret;
+#line 503 "std/truetype/module.ae"
+if (found < 0) {
+        {
+            {
+                int _builder_ret = 0;
+#line 503 "std/truetype/module.ae"
+#line 503 "std/truetype/module.ae"
+                return _builder_ret;
+            }
+        }
     }
-}
-
+#line 504 "std/truetype/module.ae"
+int start = truetype_u16(f, (starts + (2 * found)));
+#line 505 "std/truetype/module.ae"
+if (c < start) {
+        {
+            {
+                int _builder_ret = 0;
+#line 505 "std/truetype/module.ae"
+#line 505 "std/truetype/module.ae"
+                return _builder_ret;
+            }
+        }
+    }
+#line 506 "std/truetype/module.ae"
+int delta = truetype_u16(f, (deltas + (2 * found)));
+#line 507 "std/truetype/module.ae"
+int range = truetype_u16(f, (ranges + (2 * found)));
+#line 508 "std/truetype/module.ae"
+if (range == 0) {
+        {
+            {
+                int _builder_ret = ((c + delta) & 65535);
+#line 508 "std/truetype/module.ae"
+#line 508 "std/truetype/module.ae"
+                return _builder_ret;
+            }
+        }
+    }
 #line 509 "std/truetype/module.ae"
-static inline AETHER_MAYBE_UNUSED int truetype_advance(std_truetype__Typeface* f, int glyph) {
+int slot = (ranges + (2 * found) + range + (2 * (c - start)));
 #line 510 "std/truetype/module.ae"
-if ((f == NULL) || (glyph < 0) || (glyph >= f->glyph_count)) {
+if ((slot + 2) > f->cmap_end) {
         {
             {
                 int _builder_ret = 0;
@@ -203315,16 +203451,21 @@ if ((f == NULL) || (glyph < 0) || (glyph >= f->glyph_count)) {
         }
     }
 #line 511 "std/truetype/module.ae"
-int i = glyph;
+int g = truetype_u16(f, slot);
 #line 512 "std/truetype/module.ae"
-if (i >= f->metric_count) {
+if (g == 0) {
         {
-i = (f->metric_count - 1);
+            {
+                int _builder_ret = 0;
+#line 512 "std/truetype/module.ae"
+#line 512 "std/truetype/module.ae"
+                return _builder_ret;
+            }
         }
     }
 #line 513 "std/truetype/module.ae"
     {
-        int _builder_ret = truetype_u16(f, (f->hmtx + (4 * i)));
+        int _builder_ret = ((g + delta) & 65535);
 #line 513 "std/truetype/module.ae"
 #line 513 "std/truetype/module.ae"
         return _builder_ret;
@@ -203332,105 +203473,199 @@ i = (f->metric_count - 1);
 }
 
 #line 517 "std/truetype/module.ae"
-static inline AETHER_MAYBE_UNUSED int truetype_left_bearing(std_truetype__Typeface* f, int glyph) {
+static AETHER_MAYBE_UNUSED int truetype_glyph_index_12(std_truetype__Typeface* f, int c) {
 #line 518 "std/truetype/module.ae"
-if ((f == NULL) || (glyph < 0) || (glyph >= f->glyph_count)) {
-        {
-            {
-                int _builder_ret = 0;
-#line 518 "std/truetype/module.ae"
-#line 518 "std/truetype/module.ae"
-                return _builder_ret;
-            }
-        }
-    }
+int at = f->cmap;
 #line 519 "std/truetype/module.ae"
-if (glyph < f->metric_count) {
-        {
-            {
-                int _builder_ret = truetype_s16(f, (f->hmtx + (4 * glyph) + 2));
-#line 519 "std/truetype/module.ae"
-#line 519 "std/truetype/module.ae"
-                return _builder_ret;
-            }
-        }
-    }
+int groups = ((int)(truetype_u32(f, (at + 12))));
 #line 520 "std/truetype/module.ae"
-int at = (f->hmtx + (4 * f->metric_count) + (2 * (glyph - f->metric_count)));
+int64_t code = ((int64_t)(c));
 #line 521 "std/truetype/module.ae"
-if ((at + 2) > (f->hmtx + f->hmtx_length)) {
+int lo = 0;
+#line 522 "std/truetype/module.ae"
+int hi = (groups - 1);
+    int mid = 0;
+    int group = 0;
+    int64_t start = 0;
+    int64_t end = 0;
+while (lo <= hi) {
+        if (AETHER_RT_DATA_PRESENT(aether_caps_armed) && atomic_load_explicit(&aether_caps_armed, memory_order_relaxed) && aether_exec_poll()) { __aether_abort_call(); break; }
         {
-            {
-                int _builder_ret = 0;
-#line 521 "std/truetype/module.ae"
-#line 521 "std/truetype/module.ae"
-                return _builder_ret;
+#line 524 "std/truetype/module.ae"
+mid = ((lo + hi) / 2);
+#line 525 "std/truetype/module.ae"
+group = (at + 16 + (12 * mid));
+#line 526 "std/truetype/module.ae"
+start = truetype_u32(f, group);
+#line 527 "std/truetype/module.ae"
+end = truetype_u32(f, (group + 4));
+#line 528 "std/truetype/module.ae"
+if (code < start) {
+                {
+#line 529 "std/truetype/module.ae"
+hi = (mid - 1);
+                }
+#line 530 "std/truetype/module.ae"
+            } else {
+if (code > end) {
+                    {
+#line 531 "std/truetype/module.ae"
+lo = (mid + 1);
+                    }
+#line 532 "std/truetype/module.ae"
+                } else {
+                    {
+#line 533 "std/truetype/module.ae"
+                        {
+                            int _builder_ret = ((int)((truetype_u32(f, (group + 8)) + (code - start))));
+#line 533 "std/truetype/module.ae"
+#line 533 "std/truetype/module.ae"
+                            return _builder_ret;
+                        }
+                    }
+                }
             }
         }
     }
-#line 522 "std/truetype/module.ae"
+#line 536 "std/truetype/module.ae"
     {
-        int _builder_ret = truetype_s16(f, at);
-#line 522 "std/truetype/module.ae"
-#line 522 "std/truetype/module.ae"
+        int _builder_ret = 0;
+#line 536 "std/truetype/module.ae"
+#line 536 "std/truetype/module.ae"
         return _builder_ret;
     }
 }
 
-#line 526 "std/truetype/module.ae"
-static AETHER_MAYBE_UNUSED int truetype_kerning(std_truetype__Typeface* f, int left, int right) {
-#line 527 "std/truetype/module.ae"
-if ((f == NULL) || (f->kern_count == 0)) {
+#line 540 "std/truetype/module.ae"
+static inline AETHER_MAYBE_UNUSED int truetype_advance(std_truetype__Typeface* f, int glyph) {
+#line 541 "std/truetype/module.ae"
+if ((f == NULL) || (glyph < 0) || (glyph >= f->glyph_count)) {
         {
             {
                 int _builder_ret = 0;
-#line 527 "std/truetype/module.ae"
-#line 527 "std/truetype/module.ae"
+#line 541 "std/truetype/module.ae"
+#line 541 "std/truetype/module.ae"
                 return _builder_ret;
             }
         }
     }
-#line 528 "std/truetype/module.ae"
+#line 542 "std/truetype/module.ae"
+int i = glyph;
+#line 543 "std/truetype/module.ae"
+if (i >= f->metric_count) {
+        {
+i = (f->metric_count - 1);
+        }
+    }
+#line 544 "std/truetype/module.ae"
+    {
+        int _builder_ret = truetype_u16(f, (f->hmtx + (4 * i)));
+#line 544 "std/truetype/module.ae"
+#line 544 "std/truetype/module.ae"
+        return _builder_ret;
+    }
+}
+
+#line 548 "std/truetype/module.ae"
+static inline AETHER_MAYBE_UNUSED int truetype_left_bearing(std_truetype__Typeface* f, int glyph) {
+#line 549 "std/truetype/module.ae"
+if ((f == NULL) || (glyph < 0) || (glyph >= f->glyph_count)) {
+        {
+            {
+                int _builder_ret = 0;
+#line 549 "std/truetype/module.ae"
+#line 549 "std/truetype/module.ae"
+                return _builder_ret;
+            }
+        }
+    }
+#line 550 "std/truetype/module.ae"
+if (glyph < f->metric_count) {
+        {
+            {
+                int _builder_ret = truetype_s16(f, (f->hmtx + (4 * glyph) + 2));
+#line 550 "std/truetype/module.ae"
+#line 550 "std/truetype/module.ae"
+                return _builder_ret;
+            }
+        }
+    }
+#line 551 "std/truetype/module.ae"
+int at = (f->hmtx + (4 * f->metric_count) + (2 * (glyph - f->metric_count)));
+#line 552 "std/truetype/module.ae"
+if ((at + 2) > (f->hmtx + f->hmtx_length)) {
+        {
+            {
+                int _builder_ret = 0;
+#line 552 "std/truetype/module.ae"
+#line 552 "std/truetype/module.ae"
+                return _builder_ret;
+            }
+        }
+    }
+#line 553 "std/truetype/module.ae"
+    {
+        int _builder_ret = truetype_s16(f, at);
+#line 553 "std/truetype/module.ae"
+#line 553 "std/truetype/module.ae"
+        return _builder_ret;
+    }
+}
+
+#line 557 "std/truetype/module.ae"
+static AETHER_MAYBE_UNUSED int truetype_kerning(std_truetype__Typeface* f, int left, int right) {
+#line 558 "std/truetype/module.ae"
+if ((f == NULL) || (f->kern_count == 0)) {
+        {
+            {
+                int _builder_ret = 0;
+#line 558 "std/truetype/module.ae"
+#line 558 "std/truetype/module.ae"
+                return _builder_ret;
+            }
+        }
+    }
+#line 559 "std/truetype/module.ae"
 int key = ((left * 65536) + right);
 _AE_C11_ONLY(int _eo539;) 
-#line 529 "std/truetype/module.ae"
+#line 560 "std/truetype/module.ae"
 if (f->kern_sorted == 0) {
         {
-#line 530 "std/truetype/module.ae"
+#line 561 "std/truetype/module.ae"
 int i = 0;
             int at = 0;
 while (i < f->kern_count) {
                 if (AETHER_RT_DATA_PRESENT(aether_caps_armed) && atomic_load_explicit(&aether_caps_armed, memory_order_relaxed) && aether_exec_poll()) { __aether_abort_call(); break; }
                 {
-#line 532 "std/truetype/module.ae"
+#line 563 "std/truetype/module.ae"
 at = (f->kern_pairs + (6 * i));
-#line 533 "std/truetype/module.ae"
+#line 564 "std/truetype/module.ae"
 if (_AE_SEQ_OPEN _AE_SEQ_LET(_eo539) ((truetype_u16(f, at) * 65536)) _AE_SEQ_NEXT (_eo539 + truetype_u16(f, (at + 2))) _AE_SEQ_CLOSE == key) {
                         {
                             {
                                 int _builder_ret = truetype_s16(f, (at + 4));
-#line 533 "std/truetype/module.ae"
-#line 533 "std/truetype/module.ae"
+#line 564 "std/truetype/module.ae"
+#line 564 "std/truetype/module.ae"
                                 return _builder_ret;
                             }
                         }
                     }
-#line 534 "std/truetype/module.ae"
+#line 565 "std/truetype/module.ae"
 i = (i + 1);
                 }
             }
-#line 536 "std/truetype/module.ae"
+#line 567 "std/truetype/module.ae"
             {
                 int _builder_ret = 0;
-#line 536 "std/truetype/module.ae"
-#line 536 "std/truetype/module.ae"
+#line 567 "std/truetype/module.ae"
+#line 567 "std/truetype/module.ae"
                 return _builder_ret;
             }
         }
     }
-#line 538 "std/truetype/module.ae"
+#line 569 "std/truetype/module.ae"
 int lo = 0;
-#line 539 "std/truetype/module.ae"
+#line 570 "std/truetype/module.ae"
 int hi = (f->kern_count - 1);
 _AE_C11_ONLY(int _eo540;)     int mid = 0;
     int at = 0;
@@ -203438,24 +203673,24 @@ _AE_C11_ONLY(int _eo540;)     int mid = 0;
 while (lo <= hi) {
         if (AETHER_RT_DATA_PRESENT(aether_caps_armed) && atomic_load_explicit(&aether_caps_armed, memory_order_relaxed) && aether_exec_poll()) { __aether_abort_call(); break; }
         {
-#line 541 "std/truetype/module.ae"
+#line 572 "std/truetype/module.ae"
 mid = ((lo + hi) / 2);
-#line 542 "std/truetype/module.ae"
+#line 573 "std/truetype/module.ae"
 at = (f->kern_pairs + (6 * mid));
-#line 543 "std/truetype/module.ae"
+#line 574 "std/truetype/module.ae"
 probe = _AE_SEQ_OPEN _AE_SEQ_LET(_eo540) ((truetype_u16(f, at) * 65536)) _AE_SEQ_NEXT (_eo540 + truetype_u16(f, (at + 2))) _AE_SEQ_CLOSE;
-#line 544 "std/truetype/module.ae"
+#line 575 "std/truetype/module.ae"
 if (probe == key) {
                 {
                     {
                         int _builder_ret = truetype_s16(f, (at + 4));
-#line 544 "std/truetype/module.ae"
-#line 544 "std/truetype/module.ae"
+#line 575 "std/truetype/module.ae"
+#line 575 "std/truetype/module.ae"
                         return _builder_ret;
                     }
                 }
             }
-#line 545 "std/truetype/module.ae"
+#line 576 "std/truetype/module.ae"
 if (probe < key) {
                 {
 lo = (mid + 1);
@@ -203467,188 +203702,245 @@ hi = (mid - 1);
             }
         }
     }
-#line 547 "std/truetype/module.ae"
+#line 578 "std/truetype/module.ae"
     {
         int _builder_ret = 0;
-#line 547 "std/truetype/module.ae"
-#line 547 "std/truetype/module.ae"
+#line 578 "std/truetype/module.ae"
+#line 578 "std/truetype/module.ae"
         return _builder_ret;
     }
 }
 
-#line 552 "std/truetype/module.ae"
+#line 583 "std/truetype/module.ae"
 static inline AETHER_MAYBE_UNUSED _tuple_int_int truetype_glyph_range(std_truetype__Typeface* f, int glyph) {
-#line 553 "std/truetype/module.ae"
+#line 584 "std/truetype/module.ae"
 int start = 0;
-#line 554 "std/truetype/module.ae"
+#line 585 "std/truetype/module.ae"
 int end = 0;
-#line 555 "std/truetype/module.ae"
+#line 586 "std/truetype/module.ae"
 if (f->index_to_loc == 0) {
         {
-#line 556 "std/truetype/module.ae"
+#line 587 "std/truetype/module.ae"
 start = (2 * truetype_u16(f, (f->loca + (2 * glyph))));
-#line 557 "std/truetype/module.ae"
+#line 588 "std/truetype/module.ae"
 end = (2 * truetype_u16(f, (f->loca + (2 * glyph) + 2)));
         }
-#line 558 "std/truetype/module.ae"
+#line 589 "std/truetype/module.ae"
     } else {
         {
-#line 559 "std/truetype/module.ae"
+#line 590 "std/truetype/module.ae"
 start = truetype_offset32(f, (f->loca + (4 * glyph)));
-#line 560 "std/truetype/module.ae"
+#line 591 "std/truetype/module.ae"
 end = truetype_offset32(f, (f->loca + (4 * glyph) + 4));
         }
     }
-#line 562 "std/truetype/module.ae"
+#line 593 "std/truetype/module.ae"
 if ((start < 0) || (end < start) || (end > f->glyf_length)) {
         {
             {
                 _tuple_int_int _builder_ret = (_tuple_int_int){-1, -1};
-#line 562 "std/truetype/module.ae"
-#line 562 "std/truetype/module.ae"
+#line 593 "std/truetype/module.ae"
+#line 593 "std/truetype/module.ae"
                 return _builder_ret;
             }
         }
     }
-#line 563 "std/truetype/module.ae"
+#line 594 "std/truetype/module.ae"
     {
         _tuple_int_int _builder_ret = (_tuple_int_int){(f->glyf + start), (f->glyf + end)};
-#line 563 "std/truetype/module.ae"
-#line 563 "std/truetype/module.ae"
+#line 594 "std/truetype/module.ae"
+#line 594 "std/truetype/module.ae"
         return _builder_ret;
     }
 }
 
-#line 568 "std/truetype/module.ae"
+#line 601 "std/truetype/module.ae"
 static inline AETHER_MAYBE_UNUSED _tuple_int_int_int_int truetype_glyph_bounds(std_truetype__Typeface* f, int glyph) {
-#line 569 "std/truetype/module.ae"
+#line 602 "std/truetype/module.ae"
 if ((f == NULL) || (glyph < 0) || (glyph >= f->glyph_count)) {
         {
             {
                 _tuple_int_int_int_int _builder_ret = (_tuple_int_int_int_int){0, 0, 0, 0};
-#line 569 "std/truetype/module.ae"
-#line 569 "std/truetype/module.ae"
+#line 602 "std/truetype/module.ae"
+#line 602 "std/truetype/module.ae"
                 return _builder_ret;
             }
         }
     }
-#line 570 "std/truetype/module.ae"
-    _tuple_int_int _tup812 = truetype_glyph_range(f, glyph);
-    int start = _tup812._0;
-    int end = _tup812._1;
-#line 571 "std/truetype/module.ae"
+#line 603 "std/truetype/module.ae"
+if (f->cff != 0) {
+        {
+            {
+                _tuple_int_int_int_int _builder_ret = truetype_cff_bounds(f, glyph);
+#line 603 "std/truetype/module.ae"
+#line 603 "std/truetype/module.ae"
+                return _builder_ret;
+            }
+        }
+    }
+#line 604 "std/truetype/module.ae"
+    _tuple_int_int _tup814 = truetype_glyph_range(f, glyph);
+    int start = _tup814._0;
+    int end = _tup814._1;
+#line 605 "std/truetype/module.ae"
 if ((start < 0) || ((end - start) < 10)) {
         {
             {
                 _tuple_int_int_int_int _builder_ret = (_tuple_int_int_int_int){0, 0, 0, 0};
-#line 571 "std/truetype/module.ae"
-#line 571 "std/truetype/module.ae"
+#line 605 "std/truetype/module.ae"
+#line 605 "std/truetype/module.ae"
                 return _builder_ret;
             }
         }
     }
-#line 572 "std/truetype/module.ae"
+#line 606 "std/truetype/module.ae"
     {
         _AE_AUTO(int) _eo541 = (truetype_s16(f, (start + 2))); _AE_AUTO(int) _eo542 = (truetype_s16(f, (start + 4))); _AE_AUTO(int) _eo543 = (truetype_s16(f, (start + 6))); _tuple_int_int_int_int _builder_ret = (_tuple_int_int_int_int){_eo541, _eo542, _eo543, truetype_s16(f, (start + 8))};
-#line 572 "std/truetype/module.ae"
-#line 572 "std/truetype/module.ae"
+#line 606 "std/truetype/module.ae"
+#line 606 "std/truetype/module.ae"
         return _builder_ret;
     }
 }
 
-#line 579 "std/truetype/module.ae"
+#line 609 "std/truetype/module.ae"
+static inline AETHER_MAYBE_UNUSED _tuple_int_int_int_int truetype_cff_bounds(std_truetype__Typeface* f, int glyph) {
+    const char* why = NULL;
+    aether_unwind_track_str_place((const void*)&why, NULL);
+#line 610 "std/truetype/module.ae"
+(f->bad = 0);
+#line 611 "std/truetype/module.ae"
+std_truetype__GlyphPoints* p = truetype_points_new();
+#line 612 "std/truetype/module.ae"
+    _tuple_string_double_double_double_double _tup815 = truetype_decode_cff(f, glyph, p, truetype_cubic_fit(f));
+    { const char* _tmp_old = why; why = _tup815._0; aether_heap_str_free(_tmp_old); }
+    double x0 = _tup815._1;
+    double y0 = _tup815._2;
+    double x1 = _tup815._3;
+    double y1 = _tup815._4;
+#line 613 "std/truetype/module.ae"
+truetype_points_free(p);
+#line 614 "std/truetype/module.ae"
+int bad = f->bad;
+#line 615 "std/truetype/module.ae"
+(f->bad = 0);
+#line 616 "std/truetype/module.ae"
+if ((!string_equals(why, ((const char*)&_ae_slit_cbf29ce484222325))) || (bad != 0)) {
+        {
+            {
+                _tuple_int_int_int_int _builder_ret = (_tuple_int_int_int_int){0, 0, 0, 0};
+#line 616 "std/truetype/module.ae"
+                /* deferred */ aether_unwind_forget((const void*)&why); aether_heap_str_free(why); why = NULL;
+#line 616 "std/truetype/module.ae"
+                return _builder_ret;
+            }
+        }
+    }
+#line 618 "std/truetype/module.ae"
+double hair = 0.000001;
+#line 619 "std/truetype/module.ae"
+    {
+        _AE_AUTO(int) _eo544 = (((int)_ae_f2i32(floor((x0 + hair))))); _AE_AUTO(int) _eo545 = (((int)_ae_f2i32(floor((y0 + hair))))); _AE_AUTO(int) _eo546 = (((int)_ae_f2i32(ceil((x1 - hair))))); _tuple_int_int_int_int _builder_ret = (_tuple_int_int_int_int){_eo544, _eo545, _eo546, ((int)_ae_f2i32(ceil((y1 - hair))))};
+#line 619 "std/truetype/module.ae"
+        /* deferred */ aether_unwind_forget((const void*)&why); aether_heap_str_free(why); why = NULL;
+#line 619 "std/truetype/module.ae"
+        return _builder_ret;
+    }
+    /* deferred */ aether_unwind_forget((const void*)&why); aether_heap_str_free(why); why = NULL;
+}
+
+#line 626 "std/truetype/module.ae"
 static inline AETHER_MAYBE_UNUSED int truetype_is_monospace(std_truetype__Typeface* f) {
-#line 580 "std/truetype/module.ae"
+#line 627 "std/truetype/module.ae"
 if ((f == NULL) || (f->post == 0) || (f->post_length < 16)) {
         {
             {
                 int _builder_ret = false;
-#line 580 "std/truetype/module.ae"
-#line 580 "std/truetype/module.ae"
+#line 627 "std/truetype/module.ae"
+#line 627 "std/truetype/module.ae"
                 return _builder_ret;
             }
         }
     }
-#line 581 "std/truetype/module.ae"
+#line 628 "std/truetype/module.ae"
     {
         int _builder_ret = (truetype_u32(f, (f->post + 12)) != ((int64_t)(0)));
-#line 581 "std/truetype/module.ae"
-#line 581 "std/truetype/module.ae"
+#line 628 "std/truetype/module.ae"
+#line 628 "std/truetype/module.ae"
         return _builder_ret;
     }
 }
 
-#line 587 "std/truetype/module.ae"
+#line 634 "std/truetype/module.ae"
 static inline AETHER_MAYBE_UNUSED int truetype_is_serif(std_truetype__Typeface* f) {
-#line 588 "std/truetype/module.ae"
+#line 635 "std/truetype/module.ae"
 if ((f == NULL) || (f->os2 == 0) || (f->os2_length < 34)) {
         {
             {
                 int _builder_ret = false;
-#line 588 "std/truetype/module.ae"
-#line 588 "std/truetype/module.ae"
+#line 635 "std/truetype/module.ae"
+#line 635 "std/truetype/module.ae"
                 return _builder_ret;
             }
         }
     }
-#line 589 "std/truetype/module.ae"
+#line 636 "std/truetype/module.ae"
 if (truetype_u8(f, (f->os2 + 32)) != 2) {
         {
             {
                 int _builder_ret = false;
-#line 589 "std/truetype/module.ae"
-#line 589 "std/truetype/module.ae"
+#line 636 "std/truetype/module.ae"
+#line 636 "std/truetype/module.ae"
                 return _builder_ret;
             }
         }
     }
-#line 590 "std/truetype/module.ae"
+#line 637 "std/truetype/module.ae"
 int style = truetype_u8(f, (f->os2 + 33));
-#line 591 "std/truetype/module.ae"
+#line 638 "std/truetype/module.ae"
     {
         int _builder_ret = ((style >= 2) && (style <= 10));
-#line 591 "std/truetype/module.ae"
-#line 591 "std/truetype/module.ae"
+#line 638 "std/truetype/module.ae"
+#line 638 "std/truetype/module.ae"
         return _builder_ret;
     }
 }
 
-#line 599 "std/truetype/module.ae"
+#line 646 "std/truetype/module.ae"
 static AETHER_MAYBE_UNUSED const char* truetype_full_name(std_truetype__Typeface* f) {
-#line 600 "std/truetype/module.ae"
+#line 647 "std/truetype/module.ae"
 if ((f == NULL) || (f->name == 0) || (f->name_length < 6)) {
         {
             {
                 const char* _builder_ret = ((const char*)&_ae_slit_cbf29ce484222325);
-#line 600 "std/truetype/module.ae"
-#line 600 "std/truetype/module.ae"
+#line 647 "std/truetype/module.ae"
+#line 647 "std/truetype/module.ae"
                 return _builder_ret;
             }
         }
     }
-#line 601 "std/truetype/module.ae"
+#line 648 "std/truetype/module.ae"
 int end = (f->name + f->name_length);
-#line 602 "std/truetype/module.ae"
+#line 649 "std/truetype/module.ae"
 int count = truetype_u16(f, (f->name + 2));
-_AE_C11_ONLY(int _eo544;) 
-#line 603 "std/truetype/module.ae"
-int strings_at = _AE_SEQ_OPEN _AE_SEQ_LET(_eo544) (f->name) _AE_SEQ_NEXT (_eo544 + truetype_u16(f, (f->name + 4))) _AE_SEQ_CLOSE;
-#line 604 "std/truetype/module.ae"
+_AE_C11_ONLY(int _eo547;) 
+#line 650 "std/truetype/module.ae"
+int strings_at = _AE_SEQ_OPEN _AE_SEQ_LET(_eo547) (f->name) _AE_SEQ_NEXT (_eo547 + truetype_u16(f, (f->name + 4))) _AE_SEQ_CLOSE;
+#line 651 "std/truetype/module.ae"
 if ((f->name + 6 + (12 * count)) > end) {
         {
             {
                 const char* _builder_ret = ((const char*)&_ae_slit_cbf29ce484222325);
-#line 604 "std/truetype/module.ae"
-#line 604 "std/truetype/module.ae"
+#line 651 "std/truetype/module.ae"
+#line 651 "std/truetype/module.ae"
                 return _builder_ret;
             }
         }
     }
-#line 605 "std/truetype/module.ae"
+#line 652 "std/truetype/module.ae"
 int best = -1;
-#line 606 "std/truetype/module.ae"
+#line 653 "std/truetype/module.ae"
 int best_platform = -1;
-#line 607 "std/truetype/module.ae"
+#line 654 "std/truetype/module.ae"
 int i = 0;
     int record = 0;
     int platform = 0;
@@ -203656,23 +203948,23 @@ int i = 0;
 while (i < count) {
         if (AETHER_RT_DATA_PRESENT(aether_caps_armed) && atomic_load_explicit(&aether_caps_armed, memory_order_relaxed) && aether_exec_poll()) { __aether_abort_call(); break; }
         {
-#line 609 "std/truetype/module.ae"
+#line 656 "std/truetype/module.ae"
 record = (f->name + 6 + (12 * i));
-#line 610 "std/truetype/module.ae"
+#line 657 "std/truetype/module.ae"
 platform = truetype_u16(f, record);
-#line 611 "std/truetype/module.ae"
+#line 658 "std/truetype/module.ae"
 language = truetype_u16(f, (record + 4));
-#line 612 "std/truetype/module.ae"
+#line 659 "std/truetype/module.ae"
 if (truetype_u16(f, (record + 6)) == 4) {
                 {
-#line 613 "std/truetype/module.ae"
+#line 660 "std/truetype/module.ae"
 if ((platform == 1) && (language == 0) && (best_platform != 1)) {
                         {
 best = record;
 best_platform = 1;
                         }
                     }
-#line 614 "std/truetype/module.ae"
+#line 661 "std/truetype/module.ae"
 if ((platform == 3) && (language == 1033) && (best_platform < 0)) {
                         {
 best = record;
@@ -203681,76 +203973,76 @@ best_platform = 3;
                     }
                 }
             }
-#line 616 "std/truetype/module.ae"
+#line 663 "std/truetype/module.ae"
 i = (i + 1);
         }
     }
-#line 618 "std/truetype/module.ae"
+#line 665 "std/truetype/module.ae"
 i = 0;
 while ((best < 0) && (i < count)) {
         if (AETHER_RT_DATA_PRESENT(aether_caps_armed) && atomic_load_explicit(&aether_caps_armed, memory_order_relaxed) && aether_exec_poll()) { __aether_abort_call(); break; }
         {
-#line 620 "std/truetype/module.ae"
+#line 667 "std/truetype/module.ae"
 record = (f->name + 6 + (12 * i));
-#line 621 "std/truetype/module.ae"
+#line 668 "std/truetype/module.ae"
 if (truetype_u16(f, (record + 6)) == 4) {
                 {
 best = record;
 best_platform = truetype_u16(f, record);
                 }
             }
-#line 622 "std/truetype/module.ae"
+#line 669 "std/truetype/module.ae"
 i = (i + 1);
         }
     }
-#line 624 "std/truetype/module.ae"
+#line 671 "std/truetype/module.ae"
 if (best < 0) {
         {
             {
                 const char* _builder_ret = ((const char*)&_ae_slit_cbf29ce484222325);
-#line 624 "std/truetype/module.ae"
-#line 624 "std/truetype/module.ae"
+#line 671 "std/truetype/module.ae"
+#line 671 "std/truetype/module.ae"
                 return _builder_ret;
             }
         }
     }
-#line 625 "std/truetype/module.ae"
+#line 672 "std/truetype/module.ae"
 int length = truetype_u16(f, (best + 8));
-#line 626 "std/truetype/module.ae"
+#line 673 "std/truetype/module.ae"
 int at = (strings_at + truetype_u16(f, (best + 10)));
-#line 627 "std/truetype/module.ae"
+#line 674 "std/truetype/module.ae"
 if ((at < f->name) || ((at + length) > end)) {
         {
             {
                 const char* _builder_ret = ((const char*)&_ae_slit_cbf29ce484222325);
-#line 627 "std/truetype/module.ae"
-#line 627 "std/truetype/module.ae"
+#line 674 "std/truetype/module.ae"
+#line 674 "std/truetype/module.ae"
                 return _builder_ret;
             }
         }
     }
-#line 628 "std/truetype/module.ae"
+#line 675 "std/truetype/module.ae"
 void* out = bytes_new((length + 1));
-#line 629 "std/truetype/module.ae"
+#line 676 "std/truetype/module.ae"
 int n = 0;
-#line 630 "std/truetype/module.ae"
+#line 677 "std/truetype/module.ae"
 if (best_platform == 1) {
         {
             int _ = 0; (void)_;
 while (n < length) {
                 if (AETHER_RT_DATA_PRESENT(aether_caps_armed) && atomic_load_explicit(&aether_caps_armed, memory_order_relaxed) && aether_exec_poll()) { __aether_abort_call(); break; }
                 {
-#line 632 "std/truetype/module.ae"
+#line 679 "std/truetype/module.ae"
                     (void)(bytes_set(out, n, truetype_u8(f, (at + n))));
-#line 633 "std/truetype/module.ae"
+#line 680 "std/truetype/module.ae"
 n = (n + 1);
                 }
             }
         }
-#line 635 "std/truetype/module.ae"
+#line 682 "std/truetype/module.ae"
     } else {
         {
-#line 638 "std/truetype/module.ae"
+#line 685 "std/truetype/module.ae"
 int k = 0;
             int hi = 0;
             int lo = 0;
@@ -203758,439 +204050,240 @@ int k = 0;
 while ((k + 1) < length) {
                 if (AETHER_RT_DATA_PRESENT(aether_caps_armed) && atomic_load_explicit(&aether_caps_armed, memory_order_relaxed) && aether_exec_poll()) { __aether_abort_call(); break; }
                 {
-#line 640 "std/truetype/module.ae"
+#line 687 "std/truetype/module.ae"
 hi = truetype_u8(f, (at + k));
-#line 641 "std/truetype/module.ae"
+#line 688 "std/truetype/module.ae"
 lo = truetype_u8(f, (at + k + 1));
-#line 642 "std/truetype/module.ae"
+#line 689 "std/truetype/module.ae"
 if ((hi == 0) && (lo >= 32) && (lo < 128)) {
                         {
-#line 643 "std/truetype/module.ae"
+#line 690 "std/truetype/module.ae"
                             (void)(bytes_set(out, n, lo));
-#line 644 "std/truetype/module.ae"
+#line 691 "std/truetype/module.ae"
 n = (n + 1);
                         }
-#line 645 "std/truetype/module.ae"
+#line 692 "std/truetype/module.ae"
                     } else {
 if ((hi == 0) && (lo >= 160)) {
                             {
-#line 646 "std/truetype/module.ae"
+#line 693 "std/truetype/module.ae"
                                 (void)(bytes_set(out, n, (192 + (lo / 64))));
-#line 647 "std/truetype/module.ae"
+#line 694 "std/truetype/module.ae"
                                 (void)(bytes_set(out, (n + 1), (128 + (lo % 64))));
-#line 648 "std/truetype/module.ae"
+#line 695 "std/truetype/module.ae"
 n = (n + 2);
                             }
                         }
                     }
-#line 650 "std/truetype/module.ae"
+#line 697 "std/truetype/module.ae"
 k = (k + 2);
                 }
             }
         }
     }
-#line 653 "std/truetype/module.ae"
+#line 700 "std/truetype/module.ae"
     {
         const char* _builder_ret = (const char*)(bytes_finish(out, n));
-#line 653 "std/truetype/module.ae"
-#line 653 "std/truetype/module.ae"
+#line 700 "std/truetype/module.ae"
+#line 700 "std/truetype/module.ae"
         return _builder_ret;
     }
 }
 
-#line 658 "std/truetype/module.ae"
+#line 705 "std/truetype/module.ae"
 static inline AETHER_MAYBE_UNUSED std_truetype__GlyphPoints* truetype_points_new(void) {
-#line 659 "std/truetype/module.ae"
+#line 706 "std/truetype/module.ae"
 std_truetype__GlyphPoints* p = ((std_truetype__GlyphPoints*)_aether_alloc(sizeof(std_truetype__GlyphPoints), 1, "out of memory in heap.new"));
-#line 660 "std/truetype/module.ae"
+#line 707 "std/truetype/module.ae"
 (p->xs = NULL);
-#line 661 "std/truetype/module.ae"
+#line 708 "std/truetype/module.ae"
 (p->ys = NULL);
-#line 662 "std/truetype/module.ae"
+#line 709 "std/truetype/module.ae"
 (p->on = NULL);
-#line 663 "std/truetype/module.ae"
+#line 710 "std/truetype/module.ae"
 (p->count = 0);
-#line 664 "std/truetype/module.ae"
+#line 711 "std/truetype/module.ae"
 (p->capacity = 0);
-#line 665 "std/truetype/module.ae"
+#line 712 "std/truetype/module.ae"
 (p->ends = NULL);
-#line 666 "std/truetype/module.ae"
+#line 713 "std/truetype/module.ae"
 (p->contours = 0);
-#line 667 "std/truetype/module.ae"
+#line 714 "std/truetype/module.ae"
 (p->contour_capacity = 0);
-#line 668 "std/truetype/module.ae"
+#line 715 "std/truetype/module.ae"
 (p->visits = 0);
-#line 669 "std/truetype/module.ae"
+#line 716 "std/truetype/module.ae"
     {
         std_truetype__GlyphPoints* _builder_ret = p;
-#line 669 "std/truetype/module.ae"
-#line 669 "std/truetype/module.ae"
+#line 716 "std/truetype/module.ae"
+#line 716 "std/truetype/module.ae"
         return _builder_ret;
     }
 }
 
-#line 672 "std/truetype/module.ae"
+#line 719 "std/truetype/module.ae"
 static inline AETHER_MAYBE_UNUSED void truetype_points_free(std_truetype__GlyphPoints* p) {
-#line 673 "std/truetype/module.ae"
+#line 720 "std/truetype/module.ae"
 if (p == NULL) {
         {
             return;
         }
     }
-#line 674 "std/truetype/module.ae"
+#line 721 "std/truetype/module.ae"
 if (p->xs != NULL) {
         {
 free((void*)p->xs);
         }
     }
-#line 675 "std/truetype/module.ae"
+#line 722 "std/truetype/module.ae"
 if (p->ys != NULL) {
         {
 free((void*)p->ys);
         }
     }
-#line 676 "std/truetype/module.ae"
+#line 723 "std/truetype/module.ae"
 if (p->on != NULL) {
         {
 free((void*)p->on);
         }
     }
-#line 677 "std/truetype/module.ae"
+#line 724 "std/truetype/module.ae"
 if (p->ends != NULL) {
         {
 free((void*)p->ends);
         }
     }
-#line 678 "std/truetype/module.ae"
+#line 725 "std/truetype/module.ae"
 free(p);
 }
 
-#line 681 "std/truetype/module.ae"
+#line 728 "std/truetype/module.ae"
 static inline AETHER_MAYBE_UNUSED void truetype_points_add(std_truetype__GlyphPoints* p, double x, double y, double on) {
-#line 682 "std/truetype/module.ae"
+#line 729 "std/truetype/module.ae"
 if (p->count == p->capacity) {
         {
-#line 683 "std/truetype/module.ae"
+#line 730 "std/truetype/module.ae"
 int capacity = (p->capacity * 2);
-#line 684 "std/truetype/module.ae"
+#line 731 "std/truetype/module.ae"
 if (capacity < 64) {
                 {
 capacity = 64;
                 }
             }
-#line 685 "std/truetype/module.ae"
+#line 732 "std/truetype/module.ae"
 (p->xs = realloc(p->xs, ((int64_t)((capacity * 8)))));
-#line 686 "std/truetype/module.ae"
+#line 733 "std/truetype/module.ae"
 (p->ys = realloc(p->ys, ((int64_t)((capacity * 8)))));
-#line 687 "std/truetype/module.ae"
+#line 734 "std/truetype/module.ae"
 (p->on = realloc(p->on, ((int64_t)((capacity * 8)))));
-#line 688 "std/truetype/module.ae"
+#line 735 "std/truetype/module.ae"
 (p->capacity = capacity);
         }
     }
-#line 690 "std/truetype/module.ae"
+#line 737 "std/truetype/module.ae"
 AetherSlice xs = aether_slice_view((void*)(p->xs));
     (void)xs;
-#line 691 "std/truetype/module.ae"
+#line 738 "std/truetype/module.ae"
 AetherSlice ys = aether_slice_view((void*)(p->ys));
     (void)ys;
-#line 692 "std/truetype/module.ae"
+#line 739 "std/truetype/module.ae"
 AetherSlice ons = aether_slice_view((void*)(p->on));
     (void)ons;
-#line 693 "std/truetype/module.ae"
-((*(double*)aether_slice_at_w(xs, (int64_t)(p->count), sizeof(double), "std/truetype/module.ae", 693)) = x);
-#line 694 "std/truetype/module.ae"
-((*(double*)aether_slice_at_w(ys, (int64_t)(p->count), sizeof(double), "std/truetype/module.ae", 694)) = y);
-#line 695 "std/truetype/module.ae"
-((*(double*)aether_slice_at_w(ons, (int64_t)(p->count), sizeof(double), "std/truetype/module.ae", 695)) = on);
-#line 696 "std/truetype/module.ae"
+#line 740 "std/truetype/module.ae"
+((*(double*)aether_slice_at_w(xs, (int64_t)(p->count), sizeof(double), "std/truetype/module.ae", 740)) = x);
+#line 741 "std/truetype/module.ae"
+((*(double*)aether_slice_at_w(ys, (int64_t)(p->count), sizeof(double), "std/truetype/module.ae", 741)) = y);
+#line 742 "std/truetype/module.ae"
+((*(double*)aether_slice_at_w(ons, (int64_t)(p->count), sizeof(double), "std/truetype/module.ae", 742)) = on);
+#line 743 "std/truetype/module.ae"
 (p->count = (p->count + 1));
 }
 
-#line 699 "std/truetype/module.ae"
+#line 746 "std/truetype/module.ae"
 static inline AETHER_MAYBE_UNUSED void truetype_points_end_contour(std_truetype__GlyphPoints* p, int last) {
-#line 700 "std/truetype/module.ae"
+#line 747 "std/truetype/module.ae"
 if (p->contours == p->contour_capacity) {
         {
-#line 701 "std/truetype/module.ae"
+#line 748 "std/truetype/module.ae"
 int capacity = (p->contour_capacity * 2);
-#line 702 "std/truetype/module.ae"
+#line 749 "std/truetype/module.ae"
 if (capacity < 16) {
                 {
 capacity = 16;
                 }
             }
-#line 703 "std/truetype/module.ae"
+#line 750 "std/truetype/module.ae"
 (p->ends = realloc(p->ends, ((int64_t)((capacity * 8)))));
-#line 704 "std/truetype/module.ae"
+#line 751 "std/truetype/module.ae"
 (p->contour_capacity = capacity);
         }
     }
-#line 706 "std/truetype/module.ae"
+#line 753 "std/truetype/module.ae"
 AetherSlice ends = aether_slice_view((void*)(p->ends));
     (void)ends;
-#line 707 "std/truetype/module.ae"
-((*(int*)aether_slice_at_w(ends, (int64_t)(p->contours), sizeof(int), "std/truetype/module.ae", 707)) = last);
-#line 708 "std/truetype/module.ae"
+#line 754 "std/truetype/module.ae"
+((*(int*)aether_slice_at_w(ends, (int64_t)(p->contours), sizeof(int), "std/truetype/module.ae", 754)) = last);
+#line 755 "std/truetype/module.ae"
 (p->contours = (p->contours + 1));
 }
 
-#line 712 "std/truetype/module.ae"
+#line 759 "std/truetype/module.ae"
 static inline AETHER_MAYBE_UNUSED double truetype_point_x(std_truetype__GlyphPoints* p, int i) {
-#line 713 "std/truetype/module.ae"
+#line 760 "std/truetype/module.ae"
 if ((p == NULL) || (i < 0) || (i >= p->count)) {
         {
             {
                 double _builder_ret = 0.0;
-#line 713 "std/truetype/module.ae"
-#line 713 "std/truetype/module.ae"
+#line 760 "std/truetype/module.ae"
+#line 760 "std/truetype/module.ae"
                 return _builder_ret;
             }
         }
     }
-#line 714 "std/truetype/module.ae"
+#line 761 "std/truetype/module.ae"
 AetherSlice xs = aether_slice_view((void*)(p->xs));
     (void)xs;
-#line 715 "std/truetype/module.ae"
+#line 762 "std/truetype/module.ae"
     {
-        double _builder_ret = (*(double*)aether_slice_at(xs, (int64_t)(i), sizeof(double), "std/truetype/module.ae", 715));
-#line 715 "std/truetype/module.ae"
-#line 715 "std/truetype/module.ae"
+        double _builder_ret = (*(double*)aether_slice_at(xs, (int64_t)(i), sizeof(double), "std/truetype/module.ae", 762));
+#line 762 "std/truetype/module.ae"
+#line 762 "std/truetype/module.ae"
         return _builder_ret;
     }
 }
 
-#line 718 "std/truetype/module.ae"
+#line 765 "std/truetype/module.ae"
 static inline AETHER_MAYBE_UNUSED double truetype_point_y(std_truetype__GlyphPoints* p, int i) {
-#line 719 "std/truetype/module.ae"
+#line 766 "std/truetype/module.ae"
 if ((p == NULL) || (i < 0) || (i >= p->count)) {
         {
             {
                 double _builder_ret = 0.0;
-#line 719 "std/truetype/module.ae"
-#line 719 "std/truetype/module.ae"
+#line 766 "std/truetype/module.ae"
+#line 766 "std/truetype/module.ae"
                 return _builder_ret;
             }
         }
     }
-#line 720 "std/truetype/module.ae"
+#line 767 "std/truetype/module.ae"
 AetherSlice ys = aether_slice_view((void*)(p->ys));
     (void)ys;
-#line 721 "std/truetype/module.ae"
+#line 768 "std/truetype/module.ae"
     {
-        double _builder_ret = (*(double*)aether_slice_at(ys, (int64_t)(i), sizeof(double), "std/truetype/module.ae", 721));
-#line 721 "std/truetype/module.ae"
-#line 721 "std/truetype/module.ae"
+        double _builder_ret = (*(double*)aether_slice_at(ys, (int64_t)(i), sizeof(double), "std/truetype/module.ae", 768));
+#line 768 "std/truetype/module.ae"
+#line 768 "std/truetype/module.ae"
         return _builder_ret;
     }
 }
 
-#line 725 "std/truetype/module.ae"
+#line 772 "std/truetype/module.ae"
 static inline AETHER_MAYBE_UNUSED int truetype_point_on(std_truetype__GlyphPoints* p, int i) {
-#line 726 "std/truetype/module.ae"
+#line 773 "std/truetype/module.ae"
 if ((p == NULL) || (i < 0) || (i >= p->count)) {
         {
             {
                 int _builder_ret = false;
-#line 726 "std/truetype/module.ae"
-#line 726 "std/truetype/module.ae"
-                return _builder_ret;
-            }
-        }
-    }
-#line 727 "std/truetype/module.ae"
-AetherSlice ons = aether_slice_view((void*)(p->on));
-    (void)ons;
-#line 728 "std/truetype/module.ae"
-    {
-        int _builder_ret = ((*(double*)aether_slice_at(ons, (int64_t)(i), sizeof(double), "std/truetype/module.ae", 728)) > 0.5);
-#line 728 "std/truetype/module.ae"
-#line 728 "std/truetype/module.ae"
-        return _builder_ret;
-    }
-}
-
-#line 732 "std/truetype/module.ae"
-static inline AETHER_MAYBE_UNUSED int truetype_contour_end(std_truetype__GlyphPoints* p, int c) {
-#line 733 "std/truetype/module.ae"
-if ((p == NULL) || (c < 0) || (c >= p->contours)) {
-        {
-            {
-                int _builder_ret = -1;
-#line 733 "std/truetype/module.ae"
-#line 733 "std/truetype/module.ae"
-                return _builder_ret;
-            }
-        }
-    }
-#line 734 "std/truetype/module.ae"
-AetherSlice ends = aether_slice_view((void*)(p->ends));
-    (void)ends;
-#line 735 "std/truetype/module.ae"
-    {
-        int _builder_ret = (*(int*)aether_slice_at(ends, (int64_t)(c), sizeof(int), "std/truetype/module.ae", 735));
-#line 735 "std/truetype/module.ae"
-#line 735 "std/truetype/module.ae"
-        return _builder_ret;
-    }
-}
-
-#line 746 "std/truetype/module.ae"
-static inline AETHER_MAYBE_UNUSED const char* truetype_decode(std_truetype__Typeface* f, int glyph, std_truetype__GlyphPoints* p, int depth) {
-#line 747 "std/truetype/module.ae"
-if (depth > ae_const_truetype_MAX_DEPTH) {
-        {
-            {
-                const char* _builder_ret = ((const char*)&_ae_slit_14baea45fae6c90b);
-#line 747 "std/truetype/module.ae"
-#line 747 "std/truetype/module.ae"
-                return _builder_ret;
-            }
-        }
-    }
-#line 748 "std/truetype/module.ae"
-(p->visits = (p->visits + 1));
-#line 749 "std/truetype/module.ae"
-if (p->visits > ae_const_truetype_MAX_VISITS) {
-        {
-            {
-                const char* _builder_ret = ((const char*)&_ae_slit_6b1e7892aec00199);
-#line 749 "std/truetype/module.ae"
-#line 749 "std/truetype/module.ae"
-                return _builder_ret;
-            }
-        }
-    }
-#line 750 "std/truetype/module.ae"
-if ((glyph < 0) || (glyph >= f->glyph_count)) {
-        {
-            {
-                const char* _builder_ret = ((const char*)&_ae_slit_855d94e52c006796);
-#line 750 "std/truetype/module.ae"
-#line 750 "std/truetype/module.ae"
-                return _builder_ret;
-            }
-        }
-    }
-#line 751 "std/truetype/module.ae"
-    _tuple_int_int _tup813 = truetype_glyph_range(f, glyph);
-    int start = _tup813._0;
-    int end = _tup813._1;
-#line 752 "std/truetype/module.ae"
-if (start < 0) {
-        {
-            {
-                const char* _builder_ret = ((const char*)&_ae_slit_9c2fbd0fc0eaabb8);
-#line 752 "std/truetype/module.ae"
-#line 752 "std/truetype/module.ae"
-                return _builder_ret;
-            }
-        }
-    }
-#line 753 "std/truetype/module.ae"
-if (end == start) {
-        {
-            {
-                const char* _builder_ret = ((const char*)&_ae_slit_cbf29ce484222325);
-#line 753 "std/truetype/module.ae"
-#line 753 "std/truetype/module.ae"
-                return _builder_ret;
-            }
-        }
-    }
-#line 754 "std/truetype/module.ae"
-if ((end - start) < 10) {
-        {
-            {
-                const char* _builder_ret = ((const char*)&_ae_slit_46ad13d945d09fc0);
-#line 754 "std/truetype/module.ae"
-#line 754 "std/truetype/module.ae"
-                return _builder_ret;
-            }
-        }
-    }
-#line 755 "std/truetype/module.ae"
-int contours = truetype_s16(f, start);
-#line 756 "std/truetype/module.ae"
-if (contours >= 0) {
-        {
-            {
-                const char* _builder_ret = (const char*)(truetype_decode_simple(f, start, end, contours, p));
-#line 756 "std/truetype/module.ae"
-#line 756 "std/truetype/module.ae"
-                return _builder_ret;
-            }
-        }
-    }
-#line 757 "std/truetype/module.ae"
-    {
-        const char* _builder_ret = (const char*)(truetype_decode_compound(f, start, end, p, depth));
-#line 757 "std/truetype/module.ae"
-#line 757 "std/truetype/module.ae"
-        return _builder_ret;
-    }
-}
-
-#line 760 "std/truetype/module.ae"
-static AETHER_MAYBE_UNUSED const char* truetype_decode_simple(std_truetype__Typeface* f, int start, int end, int contours, std_truetype__GlyphPoints* p) {
-#line 761 "std/truetype/module.ae"
-if (contours == 0) {
-        {
-            {
-                const char* _builder_ret = ((const char*)&_ae_slit_cbf29ce484222325);
-#line 761 "std/truetype/module.ae"
-#line 761 "std/truetype/module.ae"
-                return _builder_ret;
-            }
-        }
-    }
-#line 762 "std/truetype/module.ae"
-int at = (start + 10);
-#line 763 "std/truetype/module.ae"
-if ((at + (2 * contours) + 2) > end) {
-        {
-            {
-                const char* _builder_ret = ((const char*)&_ae_slit_517ea022bc3dbddd);
-#line 763 "std/truetype/module.ae"
-#line 763 "std/truetype/module.ae"
-                return _builder_ret;
-            }
-        }
-    }
-#line 764 "std/truetype/module.ae"
-int last = -1;
-#line 765 "std/truetype/module.ae"
-int c = 0;
-    int e = 0;
-while (c < contours) {
-        if (AETHER_RT_DATA_PRESENT(aether_caps_armed) && atomic_load_explicit(&aether_caps_armed, memory_order_relaxed) && aether_exec_poll()) { __aether_abort_call(); break; }
-        {
-#line 767 "std/truetype/module.ae"
-e = truetype_u16(f, (at + (2 * c)));
-#line 768 "std/truetype/module.ae"
-if (e < last) {
-                {
-                    {
-                        const char* _builder_ret = ((const char*)&_ae_slit_8379ea88309ee207);
-#line 768 "std/truetype/module.ae"
-#line 768 "std/truetype/module.ae"
-                        return _builder_ret;
-                    }
-                }
-            }
-#line 769 "std/truetype/module.ae"
-last = e;
-#line 770 "std/truetype/module.ae"
-c = (c + 1);
-        }
-    }
-#line 772 "std/truetype/module.ae"
-int count = (last + 1);
-#line 773 "std/truetype/module.ae"
-if ((p->count + count) > ae_const_truetype_MAX_POINTS) {
-        {
-            {
-                const char* _builder_ret = ((const char*)&_ae_slit_6556500d19fad8d1);
 #line 773 "std/truetype/module.ae"
 #line 773 "std/truetype/module.ae"
                 return _builder_ret;
@@ -204198,79 +204291,278 @@ if ((p->count + count) > ae_const_truetype_MAX_POINTS) {
         }
     }
 #line 774 "std/truetype/module.ae"
-at = (at + (2 * contours));
+AetherSlice ons = aether_slice_view((void*)(p->on));
+    (void)ons;
 #line 775 "std/truetype/module.ae"
-at = (at + 2 + truetype_u16(f, at));
-#line 776 "std/truetype/module.ae"
-if (at > end) {
+    {
+        int _builder_ret = ((*(double*)aether_slice_at(ons, (int64_t)(i), sizeof(double), "std/truetype/module.ae", 775)) > 0.5);
+#line 775 "std/truetype/module.ae"
+#line 775 "std/truetype/module.ae"
+        return _builder_ret;
+    }
+}
+
+#line 779 "std/truetype/module.ae"
+static inline AETHER_MAYBE_UNUSED int truetype_contour_end(std_truetype__GlyphPoints* p, int c) {
+#line 780 "std/truetype/module.ae"
+if ((p == NULL) || (c < 0) || (c >= p->contours)) {
         {
             {
-                const char* _builder_ret = ((const char*)&_ae_slit_548fce042811c438);
-#line 776 "std/truetype/module.ae"
-#line 776 "std/truetype/module.ae"
+                int _builder_ret = -1;
+#line 780 "std/truetype/module.ae"
+#line 780 "std/truetype/module.ae"
                 return _builder_ret;
             }
         }
     }
-#line 779 "std/truetype/module.ae"
+#line 781 "std/truetype/module.ae"
+AetherSlice ends = aether_slice_view((void*)(p->ends));
+    (void)ends;
+#line 782 "std/truetype/module.ae"
+    {
+        int _builder_ret = (*(int*)aether_slice_at(ends, (int64_t)(c), sizeof(int), "std/truetype/module.ae", 782));
+#line 782 "std/truetype/module.ae"
+#line 782 "std/truetype/module.ae"
+        return _builder_ret;
+    }
+}
+
+#line 793 "std/truetype/module.ae"
+static inline AETHER_MAYBE_UNUSED const char* truetype_decode(std_truetype__Typeface* f, int glyph, std_truetype__GlyphPoints* p, int depth) {
+#line 794 "std/truetype/module.ae"
+if (depth > ae_const_truetype_MAX_DEPTH) {
+        {
+            {
+                const char* _builder_ret = ((const char*)&_ae_slit_14baea45fae6c90b);
+#line 794 "std/truetype/module.ae"
+#line 794 "std/truetype/module.ae"
+                return _builder_ret;
+            }
+        }
+    }
+#line 795 "std/truetype/module.ae"
+(p->visits = (p->visits + 1));
+#line 796 "std/truetype/module.ae"
+if (p->visits > ae_const_truetype_MAX_VISITS) {
+        {
+            {
+                const char* _builder_ret = ((const char*)&_ae_slit_6b1e7892aec00199);
+#line 796 "std/truetype/module.ae"
+#line 796 "std/truetype/module.ae"
+                return _builder_ret;
+            }
+        }
+    }
+#line 797 "std/truetype/module.ae"
+if ((glyph < 0) || (glyph >= f->glyph_count)) {
+        {
+            {
+                const char* _builder_ret = ((const char*)&_ae_slit_855d94e52c006796);
+#line 797 "std/truetype/module.ae"
+#line 797 "std/truetype/module.ae"
+                return _builder_ret;
+            }
+        }
+    }
+#line 798 "std/truetype/module.ae"
+    _tuple_int_int _tup816 = truetype_glyph_range(f, glyph);
+    int start = _tup816._0;
+    int end = _tup816._1;
+#line 799 "std/truetype/module.ae"
+if (start < 0) {
+        {
+            {
+                const char* _builder_ret = ((const char*)&_ae_slit_9c2fbd0fc0eaabb8);
+#line 799 "std/truetype/module.ae"
+#line 799 "std/truetype/module.ae"
+                return _builder_ret;
+            }
+        }
+    }
+#line 800 "std/truetype/module.ae"
+if (end == start) {
+        {
+            {
+                const char* _builder_ret = ((const char*)&_ae_slit_cbf29ce484222325);
+#line 800 "std/truetype/module.ae"
+#line 800 "std/truetype/module.ae"
+                return _builder_ret;
+            }
+        }
+    }
+#line 801 "std/truetype/module.ae"
+if ((end - start) < 10) {
+        {
+            {
+                const char* _builder_ret = ((const char*)&_ae_slit_46ad13d945d09fc0);
+#line 801 "std/truetype/module.ae"
+#line 801 "std/truetype/module.ae"
+                return _builder_ret;
+            }
+        }
+    }
+#line 802 "std/truetype/module.ae"
+int contours = truetype_s16(f, start);
+#line 803 "std/truetype/module.ae"
+if (contours >= 0) {
+        {
+            {
+                const char* _builder_ret = (const char*)(truetype_decode_simple(f, start, end, contours, p));
+#line 803 "std/truetype/module.ae"
+#line 803 "std/truetype/module.ae"
+                return _builder_ret;
+            }
+        }
+    }
+#line 804 "std/truetype/module.ae"
+    {
+        const char* _builder_ret = (const char*)(truetype_decode_compound(f, start, end, p, depth));
+#line 804 "std/truetype/module.ae"
+#line 804 "std/truetype/module.ae"
+        return _builder_ret;
+    }
+}
+
+#line 807 "std/truetype/module.ae"
+static AETHER_MAYBE_UNUSED const char* truetype_decode_simple(std_truetype__Typeface* f, int start, int end, int contours, std_truetype__GlyphPoints* p) {
+#line 808 "std/truetype/module.ae"
+if (contours == 0) {
+        {
+            {
+                const char* _builder_ret = ((const char*)&_ae_slit_cbf29ce484222325);
+#line 808 "std/truetype/module.ae"
+#line 808 "std/truetype/module.ae"
+                return _builder_ret;
+            }
+        }
+    }
+#line 809 "std/truetype/module.ae"
+int at = (start + 10);
+#line 810 "std/truetype/module.ae"
+if ((at + (2 * contours) + 2) > end) {
+        {
+            {
+                const char* _builder_ret = ((const char*)&_ae_slit_517ea022bc3dbddd);
+#line 810 "std/truetype/module.ae"
+#line 810 "std/truetype/module.ae"
+                return _builder_ret;
+            }
+        }
+    }
+#line 811 "std/truetype/module.ae"
+int last = -1;
+#line 812 "std/truetype/module.ae"
+int c = 0;
+    int e = 0;
+while (c < contours) {
+        if (AETHER_RT_DATA_PRESENT(aether_caps_armed) && atomic_load_explicit(&aether_caps_armed, memory_order_relaxed) && aether_exec_poll()) { __aether_abort_call(); break; }
+        {
+#line 814 "std/truetype/module.ae"
+e = truetype_u16(f, (at + (2 * c)));
+#line 815 "std/truetype/module.ae"
+if (e < last) {
+                {
+                    {
+                        const char* _builder_ret = ((const char*)&_ae_slit_8379ea88309ee207);
+#line 815 "std/truetype/module.ae"
+#line 815 "std/truetype/module.ae"
+                        return _builder_ret;
+                    }
+                }
+            }
+#line 816 "std/truetype/module.ae"
+last = e;
+#line 817 "std/truetype/module.ae"
+c = (c + 1);
+        }
+    }
+#line 819 "std/truetype/module.ae"
+int count = (last + 1);
+#line 820 "std/truetype/module.ae"
+if ((p->count + count) > ae_const_truetype_MAX_POINTS) {
+        {
+            {
+                const char* _builder_ret = ((const char*)&_ae_slit_6556500d19fad8d1);
+#line 820 "std/truetype/module.ae"
+#line 820 "std/truetype/module.ae"
+                return _builder_ret;
+            }
+        }
+    }
+#line 821 "std/truetype/module.ae"
+at = (at + (2 * contours));
+#line 822 "std/truetype/module.ae"
+at = (at + 2 + truetype_u16(f, at));
+#line 823 "std/truetype/module.ae"
+if (at > end) {
+        {
+            {
+                const char* _builder_ret = ((const char*)&_ae_slit_548fce042811c438);
+#line 823 "std/truetype/module.ae"
+#line 823 "std/truetype/module.ae"
+                return _builder_ret;
+            }
+        }
+    }
+#line 826 "std/truetype/module.ae"
 void* flag_block = calloc((count + 1), 1);
-#line 780 "std/truetype/module.ae"
+#line 827 "std/truetype/module.ae"
 AetherSlice flags = aether_slice_view((void*)(flag_block));
     (void)flags;
-#line 781 "std/truetype/module.ae"
+#line 828 "std/truetype/module.ae"
 int n = 0;
     int flag = 0;
     int repeat = 0;
 while (n < count) {
         if (AETHER_RT_DATA_PRESENT(aether_caps_armed) && atomic_load_explicit(&aether_caps_armed, memory_order_relaxed) && aether_exec_poll()) { __aether_abort_call(); break; }
         {
-#line 783 "std/truetype/module.ae"
+#line 830 "std/truetype/module.ae"
 if (at >= end) {
                 {
 free((void*)flag_block);
                     {
                         const char* _builder_ret = ((const char*)&_ae_slit_43c1766513ab6e50);
-#line 783 "std/truetype/module.ae"
-#line 783 "std/truetype/module.ae"
+#line 830 "std/truetype/module.ae"
+#line 830 "std/truetype/module.ae"
                         return _builder_ret;
                     }
                 }
             }
-#line 784 "std/truetype/module.ae"
+#line 831 "std/truetype/module.ae"
 flag = truetype_u8(f, at);
-#line 785 "std/truetype/module.ae"
+#line 832 "std/truetype/module.ae"
 at = (at + 1);
-#line 786 "std/truetype/module.ae"
-((*(uint8_t*)aether_slice_at_w(flags, (int64_t)(n), sizeof(uint8_t), "std/truetype/module.ae", 786)) = flag);
-#line 787 "std/truetype/module.ae"
+#line 833 "std/truetype/module.ae"
+((*(uint8_t*)aether_slice_at_w(flags, (int64_t)(n), sizeof(uint8_t), "std/truetype/module.ae", 833)) = flag);
+#line 834 "std/truetype/module.ae"
 n = (n + 1);
-#line 788 "std/truetype/module.ae"
+#line 835 "std/truetype/module.ae"
 if ((flag & 8) != 0) {
                 {
-#line 789 "std/truetype/module.ae"
+#line 836 "std/truetype/module.ae"
 if (at >= end) {
                         {
 free((void*)flag_block);
                             {
                                 const char* _builder_ret = ((const char*)&_ae_slit_43c1766513ab6e50);
-#line 789 "std/truetype/module.ae"
-#line 789 "std/truetype/module.ae"
+#line 836 "std/truetype/module.ae"
+#line 836 "std/truetype/module.ae"
                                 return _builder_ret;
                             }
                         }
                     }
-#line 790 "std/truetype/module.ae"
+#line 837 "std/truetype/module.ae"
 repeat = truetype_u8(f, at);
-#line 791 "std/truetype/module.ae"
+#line 838 "std/truetype/module.ae"
 at = (at + 1);
 while ((repeat > 0) && (n < count)) {
                         if (AETHER_RT_DATA_PRESENT(aether_caps_armed) && atomic_load_explicit(&aether_caps_armed, memory_order_relaxed) && aether_exec_poll()) { __aether_abort_call(); break; }
                         {
-#line 793 "std/truetype/module.ae"
-((*(uint8_t*)aether_slice_at_w(flags, (int64_t)(n), sizeof(uint8_t), "std/truetype/module.ae", 793)) = flag);
-#line 794 "std/truetype/module.ae"
+#line 840 "std/truetype/module.ae"
+((*(uint8_t*)aether_slice_at_w(flags, (int64_t)(n), sizeof(uint8_t), "std/truetype/module.ae", 840)) = flag);
+#line 841 "std/truetype/module.ae"
 n = (n + 1);
-#line 795 "std/truetype/module.ae"
+#line 842 "std/truetype/module.ae"
 repeat = (repeat - 1);
                         }
                     }
@@ -204278,39 +204570,39 @@ repeat = (repeat - 1);
             }
         }
     }
-#line 801 "std/truetype/module.ae"
+#line 848 "std/truetype/module.ae"
 int base = p->count;
-#line 802 "std/truetype/module.ae"
+#line 849 "std/truetype/module.ae"
 int x = 0;
-#line 803 "std/truetype/module.ae"
+#line 850 "std/truetype/module.ae"
 n = 0;
     int dx = 0;
     double on = 0;
 while (n < count) {
         if (AETHER_RT_DATA_PRESENT(aether_caps_armed) && atomic_load_explicit(&aether_caps_armed, memory_order_relaxed) && aether_exec_poll()) { __aether_abort_call(); break; }
         {
-#line 805 "std/truetype/module.ae"
-flag = ((int)((*(uint8_t*)aether_slice_at(flags, (int64_t)(n), sizeof(uint8_t), "std/truetype/module.ae", 805))));
-#line 806 "std/truetype/module.ae"
+#line 852 "std/truetype/module.ae"
+flag = ((int)((*(uint8_t*)aether_slice_at(flags, (int64_t)(n), sizeof(uint8_t), "std/truetype/module.ae", 852))));
+#line 853 "std/truetype/module.ae"
 if ((flag & 2) != 0) {
                 {
-#line 807 "std/truetype/module.ae"
+#line 854 "std/truetype/module.ae"
 if ((at + 1) > end) {
                         {
 free((void*)flag_block);
                             {
                                 const char* _builder_ret = ((const char*)&_ae_slit_68c773f909e0a7dc);
-#line 807 "std/truetype/module.ae"
-#line 807 "std/truetype/module.ae"
+#line 854 "std/truetype/module.ae"
+#line 854 "std/truetype/module.ae"
                                 return _builder_ret;
                             }
                         }
                     }
-#line 808 "std/truetype/module.ae"
+#line 855 "std/truetype/module.ae"
 dx = truetype_u8(f, at);
-#line 809 "std/truetype/module.ae"
+#line 856 "std/truetype/module.ae"
 at = (at + 1);
-#line 810 "std/truetype/module.ae"
+#line 857 "std/truetype/module.ae"
 if ((flag & 16) != 0) {
                         {
 x = (x + dx);
@@ -204321,76 +204613,76 @@ x = (x - dx);
                         }
                     }
                 }
-#line 811 "std/truetype/module.ae"
+#line 858 "std/truetype/module.ae"
             } else {
 if ((flag & 16) == 0) {
                     {
-#line 812 "std/truetype/module.ae"
+#line 859 "std/truetype/module.ae"
 if ((at + 2) > end) {
                             {
 free((void*)flag_block);
                                 {
                                     const char* _builder_ret = ((const char*)&_ae_slit_68c773f909e0a7dc);
-#line 812 "std/truetype/module.ae"
-#line 812 "std/truetype/module.ae"
+#line 859 "std/truetype/module.ae"
+#line 859 "std/truetype/module.ae"
                                     return _builder_ret;
                                 }
                             }
                         }
-#line 813 "std/truetype/module.ae"
+#line 860 "std/truetype/module.ae"
 x = (x + truetype_s16(f, at));
-#line 814 "std/truetype/module.ae"
+#line 861 "std/truetype/module.ae"
 at = (at + 2);
                     }
                 }
             }
-#line 816 "std/truetype/module.ae"
+#line 863 "std/truetype/module.ae"
 on = 0.0;
-#line 817 "std/truetype/module.ae"
+#line 864 "std/truetype/module.ae"
 if ((flag & 1) != 0) {
                 {
 on = 1.0;
                 }
             }
-#line 818 "std/truetype/module.ae"
+#line 865 "std/truetype/module.ae"
 truetype_points_add(p, ((double)(x)), 0.0, on);
-#line 819 "std/truetype/module.ae"
+#line 866 "std/truetype/module.ae"
 n = (n + 1);
         }
     }
-#line 821 "std/truetype/module.ae"
+#line 868 "std/truetype/module.ae"
 AetherSlice ys = aether_slice_view((void*)(p->ys));
     (void)ys;
-#line 822 "std/truetype/module.ae"
+#line 869 "std/truetype/module.ae"
 int y = 0;
-#line 823 "std/truetype/module.ae"
+#line 870 "std/truetype/module.ae"
 n = 0;
     int dy = 0;
 while (n < count) {
         if (AETHER_RT_DATA_PRESENT(aether_caps_armed) && atomic_load_explicit(&aether_caps_armed, memory_order_relaxed) && aether_exec_poll()) { __aether_abort_call(); break; }
         {
-#line 825 "std/truetype/module.ae"
-flag = ((int)((*(uint8_t*)aether_slice_at(flags, (int64_t)(n), sizeof(uint8_t), "std/truetype/module.ae", 825))));
-#line 826 "std/truetype/module.ae"
+#line 872 "std/truetype/module.ae"
+flag = ((int)((*(uint8_t*)aether_slice_at(flags, (int64_t)(n), sizeof(uint8_t), "std/truetype/module.ae", 872))));
+#line 873 "std/truetype/module.ae"
 if ((flag & 4) != 0) {
                 {
-#line 827 "std/truetype/module.ae"
+#line 874 "std/truetype/module.ae"
 if ((at + 1) > end) {
                         {
 free((void*)flag_block);
                             {
                                 const char* _builder_ret = ((const char*)&_ae_slit_7f106ebdb5a1bd93);
-#line 827 "std/truetype/module.ae"
-#line 827 "std/truetype/module.ae"
+#line 874 "std/truetype/module.ae"
+#line 874 "std/truetype/module.ae"
                                 return _builder_ret;
                             }
                         }
                     }
-#line 828 "std/truetype/module.ae"
+#line 875 "std/truetype/module.ae"
 dy = truetype_u8(f, at);
-#line 829 "std/truetype/module.ae"
+#line 876 "std/truetype/module.ae"
 at = (at + 1);
-#line 830 "std/truetype/module.ae"
+#line 877 "std/truetype/module.ae"
 if ((flag & 32) != 0) {
                         {
 y = (y + dy);
@@ -204401,66 +204693,66 @@ y = (y - dy);
                         }
                     }
                 }
-#line 831 "std/truetype/module.ae"
+#line 878 "std/truetype/module.ae"
             } else {
 if ((flag & 32) == 0) {
                     {
-#line 832 "std/truetype/module.ae"
+#line 879 "std/truetype/module.ae"
 if ((at + 2) > end) {
                             {
 free((void*)flag_block);
                                 {
                                     const char* _builder_ret = ((const char*)&_ae_slit_7f106ebdb5a1bd93);
-#line 832 "std/truetype/module.ae"
-#line 832 "std/truetype/module.ae"
+#line 879 "std/truetype/module.ae"
+#line 879 "std/truetype/module.ae"
                                     return _builder_ret;
                                 }
                             }
                         }
-#line 833 "std/truetype/module.ae"
+#line 880 "std/truetype/module.ae"
 y = (y + truetype_s16(f, at));
-#line 834 "std/truetype/module.ae"
+#line 881 "std/truetype/module.ae"
 at = (at + 2);
                     }
                 }
             }
-#line 836 "std/truetype/module.ae"
-((*(double*)aether_slice_at_w(ys, (int64_t)((base + n)), sizeof(double), "std/truetype/module.ae", 836)) = ((double)(y)));
-#line 837 "std/truetype/module.ae"
+#line 883 "std/truetype/module.ae"
+((*(double*)aether_slice_at_w(ys, (int64_t)((base + n)), sizeof(double), "std/truetype/module.ae", 883)) = ((double)(y)));
+#line 884 "std/truetype/module.ae"
 n = (n + 1);
         }
     }
-#line 839 "std/truetype/module.ae"
+#line 886 "std/truetype/module.ae"
 free((void*)flag_block);
-#line 840 "std/truetype/module.ae"
+#line 887 "std/truetype/module.ae"
 c = 0;
 while (c < contours) {
         if (AETHER_RT_DATA_PRESENT(aether_caps_armed) && atomic_load_explicit(&aether_caps_armed, memory_order_relaxed) && aether_exec_poll()) { __aether_abort_call(); break; }
         {
-#line 842 "std/truetype/module.ae"
+#line 889 "std/truetype/module.ae"
 truetype_points_end_contour(p, (base + truetype_u16(f, (start + 10 + (2 * c)))));
-#line 843 "std/truetype/module.ae"
+#line 890 "std/truetype/module.ae"
 c = (c + 1);
         }
     }
-#line 845 "std/truetype/module.ae"
+#line 892 "std/truetype/module.ae"
     {
         const char* _builder_ret = ((const char*)&_ae_slit_cbf29ce484222325);
-#line 845 "std/truetype/module.ae"
-#line 845 "std/truetype/module.ae"
+#line 892 "std/truetype/module.ae"
+#line 892 "std/truetype/module.ae"
         return _builder_ret;
     }
 }
 
-#line 850 "std/truetype/module.ae"
+#line 897 "std/truetype/module.ae"
 static AETHER_MAYBE_UNUSED const char* truetype_decode_compound(std_truetype__Typeface* f, int start, int end, std_truetype__GlyphPoints* p, int depth) {
     const char* why = NULL;
     aether_unwind_track_str_place((const void*)&why, NULL);
-#line 851 "std/truetype/module.ae"
+#line 898 "std/truetype/module.ae"
 int base = p->count;
-#line 852 "std/truetype/module.ae"
+#line 899 "std/truetype/module.ae"
 int at = (start + 10);
-#line 853 "std/truetype/module.ae"
+#line 900 "std/truetype/module.ae"
 int more = true;
     int flags = 0;
     int child = 0;
@@ -204482,44 +204774,44 @@ int more = true;
 while (more) {
         if (AETHER_RT_DATA_PRESENT(aether_caps_armed) && atomic_load_explicit(&aether_caps_armed, memory_order_relaxed) && aether_exec_poll()) { __aether_abort_call(); break; }
         {
-#line 855 "std/truetype/module.ae"
+#line 902 "std/truetype/module.ae"
 if ((at + 4) > end) {
                 {
                     {
                         const char* _builder_ret = ((const char*)&_ae_slit_2c656ad3fae33b72);
-#line 855 "std/truetype/module.ae"
+#line 902 "std/truetype/module.ae"
                         /* deferred */ aether_unwind_forget((const void*)&why); aether_heap_str_free(why); why = NULL;
-#line 855 "std/truetype/module.ae"
+#line 902 "std/truetype/module.ae"
                         return _builder_ret;
                     }
                 }
             }
-#line 856 "std/truetype/module.ae"
+#line 903 "std/truetype/module.ae"
 flags = truetype_u16(f, at);
-#line 857 "std/truetype/module.ae"
+#line 904 "std/truetype/module.ae"
 child = truetype_u16(f, (at + 2));
-#line 858 "std/truetype/module.ae"
+#line 905 "std/truetype/module.ae"
 at = (at + 4);
-#line 859 "std/truetype/module.ae"
+#line 906 "std/truetype/module.ae"
 arg1 = 0;
-#line 860 "std/truetype/module.ae"
+#line 907 "std/truetype/module.ae"
 arg2 = 0;
-#line 861 "std/truetype/module.ae"
+#line 908 "std/truetype/module.ae"
 if ((flags & 1) != 0) {
                 {
-#line 862 "std/truetype/module.ae"
+#line 909 "std/truetype/module.ae"
 if ((at + 4) > end) {
                         {
                             {
                                 const char* _builder_ret = ((const char*)&_ae_slit_2c656ad3fae33b72);
-#line 862 "std/truetype/module.ae"
+#line 909 "std/truetype/module.ae"
                                 /* deferred */ aether_unwind_forget((const void*)&why); aether_heap_str_free(why); why = NULL;
-#line 862 "std/truetype/module.ae"
+#line 909 "std/truetype/module.ae"
                                 return _builder_ret;
                             }
                         }
                     }
-#line 863 "std/truetype/module.ae"
+#line 910 "std/truetype/module.ae"
 if ((flags & 2) != 0) {
                         {
 arg1 = truetype_s16(f, at);
@@ -204531,25 +204823,25 @@ arg1 = truetype_u16(f, at);
 arg2 = truetype_u16(f, (at + 2));
                         }
                     }
-#line 864 "std/truetype/module.ae"
+#line 911 "std/truetype/module.ae"
 at = (at + 4);
                 }
-#line 865 "std/truetype/module.ae"
+#line 912 "std/truetype/module.ae"
             } else {
                 {
-#line 866 "std/truetype/module.ae"
+#line 913 "std/truetype/module.ae"
 if ((at + 2) > end) {
                         {
                             {
                                 const char* _builder_ret = ((const char*)&_ae_slit_2c656ad3fae33b72);
-#line 866 "std/truetype/module.ae"
+#line 913 "std/truetype/module.ae"
                                 /* deferred */ aether_unwind_forget((const void*)&why); aether_heap_str_free(why); why = NULL;
-#line 866 "std/truetype/module.ae"
+#line 913 "std/truetype/module.ae"
                                 return _builder_ret;
                             }
                         }
                     }
-#line 867 "std/truetype/module.ae"
+#line 914 "std/truetype/module.ae"
 if ((flags & 2) != 0) {
                         {
 arg1 = truetype_s8(f, at);
@@ -204561,442 +204853,2863 @@ arg1 = truetype_u8(f, at);
 arg2 = truetype_u8(f, (at + 1));
                         }
                     }
-#line 868 "std/truetype/module.ae"
+#line 915 "std/truetype/module.ae"
 at = (at + 2);
                 }
             }
-#line 870 "std/truetype/module.ae"
+#line 917 "std/truetype/module.ae"
 a = 1.0;
-#line 871 "std/truetype/module.ae"
+#line 918 "std/truetype/module.ae"
 b = 0.0;
-#line 872 "std/truetype/module.ae"
+#line 919 "std/truetype/module.ae"
 c = 0.0;
-#line 873 "std/truetype/module.ae"
+#line 920 "std/truetype/module.ae"
 d = 1.0;
-#line 874 "std/truetype/module.ae"
+#line 921 "std/truetype/module.ae"
 if ((flags & 8) != 0) {
                 {
-#line 875 "std/truetype/module.ae"
+#line 922 "std/truetype/module.ae"
 if ((at + 2) > end) {
                         {
                             {
                                 const char* _builder_ret = ((const char*)&_ae_slit_24405e29c9b98ac1);
-#line 875 "std/truetype/module.ae"
+#line 922 "std/truetype/module.ae"
                                 /* deferred */ aether_unwind_forget((const void*)&why); aether_heap_str_free(why); why = NULL;
-#line 875 "std/truetype/module.ae"
+#line 922 "std/truetype/module.ae"
                                 return _builder_ret;
                             }
                         }
                     }
-#line 876 "std/truetype/module.ae"
+#line 923 "std/truetype/module.ae"
 a = truetype_f2dot14(f, at);
-#line 877 "std/truetype/module.ae"
+#line 924 "std/truetype/module.ae"
 d = a;
-#line 878 "std/truetype/module.ae"
+#line 925 "std/truetype/module.ae"
 at = (at + 2);
                 }
-#line 879 "std/truetype/module.ae"
+#line 926 "std/truetype/module.ae"
             } else {
 if ((flags & 64) != 0) {
                     {
-#line 880 "std/truetype/module.ae"
+#line 927 "std/truetype/module.ae"
 if ((at + 4) > end) {
                             {
                                 {
                                     const char* _builder_ret = ((const char*)&_ae_slit_24405e29c9b98ac1);
-#line 880 "std/truetype/module.ae"
+#line 927 "std/truetype/module.ae"
                                     /* deferred */ aether_unwind_forget((const void*)&why); aether_heap_str_free(why); why = NULL;
-#line 880 "std/truetype/module.ae"
+#line 927 "std/truetype/module.ae"
                                     return _builder_ret;
                                 }
                             }
                         }
-#line 881 "std/truetype/module.ae"
+#line 928 "std/truetype/module.ae"
 a = truetype_f2dot14(f, at);
-#line 882 "std/truetype/module.ae"
+#line 929 "std/truetype/module.ae"
 d = truetype_f2dot14(f, (at + 2));
-#line 883 "std/truetype/module.ae"
+#line 930 "std/truetype/module.ae"
 at = (at + 4);
                     }
-#line 884 "std/truetype/module.ae"
+#line 931 "std/truetype/module.ae"
                 } else {
 if ((flags & 128) != 0) {
                         {
-#line 885 "std/truetype/module.ae"
+#line 932 "std/truetype/module.ae"
 if ((at + 8) > end) {
                                 {
                                     {
                                         const char* _builder_ret = ((const char*)&_ae_slit_128a4dbe95d4fce7);
-#line 885 "std/truetype/module.ae"
+#line 932 "std/truetype/module.ae"
                                         /* deferred */ aether_unwind_forget((const void*)&why); aether_heap_str_free(why); why = NULL;
-#line 885 "std/truetype/module.ae"
+#line 932 "std/truetype/module.ae"
                                         return _builder_ret;
                                     }
                                 }
                             }
-#line 886 "std/truetype/module.ae"
+#line 933 "std/truetype/module.ae"
 a = truetype_f2dot14(f, at);
-#line 887 "std/truetype/module.ae"
+#line 934 "std/truetype/module.ae"
 b = truetype_f2dot14(f, (at + 2));
-#line 888 "std/truetype/module.ae"
+#line 935 "std/truetype/module.ae"
 c = truetype_f2dot14(f, (at + 4));
-#line 889 "std/truetype/module.ae"
+#line 936 "std/truetype/module.ae"
 d = truetype_f2dot14(f, (at + 6));
-#line 890 "std/truetype/module.ae"
+#line 937 "std/truetype/module.ae"
 at = (at + 8);
                         }
                     }
                 }
             }
-#line 892 "std/truetype/module.ae"
+#line 939 "std/truetype/module.ae"
 first = p->count;
-#line 893 "std/truetype/module.ae"
+#line 940 "std/truetype/module.ae"
 { const char* _ae_new = (const char*)(truetype_decode(f, child, p, (depth + 1))); const char* _tmp_old = why; why = _ae_new; aether_heap_str_free(_tmp_old); }
-#line 894 "std/truetype/module.ae"
+#line 941 "std/truetype/module.ae"
 if (!string_equals(why, ((const char*)&_ae_slit_cbf29ce484222325))) {
                 {
                     {
                         const char* _builder_ret = aether_uniform_heap_str((const char*)(why), 0);
-#line 894 "std/truetype/module.ae"
+#line 941 "std/truetype/module.ae"
                         /* deferred */ aether_unwind_forget((const void*)&why); aether_heap_str_free(why); why = NULL;
-#line 894 "std/truetype/module.ae"
+#line 941 "std/truetype/module.ae"
                         return _builder_ret;
                     }
                 }
             }
-#line 895 "std/truetype/module.ae"
+#line 942 "std/truetype/module.ae"
 xs = aether_slice_view((void*)(p->xs));
-#line 896 "std/truetype/module.ae"
+#line 943 "std/truetype/module.ae"
 ys = aether_slice_view((void*)(p->ys));
-#line 897 "std/truetype/module.ae"
+#line 944 "std/truetype/module.ae"
 i = first;
 while (i < p->count) {
                 if (AETHER_RT_DATA_PRESENT(aether_caps_armed) && atomic_load_explicit(&aether_caps_armed, memory_order_relaxed) && aether_exec_poll()) { __aether_abort_call(); break; }
                 {
-#line 899 "std/truetype/module.ae"
-x = (*(double*)aether_slice_at(xs, (int64_t)(i), sizeof(double), "std/truetype/module.ae", 899));
-#line 900 "std/truetype/module.ae"
-y = (*(double*)aether_slice_at(ys, (int64_t)(i), sizeof(double), "std/truetype/module.ae", 900));
-#line 901 "std/truetype/module.ae"
-((*(double*)aether_slice_at_w(xs, (int64_t)(i), sizeof(double), "std/truetype/module.ae", 901)) = ((a * x) + (c * y)));
-#line 902 "std/truetype/module.ae"
-((*(double*)aether_slice_at_w(ys, (int64_t)(i), sizeof(double), "std/truetype/module.ae", 902)) = ((b * x) + (d * y)));
-#line 903 "std/truetype/module.ae"
+#line 946 "std/truetype/module.ae"
+x = (*(double*)aether_slice_at(xs, (int64_t)(i), sizeof(double), "std/truetype/module.ae", 946));
+#line 947 "std/truetype/module.ae"
+y = (*(double*)aether_slice_at(ys, (int64_t)(i), sizeof(double), "std/truetype/module.ae", 947));
+#line 948 "std/truetype/module.ae"
+((*(double*)aether_slice_at_w(xs, (int64_t)(i), sizeof(double), "std/truetype/module.ae", 948)) = ((a * x) + (c * y)));
+#line 949 "std/truetype/module.ae"
+((*(double*)aether_slice_at_w(ys, (int64_t)(i), sizeof(double), "std/truetype/module.ae", 949)) = ((b * x) + (d * y)));
+#line 950 "std/truetype/module.ae"
 i = (i + 1);
                 }
             }
-#line 905 "std/truetype/module.ae"
+#line 952 "std/truetype/module.ae"
 dx = 0.0;
-#line 906 "std/truetype/module.ae"
+#line 953 "std/truetype/module.ae"
 dy = 0.0;
-#line 907 "std/truetype/module.ae"
+#line 954 "std/truetype/module.ae"
 if ((flags & 2) != 0) {
                 {
-#line 908 "std/truetype/module.ae"
+#line 955 "std/truetype/module.ae"
 dx = ((double)(arg1));
-#line 909 "std/truetype/module.ae"
+#line 956 "std/truetype/module.ae"
 dy = ((double)(arg2));
-#line 913 "std/truetype/module.ae"
+#line 960 "std/truetype/module.ae"
 if (((flags & 2048) != 0) && ((flags & 4096) == 0)) {
                         {
-#line 914 "std/truetype/module.ae"
+#line 961 "std/truetype/module.ae"
 ox = dx;
-#line 915 "std/truetype/module.ae"
+#line 962 "std/truetype/module.ae"
 dx = ((a * ox) + (c * dy));
-#line 916 "std/truetype/module.ae"
+#line 963 "std/truetype/module.ae"
 dy = ((b * ox) + (d * dy));
                         }
                     }
                 }
-#line 918 "std/truetype/module.ae"
+#line 965 "std/truetype/module.ae"
             } else {
                 {
-#line 920 "std/truetype/module.ae"
+#line 967 "std/truetype/module.ae"
 if (((base + arg1) >= first) || ((first + arg2) >= p->count)) {
                         {
                             {
                                 const char* _builder_ret = ((const char*)&_ae_slit_c96cc30a12b61a09);
-#line 920 "std/truetype/module.ae"
+#line 967 "std/truetype/module.ae"
                                 /* deferred */ aether_unwind_forget((const void*)&why); aether_heap_str_free(why); why = NULL;
-#line 920 "std/truetype/module.ae"
+#line 967 "std/truetype/module.ae"
                                 return _builder_ret;
                             }
                         }
                     }
-#line 921 "std/truetype/module.ae"
-dx = ((*(double*)aether_slice_at(xs, (int64_t)((base + arg1)), sizeof(double), "std/truetype/module.ae", 921)) - (*(double*)aether_slice_at(xs, (int64_t)((first + arg2)), sizeof(double), "std/truetype/module.ae", 921)));
-#line 922 "std/truetype/module.ae"
-dy = ((*(double*)aether_slice_at(ys, (int64_t)((base + arg1)), sizeof(double), "std/truetype/module.ae", 922)) - (*(double*)aether_slice_at(ys, (int64_t)((first + arg2)), sizeof(double), "std/truetype/module.ae", 922)));
+#line 968 "std/truetype/module.ae"
+dx = ((*(double*)aether_slice_at(xs, (int64_t)((base + arg1)), sizeof(double), "std/truetype/module.ae", 968)) - (*(double*)aether_slice_at(xs, (int64_t)((first + arg2)), sizeof(double), "std/truetype/module.ae", 968)));
+#line 969 "std/truetype/module.ae"
+dy = ((*(double*)aether_slice_at(ys, (int64_t)((base + arg1)), sizeof(double), "std/truetype/module.ae", 969)) - (*(double*)aether_slice_at(ys, (int64_t)((first + arg2)), sizeof(double), "std/truetype/module.ae", 969)));
                 }
             }
-#line 924 "std/truetype/module.ae"
+#line 971 "std/truetype/module.ae"
 i = first;
 while (i < p->count) {
                 if (AETHER_RT_DATA_PRESENT(aether_caps_armed) && atomic_load_explicit(&aether_caps_armed, memory_order_relaxed) && aether_exec_poll()) { __aether_abort_call(); break; }
                 {
-#line 926 "std/truetype/module.ae"
-((*(double*)aether_slice_at_w(xs, (int64_t)(i), sizeof(double), "std/truetype/module.ae", 926)) = ((*(double*)aether_slice_at(xs, (int64_t)(i), sizeof(double), "std/truetype/module.ae", 926)) + dx));
-#line 927 "std/truetype/module.ae"
-((*(double*)aether_slice_at_w(ys, (int64_t)(i), sizeof(double), "std/truetype/module.ae", 927)) = ((*(double*)aether_slice_at(ys, (int64_t)(i), sizeof(double), "std/truetype/module.ae", 927)) + dy));
-#line 928 "std/truetype/module.ae"
+#line 973 "std/truetype/module.ae"
+((*(double*)aether_slice_at_w(xs, (int64_t)(i), sizeof(double), "std/truetype/module.ae", 973)) = ((*(double*)aether_slice_at(xs, (int64_t)(i), sizeof(double), "std/truetype/module.ae", 973)) + dx));
+#line 974 "std/truetype/module.ae"
+((*(double*)aether_slice_at_w(ys, (int64_t)(i), sizeof(double), "std/truetype/module.ae", 974)) = ((*(double*)aether_slice_at(ys, (int64_t)(i), sizeof(double), "std/truetype/module.ae", 974)) + dy));
+#line 975 "std/truetype/module.ae"
 i = (i + 1);
                 }
             }
-#line 930 "std/truetype/module.ae"
+#line 977 "std/truetype/module.ae"
 more = ((flags & 32) != 0);
         }
     }
-#line 932 "std/truetype/module.ae"
+#line 979 "std/truetype/module.ae"
     {
         const char* _builder_ret = ((const char*)&_ae_slit_cbf29ce484222325);
-#line 932 "std/truetype/module.ae"
+#line 979 "std/truetype/module.ae"
         /* deferred */ aether_unwind_forget((const void*)&why); aether_heap_str_free(why); why = NULL;
-#line 932 "std/truetype/module.ae"
+#line 979 "std/truetype/module.ae"
         return _builder_ret;
     }
     /* deferred */ aether_unwind_forget((const void*)&why); aether_heap_str_free(why); why = NULL;
 }
 
-#line 938 "std/truetype/module.ae"
-static inline AETHER_MAYBE_UNUSED std_truetype__GlyphPoints* truetype_glyph_points(std_truetype__Typeface* f, int glyph) {
-    const char* why = NULL;
-    aether_unwind_track_str_place((const void*)&why, NULL);
-#line 939 "std/truetype/module.ae"
-if (f == NULL) {
+#line 989 "std/truetype/module.ae"
+static AETHER_MAYBE_UNUSED int truetype_sized(std_truetype__Typeface* f, int at, int width) {
+#line 990 "std/truetype/module.ae"
+int64_t v = ((int64_t)(0));
+#line 991 "std/truetype/module.ae"
+int k = 0;
+while (k < width) {
+        if (AETHER_RT_DATA_PRESENT(aether_caps_armed) && atomic_load_explicit(&aether_caps_armed, memory_order_relaxed) && aether_exec_poll()) { __aether_abort_call(); break; }
+        {
+#line 993 "std/truetype/module.ae"
+v = ((v * ((int64_t)(256))) + ((int64_t)(truetype_u8(f, (at + k)))));
+#line 994 "std/truetype/module.ae"
+k = (k + 1);
+        }
+    }
+#line 996 "std/truetype/module.ae"
+if (v > ((int64_t)(f->size))) {
         {
             {
-                std_truetype__GlyphPoints* _builder_ret = NULL;
-#line 939 "std/truetype/module.ae"
-                /* deferred */ aether_unwind_forget((const void*)&why); aether_heap_str_free(why); why = NULL;
-#line 939 "std/truetype/module.ae"
+                int _builder_ret = -1;
+#line 996 "std/truetype/module.ae"
+#line 996 "std/truetype/module.ae"
                 return _builder_ret;
             }
         }
     }
-#line 940 "std/truetype/module.ae"
+#line 997 "std/truetype/module.ae"
+    {
+        int _builder_ret = ((int)(v));
+#line 997 "std/truetype/module.ae"
+#line 997 "std/truetype/module.ae"
+        return _builder_ret;
+    }
+}
+
+#line 1001 "std/truetype/module.ae"
+static inline AETHER_MAYBE_UNUSED int truetype_index_end(std_truetype__Typeface* f, int at) {
+#line 1002 "std/truetype/module.ae"
+if ((at < 0) || (at > (f->cff_end - 2))) {
+        {
+            {
+                int _builder_ret = -1;
+#line 1002 "std/truetype/module.ae"
+#line 1002 "std/truetype/module.ae"
+                return _builder_ret;
+            }
+        }
+    }
+#line 1003 "std/truetype/module.ae"
+int count = truetype_u16(f, at);
+#line 1004 "std/truetype/module.ae"
+if (count == 0) {
+        {
+            {
+                int _builder_ret = (at + 2);
+#line 1004 "std/truetype/module.ae"
+#line 1004 "std/truetype/module.ae"
+                return _builder_ret;
+            }
+        }
+    }
+#line 1005 "std/truetype/module.ae"
+if (at > (f->cff_end - 3)) {
+        {
+            {
+                int _builder_ret = -1;
+#line 1005 "std/truetype/module.ae"
+#line 1005 "std/truetype/module.ae"
+                return _builder_ret;
+            }
+        }
+    }
+#line 1006 "std/truetype/module.ae"
+int width = truetype_u8(f, (at + 2));
+#line 1007 "std/truetype/module.ae"
+if ((width < 1) || (width > 4)) {
+        {
+            {
+                int _builder_ret = -1;
+#line 1007 "std/truetype/module.ae"
+#line 1007 "std/truetype/module.ae"
+                return _builder_ret;
+            }
+        }
+    }
+#line 1008 "std/truetype/module.ae"
+if (((count + 1) * width) > (f->cff_end - at - 3)) {
+        {
+            {
+                int _builder_ret = -1;
+#line 1008 "std/truetype/module.ae"
+#line 1008 "std/truetype/module.ae"
+                return _builder_ret;
+            }
+        }
+    }
+#line 1009 "std/truetype/module.ae"
+int base = (at + 2 + ((count + 1) * width));
+#line 1010 "std/truetype/module.ae"
+int last = truetype_sized(f, (at + 3 + (count * width)), width);
+#line 1011 "std/truetype/module.ae"
+if ((last < 1) || (last > (f->cff_end - base))) {
+        {
+            {
+                int _builder_ret = -1;
+#line 1011 "std/truetype/module.ae"
+#line 1011 "std/truetype/module.ae"
+                return _builder_ret;
+            }
+        }
+    }
+#line 1012 "std/truetype/module.ae"
+    {
+        int _builder_ret = (base + last);
+#line 1012 "std/truetype/module.ae"
+#line 1012 "std/truetype/module.ae"
+        return _builder_ret;
+    }
+}
+
+#line 1017 "std/truetype/module.ae"
+static inline AETHER_MAYBE_UNUSED _tuple_int_int truetype_index_item(std_truetype__Typeface* f, int at, int i) {
+#line 1018 "std/truetype/module.ae"
+int count = truetype_u16(f, at);
+#line 1019 "std/truetype/module.ae"
+if ((i < 0) || (i >= count)) {
+        {
+            {
+                _tuple_int_int _builder_ret = (_tuple_int_int){-1, -1};
+#line 1019 "std/truetype/module.ae"
+#line 1019 "std/truetype/module.ae"
+                return _builder_ret;
+            }
+        }
+    }
+#line 1020 "std/truetype/module.ae"
+int width = truetype_u8(f, (at + 2));
+#line 1021 "std/truetype/module.ae"
+int base = (at + 2 + ((count + 1) * width));
+#line 1022 "std/truetype/module.ae"
+int start = truetype_sized(f, (at + 3 + (i * width)), width);
+#line 1023 "std/truetype/module.ae"
+int end = truetype_sized(f, (at + 3 + ((i + 1) * width)), width);
+#line 1024 "std/truetype/module.ae"
+if ((start < 1) || (end < start) || (end > (f->cff_end - base))) {
+        {
+            {
+                _tuple_int_int _builder_ret = (_tuple_int_int){-1, -1};
+#line 1024 "std/truetype/module.ae"
+#line 1024 "std/truetype/module.ae"
+                return _builder_ret;
+            }
+        }
+    }
+#line 1025 "std/truetype/module.ae"
+    {
+        _tuple_int_int _builder_ret = (_tuple_int_int){(base + start), (base + end)};
+#line 1025 "std/truetype/module.ae"
+#line 1025 "std/truetype/module.ae"
+        return _builder_ret;
+    }
+}
+
+#line 1033 "std/truetype/module.ae"
+static AETHER_MAYBE_UNUSED _tuple_int_int_int truetype_dict_find(std_truetype__Typeface* f, int start, int end, int wanted) {
+#line 1034 "std/truetype/module.ae"
+int at = start;
+#line 1035 "std/truetype/module.ae"
+int count = 0;
+#line 1036 "std/truetype/module.ae"
+int before = 0;
+#line 1037 "std/truetype/module.ae"
+int last = 0;
+_AE_C11_ONLY(int _eo548;)     int b = 0;
+    int op = 0;
+    int v = 0;
+    int more = 0;
+    int pair = 0;
+while (at < end) {
+        if (AETHER_RT_DATA_PRESENT(aether_caps_armed) && atomic_load_explicit(&aether_caps_armed, memory_order_relaxed) && aether_exec_poll()) { __aether_abort_call(); break; }
+        {
+#line 1039 "std/truetype/module.ae"
+b = truetype_u8(f, at);
+#line 1040 "std/truetype/module.ae"
+at = (at + 1);
+#line 1041 "std/truetype/module.ae"
+if (b <= 21) {
+                {
+#line 1042 "std/truetype/module.ae"
+op = b;
+#line 1043 "std/truetype/module.ae"
+if (b == 12) {
+                        {
+#line 1044 "std/truetype/module.ae"
+if (at >= end) {
+                                {
+                                    {
+                                        _tuple_int_int_int _builder_ret = (_tuple_int_int_int){-2, 0, 0};
+#line 1044 "std/truetype/module.ae"
+#line 1044 "std/truetype/module.ae"
+                                        return _builder_ret;
+                                    }
+                                }
+                            }
+#line 1045 "std/truetype/module.ae"
+op = (1200 + truetype_u8(f, at));
+#line 1046 "std/truetype/module.ae"
+at = (at + 1);
+                        }
+                    }
+#line 1048 "std/truetype/module.ae"
+if (op == wanted) {
+                        {
+                            {
+                                _tuple_int_int_int _builder_ret = (_tuple_int_int_int){count, before, last};
+#line 1048 "std/truetype/module.ae"
+#line 1048 "std/truetype/module.ae"
+                                return _builder_ret;
+                            }
+                        }
+                    }
+#line 1049 "std/truetype/module.ae"
+count = 0;
+#line 1050 "std/truetype/module.ae"
+before = 0;
+#line 1051 "std/truetype/module.ae"
+last = 0;
+                }
+#line 1052 "std/truetype/module.ae"
+            } else {
+                {
+#line 1053 "std/truetype/module.ae"
+v = 0;
+#line 1054 "std/truetype/module.ae"
+if (b == 28) {
+                        {
+#line 1055 "std/truetype/module.ae"
+if ((end - at) < 2) {
+                                {
+                                    {
+                                        _tuple_int_int_int _builder_ret = (_tuple_int_int_int){-2, 0, 0};
+#line 1055 "std/truetype/module.ae"
+#line 1055 "std/truetype/module.ae"
+                                        return _builder_ret;
+                                    }
+                                }
+                            }
+#line 1056 "std/truetype/module.ae"
+v = truetype_s16(f, at);
+#line 1057 "std/truetype/module.ae"
+at = (at + 2);
+                        }
+#line 1058 "std/truetype/module.ae"
+                    } else {
+if (b == 29) {
+                            {
+#line 1059 "std/truetype/module.ae"
+if ((end - at) < 4) {
+                                    {
+                                        {
+                                            _tuple_int_int_int _builder_ret = (_tuple_int_int_int){-2, 0, 0};
+#line 1059 "std/truetype/module.ae"
+#line 1059 "std/truetype/module.ae"
+                                            return _builder_ret;
+                                        }
+                                    }
+                                }
+#line 1060 "std/truetype/module.ae"
+v = _AE_SEQ_OPEN _AE_SEQ_LET(_eo548) ((truetype_s16(f, at) * 65536)) _AE_SEQ_NEXT (_eo548 + truetype_u16(f, (at + 2))) _AE_SEQ_CLOSE;
+#line 1061 "std/truetype/module.ae"
+at = (at + 4);
+                            }
+#line 1062 "std/truetype/module.ae"
+                        } else {
+if (b == 30) {
+                                {
+#line 1063 "std/truetype/module.ae"
+more = true;
+while (more) {
+                                        if (AETHER_RT_DATA_PRESENT(aether_caps_armed) && atomic_load_explicit(&aether_caps_armed, memory_order_relaxed) && aether_exec_poll()) { __aether_abort_call(); break; }
+                                        {
+#line 1065 "std/truetype/module.ae"
+if (at >= end) {
+                                                {
+                                                    {
+                                                        _tuple_int_int_int _builder_ret = (_tuple_int_int_int){-2, 0, 0};
+#line 1065 "std/truetype/module.ae"
+#line 1065 "std/truetype/module.ae"
+                                                        return _builder_ret;
+                                                    }
+                                                }
+                                            }
+#line 1066 "std/truetype/module.ae"
+pair = truetype_u8(f, at);
+#line 1067 "std/truetype/module.ae"
+at = (at + 1);
+#line 1068 "std/truetype/module.ae"
+if (((pair / 16) == 15) || ((pair % 16) == 15)) {
+                                                {
+more = false;
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
+#line 1070 "std/truetype/module.ae"
+                            } else {
+if ((b >= 32) && (b <= 246)) {
+                                    {
+#line 1071 "std/truetype/module.ae"
+v = (b - 139);
+                                    }
+#line 1072 "std/truetype/module.ae"
+                                } else {
+if ((b >= 247) && (b <= 254)) {
+                                        {
+#line 1073 "std/truetype/module.ae"
+if (at >= end) {
+                                                {
+                                                    {
+                                                        _tuple_int_int_int _builder_ret = (_tuple_int_int_int){-2, 0, 0};
+#line 1073 "std/truetype/module.ae"
+#line 1073 "std/truetype/module.ae"
+                                                        return _builder_ret;
+                                                    }
+                                                }
+                                            }
+#line 1074 "std/truetype/module.ae"
+if (b <= 250) {
+                                                {
+v = (((b - 247) * 256) + truetype_u8(f, at) + 108);
+                                                }
+                                            } else {
+                                                {
+v = (0 - ((b - 251) * 256) - truetype_u8(f, at) - 108);
+                                                }
+                                            }
+#line 1075 "std/truetype/module.ae"
+at = (at + 1);
+                                        }
+#line 1076 "std/truetype/module.ae"
+                                    } else {
+                                        {
+#line 1077 "std/truetype/module.ae"
+                                            {
+                                                _tuple_int_int_int _builder_ret = (_tuple_int_int_int){-2, 0, 0};
+#line 1077 "std/truetype/module.ae"
+#line 1077 "std/truetype/module.ae"
+                                                return _builder_ret;
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+#line 1079 "std/truetype/module.ae"
+before = last;
+#line 1080 "std/truetype/module.ae"
+last = v;
+#line 1081 "std/truetype/module.ae"
+count = (count + 1);
+                }
+            }
+        }
+    }
+#line 1084 "std/truetype/module.ae"
+    {
+        _tuple_int_int_int _builder_ret = (_tuple_int_int_int){-1, 0, 0};
+#line 1084 "std/truetype/module.ae"
+#line 1084 "std/truetype/module.ae"
+        return _builder_ret;
+    }
+}
+
+#line 1090 "std/truetype/module.ae"
+static inline AETHER_MAYBE_UNUSED int truetype_local_subrs(std_truetype__Typeface* f, int start, int end) {
+#line 1091 "std/truetype/module.ae"
+    _tuple_int_int_int _tup817 = truetype_dict_find(f, start, end, 18);
+    int count = _tup817._0;
+    int size = _tup817._1;
+    int offset = _tup817._2;
+#line 1092 "std/truetype/module.ae"
+if (count == -1) {
+        {
+            {
+                int _builder_ret = 0;
+#line 1092 "std/truetype/module.ae"
+#line 1092 "std/truetype/module.ae"
+                return _builder_ret;
+            }
+        }
+    }
+#line 1093 "std/truetype/module.ae"
+if ((count < 2) || (size < 0) || (offset < 0)) {
+        {
+            {
+                int _builder_ret = -1;
+#line 1093 "std/truetype/module.ae"
+#line 1093 "std/truetype/module.ae"
+                return _builder_ret;
+            }
+        }
+    }
+#line 1094 "std/truetype/module.ae"
+if ((offset > (f->cff_end - f->cff)) || (size > (f->cff_end - f->cff - offset))) {
+        {
+            {
+                int _builder_ret = -1;
+#line 1094 "std/truetype/module.ae"
+#line 1094 "std/truetype/module.ae"
+                return _builder_ret;
+            }
+        }
+    }
+#line 1095 "std/truetype/module.ae"
+int private = (f->cff + offset);
+#line 1096 "std/truetype/module.ae"
+    _tuple_int_int_int _tup818 = truetype_dict_find(f, private, (private + size), 19);
+    int found = _tup818._0;
+    int subrs = _tup818._2;
+#line 1097 "std/truetype/module.ae"
+if (found == -1) {
+        {
+            {
+                int _builder_ret = 0;
+#line 1097 "std/truetype/module.ae"
+#line 1097 "std/truetype/module.ae"
+                return _builder_ret;
+            }
+        }
+    }
+#line 1098 "std/truetype/module.ae"
+if ((found < 1) || (subrs < 0) || (subrs > (f->cff_end - private))) {
+        {
+            {
+                int _builder_ret = -1;
+#line 1098 "std/truetype/module.ae"
+#line 1098 "std/truetype/module.ae"
+                return _builder_ret;
+            }
+        }
+    }
+#line 1099 "std/truetype/module.ae"
+if (truetype_index_end(f, (private + subrs)) < 0) {
+        {
+            {
+                int _builder_ret = -1;
+#line 1099 "std/truetype/module.ae"
+#line 1099 "std/truetype/module.ae"
+                return _builder_ret;
+            }
+        }
+    }
+#line 1100 "std/truetype/module.ae"
+    {
+        int _builder_ret = (private + subrs);
+#line 1100 "std/truetype/module.ae"
+#line 1100 "std/truetype/module.ae"
+        return _builder_ret;
+    }
+}
+
+#line 1104 "std/truetype/module.ae"
+static AETHER_MAYBE_UNUSED const char* truetype_parse_cff(std_truetype__Typeface* f, int cff, int length) {
+#line 1105 "std/truetype/module.ae"
+if (length < 4) {
+        {
+            {
+                const char* _builder_ret = ((const char*)&_ae_slit_d24ad9ef672c79d5);
+#line 1105 "std/truetype/module.ae"
+#line 1105 "std/truetype/module.ae"
+                return _builder_ret;
+            }
+        }
+    }
+#line 1106 "std/truetype/module.ae"
+(f->cff = cff);
+#line 1107 "std/truetype/module.ae"
+(f->cff_end = (cff + length));
+#line 1108 "std/truetype/module.ae"
+if (truetype_u8(f, cff) != 1) {
+        {
+            {
+                const char* _builder_ret = ((const char*)&_ae_slit_afac39078a8a2422);
+#line 1108 "std/truetype/module.ae"
+#line 1108 "std/truetype/module.ae"
+                return _builder_ret;
+            }
+        }
+    }
+#line 1109 "std/truetype/module.ae"
+int names = (cff + truetype_u8(f, (cff + 2)));
+#line 1110 "std/truetype/module.ae"
+int tops = truetype_index_end(f, names);
+#line 1111 "std/truetype/module.ae"
+if (tops < 0) {
+        {
+            {
+                const char* _builder_ret = ((const char*)&_ae_slit_346d43f265bf9411);
+#line 1111 "std/truetype/module.ae"
+#line 1111 "std/truetype/module.ae"
+                return _builder_ret;
+            }
+        }
+    }
+#line 1112 "std/truetype/module.ae"
+int strings = truetype_index_end(f, tops);
+#line 1113 "std/truetype/module.ae"
+if (strings < 0) {
+        {
+            {
+                const char* _builder_ret = ((const char*)&_ae_slit_8124e9f107f90cc6);
+#line 1113 "std/truetype/module.ae"
+#line 1113 "std/truetype/module.ae"
+                return _builder_ret;
+            }
+        }
+    }
+#line 1114 "std/truetype/module.ae"
+(f->cff_gsubrs = truetype_index_end(f, strings));
+#line 1115 "std/truetype/module.ae"
+if (f->cff_gsubrs < 0) {
+        {
+            {
+                const char* _builder_ret = ((const char*)&_ae_slit_62eba98b89506cac);
+#line 1115 "std/truetype/module.ae"
+#line 1115 "std/truetype/module.ae"
+                return _builder_ret;
+            }
+        }
+    }
+#line 1116 "std/truetype/module.ae"
+if (truetype_index_end(f, f->cff_gsubrs) < 0) {
+        {
+            {
+                const char* _builder_ret = ((const char*)&_ae_slit_db4017464e3d15fe);
+#line 1116 "std/truetype/module.ae"
+#line 1116 "std/truetype/module.ae"
+                return _builder_ret;
+            }
+        }
+    }
+#line 1118 "std/truetype/module.ae"
+    _tuple_int_int _tup819 = truetype_index_item(f, tops, 0);
+    int top = _tup819._0;
+    int top_end = _tup819._1;
+#line 1119 "std/truetype/module.ae"
+if (top < 0) {
+        {
+            {
+                const char* _builder_ret = ((const char*)&_ae_slit_0f0b5ea6bebd62e6);
+#line 1119 "std/truetype/module.ae"
+#line 1119 "std/truetype/module.ae"
+                return _builder_ret;
+            }
+        }
+    }
+#line 1120 "std/truetype/module.ae"
+    _tuple_int_int_int _tup820 = truetype_dict_find(f, top, top_end, 1206);
+    int count = _tup820._0;
+    int value = _tup820._2;
+#line 1121 "std/truetype/module.ae"
+if (count == -2) {
+        {
+            {
+                const char* _builder_ret = ((const char*)&_ae_slit_1fc354d4a337b620);
+#line 1121 "std/truetype/module.ae"
+#line 1121 "std/truetype/module.ae"
+                return _builder_ret;
+            }
+        }
+    }
+#line 1122 "std/truetype/module.ae"
+if ((count >= 1) && (value != 2)) {
+        {
+            {
+                const char* _builder_ret = ((const char*)&_ae_slit_2622c2d4cd683daf);
+#line 1122 "std/truetype/module.ae"
+#line 1122 "std/truetype/module.ae"
+                return _builder_ret;
+            }
+        }
+    }
+#line 1123 "std/truetype/module.ae"
+    _tuple_int_int_int _tup821 = truetype_dict_find(f, top, top_end, 17);
+    count = _tup821._0;
+    value = _tup821._2;
+#line 1124 "std/truetype/module.ae"
+if ((count < 1) || (value <= 0) || (value > length)) {
+        {
+            {
+                const char* _builder_ret = ((const char*)&_ae_slit_4dbd1c917b935fd4);
+#line 1124 "std/truetype/module.ae"
+#line 1124 "std/truetype/module.ae"
+                return _builder_ret;
+            }
+        }
+    }
+#line 1125 "std/truetype/module.ae"
+(f->cff_charstrings = (cff + value));
+#line 1126 "std/truetype/module.ae"
+if (truetype_index_end(f, f->cff_charstrings) < 0) {
+        {
+            {
+                const char* _builder_ret = ((const char*)&_ae_slit_a90b811256486e08);
+#line 1126 "std/truetype/module.ae"
+#line 1126 "std/truetype/module.ae"
+                return _builder_ret;
+            }
+        }
+    }
+_AE_C11_ONLY(int _eo549;) 
+#line 1127 "std/truetype/module.ae"
+if (_AE_SEQ_OPEN _AE_SEQ_LET(_eo549) (truetype_u16(f, f->cff_charstrings)) _AE_SEQ_NEXT _eo549 < f->glyph_count _AE_SEQ_CLOSE) {
+        {
+            {
+                const char* _builder_ret = ((const char*)&_ae_slit_be98b1d6cec964dd);
+#line 1127 "std/truetype/module.ae"
+#line 1127 "std/truetype/module.ae"
+                return _builder_ret;
+            }
+        }
+    }
+#line 1128 "std/truetype/module.ae"
+    _tuple_int_int_int _tup822 = truetype_dict_find(f, top, top_end, 15);
+    count = _tup822._0;
+    value = _tup822._2;
+#line 1129 "std/truetype/module.ae"
+if (count >= 1) {
+        {
+#line 1130 "std/truetype/module.ae"
+if ((value < 0) || (value > length)) {
+                {
+                    {
+                        const char* _builder_ret = ((const char*)&_ae_slit_5c687473f1ca7282);
+#line 1130 "std/truetype/module.ae"
+#line 1130 "std/truetype/module.ae"
+                        return _builder_ret;
+                    }
+                }
+            }
+#line 1131 "std/truetype/module.ae"
+(f->cff_charset = value);
+        }
+    }
+#line 1134 "std/truetype/module.ae"
+    _tuple_int_int_int _tup823 = truetype_dict_find(f, top, top_end, 1230);
+    count = _tup823._0;
+#line 1135 "std/truetype/module.ae"
+if (count == -1) {
+        {
+#line 1136 "std/truetype/module.ae"
+(f->cff_subrs = truetype_local_subrs(f, top, top_end));
+#line 1137 "std/truetype/module.ae"
+if (f->cff_subrs < 0) {
+                {
+                    {
+                        const char* _builder_ret = ((const char*)&_ae_slit_7fd11f8a18450a07);
+#line 1137 "std/truetype/module.ae"
+#line 1137 "std/truetype/module.ae"
+                        return _builder_ret;
+                    }
+                }
+            }
+#line 1138 "std/truetype/module.ae"
+            {
+                const char* _builder_ret = ((const char*)&_ae_slit_cbf29ce484222325);
+#line 1138 "std/truetype/module.ae"
+#line 1138 "std/truetype/module.ae"
+                return _builder_ret;
+            }
+        }
+    }
+#line 1142 "std/truetype/module.ae"
+    _tuple_int_int_int _tup824 = truetype_dict_find(f, top, top_end, 1236);
+    count = _tup824._0;
+    value = _tup824._2;
+#line 1143 "std/truetype/module.ae"
+if ((count < 1) || (value <= 0) || (value > length)) {
+        {
+            {
+                const char* _builder_ret = ((const char*)&_ae_slit_f3dba2ed2de0bc76);
+#line 1143 "std/truetype/module.ae"
+#line 1143 "std/truetype/module.ae"
+                return _builder_ret;
+            }
+        }
+    }
+#line 1144 "std/truetype/module.ae"
+(f->cff_fd_array = (cff + value));
+#line 1145 "std/truetype/module.ae"
+if (truetype_index_end(f, f->cff_fd_array) < 0) {
+        {
+            {
+                const char* _builder_ret = ((const char*)&_ae_slit_2108729bec627988);
+#line 1145 "std/truetype/module.ae"
+#line 1145 "std/truetype/module.ae"
+                return _builder_ret;
+            }
+        }
+    }
+#line 1146 "std/truetype/module.ae"
+    _tuple_int_int_int _tup825 = truetype_dict_find(f, top, top_end, 1237);
+    count = _tup825._0;
+    value = _tup825._2;
+#line 1147 "std/truetype/module.ae"
+if ((count < 1) || (value <= 0) || (value > length)) {
+        {
+            {
+                const char* _builder_ret = ((const char*)&_ae_slit_1a7ebcd4f1e7c31d);
+#line 1147 "std/truetype/module.ae"
+#line 1147 "std/truetype/module.ae"
+                return _builder_ret;
+            }
+        }
+    }
+#line 1148 "std/truetype/module.ae"
+(f->cff_fd_select = (cff + value));
+#line 1149 "std/truetype/module.ae"
+int room = (length - value);
+#line 1150 "std/truetype/module.ae"
+if (room < 1) {
+        {
+            {
+                const char* _builder_ret = ((const char*)&_ae_slit_7849bac1c6fb7825);
+#line 1150 "std/truetype/module.ae"
+#line 1150 "std/truetype/module.ae"
+                return _builder_ret;
+            }
+        }
+    }
+#line 1151 "std/truetype/module.ae"
+int format = truetype_u8(f, f->cff_fd_select);
+#line 1152 "std/truetype/module.ae"
+if (format == 0) {
+        {
+#line 1153 "std/truetype/module.ae"
+if (room < (1 + f->glyph_count)) {
+                {
+                    {
+                        const char* _builder_ret = ((const char*)&_ae_slit_7849bac1c6fb7825);
+#line 1153 "std/truetype/module.ae"
+#line 1153 "std/truetype/module.ae"
+                        return _builder_ret;
+                    }
+                }
+            }
+        }
+#line 1154 "std/truetype/module.ae"
+    } else {
+if (format == 3) {
+            {
+#line 1155 "std/truetype/module.ae"
+if ((room < 5) || (room < (5 + (3 * truetype_u16(f, (f->cff_fd_select + 1)))))) {
+                    {
+                        {
+                            const char* _builder_ret = ((const char*)&_ae_slit_7849bac1c6fb7825);
+#line 1155 "std/truetype/module.ae"
+#line 1155 "std/truetype/module.ae"
+                            return _builder_ret;
+                        }
+                    }
+                }
+            }
+#line 1156 "std/truetype/module.ae"
+        } else {
+            {
+#line 1157 "std/truetype/module.ae"
+                {
+                    const char* _builder_ret = ((const char*)&_ae_slit_f85e68c391e22dfe);
+#line 1157 "std/truetype/module.ae"
+#line 1157 "std/truetype/module.ae"
+                    return _builder_ret;
+                }
+            }
+        }
+    }
+#line 1159 "std/truetype/module.ae"
+    {
+        const char* _builder_ret = ((const char*)&_ae_slit_cbf29ce484222325);
+#line 1159 "std/truetype/module.ae"
+#line 1159 "std/truetype/module.ae"
+        return _builder_ret;
+    }
+}
+
+#line 1163 "std/truetype/module.ae"
+static AETHER_MAYBE_UNUSED int truetype_font_dict_of(std_truetype__Typeface* f, int glyph) {
+#line 1164 "std/truetype/module.ae"
+int at = f->cff_fd_select;
+#line 1165 "std/truetype/module.ae"
+if (truetype_u8(f, at) == 0) {
+        {
+            {
+                int _builder_ret = truetype_u8(f, (at + 1 + glyph));
+#line 1165 "std/truetype/module.ae"
+#line 1165 "std/truetype/module.ae"
+                return _builder_ret;
+            }
+        }
+    }
+#line 1167 "std/truetype/module.ae"
+int lo = 0;
+#line 1168 "std/truetype/module.ae"
+int hi = (truetype_u16(f, (at + 1)) - 1);
+#line 1169 "std/truetype/module.ae"
+int found = -1;
+    int mid = 0;
+while (lo <= hi) {
+        if (AETHER_RT_DATA_PRESENT(aether_caps_armed) && atomic_load_explicit(&aether_caps_armed, memory_order_relaxed) && aether_exec_poll()) { __aether_abort_call(); break; }
+        {
+#line 1171 "std/truetype/module.ae"
+mid = ((lo + hi) / 2);
+#line 1172 "std/truetype/module.ae"
+if (truetype_u16(f, (at + 3 + (3 * mid))) <= glyph) {
+                {
+found = mid;
+lo = (mid + 1);
+                }
+            } else {
+                {
+hi = (mid - 1);
+                }
+            }
+        }
+    }
+#line 1174 "std/truetype/module.ae"
+if (found < 0) {
+        {
+            {
+                int _builder_ret = -1;
+#line 1174 "std/truetype/module.ae"
+#line 1174 "std/truetype/module.ae"
+                return _builder_ret;
+            }
+        }
+    }
+#line 1175 "std/truetype/module.ae"
+    {
+        int _builder_ret = truetype_u8(f, (at + 5 + (3 * found)));
+#line 1175 "std/truetype/module.ae"
+#line 1175 "std/truetype/module.ae"
+        return _builder_ret;
+    }
+}
+
+#line 1181 "std/truetype/module.ae"
+static AETHER_MAYBE_UNUSED int truetype_standard_glyph(std_truetype__Typeface* f, int code) {
+#line 1182 "std/truetype/module.ae"
+int sid = 0;
+#line 1183 "std/truetype/module.ae"
+if ((code >= 32) && (code <= 126)) {
+        {
+sid = (code - 31);
+        }
+    }
+#line 1184 "std/truetype/module.ae"
+if ((code >= 161) && (code <= 175)) {
+        {
+sid = (code - 65);
+        }
+    }
+#line 1185 "std/truetype/module.ae"
+if ((code >= 177) && (code <= 180)) {
+        {
+sid = (code - 66);
+        }
+    }
+#line 1186 "std/truetype/module.ae"
+if ((code >= 182) && (code <= 189)) {
+        {
+sid = (code - 67);
+        }
+    }
+#line 1187 "std/truetype/module.ae"
+if (code == 191) {
+        {
+sid = 123;
+        }
+    }
+#line 1188 "std/truetype/module.ae"
+if ((code >= 193) && (code <= 200)) {
+        {
+sid = (code - 69);
+        }
+    }
+#line 1189 "std/truetype/module.ae"
+if ((code >= 202) && (code <= 203)) {
+        {
+sid = (code - 70);
+        }
+    }
+#line 1190 "std/truetype/module.ae"
+if ((code >= 205) && (code <= 208)) {
+        {
+sid = (code - 71);
+        }
+    }
+#line 1191 "std/truetype/module.ae"
+if (code == 225) {
+        {
+sid = 138;
+        }
+    }
+#line 1192 "std/truetype/module.ae"
+if (code == 227) {
+        {
+sid = 139;
+        }
+    }
+#line 1193 "std/truetype/module.ae"
+if ((code >= 232) && (code <= 235)) {
+        {
+sid = (code - 92);
+        }
+    }
+#line 1194 "std/truetype/module.ae"
+if (code == 241) {
+        {
+sid = 144;
+        }
+    }
+#line 1195 "std/truetype/module.ae"
+if (code == 245) {
+        {
+sid = 145;
+        }
+    }
+#line 1196 "std/truetype/module.ae"
+if ((code >= 248) && (code <= 251)) {
+        {
+sid = (code - 102);
+        }
+    }
+#line 1197 "std/truetype/module.ae"
+if (sid == 0) {
+        {
+            {
+                int _builder_ret = -1;
+#line 1197 "std/truetype/module.ae"
+#line 1197 "std/truetype/module.ae"
+                return _builder_ret;
+            }
+        }
+    }
+#line 1198 "std/truetype/module.ae"
+if (f->cff_charset == 0) {
+        {
+#line 1199 "std/truetype/module.ae"
+if (sid < f->glyph_count) {
+                {
+                    {
+                        int _builder_ret = sid;
+#line 1199 "std/truetype/module.ae"
+#line 1199 "std/truetype/module.ae"
+                        return _builder_ret;
+                    }
+                }
+            }
+#line 1200 "std/truetype/module.ae"
+            {
+                int _builder_ret = -1;
+#line 1200 "std/truetype/module.ae"
+#line 1200 "std/truetype/module.ae"
+                return _builder_ret;
+            }
+        }
+    }
+#line 1202 "std/truetype/module.ae"
+if (f->cff_charset <= 2) {
+        {
+            {
+                int _builder_ret = -1;
+#line 1202 "std/truetype/module.ae"
+#line 1202 "std/truetype/module.ae"
+                return _builder_ret;
+            }
+        }
+    }
+#line 1203 "std/truetype/module.ae"
+int at = (f->cff + f->cff_charset);
+#line 1204 "std/truetype/module.ae"
+int format = truetype_u8(f, at);
+#line 1205 "std/truetype/module.ae"
+at = (at + 1);
+#line 1206 "std/truetype/module.ae"
+if (format > 2) {
+        {
+            {
+                int _builder_ret = -1;
+#line 1206 "std/truetype/module.ae"
+#line 1206 "std/truetype/module.ae"
+                return _builder_ret;
+            }
+        }
+    }
+#line 1207 "std/truetype/module.ae"
+int glyph = 1;
+    int first = 0;
+    int more = 0;
+while ((glyph < f->glyph_count) && (at < (f->cff_end - 1))) {
+        if (AETHER_RT_DATA_PRESENT(aether_caps_armed) && atomic_load_explicit(&aether_caps_armed, memory_order_relaxed) && aether_exec_poll()) { __aether_abort_call(); break; }
+        {
+#line 1209 "std/truetype/module.ae"
+first = truetype_u16(f, at);
+#line 1210 "std/truetype/module.ae"
+at = (at + 2);
+#line 1211 "std/truetype/module.ae"
+more = 0;
+#line 1212 "std/truetype/module.ae"
+if (format == 1) {
+                {
+more = truetype_u8(f, at);
+at = (at + 1);
+                }
+            }
+#line 1213 "std/truetype/module.ae"
+if (format == 2) {
+                {
+more = truetype_u16(f, at);
+at = (at + 2);
+                }
+            }
+#line 1214 "std/truetype/module.ae"
+if ((sid >= first) && (sid <= (first + more))) {
+                {
+#line 1215 "std/truetype/module.ae"
+glyph = (glyph + sid - first);
+#line 1216 "std/truetype/module.ae"
+if (glyph < f->glyph_count) {
+                        {
+                            {
+                                int _builder_ret = glyph;
+#line 1216 "std/truetype/module.ae"
+#line 1216 "std/truetype/module.ae"
+                                return _builder_ret;
+                            }
+                        }
+                    }
+#line 1217 "std/truetype/module.ae"
+                    {
+                        int _builder_ret = -1;
+#line 1217 "std/truetype/module.ae"
+#line 1217 "std/truetype/module.ae"
+                        return _builder_ret;
+                    }
+                }
+            }
+#line 1219 "std/truetype/module.ae"
+glyph = (glyph + more + 1);
+        }
+    }
+#line 1221 "std/truetype/module.ae"
+    {
+        int _builder_ret = -1;
+#line 1221 "std/truetype/module.ae"
+#line 1221 "std/truetype/module.ae"
+        return _builder_ret;
+    }
+}
+
+#line 1254 "std/truetype/module.ae"
+static inline AETHER_MAYBE_UNUSED void truetype_box_take(std_truetype__Charstring* c, double x, double y) {
+#line 1255 "std/truetype/module.ae"
+if (c->boxed == 0) {
+        {
+#line 1256 "std/truetype/module.ae"
+(c->boxed = 1);
+#line 1257 "std/truetype/module.ae"
+(c->x_min = x);
+#line 1258 "std/truetype/module.ae"
+(c->x_max = x);
+#line 1259 "std/truetype/module.ae"
+(c->y_min = y);
+#line 1260 "std/truetype/module.ae"
+(c->y_max = y);
+#line 1261 "std/truetype/module.ae"
+            return;
+        }
+    }
+#line 1263 "std/truetype/module.ae"
+(c->x_min = truetype_least(c->x_min, x));
+#line 1264 "std/truetype/module.ae"
+(c->x_max = truetype_most(c->x_max, x));
+#line 1265 "std/truetype/module.ae"
+(c->y_min = truetype_least(c->y_min, y));
+#line 1266 "std/truetype/module.ae"
+(c->y_max = truetype_most(c->y_max, y));
+}
+
+#line 1271 "std/truetype/module.ae"
+static inline AETHER_MAYBE_UNUSED void truetype_close_contour(std_truetype__Charstring* c) {
+#line 1272 "std/truetype/module.ae"
+std_truetype__GlyphPoints* p = c->points;
+#line 1273 "std/truetype/module.ae"
+if (c->first >= 0) {
+        {
+#line 1274 "std/truetype/module.ae"
+int last = (p->count - 1);
+#line 1275 "std/truetype/module.ae"
+if ((last > c->first) && truetype_point_on(p, last) && (truetype_point_x(p, last) == truetype_point_x(p, c->first)) && (truetype_point_y(p, last) == truetype_point_y(p, c->first))) {
+                {
+#line 1277 "std/truetype/module.ae"
+(p->count = last);
+                }
+            }
+#line 1279 "std/truetype/module.ae"
+if ((p->count - c->first) < 2) {
+                {
+(p->count = c->first);
+                }
+            } else {
+                {
+truetype_points_end_contour(p, (p->count - 1));
+                }
+            }
+        }
+    }
+#line 1281 "std/truetype/module.ae"
+(c->first = -1);
+}
+
+#line 1284 "std/truetype/module.ae"
+static inline AETHER_MAYBE_UNUSED void truetype_move_by(std_truetype__Charstring* c, double dx, double dy) {
+#line 1285 "std/truetype/module.ae"
+truetype_close_contour(c);
+#line 1286 "std/truetype/module.ae"
+(c->x = (c->x + dx));
+#line 1287 "std/truetype/module.ae"
+(c->y = (c->y + dy));
+}
+
+#line 1291 "std/truetype/module.ae"
+static inline AETHER_MAYBE_UNUSED void truetype_start_contour(std_truetype__Charstring* c) {
+#line 1292 "std/truetype/module.ae"
+if (c->first >= 0) {
+        {
+            return;
+        }
+    }
+#line 1293 "std/truetype/module.ae"
+(c->first = c->points->count);
+#line 1294 "std/truetype/module.ae"
+truetype_points_add(c->points, c->x, c->y, 1.0);
+#line 1295 "std/truetype/module.ae"
+truetype_box_take(c, c->x, c->y);
+}
+
+#line 1298 "std/truetype/module.ae"
+static inline AETHER_MAYBE_UNUSED void truetype_line_by(std_truetype__Charstring* c, double dx, double dy) {
+#line 1299 "std/truetype/module.ae"
+truetype_start_contour(c);
+#line 1300 "std/truetype/module.ae"
+(c->x = (c->x + dx));
+#line 1301 "std/truetype/module.ae"
+(c->y = (c->y + dy));
+#line 1302 "std/truetype/module.ae"
+truetype_points_add(c->points, c->x, c->y, 1.0);
+#line 1303 "std/truetype/module.ae"
+truetype_box_take(c, c->x, c->y);
+}
+
+#line 1308 "std/truetype/module.ae"
+static inline AETHER_MAYBE_UNUSED double truetype_cubic_turn(double p0, double p1, double p2, double p3, int which) {
+#line 1310 "std/truetype/module.ae"
+double a = (p3 - (3.0 * p2) + (3.0 * p1) - p0);
+#line 1311 "std/truetype/module.ae"
+double b = (2.0 * (p2 - (2.0 * p1) + p0));
+#line 1312 "std/truetype/module.ae"
+double d = (p1 - p0);
+#line 1313 "std/truetype/module.ae"
+double under = ((b * b) - (4.0 * a * d));
+#line 1314 "std/truetype/module.ae"
+if (under < 0.0) {
+        {
+            {
+                double _builder_ret = 0.0;
+#line 1314 "std/truetype/module.ae"
+#line 1314 "std/truetype/module.ae"
+                return _builder_ret;
+            }
+        }
+    }
+#line 1317 "std/truetype/module.ae"
+double root = sqrt(under);
+#line 1318 "std/truetype/module.ae"
+double q = (0.0 - ((b + root) / 2.0));
+#line 1319 "std/truetype/module.ae"
+if (b < 0.0) {
+        {
+q = ((root - b) / 2.0);
+        }
+    }
+#line 1320 "std/truetype/module.ae"
+double over = q;
+#line 1321 "std/truetype/module.ae"
+under = a;
+#line 1322 "std/truetype/module.ae"
+if (which == 1) {
+        {
+over = d;
+under = q;
+        }
+    }
+#line 1323 "std/truetype/module.ae"
+if (under == 0.0) {
+        {
+            {
+                double _builder_ret = 0.0;
+#line 1323 "std/truetype/module.ae"
+#line 1323 "std/truetype/module.ae"
+                return _builder_ret;
+            }
+        }
+    }
+#line 1324 "std/truetype/module.ae"
+double t = (over / under);
+#line 1325 "std/truetype/module.ae"
+if ((t > 0.0) && (t < 1.0)) {
+        {
+            {
+                double _builder_ret = t;
+#line 1325 "std/truetype/module.ae"
+#line 1325 "std/truetype/module.ae"
+                return _builder_ret;
+            }
+        }
+    }
+#line 1326 "std/truetype/module.ae"
+    {
+        double _builder_ret = 0.0;
+#line 1326 "std/truetype/module.ae"
+#line 1326 "std/truetype/module.ae"
+        return _builder_ret;
+    }
+}
+
+#line 1329 "std/truetype/module.ae"
+static inline AETHER_MAYBE_UNUSED double truetype_cubic_at(double p0, double p1, double p2, double p3, double t) {
+#line 1330 "std/truetype/module.ae"
+double m = (1.0 - t);
+#line 1331 "std/truetype/module.ae"
+    {
+        double _builder_ret = ((m * m * m * p0) + (3.0 * m * m * t * p1) + (3.0 * m * t * t * p2) + (t * t * t * p3));
+#line 1331 "std/truetype/module.ae"
+#line 1331 "std/truetype/module.ae"
+        return _builder_ret;
+    }
+}
+
+#line 1341 "std/truetype/module.ae"
+static AETHER_MAYBE_UNUSED void truetype_curve_by(std_truetype__Charstring* c, double dx1, double dy1, double dx2, double dy2, double dx3, double dy3) {
+#line 1342 "std/truetype/module.ae"
+truetype_start_contour(c);
+#line 1343 "std/truetype/module.ae"
+double x0 = c->x;
+#line 1344 "std/truetype/module.ae"
+double y0 = c->y;
+#line 1345 "std/truetype/module.ae"
+double x1 = (x0 + dx1);
+#line 1346 "std/truetype/module.ae"
+double y1 = (y0 + dy1);
+#line 1347 "std/truetype/module.ae"
+double x2 = (x1 + dx2);
+#line 1348 "std/truetype/module.ae"
+double y2 = (y1 + dy2);
+#line 1349 "std/truetype/module.ae"
+double x3 = (x2 + dx3);
+#line 1350 "std/truetype/module.ae"
+double y3 = (y2 + dy3);
+#line 1351 "std/truetype/module.ae"
+double ex = (x3 - (3.0 * x2) + (3.0 * x1) - x0);
+#line 1352 "std/truetype/module.ae"
+double ey = (y3 - (3.0 * y2) + (3.0 * y1) - y0);
+#line 1353 "std/truetype/module.ae"
+double stray = (sqrt(((ex * ex) + (ey * ey))) * 0.04811252243);
+#line 1354 "std/truetype/module.ae"
+int n = 1;
+while ((n < ae_const_truetype_MAX_PIECES) && (stray > (c->fit * ((double)((n * n * n)))))) {
+        if (AETHER_RT_DATA_PRESENT(aether_caps_armed) && atomic_load_explicit(&aether_caps_armed, memory_order_relaxed) && aether_exec_poll()) { __aether_abort_call(); break; }
+        {
+#line 1355 "std/truetype/module.ae"
+n = (n + 1);
+        }
+    }
+#line 1356 "std/truetype/module.ae"
+double h = (1.0 / ((double)(n)));
+#line 1357 "std/truetype/module.ae"
+double ax = x0;
+#line 1358 "std/truetype/module.ae"
+double ay = y0;
+#line 1359 "std/truetype/module.ae"
+int k = 0;
+    double t = 0;
+    double u = 0;
+    double bx = 0;
+    double by = 0;
+    double m = 0;
+    double qx = 0;
+    double qy = 0;
+while (k < n) {
+        if (AETHER_RT_DATA_PRESENT(aether_caps_armed) && atomic_load_explicit(&aether_caps_armed, memory_order_relaxed) && aether_exec_poll()) { __aether_abort_call(); break; }
+        {
+#line 1361 "std/truetype/module.ae"
+t = (((double)(k)) * h);
+#line 1362 "std/truetype/module.ae"
+u = (((double)((k + 1))) * h);
+#line 1363 "std/truetype/module.ae"
+bx = truetype_cubic_at(x0, x1, x2, x3, u);
+#line 1364 "std/truetype/module.ae"
+by = truetype_cubic_at(y0, y1, y2, y3, u);
+#line 1365 "std/truetype/module.ae"
+if (k == (n - 1)) {
+                {
+bx = x3;
+by = y3;
+                }
+            }
+#line 1367 "std/truetype/module.ae"
+m = ((t + u) / 2.0);
+#line 1368 "std/truetype/module.ae"
+qx = ((2.0 * truetype_cubic_at(x0, x1, x2, x3, m)) - ((ax + bx) / 2.0));
+#line 1369 "std/truetype/module.ae"
+qy = ((2.0 * truetype_cubic_at(y0, y1, y2, y3, m)) - ((ay + by) / 2.0));
+#line 1370 "std/truetype/module.ae"
+truetype_points_add(c->points, qx, qy, 0.0);
+#line 1371 "std/truetype/module.ae"
+truetype_points_add(c->points, bx, by, 1.0);
+#line 1372 "std/truetype/module.ae"
+ax = bx;
+#line 1373 "std/truetype/module.ae"
+ay = by;
+#line 1374 "std/truetype/module.ae"
+k = (k + 1);
+        }
+    }
+#line 1376 "std/truetype/module.ae"
+(c->x = x3);
+#line 1377 "std/truetype/module.ae"
+(c->y = y3);
+#line 1378 "std/truetype/module.ae"
+truetype_box_take(c, x3, y3);
+#line 1380 "std/truetype/module.ae"
+k = 0;
+while (k < 2) {
+        if (AETHER_RT_DATA_PRESENT(aether_caps_armed) && atomic_load_explicit(&aether_caps_armed, memory_order_relaxed) && aether_exec_poll()) { __aether_abort_call(); break; }
+        {
+#line 1382 "std/truetype/module.ae"
+t = truetype_cubic_turn(x0, x1, x2, x3, k);
+#line 1383 "std/truetype/module.ae"
+if (t > 0.0) {
+                {
+truetype_box_take(c, truetype_cubic_at(x0, x1, x2, x3, t), truetype_cubic_at(y0, y1, y2, y3, t));
+                }
+            }
+#line 1384 "std/truetype/module.ae"
+t = truetype_cubic_turn(y0, y1, y2, y3, k);
+#line 1385 "std/truetype/module.ae"
+if (t > 0.0) {
+                {
+truetype_box_take(c, truetype_cubic_at(x0, x1, x2, x3, t), truetype_cubic_at(y0, y1, y2, y3, t));
+                }
+            }
+#line 1386 "std/truetype/module.ae"
+k = (k + 1);
+        }
+    }
+}
+
+#line 1392 "std/truetype/module.ae"
+static AETHER_MAYBE_UNUSED void truetype_draw(std_truetype__Charstring* c, int op) {
+#line 1393 "std/truetype/module.ae"
+AetherSlice a = aether_slice_view((void*)(c->operands));
+    (void)a;
+#line 1394 "std/truetype/module.ae"
+int n = c->count;
+#line 1395 "std/truetype/module.ae"
+int i = 0;
+#line 1396 "std/truetype/module.ae"
+if (op == 5) {
+        {
+while ((n - i) >= 2) {
+                if (AETHER_RT_DATA_PRESENT(aether_caps_armed) && atomic_load_explicit(&aether_caps_armed, memory_order_relaxed) && aether_exec_poll()) { __aether_abort_call(); break; }
+                {
+#line 1397 "std/truetype/module.ae"
+truetype_line_by(c, (*(double*)aether_slice_at(a, (int64_t)(i), sizeof(double), "std/truetype/module.ae", 1397)), (*(double*)aether_slice_at(a, (int64_t)((i + 1)), sizeof(double), "std/truetype/module.ae", 1397)));
+i = (i + 2);
+                }
+            }
+        }
+#line 1398 "std/truetype/module.ae"
+    } else {
+if ((op == 6) || (op == 7)) {
+            {
+#line 1399 "std/truetype/module.ae"
+int across = (op == 6);
+while (i < n) {
+                    if (AETHER_RT_DATA_PRESENT(aether_caps_armed) && atomic_load_explicit(&aether_caps_armed, memory_order_relaxed) && aether_exec_poll()) { __aether_abort_call(); break; }
+                    {
+#line 1401 "std/truetype/module.ae"
+if (across) {
+                            {
+truetype_line_by(c, (*(double*)aether_slice_at(a, (int64_t)(i), sizeof(double), "std/truetype/module.ae", 1401)), 0.0);
+                            }
+                        } else {
+                            {
+truetype_line_by(c, 0.0, (*(double*)aether_slice_at(a, (int64_t)(i), sizeof(double), "std/truetype/module.ae", 1401)));
+                            }
+                        }
+#line 1402 "std/truetype/module.ae"
+across = (!(across));
+#line 1403 "std/truetype/module.ae"
+i = (i + 1);
+                    }
+                }
+            }
+#line 1405 "std/truetype/module.ae"
+        } else {
+if ((op == 8) || (op == 24)) {
+                {
+while ((n - i) >= 6) {
+                        if (AETHER_RT_DATA_PRESENT(aether_caps_armed) && atomic_load_explicit(&aether_caps_armed, memory_order_relaxed) && aether_exec_poll()) { __aether_abort_call(); break; }
+                        {
+#line 1407 "std/truetype/module.ae"
+truetype_curve_by(c, (*(double*)aether_slice_at(a, (int64_t)(i), sizeof(double), "std/truetype/module.ae", 1407)), (*(double*)aether_slice_at(a, (int64_t)((i + 1)), sizeof(double), "std/truetype/module.ae", 1407)), (*(double*)aether_slice_at(a, (int64_t)((i + 2)), sizeof(double), "std/truetype/module.ae", 1407)), (*(double*)aether_slice_at(a, (int64_t)((i + 3)), sizeof(double), "std/truetype/module.ae", 1407)), (*(double*)aether_slice_at(a, (int64_t)((i + 4)), sizeof(double), "std/truetype/module.ae", 1407)), (*(double*)aether_slice_at(a, (int64_t)((i + 5)), sizeof(double), "std/truetype/module.ae", 1407)));
+#line 1408 "std/truetype/module.ae"
+i = (i + 6);
+                        }
+                    }
+#line 1410 "std/truetype/module.ae"
+if ((op == 24) && ((n - i) >= 2)) {
+                        {
+truetype_line_by(c, (*(double*)aether_slice_at(a, (int64_t)(i), sizeof(double), "std/truetype/module.ae", 1410)), (*(double*)aether_slice_at(a, (int64_t)((i + 1)), sizeof(double), "std/truetype/module.ae", 1410)));
+                        }
+                    }
+                }
+#line 1411 "std/truetype/module.ae"
+            } else {
+if (op == 25) {
+                    {
+while ((n - i) >= 8) {
+                            if (AETHER_RT_DATA_PRESENT(aether_caps_armed) && atomic_load_explicit(&aether_caps_armed, memory_order_relaxed) && aether_exec_poll()) { __aether_abort_call(); break; }
+                            {
+#line 1412 "std/truetype/module.ae"
+truetype_line_by(c, (*(double*)aether_slice_at(a, (int64_t)(i), sizeof(double), "std/truetype/module.ae", 1412)), (*(double*)aether_slice_at(a, (int64_t)((i + 1)), sizeof(double), "std/truetype/module.ae", 1412)));
+i = (i + 2);
+                            }
+                        }
+#line 1413 "std/truetype/module.ae"
+if ((n - i) >= 6) {
+                            {
+truetype_curve_by(c, (*(double*)aether_slice_at(a, (int64_t)(i), sizeof(double), "std/truetype/module.ae", 1413)), (*(double*)aether_slice_at(a, (int64_t)((i + 1)), sizeof(double), "std/truetype/module.ae", 1413)), (*(double*)aether_slice_at(a, (int64_t)((i + 2)), sizeof(double), "std/truetype/module.ae", 1413)), (*(double*)aether_slice_at(a, (int64_t)((i + 3)), sizeof(double), "std/truetype/module.ae", 1413)), (*(double*)aether_slice_at(a, (int64_t)((i + 4)), sizeof(double), "std/truetype/module.ae", 1413)), (*(double*)aether_slice_at(a, (int64_t)((i + 5)), sizeof(double), "std/truetype/module.ae", 1413)));
+                            }
+                        }
+                    }
+#line 1414 "std/truetype/module.ae"
+                } else {
+if ((op == 26) || (op == 27)) {
+                        {
+#line 1415 "std/truetype/module.ae"
+double side = 0.0;
+#line 1416 "std/truetype/module.ae"
+if ((n % 2) == 1) {
+                                {
+side = (*(double*)aether_slice_at(a, (int64_t)(0), sizeof(double), "std/truetype/module.ae", 1416));
+i = 1;
+                                }
+                            }
+while ((n - i) >= 4) {
+                                if (AETHER_RT_DATA_PRESENT(aether_caps_armed) && atomic_load_explicit(&aether_caps_armed, memory_order_relaxed) && aether_exec_poll()) { __aether_abort_call(); break; }
+                                {
+#line 1418 "std/truetype/module.ae"
+if (op == 26) {
+                                        {
+#line 1419 "std/truetype/module.ae"
+truetype_curve_by(c, side, (*(double*)aether_slice_at(a, (int64_t)(i), sizeof(double), "std/truetype/module.ae", 1419)), (*(double*)aether_slice_at(a, (int64_t)((i + 1)), sizeof(double), "std/truetype/module.ae", 1419)), (*(double*)aether_slice_at(a, (int64_t)((i + 2)), sizeof(double), "std/truetype/module.ae", 1419)), 0.0, (*(double*)aether_slice_at(a, (int64_t)((i + 3)), sizeof(double), "std/truetype/module.ae", 1419)));
+                                        }
+#line 1420 "std/truetype/module.ae"
+                                    } else {
+                                        {
+#line 1421 "std/truetype/module.ae"
+truetype_curve_by(c, (*(double*)aether_slice_at(a, (int64_t)(i), sizeof(double), "std/truetype/module.ae", 1421)), side, (*(double*)aether_slice_at(a, (int64_t)((i + 1)), sizeof(double), "std/truetype/module.ae", 1421)), (*(double*)aether_slice_at(a, (int64_t)((i + 2)), sizeof(double), "std/truetype/module.ae", 1421)), (*(double*)aether_slice_at(a, (int64_t)((i + 3)), sizeof(double), "std/truetype/module.ae", 1421)), 0.0);
+                                        }
+                                    }
+#line 1423 "std/truetype/module.ae"
+side = 0.0;
+#line 1424 "std/truetype/module.ae"
+i = (i + 4);
+                                }
+                            }
+                        }
+#line 1426 "std/truetype/module.ae"
+                    } else {
+                        {
+#line 1427 "std/truetype/module.ae"
+int across = (op == 31);
+                            double askew = 0;
+while ((n - i) >= 4) {
+                                if (AETHER_RT_DATA_PRESENT(aether_caps_armed) && atomic_load_explicit(&aether_caps_armed, memory_order_relaxed) && aether_exec_poll()) { __aether_abort_call(); break; }
+                                {
+#line 1429 "std/truetype/module.ae"
+askew = 0.0;
+#line 1430 "std/truetype/module.ae"
+if ((n - i) == 5) {
+                                        {
+askew = (*(double*)aether_slice_at(a, (int64_t)((i + 4)), sizeof(double), "std/truetype/module.ae", 1430));
+                                        }
+                                    }
+#line 1431 "std/truetype/module.ae"
+if (across) {
+                                        {
+#line 1432 "std/truetype/module.ae"
+truetype_curve_by(c, (*(double*)aether_slice_at(a, (int64_t)(i), sizeof(double), "std/truetype/module.ae", 1432)), 0.0, (*(double*)aether_slice_at(a, (int64_t)((i + 1)), sizeof(double), "std/truetype/module.ae", 1432)), (*(double*)aether_slice_at(a, (int64_t)((i + 2)), sizeof(double), "std/truetype/module.ae", 1432)), askew, (*(double*)aether_slice_at(a, (int64_t)((i + 3)), sizeof(double), "std/truetype/module.ae", 1432)));
+                                        }
+#line 1433 "std/truetype/module.ae"
+                                    } else {
+                                        {
+#line 1434 "std/truetype/module.ae"
+truetype_curve_by(c, 0.0, (*(double*)aether_slice_at(a, (int64_t)(i), sizeof(double), "std/truetype/module.ae", 1434)), (*(double*)aether_slice_at(a, (int64_t)((i + 1)), sizeof(double), "std/truetype/module.ae", 1434)), (*(double*)aether_slice_at(a, (int64_t)((i + 2)), sizeof(double), "std/truetype/module.ae", 1434)), (*(double*)aether_slice_at(a, (int64_t)((i + 3)), sizeof(double), "std/truetype/module.ae", 1434)), askew);
+                                        }
+                                    }
+#line 1436 "std/truetype/module.ae"
+across = (!(across));
+#line 1437 "std/truetype/module.ae"
+i = (i + 4);
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+#line 1443 "std/truetype/module.ae"
+static AETHER_MAYBE_UNUSED const char* truetype_draw_flex(std_truetype__Charstring* c, int op) {
+#line 1444 "std/truetype/module.ae"
+AetherSlice a = aether_slice_view((void*)(c->operands));
+    (void)a;
+#line 1445 "std/truetype/module.ae"
+int need = 13;
+#line 1446 "std/truetype/module.ae"
+if (op == 34) {
+        {
+need = 7;
+        }
+    }
+#line 1447 "std/truetype/module.ae"
+if (op == 36) {
+        {
+need = 9;
+        }
+    }
+#line 1448 "std/truetype/module.ae"
+if (op == 37) {
+        {
+need = 11;
+        }
+    }
+#line 1449 "std/truetype/module.ae"
+if (c->count < need) {
+        {
+            {
+                const char* _builder_ret = ((const char*)&_ae_slit_d1ca53f3a0062049);
+#line 1449 "std/truetype/module.ae"
+#line 1449 "std/truetype/module.ae"
+                return _builder_ret;
+            }
+        }
+    }
+#line 1450 "std/truetype/module.ae"
+if (op == 35) {
+        {
+#line 1451 "std/truetype/module.ae"
+truetype_curve_by(c, (*(double*)aether_slice_at(a, (int64_t)(0), sizeof(double), "std/truetype/module.ae", 1451)), (*(double*)aether_slice_at(a, (int64_t)(1), sizeof(double), "std/truetype/module.ae", 1451)), (*(double*)aether_slice_at(a, (int64_t)(2), sizeof(double), "std/truetype/module.ae", 1451)), (*(double*)aether_slice_at(a, (int64_t)(3), sizeof(double), "std/truetype/module.ae", 1451)), (*(double*)aether_slice_at(a, (int64_t)(4), sizeof(double), "std/truetype/module.ae", 1451)), (*(double*)aether_slice_at(a, (int64_t)(5), sizeof(double), "std/truetype/module.ae", 1451)));
+#line 1452 "std/truetype/module.ae"
+truetype_curve_by(c, (*(double*)aether_slice_at(a, (int64_t)(6), sizeof(double), "std/truetype/module.ae", 1452)), (*(double*)aether_slice_at(a, (int64_t)(7), sizeof(double), "std/truetype/module.ae", 1452)), (*(double*)aether_slice_at(a, (int64_t)(8), sizeof(double), "std/truetype/module.ae", 1452)), (*(double*)aether_slice_at(a, (int64_t)(9), sizeof(double), "std/truetype/module.ae", 1452)), (*(double*)aether_slice_at(a, (int64_t)(10), sizeof(double), "std/truetype/module.ae", 1452)), (*(double*)aether_slice_at(a, (int64_t)(11), sizeof(double), "std/truetype/module.ae", 1452)));
+        }
+#line 1453 "std/truetype/module.ae"
+    } else {
+if (op == 34) {
+            {
+#line 1454 "std/truetype/module.ae"
+truetype_curve_by(c, (*(double*)aether_slice_at(a, (int64_t)(0), sizeof(double), "std/truetype/module.ae", 1454)), 0.0, (*(double*)aether_slice_at(a, (int64_t)(1), sizeof(double), "std/truetype/module.ae", 1454)), (*(double*)aether_slice_at(a, (int64_t)(2), sizeof(double), "std/truetype/module.ae", 1454)), (*(double*)aether_slice_at(a, (int64_t)(3), sizeof(double), "std/truetype/module.ae", 1454)), 0.0);
+#line 1455 "std/truetype/module.ae"
+truetype_curve_by(c, (*(double*)aether_slice_at(a, (int64_t)(4), sizeof(double), "std/truetype/module.ae", 1455)), 0.0, (*(double*)aether_slice_at(a, (int64_t)(5), sizeof(double), "std/truetype/module.ae", 1455)), (0.0 - (*(double*)aether_slice_at(a, (int64_t)(2), sizeof(double), "std/truetype/module.ae", 1455))), (*(double*)aether_slice_at(a, (int64_t)(6), sizeof(double), "std/truetype/module.ae", 1455)), 0.0);
+            }
+#line 1456 "std/truetype/module.ae"
+        } else {
+if (op == 36) {
+                {
+#line 1457 "std/truetype/module.ae"
+truetype_curve_by(c, (*(double*)aether_slice_at(a, (int64_t)(0), sizeof(double), "std/truetype/module.ae", 1457)), (*(double*)aether_slice_at(a, (int64_t)(1), sizeof(double), "std/truetype/module.ae", 1457)), (*(double*)aether_slice_at(a, (int64_t)(2), sizeof(double), "std/truetype/module.ae", 1457)), (*(double*)aether_slice_at(a, (int64_t)(3), sizeof(double), "std/truetype/module.ae", 1457)), (*(double*)aether_slice_at(a, (int64_t)(4), sizeof(double), "std/truetype/module.ae", 1457)), 0.0);
+#line 1458 "std/truetype/module.ae"
+truetype_curve_by(c, (*(double*)aether_slice_at(a, (int64_t)(5), sizeof(double), "std/truetype/module.ae", 1458)), 0.0, (*(double*)aether_slice_at(a, (int64_t)(6), sizeof(double), "std/truetype/module.ae", 1458)), (*(double*)aether_slice_at(a, (int64_t)(7), sizeof(double), "std/truetype/module.ae", 1458)), (*(double*)aether_slice_at(a, (int64_t)(8), sizeof(double), "std/truetype/module.ae", 1458)), (0.0 - ((*(double*)aether_slice_at(a, (int64_t)(1), sizeof(double), "std/truetype/module.ae", 1458)) + (*(double*)aether_slice_at(a, (int64_t)(3), sizeof(double), "std/truetype/module.ae", 1458)) + (*(double*)aether_slice_at(a, (int64_t)(7), sizeof(double), "std/truetype/module.ae", 1458)))));
+                }
+#line 1459 "std/truetype/module.ae"
+            } else {
+                {
+#line 1460 "std/truetype/module.ae"
+double dx = ((*(double*)aether_slice_at(a, (int64_t)(0), sizeof(double), "std/truetype/module.ae", 1460)) + (*(double*)aether_slice_at(a, (int64_t)(2), sizeof(double), "std/truetype/module.ae", 1460)) + (*(double*)aether_slice_at(a, (int64_t)(4), sizeof(double), "std/truetype/module.ae", 1460)) + (*(double*)aether_slice_at(a, (int64_t)(6), sizeof(double), "std/truetype/module.ae", 1460)) + (*(double*)aether_slice_at(a, (int64_t)(8), sizeof(double), "std/truetype/module.ae", 1460)));
+#line 1461 "std/truetype/module.ae"
+double dy = ((*(double*)aether_slice_at(a, (int64_t)(1), sizeof(double), "std/truetype/module.ae", 1461)) + (*(double*)aether_slice_at(a, (int64_t)(3), sizeof(double), "std/truetype/module.ae", 1461)) + (*(double*)aether_slice_at(a, (int64_t)(5), sizeof(double), "std/truetype/module.ae", 1461)) + (*(double*)aether_slice_at(a, (int64_t)(7), sizeof(double), "std/truetype/module.ae", 1461)) + (*(double*)aether_slice_at(a, (int64_t)(9), sizeof(double), "std/truetype/module.ae", 1461)));
+#line 1462 "std/truetype/module.ae"
+double wide = dx;
+#line 1463 "std/truetype/module.ae"
+if (wide < 0.0) {
+                        {
+wide = (0.0 - wide);
+                        }
+                    }
+#line 1464 "std/truetype/module.ae"
+double tall = dy;
+#line 1465 "std/truetype/module.ae"
+if (tall < 0.0) {
+                        {
+tall = (0.0 - tall);
+                        }
+                    }
+#line 1466 "std/truetype/module.ae"
+truetype_curve_by(c, (*(double*)aether_slice_at(a, (int64_t)(0), sizeof(double), "std/truetype/module.ae", 1466)), (*(double*)aether_slice_at(a, (int64_t)(1), sizeof(double), "std/truetype/module.ae", 1466)), (*(double*)aether_slice_at(a, (int64_t)(2), sizeof(double), "std/truetype/module.ae", 1466)), (*(double*)aether_slice_at(a, (int64_t)(3), sizeof(double), "std/truetype/module.ae", 1466)), (*(double*)aether_slice_at(a, (int64_t)(4), sizeof(double), "std/truetype/module.ae", 1466)), (*(double*)aether_slice_at(a, (int64_t)(5), sizeof(double), "std/truetype/module.ae", 1466)));
+#line 1467 "std/truetype/module.ae"
+if (wide > tall) {
+                        {
+#line 1468 "std/truetype/module.ae"
+truetype_curve_by(c, (*(double*)aether_slice_at(a, (int64_t)(6), sizeof(double), "std/truetype/module.ae", 1468)), (*(double*)aether_slice_at(a, (int64_t)(7), sizeof(double), "std/truetype/module.ae", 1468)), (*(double*)aether_slice_at(a, (int64_t)(8), sizeof(double), "std/truetype/module.ae", 1468)), (*(double*)aether_slice_at(a, (int64_t)(9), sizeof(double), "std/truetype/module.ae", 1468)), (*(double*)aether_slice_at(a, (int64_t)(10), sizeof(double), "std/truetype/module.ae", 1468)), (0.0 - dy));
+                        }
+#line 1469 "std/truetype/module.ae"
+                    } else {
+                        {
+#line 1470 "std/truetype/module.ae"
+truetype_curve_by(c, (*(double*)aether_slice_at(a, (int64_t)(6), sizeof(double), "std/truetype/module.ae", 1470)), (*(double*)aether_slice_at(a, (int64_t)(7), sizeof(double), "std/truetype/module.ae", 1470)), (*(double*)aether_slice_at(a, (int64_t)(8), sizeof(double), "std/truetype/module.ae", 1470)), (*(double*)aether_slice_at(a, (int64_t)(9), sizeof(double), "std/truetype/module.ae", 1470)), (0.0 - dx), (*(double*)aether_slice_at(a, (int64_t)(10), sizeof(double), "std/truetype/module.ae", 1470)));
+                        }
+                    }
+                }
+            }
+        }
+    }
+#line 1473 "std/truetype/module.ae"
+    {
+        const char* _builder_ret = ((const char*)&_ae_slit_cbf29ce484222325);
+#line 1473 "std/truetype/module.ae"
+#line 1473 "std/truetype/module.ae"
+        return _builder_ret;
+    }
+}
+
+#line 1478 "std/truetype/module.ae"
+static AETHER_MAYBE_UNUSED const char* truetype_run_charstring(std_truetype__Charstring* c, int start, int end, int depth) {
+    const char* why = NULL;
+    aether_unwind_track_str_place((const void*)&why, NULL);
+#line 1479 "std/truetype/module.ae"
+std_truetype__Typeface* f = c->f;
+#line 1480 "std/truetype/module.ae"
+AetherSlice a = aether_slice_view((void*)(c->operands));
+    (void)a;
+#line 1481 "std/truetype/module.ae"
+int at = start;
+_AE_C11_ONLY(double _eo550;)     int b = 0;
+    double v = 0;
+    int low = 0;
+    int subrs = 0;
+    int many = 0;
+    int bias = 0;
+    int which = 0;
+    int op = 0;
+while (at < end) {
+        if (AETHER_RT_DATA_PRESENT(aether_caps_armed) && atomic_load_explicit(&aether_caps_armed, memory_order_relaxed) && aether_exec_poll()) { __aether_abort_call(); break; }
+        {
+#line 1483 "std/truetype/module.ae"
+(c->steps = (c->steps + 1));
+#line 1484 "std/truetype/module.ae"
+if (c->steps > ae_const_truetype_MAX_STEPS) {
+                {
+                    {
+                        const char* _builder_ret = ((const char*)&_ae_slit_85d91a6fc09e2442);
+#line 1484 "std/truetype/module.ae"
+                        /* deferred */ aether_unwind_forget((const void*)&why); aether_heap_str_free(why); why = NULL;
+#line 1484 "std/truetype/module.ae"
+                        return _builder_ret;
+                    }
+                }
+            }
+#line 1485 "std/truetype/module.ae"
+if (c->points->count > ae_const_truetype_MAX_POINTS) {
+                {
+                    {
+                        const char* _builder_ret = ((const char*)&_ae_slit_6556500d19fad8d1);
+#line 1485 "std/truetype/module.ae"
+                        /* deferred */ aether_unwind_forget((const void*)&why); aether_heap_str_free(why); why = NULL;
+#line 1485 "std/truetype/module.ae"
+                        return _builder_ret;
+                    }
+                }
+            }
+#line 1486 "std/truetype/module.ae"
+b = truetype_u8(f, at);
+#line 1487 "std/truetype/module.ae"
+at = (at + 1);
+#line 1488 "std/truetype/module.ae"
+if ((b >= 32) || (b == 28)) {
+                {
+#line 1489 "std/truetype/module.ae"
+v = 0.0;
+#line 1490 "std/truetype/module.ae"
+if (b == 28) {
+                        {
+#line 1491 "std/truetype/module.ae"
+if ((end - at) < 2) {
+                                {
+                                    {
+                                        const char* _builder_ret = ((const char*)&_ae_slit_5b6267b0ec0a82b2);
+#line 1491 "std/truetype/module.ae"
+                                        /* deferred */ aether_unwind_forget((const void*)&why); aether_heap_str_free(why); why = NULL;
+#line 1491 "std/truetype/module.ae"
+                                        return _builder_ret;
+                                    }
+                                }
+                            }
+#line 1492 "std/truetype/module.ae"
+v = ((double)(truetype_s16(f, at)));
+#line 1493 "std/truetype/module.ae"
+at = (at + 2);
+                        }
+#line 1494 "std/truetype/module.ae"
+                    } else {
+if (b <= 246) {
+                            {
+#line 1495 "std/truetype/module.ae"
+v = ((double)((b - 139)));
+                            }
+#line 1496 "std/truetype/module.ae"
+                        } else {
+if (b < 255) {
+                                {
+#line 1497 "std/truetype/module.ae"
+if (at >= end) {
+                                        {
+                                            {
+                                                const char* _builder_ret = ((const char*)&_ae_slit_5b6267b0ec0a82b2);
+#line 1497 "std/truetype/module.ae"
+                                                /* deferred */ aether_unwind_forget((const void*)&why); aether_heap_str_free(why); why = NULL;
+#line 1497 "std/truetype/module.ae"
+                                                return _builder_ret;
+                                            }
+                                        }
+                                    }
+#line 1498 "std/truetype/module.ae"
+low = truetype_u8(f, at);
+#line 1499 "std/truetype/module.ae"
+if (b <= 250) {
+                                        {
+v = ((double)((((b - 247) * 256) + low + 108)));
+                                        }
+                                    } else {
+                                        {
+v = ((double)((0 - ((b - 251) * 256) - low - 108)));
+                                        }
+                                    }
+#line 1500 "std/truetype/module.ae"
+at = (at + 1);
+                                }
+#line 1501 "std/truetype/module.ae"
+                            } else {
+                                {
+#line 1502 "std/truetype/module.ae"
+if ((end - at) < 4) {
+                                        {
+                                            {
+                                                const char* _builder_ret = ((const char*)&_ae_slit_5b6267b0ec0a82b2);
+#line 1502 "std/truetype/module.ae"
+                                                /* deferred */ aether_unwind_forget((const void*)&why); aether_heap_str_free(why); why = NULL;
+#line 1502 "std/truetype/module.ae"
+                                                return _builder_ret;
+                                            }
+                                        }
+                                    }
+#line 1503 "std/truetype/module.ae"
+v = _AE_SEQ_OPEN _AE_SEQ_LET(_eo550) (((double)(truetype_s16(f, at)))) _AE_SEQ_NEXT (_eo550 + (((double)(truetype_u16(f, (at + 2)))) / 65536.0)) _AE_SEQ_CLOSE;
+#line 1504 "std/truetype/module.ae"
+at = (at + 4);
+                                }
+                            }
+                        }
+                    }
+#line 1506 "std/truetype/module.ae"
+if (c->count >= ae_const_truetype_MAX_OPERANDS) {
+                        {
+                            {
+                                const char* _builder_ret = ((const char*)&_ae_slit_a1272ebdbfb6023d);
+#line 1506 "std/truetype/module.ae"
+                                /* deferred */ aether_unwind_forget((const void*)&why); aether_heap_str_free(why); why = NULL;
+#line 1506 "std/truetype/module.ae"
+                                return _builder_ret;
+                            }
+                        }
+                    }
+#line 1507 "std/truetype/module.ae"
+((*(double*)aether_slice_at_w(a, (int64_t)(c->count), sizeof(double), "std/truetype/module.ae", 1507)) = v);
+#line 1508 "std/truetype/module.ae"
+(c->count = (c->count + 1));
+#line 1509 "std/truetype/module.ae"
+                    continue;
+                }
+            }
+#line 1511 "std/truetype/module.ae"
+if ((b == 10) || (b == 29)) {
+                {
+#line 1512 "std/truetype/module.ae"
+if (c->count < 1) {
+                        {
+                            {
+                                const char* _builder_ret = ((const char*)&_ae_slit_8ce5142ff85243c4);
+#line 1512 "std/truetype/module.ae"
+                                /* deferred */ aether_unwind_forget((const void*)&why); aether_heap_str_free(why); why = NULL;
+#line 1512 "std/truetype/module.ae"
+                                return _builder_ret;
+                            }
+                        }
+                    }
+#line 1513 "std/truetype/module.ae"
+if (depth >= ae_const_truetype_MAX_SUBR_DEPTH) {
+                        {
+                            {
+                                const char* _builder_ret = ((const char*)&_ae_slit_7caef17e518565a0);
+#line 1513 "std/truetype/module.ae"
+                                /* deferred */ aether_unwind_forget((const void*)&why); aether_heap_str_free(why); why = NULL;
+#line 1513 "std/truetype/module.ae"
+                                return _builder_ret;
+                            }
+                        }
+                    }
+#line 1514 "std/truetype/module.ae"
+subrs = c->subrs;
+#line 1515 "std/truetype/module.ae"
+if (b == 29) {
+                        {
+subrs = f->cff_gsubrs;
+                        }
+                    }
+#line 1516 "std/truetype/module.ae"
+if (subrs == 0) {
+                        {
+                            {
+                                const char* _builder_ret = ((const char*)&_ae_slit_a8e9acdef9e91d7a);
+#line 1516 "std/truetype/module.ae"
+                                /* deferred */ aether_unwind_forget((const void*)&why); aether_heap_str_free(why); why = NULL;
+#line 1516 "std/truetype/module.ae"
+                                return _builder_ret;
+                            }
+                        }
+                    }
+#line 1517 "std/truetype/module.ae"
+many = truetype_u16(f, subrs);
+#line 1518 "std/truetype/module.ae"
+bias = 32768;
+#line 1519 "std/truetype/module.ae"
+if (many < 33900) {
+                        {
+bias = 1131;
+                        }
+                    }
+#line 1520 "std/truetype/module.ae"
+if (many < 1240) {
+                        {
+bias = 107;
+                        }
+                    }
+#line 1521 "std/truetype/module.ae"
+(c->count = (c->count - 1));
+#line 1522 "std/truetype/module.ae"
+which = (((int)_ae_f2i32((*(double*)aether_slice_at(a, (int64_t)(c->count), sizeof(double), "std/truetype/module.ae", 1522)))) + bias);
+#line 1523 "std/truetype/module.ae"
+                    _tuple_int_int _tup826 = truetype_index_item(f, subrs, which);
+                    int from = _tup826._0;
+                    int to = _tup826._1;
+#line 1524 "std/truetype/module.ae"
+if (from < 0) {
+                        {
+                            {
+                                const char* _builder_ret = ((const char*)&_ae_slit_a8e9acdef9e91d7a);
+#line 1524 "std/truetype/module.ae"
+                                /* deferred */ aether_unwind_forget((const void*)&why); aether_heap_str_free(why); why = NULL;
+#line 1524 "std/truetype/module.ae"
+                                return _builder_ret;
+                            }
+                        }
+                    }
+#line 1525 "std/truetype/module.ae"
+{ const char* _ae_new = (const char*)(truetype_run_charstring(c, from, to, (depth + 1))); const char* _tmp_old = why; why = _ae_new; aether_heap_str_free(_tmp_old); }
+#line 1526 "std/truetype/module.ae"
+if (!string_equals(why, ((const char*)&_ae_slit_cbf29ce484222325))) {
+                        {
+                            {
+                                const char* _builder_ret = aether_uniform_heap_str((const char*)(why), 0);
+#line 1526 "std/truetype/module.ae"
+                                /* deferred */ aether_unwind_forget((const void*)&why); aether_heap_str_free(why); why = NULL;
+#line 1526 "std/truetype/module.ae"
+                                return _builder_ret;
+                            }
+                        }
+                    }
+#line 1527 "std/truetype/module.ae"
+if (c->done != 0) {
+                        {
+                            {
+                                const char* _builder_ret = ((const char*)&_ae_slit_cbf29ce484222325);
+#line 1527 "std/truetype/module.ae"
+                                /* deferred */ aether_unwind_forget((const void*)&why); aether_heap_str_free(why); why = NULL;
+#line 1527 "std/truetype/module.ae"
+                                return _builder_ret;
+                            }
+                        }
+                    }
+#line 1528 "std/truetype/module.ae"
+                    continue;
+                }
+            }
+#line 1530 "std/truetype/module.ae"
+if (b == 11) {
+                {
+                    {
+                        const char* _builder_ret = ((const char*)&_ae_slit_cbf29ce484222325);
+#line 1530 "std/truetype/module.ae"
+                        /* deferred */ aether_unwind_forget((const void*)&why); aether_heap_str_free(why); why = NULL;
+#line 1530 "std/truetype/module.ae"
+                        return _builder_ret;
+                    }
+                }
+            }
+#line 1531 "std/truetype/module.ae"
+if (b == 12) {
+                {
+#line 1532 "std/truetype/module.ae"
+if (at >= end) {
+                        {
+                            {
+                                const char* _builder_ret = ((const char*)&_ae_slit_76df7b77798797b9);
+#line 1532 "std/truetype/module.ae"
+                                /* deferred */ aether_unwind_forget((const void*)&why); aether_heap_str_free(why); why = NULL;
+#line 1532 "std/truetype/module.ae"
+                                return _builder_ret;
+                            }
+                        }
+                    }
+#line 1533 "std/truetype/module.ae"
+op = truetype_u8(f, at);
+#line 1534 "std/truetype/module.ae"
+at = (at + 1);
+#line 1535 "std/truetype/module.ae"
+if (op == 12) {
+                        {
+#line 1536 "std/truetype/module.ae"
+if (c->count < 2) {
+                                {
+                                    {
+                                        const char* _builder_ret = ((const char*)&_ae_slit_8644dd6afb536fc9);
+#line 1536 "std/truetype/module.ae"
+                                        /* deferred */ aether_unwind_forget((const void*)&why); aether_heap_str_free(why); why = NULL;
+#line 1536 "std/truetype/module.ae"
+                                        return _builder_ret;
+                                    }
+                                }
+                            }
+#line 1537 "std/truetype/module.ae"
+if ((*(double*)aether_slice_at(a, (int64_t)((c->count - 1)), sizeof(double), "std/truetype/module.ae", 1537)) == 0.0) {
+                                {
+                                    {
+                                        const char* _builder_ret = ((const char*)&_ae_slit_a53abeeee4ad5e9b);
+#line 1537 "std/truetype/module.ae"
+                                        /* deferred */ aether_unwind_forget((const void*)&why); aether_heap_str_free(why); why = NULL;
+#line 1537 "std/truetype/module.ae"
+                                        return _builder_ret;
+                                    }
+                                }
+                            }
+#line 1538 "std/truetype/module.ae"
+((*(double*)aether_slice_at_w(a, (int64_t)((c->count - 2)), sizeof(double), "std/truetype/module.ae", 1538)) = ((*(double*)aether_slice_at(a, (int64_t)((c->count - 2)), sizeof(double), "std/truetype/module.ae", 1538)) / (*(double*)aether_slice_at(a, (int64_t)((c->count - 1)), sizeof(double), "std/truetype/module.ae", 1538))));
+#line 1539 "std/truetype/module.ae"
+(c->count = (c->count - 1));
+#line 1540 "std/truetype/module.ae"
+                            continue;
+                        }
+                    }
+#line 1542 "std/truetype/module.ae"
+if ((op < 34) || (op > 37)) {
+                        {
+                            {
+                                const char* _builder_ret = (const char*)(_aether_interp("charstring's operator 12 %d is not read", (int)op));
+#line 1542 "std/truetype/module.ae"
+                                /* deferred */ aether_unwind_forget((const void*)&why); aether_heap_str_free(why); why = NULL;
+#line 1542 "std/truetype/module.ae"
+                                return _builder_ret;
+                            }
+                        }
+                    }
+#line 1543 "std/truetype/module.ae"
+{ const char* _ae_new = (const char*)(truetype_draw_flex(c, op)); const char* _tmp_old = why; why = _ae_new; aether_heap_str_free(_tmp_old); }
+#line 1544 "std/truetype/module.ae"
+if (!string_equals(why, ((const char*)&_ae_slit_cbf29ce484222325))) {
+                        {
+                            {
+                                const char* _builder_ret = aether_uniform_heap_str((const char*)(why), 0);
+#line 1544 "std/truetype/module.ae"
+                                /* deferred */ aether_unwind_forget((const void*)&why); aether_heap_str_free(why); why = NULL;
+#line 1544 "std/truetype/module.ae"
+                                return _builder_ret;
+                            }
+                        }
+                    }
+#line 1545 "std/truetype/module.ae"
+(c->count = 0);
+#line 1546 "std/truetype/module.ae"
+                    continue;
+                }
+            }
+#line 1548 "std/truetype/module.ae"
+if (b == 14) {
+                {
+#line 1549 "std/truetype/module.ae"
+truetype_close_contour(c);
+#line 1550 "std/truetype/module.ae"
+(c->done = 1);
+#line 1551 "std/truetype/module.ae"
+if (c->count >= 4) {
+                        {
+                            {
+                                const char* _builder_ret = (const char*)(truetype_draw_accented(c));
+#line 1551 "std/truetype/module.ae"
+                                /* deferred */ aether_unwind_forget((const void*)&why); aether_heap_str_free(why); why = NULL;
+#line 1551 "std/truetype/module.ae"
+                                return _builder_ret;
+                            }
+                        }
+                    }
+#line 1552 "std/truetype/module.ae"
+                    {
+                        const char* _builder_ret = ((const char*)&_ae_slit_cbf29ce484222325);
+#line 1552 "std/truetype/module.ae"
+                        /* deferred */ aether_unwind_forget((const void*)&why); aether_heap_str_free(why); why = NULL;
+#line 1552 "std/truetype/module.ae"
+                        return _builder_ret;
+                    }
+                }
+            }
+#line 1557 "std/truetype/module.ae"
+if (b == 21) {
+                {
+#line 1558 "std/truetype/module.ae"
+if (c->count < 2) {
+                        {
+                            {
+                                const char* _builder_ret = ((const char*)&_ae_slit_b1e265c859185d3b);
+#line 1558 "std/truetype/module.ae"
+                                /* deferred */ aether_unwind_forget((const void*)&why); aether_heap_str_free(why); why = NULL;
+#line 1558 "std/truetype/module.ae"
+                                return _builder_ret;
+                            }
+                        }
+                    }
+#line 1559 "std/truetype/module.ae"
+truetype_move_by(c, (*(double*)aether_slice_at(a, (int64_t)((c->count - 2)), sizeof(double), "std/truetype/module.ae", 1559)), (*(double*)aether_slice_at(a, (int64_t)((c->count - 1)), sizeof(double), "std/truetype/module.ae", 1559)));
+                }
+#line 1560 "std/truetype/module.ae"
+            } else {
+if ((b == 22) || (b == 4)) {
+                    {
+#line 1561 "std/truetype/module.ae"
+if (c->count < 1) {
+                            {
+                                {
+                                    const char* _builder_ret = ((const char*)&_ae_slit_b1e265c859185d3b);
+#line 1561 "std/truetype/module.ae"
+                                    /* deferred */ aether_unwind_forget((const void*)&why); aether_heap_str_free(why); why = NULL;
+#line 1561 "std/truetype/module.ae"
+                                    return _builder_ret;
+                                }
+                            }
+                        }
+#line 1562 "std/truetype/module.ae"
+if (b == 22) {
+                            {
+truetype_move_by(c, (*(double*)aether_slice_at(a, (int64_t)((c->count - 1)), sizeof(double), "std/truetype/module.ae", 1562)), 0.0);
+                            }
+                        } else {
+                            {
+truetype_move_by(c, 0.0, (*(double*)aether_slice_at(a, (int64_t)((c->count - 1)), sizeof(double), "std/truetype/module.ae", 1562)));
+                            }
+                        }
+                    }
+#line 1563 "std/truetype/module.ae"
+                } else {
+if ((b == 1) || (b == 3) || (b == 18) || (b == 23)) {
+                        {
+#line 1564 "std/truetype/module.ae"
+(c->stems = (c->stems + (c->count / 2)));
+                        }
+#line 1565 "std/truetype/module.ae"
+                    } else {
+if ((b == 19) || (b == 20)) {
+                            {
+#line 1566 "std/truetype/module.ae"
+(c->stems = (c->stems + (c->count / 2)));
+#line 1567 "std/truetype/module.ae"
+at = (at + ((c->stems + 7) / 8));
+#line 1568 "std/truetype/module.ae"
+if (at > end) {
+                                    {
+                                        {
+                                            const char* _builder_ret = ((const char*)&_ae_slit_46c6e94c04334858);
+#line 1568 "std/truetype/module.ae"
+                                            /* deferred */ aether_unwind_forget((const void*)&why); aether_heap_str_free(why); why = NULL;
+#line 1568 "std/truetype/module.ae"
+                                            return _builder_ret;
+                                        }
+                                    }
+                                }
+                            }
+#line 1569 "std/truetype/module.ae"
+                        } else {
+if (((b >= 5) && (b <= 8)) || ((b >= 24) && (b <= 27)) || (b == 30) || (b == 31)) {
+                                {
+#line 1570 "std/truetype/module.ae"
+truetype_draw(c, b);
+                                }
+#line 1571 "std/truetype/module.ae"
+                            } else {
+                                {
+#line 1572 "std/truetype/module.ae"
+                                    {
+                                        const char* _builder_ret = (const char*)(_aether_interp("charstring's operator %d is not read", (int)b));
+#line 1572 "std/truetype/module.ae"
+                                        /* deferred */ aether_unwind_forget((const void*)&why); aether_heap_str_free(why); why = NULL;
+#line 1572 "std/truetype/module.ae"
+                                        return _builder_ret;
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+#line 1574 "std/truetype/module.ae"
+(c->count = 0);
+        }
+    }
+#line 1576 "std/truetype/module.ae"
+    {
+        const char* _builder_ret = ((const char*)&_ae_slit_cbf29ce484222325);
+#line 1576 "std/truetype/module.ae"
+        /* deferred */ aether_unwind_forget((const void*)&why); aether_heap_str_free(why); why = NULL;
+#line 1576 "std/truetype/module.ae"
+        return _builder_ret;
+    }
+    /* deferred */ aether_unwind_forget((const void*)&why); aether_heap_str_free(why); why = NULL;
+}
+
+#line 1581 "std/truetype/module.ae"
+static inline AETHER_MAYBE_UNUSED const char* truetype_draw_accented(std_truetype__Charstring* c) {
+    const char* why = NULL;
+    aether_unwind_track_str_place((const void*)&why, NULL);
+#line 1582 "std/truetype/module.ae"
+if (c->part != 0) {
+        {
+            {
+                const char* _builder_ret = ((const char*)&_ae_slit_bab9cf6ae5bf3758);
+#line 1582 "std/truetype/module.ae"
+                /* deferred */ aether_unwind_forget((const void*)&why); aether_heap_str_free(why); why = NULL;
+#line 1582 "std/truetype/module.ae"
+                return _builder_ret;
+            }
+        }
+    }
+#line 1583 "std/truetype/module.ae"
+(c->part = 1);
+#line 1584 "std/truetype/module.ae"
+AetherSlice a = aether_slice_view((void*)(c->operands));
+    (void)a;
+#line 1585 "std/truetype/module.ae"
+double dx = (*(double*)aether_slice_at(a, (int64_t)((c->count - 4)), sizeof(double), "std/truetype/module.ae", 1585));
+#line 1586 "std/truetype/module.ae"
+double dy = (*(double*)aether_slice_at(a, (int64_t)((c->count - 3)), sizeof(double), "std/truetype/module.ae", 1586));
+#line 1587 "std/truetype/module.ae"
+int letter = truetype_standard_glyph(c->f, ((int)_ae_f2i32((*(double*)aether_slice_at(a, (int64_t)((c->count - 2)), sizeof(double), "std/truetype/module.ae", 1587)))));
+#line 1588 "std/truetype/module.ae"
+int accent = truetype_standard_glyph(c->f, ((int)_ae_f2i32((*(double*)aether_slice_at(a, (int64_t)((c->count - 1)), sizeof(double), "std/truetype/module.ae", 1588)))));
+#line 1589 "std/truetype/module.ae"
+if ((letter < 0) || (accent < 0)) {
+        {
+            {
+                const char* _builder_ret = ((const char*)&_ae_slit_47e5478baea1f63c);
+#line 1589 "std/truetype/module.ae"
+                /* deferred */ aether_unwind_forget((const void*)&why); aether_heap_str_free(why); why = NULL;
+#line 1589 "std/truetype/module.ae"
+                return _builder_ret;
+            }
+        }
+    }
+#line 1590 "std/truetype/module.ae"
+{ const char* _ae_new = (const char*)(truetype_run_glyph(c, letter, 0.0, 0.0)); const char* _tmp_old = why; why = _ae_new; aether_heap_str_free(_tmp_old); }
+#line 1591 "std/truetype/module.ae"
+if (!string_equals(why, ((const char*)&_ae_slit_cbf29ce484222325))) {
+        {
+            {
+                const char* _builder_ret = aether_uniform_heap_str((const char*)(why), 0);
+#line 1591 "std/truetype/module.ae"
+                /* deferred */ aether_unwind_forget((const void*)&why); aether_heap_str_free(why); why = NULL;
+#line 1591 "std/truetype/module.ae"
+                return _builder_ret;
+            }
+        }
+    }
+#line 1592 "std/truetype/module.ae"
+    {
+        const char* _builder_ret = (const char*)(truetype_run_glyph(c, accent, dx, dy));
+#line 1592 "std/truetype/module.ae"
+        /* deferred */ aether_unwind_forget((const void*)&why); aether_heap_str_free(why); why = NULL;
+#line 1592 "std/truetype/module.ae"
+        return _builder_ret;
+    }
+    /* deferred */ aether_unwind_forget((const void*)&why); aether_heap_str_free(why); why = NULL;
+}
+
+#line 1596 "std/truetype/module.ae"
+static inline AETHER_MAYBE_UNUSED const char* truetype_run_glyph(std_truetype__Charstring* c, int glyph, double x, double y) {
+    const char* why = NULL;
+    aether_unwind_track_str_place((const void*)&why, NULL);
+#line 1597 "std/truetype/module.ae"
+std_truetype__Typeface* f = c->f;
+#line 1598 "std/truetype/module.ae"
+if ((glyph < 0) || (glyph >= f->glyph_count)) {
+        {
+            {
+                const char* _builder_ret = ((const char*)&_ae_slit_855d94e52c006796);
+#line 1598 "std/truetype/module.ae"
+                /* deferred */ aether_unwind_forget((const void*)&why); aether_heap_str_free(why); why = NULL;
+#line 1598 "std/truetype/module.ae"
+                return _builder_ret;
+            }
+        }
+    }
+#line 1599 "std/truetype/module.ae"
+    _tuple_int_int _tup827 = truetype_index_item(f, f->cff_charstrings, glyph);
+    int start = _tup827._0;
+    int end = _tup827._1;
+#line 1600 "std/truetype/module.ae"
+if (start < 0) {
+        {
+            {
+                const char* _builder_ret = ((const char*)&_ae_slit_68ee380e2156caa7);
+#line 1600 "std/truetype/module.ae"
+                /* deferred */ aether_unwind_forget((const void*)&why); aether_heap_str_free(why); why = NULL;
+#line 1600 "std/truetype/module.ae"
+                return _builder_ret;
+            }
+        }
+    }
+#line 1601 "std/truetype/module.ae"
+(c->subrs = f->cff_subrs);
+_AE_C11_ONLY(int _eo551;) 
+#line 1602 "std/truetype/module.ae"
+if (f->cff_fd_select != 0) {
+        {
+#line 1603 "std/truetype/module.ae"
+            _tuple_int_int _tup828 = _AE_SEQ_OPEN _AE_SEQ_LET(_eo551) (f->cff_fd_array) _AE_SEQ_NEXT truetype_index_item(f, _eo551, truetype_font_dict_of(f, glyph)) _AE_SEQ_CLOSE;
+            int dict = _tup828._0;
+            int dict_end = _tup828._1;
+#line 1604 "std/truetype/module.ae"
+if (dict < 0) {
+                {
+                    {
+                        const char* _builder_ret = ((const char*)&_ae_slit_be5b869f3d86a500);
+#line 1604 "std/truetype/module.ae"
+                        /* deferred */ aether_unwind_forget((const void*)&why); aether_heap_str_free(why); why = NULL;
+#line 1604 "std/truetype/module.ae"
+                        return _builder_ret;
+                    }
+                }
+            }
+#line 1605 "std/truetype/module.ae"
+(c->subrs = truetype_local_subrs(f, dict, dict_end));
+#line 1606 "std/truetype/module.ae"
+if (c->subrs < 0) {
+                {
+                    {
+                        const char* _builder_ret = ((const char*)&_ae_slit_7fd11f8a18450a07);
+#line 1606 "std/truetype/module.ae"
+                        /* deferred */ aether_unwind_forget((const void*)&why); aether_heap_str_free(why); why = NULL;
+#line 1606 "std/truetype/module.ae"
+                        return _builder_ret;
+                    }
+                }
+            }
+        }
+    }
+#line 1608 "std/truetype/module.ae"
+(c->count = 0);
+#line 1609 "std/truetype/module.ae"
+(c->stems = 0);
+#line 1610 "std/truetype/module.ae"
+(c->done = 0);
+#line 1611 "std/truetype/module.ae"
+(c->x = x);
+#line 1612 "std/truetype/module.ae"
+(c->y = y);
+#line 1613 "std/truetype/module.ae"
+{ const char* _ae_new = (const char*)(truetype_run_charstring(c, start, end, 0)); const char* _tmp_old = why; why = _ae_new; aether_heap_str_free(_tmp_old); }
+#line 1614 "std/truetype/module.ae"
+if (!string_equals(why, ((const char*)&_ae_slit_cbf29ce484222325))) {
+        {
+            {
+                const char* _builder_ret = aether_uniform_heap_str((const char*)(why), 0);
+#line 1614 "std/truetype/module.ae"
+                /* deferred */ aether_unwind_forget((const void*)&why); aether_heap_str_free(why); why = NULL;
+#line 1614 "std/truetype/module.ae"
+                return _builder_ret;
+            }
+        }
+    }
+#line 1615 "std/truetype/module.ae"
+truetype_close_contour(c);
+#line 1616 "std/truetype/module.ae"
+    {
+        const char* _builder_ret = ((const char*)&_ae_slit_cbf29ce484222325);
+#line 1616 "std/truetype/module.ae"
+        /* deferred */ aether_unwind_forget((const void*)&why); aether_heap_str_free(why); why = NULL;
+#line 1616 "std/truetype/module.ae"
+        return _builder_ret;
+    }
+    /* deferred */ aether_unwind_forget((const void*)&why); aether_heap_str_free(why); why = NULL;
+}
+
+#line 1622 "std/truetype/module.ae"
+static inline AETHER_MAYBE_UNUSED _tuple_string_double_double_double_double truetype_decode_cff(std_truetype__Typeface* f, int glyph, std_truetype__GlyphPoints* p, double fit) {
+    const char* why = NULL;
+    aether_unwind_track_str_place((const void*)&why, NULL);
+#line 1623 "std/truetype/module.ae"
+std_truetype__Charstring* c = ((std_truetype__Charstring*)_aether_alloc(sizeof(std_truetype__Charstring), 1, "out of memory in heap.new"));
+#line 1624 "std/truetype/module.ae"
+(c->f = f);
+#line 1625 "std/truetype/module.ae"
+(c->points = p);
+#line 1626 "std/truetype/module.ae"
+(c->operands = calloc(ae_const_truetype_MAX_OPERANDS, 8));
+#line 1627 "std/truetype/module.ae"
+(c->first = -1);
+#line 1628 "std/truetype/module.ae"
+(c->steps = 0);
+#line 1629 "std/truetype/module.ae"
+(c->part = 0);
+#line 1630 "std/truetype/module.ae"
+(c->fit = fit);
+#line 1631 "std/truetype/module.ae"
+(c->boxed = 0);
+#line 1632 "std/truetype/module.ae"
+(c->x_min = 0.0);
+#line 1633 "std/truetype/module.ae"
+(c->y_min = 0.0);
+#line 1634 "std/truetype/module.ae"
+(c->x_max = 0.0);
+#line 1635 "std/truetype/module.ae"
+(c->y_max = 0.0);
+#line 1636 "std/truetype/module.ae"
+{ const char* _ae_new = (const char*)(truetype_run_glyph(c, glyph, 0.0, 0.0)); const char* _tmp_old = why; why = _ae_new; aether_heap_str_free(_tmp_old); }
+#line 1637 "std/truetype/module.ae"
+double x0 = c->x_min;
+#line 1638 "std/truetype/module.ae"
+double y0 = c->y_min;
+#line 1639 "std/truetype/module.ae"
+double x1 = c->x_max;
+#line 1640 "std/truetype/module.ae"
+double y1 = c->y_max;
+#line 1641 "std/truetype/module.ae"
+free((void*)c->operands);
+#line 1642 "std/truetype/module.ae"
+free(c);
+const char* _ae_mv1184; 
+#line 1643 "std/truetype/module.ae"
+    {
+        _tuple_string_double_double_double_double _builder_ret = (_tuple_string_double_double_double_double){(_ae_mv1184 = why, why = NULL, _ae_mv1184), x0, y0, x1, y1};
+#line 1643 "std/truetype/module.ae"
+        /* deferred */ aether_unwind_forget((const void*)&why); aether_heap_str_free(why); why = NULL;
+#line 1643 "std/truetype/module.ae"
+        return _builder_ret;
+    }
+    /* deferred */ aether_unwind_forget((const void*)&why); aether_heap_str_free(why); why = NULL;
+}
+
+#line 1648 "std/truetype/module.ae"
+static inline AETHER_MAYBE_UNUSED double truetype_cubic_fit(std_truetype__Typeface* f) {
+    {
+        double _builder_ret = (((double)(f->units_per_em)) / 10000.0);
+#line 1648 "std/truetype/module.ae"
+#line 1648 "std/truetype/module.ae"
+        return _builder_ret;
+    }
+}
+
+#line 1654 "std/truetype/module.ae"
+static inline AETHER_MAYBE_UNUSED std_truetype__GlyphPoints* truetype_glyph_points(std_truetype__Typeface* f, int glyph) {
+#line 1655 "std/truetype/module.ae"
+if (f == NULL) {
+        {
+            {
+                std_truetype__GlyphPoints* _builder_ret = NULL;
+#line 1655 "std/truetype/module.ae"
+#line 1655 "std/truetype/module.ae"
+                return _builder_ret;
+            }
+        }
+    }
+#line 1656 "std/truetype/module.ae"
+    {
+        std_truetype__GlyphPoints* _builder_ret = truetype_points_within(f, glyph, truetype_cubic_fit(f));
+#line 1656 "std/truetype/module.ae"
+#line 1656 "std/truetype/module.ae"
+        return _builder_ret;
+    }
+}
+
+#line 1660 "std/truetype/module.ae"
+static inline AETHER_MAYBE_UNUSED std_truetype__GlyphPoints* truetype_points_within(std_truetype__Typeface* f, int glyph, double fit) {
+    const char* why = NULL;
+    aether_unwind_track_str_place((const void*)&why, NULL);
+#line 1661 "std/truetype/module.ae"
 (f->bad = 0);
-#line 941 "std/truetype/module.ae"
+#line 1662 "std/truetype/module.ae"
 std_truetype__GlyphPoints* p = truetype_points_new();
-#line 942 "std/truetype/module.ae"
+#line 1663 "std/truetype/module.ae"
+{ const char* _ae_new = ((const char*)&_ae_slit_cbf29ce484222325); const char* _tmp_old = why; why = _ae_new; aether_heap_str_free(_tmp_old); }
+#line 1664 "std/truetype/module.ae"
+if (f->cff != 0) {
+        {
+            _tuple_string_double_double_double_double _tup829 = truetype_decode_cff(f, glyph, p, fit);
+            { const char* _tmp_old = why; why = _tup829._0; aether_heap_str_free(_tmp_old); }
+        }
+    } else {
+        {
 { const char* _ae_new = (const char*)(truetype_decode(f, glyph, p, 0)); const char* _tmp_old = why; why = _ae_new; aether_heap_str_free(_tmp_old); }
-#line 943 "std/truetype/module.ae"
+        }
+    }
+#line 1665 "std/truetype/module.ae"
 if ((string_equals(why, ((const char*)&_ae_slit_cbf29ce484222325))) && (f->bad != 0)) {
         {
 { const char* _ae_new = ((const char*)&_ae_slit_cdf019193e5cddda); const char* _tmp_old = why; why = _ae_new; aether_heap_str_free(_tmp_old); }
         }
     }
-#line 944 "std/truetype/module.ae"
+#line 1666 "std/truetype/module.ae"
 if (!string_equals(why, ((const char*)&_ae_slit_cbf29ce484222325))) {
         {
-#line 945 "std/truetype/module.ae"
+#line 1667 "std/truetype/module.ae"
 truetype_refuse(f, why);
-#line 946 "std/truetype/module.ae"
+#line 1668 "std/truetype/module.ae"
 truetype_points_free(p);
-#line 947 "std/truetype/module.ae"
+#line 1669 "std/truetype/module.ae"
             {
                 std_truetype__GlyphPoints* _builder_ret = NULL;
-#line 947 "std/truetype/module.ae"
+#line 1669 "std/truetype/module.ae"
                 /* deferred */ aether_unwind_forget((const void*)&why); aether_heap_str_free(why); why = NULL;
-#line 947 "std/truetype/module.ae"
+#line 1669 "std/truetype/module.ae"
                 return _builder_ret;
             }
         }
     }
-#line 949 "std/truetype/module.ae"
+#line 1671 "std/truetype/module.ae"
     {
         std_truetype__GlyphPoints* _builder_ret = p;
-#line 949 "std/truetype/module.ae"
+#line 1671 "std/truetype/module.ae"
         /* deferred */ aether_unwind_forget((const void*)&why); aether_heap_str_free(why); why = NULL;
-#line 949 "std/truetype/module.ae"
+#line 1671 "std/truetype/module.ae"
         return _builder_ret;
     }
     /* deferred */ aether_unwind_forget((const void*)&why); aether_heap_str_free(why); why = NULL;
 }
 
-#line 953 "std/truetype/module.ae"
+#line 1675 "std/truetype/module.ae"
 static inline AETHER_MAYBE_UNUSED void truetype_refuse(std_truetype__Typeface* f, const char* why) {
     const char* reason = NULL;
     aether_unwind_track_str_place((const void*)&reason, NULL);
-#line 954 "std/truetype/module.ae"
+#line 1676 "std/truetype/module.ae"
 { const char* _ae_new = (const char*)(aether_string_adopt(string_concat(((const char*)&_ae_slit_64be744789fa738f), why))); const char* _tmp_old = reason; reason = _ae_new; aether_heap_str_free(_tmp_old); }
 char* _ad_1163; int _ad_1163_j; 
-#line 955 "std/truetype/module.ae"
+#line 1677 "std/truetype/module.ae"
 (_ad_1163 = (char*)aether_uniform_heap_str((const char*)(f->path), 0), _ad_1163_j = aether_unwind_track_str_place((const void*)&_ad_1163, NULL), truetype_set_error(reason, _ad_1163), aether_unwind_forget_tok(_ad_1163_j, (const void*)&_ad_1163), aether_heap_str_free(_ad_1163));
-#line 956 "std/truetype/module.ae"
+#line 1678 "std/truetype/module.ae"
 (aether_heap_str_free((void*)reason), reason = NULL, (void)0);
-#line 957 "std/truetype/module.ae"
+#line 1679 "std/truetype/module.ae"
 (f->bad = 0);
     /* deferred */ aether_unwind_forget((const void*)&reason); aether_heap_str_free(reason); reason = NULL;
 }
 
-#line 962 "std/truetype/module.ae"
+#line 1684 "std/truetype/module.ae"
 static inline AETHER_MAYBE_UNUSED std_truetype__GlyphOutline* truetype_outline_new(void) {
-#line 963 "std/truetype/module.ae"
+#line 1685 "std/truetype/module.ae"
 std_truetype__GlyphOutline* o = ((std_truetype__GlyphOutline*)_aether_alloc(sizeof(std_truetype__GlyphOutline), 1, "out of memory in heap.new"));
-#line 964 "std/truetype/module.ae"
+#line 1686 "std/truetype/module.ae"
 (o->segments = NULL);
-#line 965 "std/truetype/module.ae"
+#line 1687 "std/truetype/module.ae"
 (o->count = 0);
-#line 966 "std/truetype/module.ae"
+#line 1688 "std/truetype/module.ae"
 (o->capacity = 0);
-#line 967 "std/truetype/module.ae"
+#line 1689 "std/truetype/module.ae"
 (o->points = 0);
-#line 968 "std/truetype/module.ae"
+#line 1690 "std/truetype/module.ae"
 (o->contours = 0);
-#line 969 "std/truetype/module.ae"
+#line 1691 "std/truetype/module.ae"
 (o->x_min = 0.0);
-#line 970 "std/truetype/module.ae"
+#line 1692 "std/truetype/module.ae"
 (o->y_min = 0.0);
-#line 971 "std/truetype/module.ae"
+#line 1693 "std/truetype/module.ae"
 (o->x_max = 0.0);
-#line 972 "std/truetype/module.ae"
+#line 1694 "std/truetype/module.ae"
 (o->y_max = 0.0);
-#line 973 "std/truetype/module.ae"
+#line 1695 "std/truetype/module.ae"
     {
         std_truetype__GlyphOutline* _builder_ret = o;
-#line 973 "std/truetype/module.ae"
-#line 973 "std/truetype/module.ae"
+#line 1695 "std/truetype/module.ae"
+#line 1695 "std/truetype/module.ae"
         return _builder_ret;
     }
 }
 
-#line 976 "std/truetype/module.ae"
+#line 1698 "std/truetype/module.ae"
 static inline AETHER_MAYBE_UNUSED void truetype_outline_free(std_truetype__GlyphOutline* o) {
-#line 977 "std/truetype/module.ae"
+#line 1699 "std/truetype/module.ae"
 if (o == NULL) {
         {
             return;
         }
     }
-#line 978 "std/truetype/module.ae"
+#line 1700 "std/truetype/module.ae"
 if (o->segments != NULL) {
         {
 free((void*)o->segments);
         }
     }
-#line 979 "std/truetype/module.ae"
+#line 1701 "std/truetype/module.ae"
 free(o);
 }
 
-#line 983 "std/truetype/module.ae"
+#line 1705 "std/truetype/module.ae"
 static inline AETHER_MAYBE_UNUSED _tuple_double_double_double_double truetype_segment(std_truetype__GlyphOutline* o, int k) {
-#line 984 "std/truetype/module.ae"
+#line 1706 "std/truetype/module.ae"
 if ((o == NULL) || (k < 0) || (k >= o->count)) {
         {
             {
                 _tuple_double_double_double_double _builder_ret = (_tuple_double_double_double_double){0.0, 0.0, 0.0, 0.0};
-#line 984 "std/truetype/module.ae"
-#line 984 "std/truetype/module.ae"
+#line 1706 "std/truetype/module.ae"
+#line 1706 "std/truetype/module.ae"
                 return _builder_ret;
             }
         }
     }
-#line 985 "std/truetype/module.ae"
+#line 1707 "std/truetype/module.ae"
 AetherSlice s = aether_slice_view((void*)(o->segments));
     (void)s;
-#line 986 "std/truetype/module.ae"
+#line 1708 "std/truetype/module.ae"
     {
-        _tuple_double_double_double_double _builder_ret = (_tuple_double_double_double_double){(*(double*)aether_slice_at(s, (int64_t)((k * 4)), sizeof(double), "std/truetype/module.ae", 986)), (*(double*)aether_slice_at(s, (int64_t)(((k * 4) + 1)), sizeof(double), "std/truetype/module.ae", 986)), (*(double*)aether_slice_at(s, (int64_t)(((k * 4) + 2)), sizeof(double), "std/truetype/module.ae", 986)), (*(double*)aether_slice_at(s, (int64_t)(((k * 4) + 3)), sizeof(double), "std/truetype/module.ae", 986))};
-#line 986 "std/truetype/module.ae"
-#line 986 "std/truetype/module.ae"
+        _tuple_double_double_double_double _builder_ret = (_tuple_double_double_double_double){(*(double*)aether_slice_at(s, (int64_t)((k * 4)), sizeof(double), "std/truetype/module.ae", 1708)), (*(double*)aether_slice_at(s, (int64_t)(((k * 4) + 1)), sizeof(double), "std/truetype/module.ae", 1708)), (*(double*)aether_slice_at(s, (int64_t)(((k * 4) + 2)), sizeof(double), "std/truetype/module.ae", 1708)), (*(double*)aether_slice_at(s, (int64_t)(((k * 4) + 3)), sizeof(double), "std/truetype/module.ae", 1708))};
+#line 1708 "std/truetype/module.ae"
+#line 1708 "std/truetype/module.ae"
         return _builder_ret;
     }
 }
 
-#line 989 "std/truetype/module.ae"
+#line 1711 "std/truetype/module.ae"
 static AETHER_MAYBE_UNUSED void truetype_add_line(std_truetype__GlyphOutline* o, double x0, double y0, double x1, double y1) {
-#line 990 "std/truetype/module.ae"
+#line 1712 "std/truetype/module.ae"
 if ((x0 == x1) && (y0 == y1)) {
         {
             return;
         }
     }
-#line 991 "std/truetype/module.ae"
+#line 1713 "std/truetype/module.ae"
 if (o->count == o->capacity) {
         {
-#line 992 "std/truetype/module.ae"
+#line 1714 "std/truetype/module.ae"
 int capacity = (o->capacity * 2);
-#line 993 "std/truetype/module.ae"
+#line 1715 "std/truetype/module.ae"
 if (capacity < 64) {
                 {
 capacity = 64;
                 }
             }
-#line 994 "std/truetype/module.ae"
+#line 1716 "std/truetype/module.ae"
 (o->segments = realloc(o->segments, ((int64_t)((capacity * 32)))));
-#line 995 "std/truetype/module.ae"
+#line 1717 "std/truetype/module.ae"
 (o->capacity = capacity);
         }
     }
-#line 997 "std/truetype/module.ae"
+#line 1719 "std/truetype/module.ae"
 AetherSlice s = aether_slice_view((void*)(o->segments));
     (void)s;
-#line 998 "std/truetype/module.ae"
+#line 1720 "std/truetype/module.ae"
 int at = (o->count * 4);
-#line 999 "std/truetype/module.ae"
-((*(double*)aether_slice_at_w(s, (int64_t)(at), sizeof(double), "std/truetype/module.ae", 999)) = x0);
-#line 1000 "std/truetype/module.ae"
-((*(double*)aether_slice_at_w(s, (int64_t)((at + 1)), sizeof(double), "std/truetype/module.ae", 1000)) = y0);
-#line 1001 "std/truetype/module.ae"
-((*(double*)aether_slice_at_w(s, (int64_t)((at + 2)), sizeof(double), "std/truetype/module.ae", 1001)) = x1);
-#line 1002 "std/truetype/module.ae"
-((*(double*)aether_slice_at_w(s, (int64_t)((at + 3)), sizeof(double), "std/truetype/module.ae", 1002)) = y1);
-#line 1003 "std/truetype/module.ae"
+#line 1721 "std/truetype/module.ae"
+((*(double*)aether_slice_at_w(s, (int64_t)(at), sizeof(double), "std/truetype/module.ae", 1721)) = x0);
+#line 1722 "std/truetype/module.ae"
+((*(double*)aether_slice_at_w(s, (int64_t)((at + 1)), sizeof(double), "std/truetype/module.ae", 1722)) = y0);
+#line 1723 "std/truetype/module.ae"
+((*(double*)aether_slice_at_w(s, (int64_t)((at + 2)), sizeof(double), "std/truetype/module.ae", 1723)) = x1);
+#line 1724 "std/truetype/module.ae"
+((*(double*)aether_slice_at_w(s, (int64_t)((at + 3)), sizeof(double), "std/truetype/module.ae", 1724)) = y1);
+#line 1725 "std/truetype/module.ae"
 if (o->count == 0) {
         {
-#line 1004 "std/truetype/module.ae"
+#line 1726 "std/truetype/module.ae"
 (o->x_min = truetype_least(x0, x1));
-#line 1005 "std/truetype/module.ae"
+#line 1727 "std/truetype/module.ae"
 (o->x_max = truetype_most(x0, x1));
-#line 1006 "std/truetype/module.ae"
+#line 1728 "std/truetype/module.ae"
 (o->y_min = truetype_least(y0, y1));
-#line 1007 "std/truetype/module.ae"
+#line 1729 "std/truetype/module.ae"
 (o->y_max = truetype_most(y0, y1));
         }
-#line 1008 "std/truetype/module.ae"
+#line 1730 "std/truetype/module.ae"
     } else {
         {
-#line 1009 "std/truetype/module.ae"
+#line 1731 "std/truetype/module.ae"
 (o->x_min = truetype_least(o->x_min, truetype_least(x0, x1)));
-#line 1010 "std/truetype/module.ae"
+#line 1732 "std/truetype/module.ae"
 (o->x_max = truetype_most(o->x_max, truetype_most(x0, x1)));
-#line 1011 "std/truetype/module.ae"
+#line 1733 "std/truetype/module.ae"
 (o->y_min = truetype_least(o->y_min, truetype_least(y0, y1)));
-#line 1012 "std/truetype/module.ae"
+#line 1734 "std/truetype/module.ae"
 (o->y_max = truetype_most(o->y_max, truetype_most(y0, y1)));
         }
     }
-#line 1014 "std/truetype/module.ae"
+#line 1736 "std/truetype/module.ae"
 (o->count = (o->count + 1));
 }
 
-#line 1021 "std/truetype/module.ae"
+#line 1743 "std/truetype/module.ae"
 static AETHER_MAYBE_UNUSED void truetype_add_curve(std_truetype__GlyphOutline* o, double x0, double y0, double cx, double cy, double x1, double y1, double tolerance) {
-#line 1022 "std/truetype/module.ae"
+#line 1744 "std/truetype/module.ae"
 double ddx = (x0 - (2.0 * cx) + x1);
-#line 1023 "std/truetype/module.ae"
+#line 1745 "std/truetype/module.ae"
 double ddy = (y0 - (2.0 * cy) + y1);
-#line 1024 "std/truetype/module.ae"
+#line 1746 "std/truetype/module.ae"
 double bend = sqrt(((ddx * ddx) + (ddy * ddy)));
-#line 1025 "std/truetype/module.ae"
+#line 1747 "std/truetype/module.ae"
 int n = ((int)_ae_f2i32(ceil(sqrt((bend / (4.0 * tolerance))))));
-#line 1026 "std/truetype/module.ae"
+#line 1748 "std/truetype/module.ae"
 if (n < 1) {
         {
 n = 1;
         }
     }
-#line 1027 "std/truetype/module.ae"
+#line 1749 "std/truetype/module.ae"
 if (n > 256) {
         {
 n = 256;
         }
     }
-#line 1028 "std/truetype/module.ae"
+#line 1750 "std/truetype/module.ae"
 double px = x0;
-#line 1029 "std/truetype/module.ae"
+#line 1751 "std/truetype/module.ae"
 double py = y0;
-#line 1030 "std/truetype/module.ae"
+#line 1752 "std/truetype/module.ae"
 int k = 1;
     double t = 0;
     double mt = 0;
@@ -205005,105 +207718,105 @@ int k = 1;
 while (k <= n) {
         if (AETHER_RT_DATA_PRESENT(aether_caps_armed) && atomic_load_explicit(&aether_caps_armed, memory_order_relaxed) && aether_exec_poll()) { __aether_abort_call(); break; }
         {
-#line 1032 "std/truetype/module.ae"
+#line 1754 "std/truetype/module.ae"
 t = (((double)(k)) / ((double)(n)));
-#line 1033 "std/truetype/module.ae"
+#line 1755 "std/truetype/module.ae"
 mt = (1.0 - t);
-#line 1034 "std/truetype/module.ae"
+#line 1756 "std/truetype/module.ae"
 x = ((mt * mt * x0) + (2.0 * mt * t * cx) + (t * t * x1));
-#line 1035 "std/truetype/module.ae"
+#line 1757 "std/truetype/module.ae"
 y = ((mt * mt * y0) + (2.0 * mt * t * cy) + (t * t * y1));
-#line 1036 "std/truetype/module.ae"
+#line 1758 "std/truetype/module.ae"
 if (k == n) {
                 {
 x = x1;
 y = y1;
                 }
             }
-#line 1037 "std/truetype/module.ae"
+#line 1759 "std/truetype/module.ae"
 truetype_add_line(o, px, py, x, y);
-#line 1038 "std/truetype/module.ae"
+#line 1760 "std/truetype/module.ae"
 px = x;
-#line 1039 "std/truetype/module.ae"
+#line 1761 "std/truetype/module.ae"
 py = y;
-#line 1040 "std/truetype/module.ae"
+#line 1762 "std/truetype/module.ae"
 k = (k + 1);
         }
     }
 }
 
-#line 1047 "std/truetype/module.ae"
+#line 1769 "std/truetype/module.ae"
 static AETHER_MAYBE_UNUSED void truetype_flatten_contour(std_truetype__GlyphPoints* p, int first, int count, double scale, double tolerance, std_truetype__GlyphOutline* o) {
-#line 1048 "std/truetype/module.ae"
+#line 1770 "std/truetype/module.ae"
 AetherSlice xs = aether_slice_view((void*)(p->xs));
     (void)xs;
-#line 1049 "std/truetype/module.ae"
+#line 1771 "std/truetype/module.ae"
 AetherSlice ys = aether_slice_view((void*)(p->ys));
     (void)ys;
-#line 1050 "std/truetype/module.ae"
+#line 1772 "std/truetype/module.ae"
 AetherSlice ons = aether_slice_view((void*)(p->on));
     (void)ons;
-#line 1051 "std/truetype/module.ae"
+#line 1773 "std/truetype/module.ae"
 int s = -1;
-#line 1052 "std/truetype/module.ae"
+#line 1774 "std/truetype/module.ae"
 int k = 0;
 while ((k < count) && (s < 0)) {
         if (AETHER_RT_DATA_PRESENT(aether_caps_armed) && atomic_load_explicit(&aether_caps_armed, memory_order_relaxed) && aether_exec_poll()) { __aether_abort_call(); break; }
         {
-#line 1054 "std/truetype/module.ae"
-if ((*(double*)aether_slice_at(ons, (int64_t)((first + k)), sizeof(double), "std/truetype/module.ae", 1054)) > 0.5) {
+#line 1776 "std/truetype/module.ae"
+if ((*(double*)aether_slice_at(ons, (int64_t)((first + k)), sizeof(double), "std/truetype/module.ae", 1776)) > 0.5) {
                 {
 s = k;
                 }
             }
-#line 1055 "std/truetype/module.ae"
+#line 1777 "std/truetype/module.ae"
 k = (k + 1);
         }
     }
-#line 1057 "std/truetype/module.ae"
+#line 1779 "std/truetype/module.ae"
 double sx = 0.0;
-#line 1058 "std/truetype/module.ae"
+#line 1780 "std/truetype/module.ae"
 double sy = 0.0;
-#line 1059 "std/truetype/module.ae"
+#line 1781 "std/truetype/module.ae"
 int steps = 0;
-#line 1060 "std/truetype/module.ae"
+#line 1782 "std/truetype/module.ae"
 int from = 0;
-#line 1061 "std/truetype/module.ae"
+#line 1783 "std/truetype/module.ae"
 if (s >= 0) {
         {
-#line 1062 "std/truetype/module.ae"
-sx = ((*(double*)aether_slice_at(xs, (int64_t)((first + s)), sizeof(double), "std/truetype/module.ae", 1062)) * scale);
-#line 1063 "std/truetype/module.ae"
-sy = ((*(double*)aether_slice_at(ys, (int64_t)((first + s)), sizeof(double), "std/truetype/module.ae", 1063)) * scale);
-#line 1064 "std/truetype/module.ae"
+#line 1784 "std/truetype/module.ae"
+sx = ((*(double*)aether_slice_at(xs, (int64_t)((first + s)), sizeof(double), "std/truetype/module.ae", 1784)) * scale);
+#line 1785 "std/truetype/module.ae"
+sy = ((*(double*)aether_slice_at(ys, (int64_t)((first + s)), sizeof(double), "std/truetype/module.ae", 1785)) * scale);
+#line 1786 "std/truetype/module.ae"
 steps = (count - 1);
-#line 1065 "std/truetype/module.ae"
+#line 1787 "std/truetype/module.ae"
 from = (s + 1);
         }
-#line 1066 "std/truetype/module.ae"
+#line 1788 "std/truetype/module.ae"
     } else {
         {
-#line 1067 "std/truetype/module.ae"
-sx = (((*(double*)aether_slice_at(xs, (int64_t)(first), sizeof(double), "std/truetype/module.ae", 1067)) + (*(double*)aether_slice_at(xs, (int64_t)((first + 1)), sizeof(double), "std/truetype/module.ae", 1067))) * 0.5 * scale);
-#line 1068 "std/truetype/module.ae"
-sy = (((*(double*)aether_slice_at(ys, (int64_t)(first), sizeof(double), "std/truetype/module.ae", 1068)) + (*(double*)aether_slice_at(ys, (int64_t)((first + 1)), sizeof(double), "std/truetype/module.ae", 1068))) * 0.5 * scale);
-#line 1069 "std/truetype/module.ae"
+#line 1789 "std/truetype/module.ae"
+sx = (((*(double*)aether_slice_at(xs, (int64_t)(first), sizeof(double), "std/truetype/module.ae", 1789)) + (*(double*)aether_slice_at(xs, (int64_t)((first + 1)), sizeof(double), "std/truetype/module.ae", 1789))) * 0.5 * scale);
+#line 1790 "std/truetype/module.ae"
+sy = (((*(double*)aether_slice_at(ys, (int64_t)(first), sizeof(double), "std/truetype/module.ae", 1790)) + (*(double*)aether_slice_at(ys, (int64_t)((first + 1)), sizeof(double), "std/truetype/module.ae", 1790))) * 0.5 * scale);
+#line 1791 "std/truetype/module.ae"
 steps = count;
-#line 1070 "std/truetype/module.ae"
+#line 1792 "std/truetype/module.ae"
 from = 1;
         }
     }
-#line 1072 "std/truetype/module.ae"
+#line 1794 "std/truetype/module.ae"
 double cx = sx;
-#line 1073 "std/truetype/module.ae"
+#line 1795 "std/truetype/module.ae"
 double cy = sy;
-#line 1074 "std/truetype/module.ae"
+#line 1796 "std/truetype/module.ae"
 double qx = 0.0;
-#line 1075 "std/truetype/module.ae"
+#line 1797 "std/truetype/module.ae"
 double qy = 0.0;
-#line 1076 "std/truetype/module.ae"
+#line 1798 "std/truetype/module.ae"
 int control = false;
-#line 1077 "std/truetype/module.ae"
+#line 1799 "std/truetype/module.ae"
 int n = 0;
     int i = 0;
     double x = 0;
@@ -205113,16 +207826,16 @@ int n = 0;
 while (n < steps) {
         if (AETHER_RT_DATA_PRESENT(aether_caps_armed) && atomic_load_explicit(&aether_caps_armed, memory_order_relaxed) && aether_exec_poll()) { __aether_abort_call(); break; }
         {
-#line 1079 "std/truetype/module.ae"
-i = (first + _ae_mod_i32((from + n), count, "division_by_zero: division by zero at " "std/truetype/module.ae" ":1079:32"));
-#line 1080 "std/truetype/module.ae"
-x = ((*(double*)aether_slice_at(xs, (int64_t)(i), sizeof(double), "std/truetype/module.ae", 1080)) * scale);
-#line 1081 "std/truetype/module.ae"
-y = ((*(double*)aether_slice_at(ys, (int64_t)(i), sizeof(double), "std/truetype/module.ae", 1081)) * scale);
-#line 1082 "std/truetype/module.ae"
-if ((*(double*)aether_slice_at(ons, (int64_t)(i), sizeof(double), "std/truetype/module.ae", 1082)) > 0.5) {
+#line 1801 "std/truetype/module.ae"
+i = (first + _ae_mod_i32((from + n), count, "division_by_zero: division by zero at " "std/truetype/module.ae" ":1801:32"));
+#line 1802 "std/truetype/module.ae"
+x = ((*(double*)aether_slice_at(xs, (int64_t)(i), sizeof(double), "std/truetype/module.ae", 1802)) * scale);
+#line 1803 "std/truetype/module.ae"
+y = ((*(double*)aether_slice_at(ys, (int64_t)(i), sizeof(double), "std/truetype/module.ae", 1803)) * scale);
+#line 1804 "std/truetype/module.ae"
+if ((*(double*)aether_slice_at(ons, (int64_t)(i), sizeof(double), "std/truetype/module.ae", 1804)) > 0.5) {
                 {
-#line 1083 "std/truetype/module.ae"
+#line 1805 "std/truetype/module.ae"
 if (control) {
                         {
 truetype_add_curve(o, cx, cy, qx, qy, x, y, tolerance);
@@ -205132,44 +207845,44 @@ truetype_add_curve(o, cx, cy, qx, qy, x, y, tolerance);
 truetype_add_line(o, cx, cy, x, y);
                         }
                     }
-#line 1084 "std/truetype/module.ae"
+#line 1806 "std/truetype/module.ae"
 cx = x;
-#line 1085 "std/truetype/module.ae"
+#line 1807 "std/truetype/module.ae"
 cy = y;
-#line 1086 "std/truetype/module.ae"
+#line 1808 "std/truetype/module.ae"
 control = false;
                 }
-#line 1087 "std/truetype/module.ae"
+#line 1809 "std/truetype/module.ae"
             } else {
                 {
-#line 1088 "std/truetype/module.ae"
+#line 1810 "std/truetype/module.ae"
 if (control) {
                         {
-#line 1089 "std/truetype/module.ae"
+#line 1811 "std/truetype/module.ae"
 mx = ((qx + x) * 0.5);
-#line 1090 "std/truetype/module.ae"
+#line 1812 "std/truetype/module.ae"
 my = ((qy + y) * 0.5);
-#line 1091 "std/truetype/module.ae"
+#line 1813 "std/truetype/module.ae"
 truetype_add_curve(o, cx, cy, qx, qy, mx, my, tolerance);
-#line 1092 "std/truetype/module.ae"
+#line 1814 "std/truetype/module.ae"
 cx = mx;
-#line 1093 "std/truetype/module.ae"
+#line 1815 "std/truetype/module.ae"
 cy = my;
                         }
                     }
-#line 1095 "std/truetype/module.ae"
+#line 1817 "std/truetype/module.ae"
 qx = x;
-#line 1096 "std/truetype/module.ae"
+#line 1818 "std/truetype/module.ae"
 qy = y;
-#line 1097 "std/truetype/module.ae"
+#line 1819 "std/truetype/module.ae"
 control = true;
                 }
             }
-#line 1099 "std/truetype/module.ae"
+#line 1821 "std/truetype/module.ae"
 n = (n + 1);
         }
     }
-#line 1101 "std/truetype/module.ae"
+#line 1823 "std/truetype/module.ae"
 if (control) {
         {
 truetype_add_curve(o, cx, cy, qx, qy, sx, sy, tolerance);
@@ -205181,59 +207894,83 @@ truetype_add_line(o, cx, cy, sx, sy);
     }
 }
 
-#line 1108 "std/truetype/module.ae"
+#line 1830 "std/truetype/module.ae"
 static AETHER_MAYBE_UNUSED std_truetype__GlyphOutline* truetype_outline(std_truetype__Typeface* f, int glyph, double scale, double tolerance) {
-#line 1109 "std/truetype/module.ae"
-std_truetype__GlyphPoints* p = truetype_glyph_points(f, glyph);
-#line 1110 "std/truetype/module.ae"
-if (p == NULL) {
+#line 1831 "std/truetype/module.ae"
+if (f == NULL) {
         {
             {
                 std_truetype__GlyphOutline* _builder_ret = NULL;
-#line 1110 "std/truetype/module.ae"
-#line 1110 "std/truetype/module.ae"
+#line 1831 "std/truetype/module.ae"
+#line 1831 "std/truetype/module.ae"
                 return _builder_ret;
             }
         }
     }
-#line 1111 "std/truetype/module.ae"
+#line 1834 "std/truetype/module.ae"
+double fit = 0.0;
+#line 1835 "std/truetype/module.ae"
+double chord = tolerance;
+#line 1836 "std/truetype/module.ae"
+if (f->cff != 0) {
+        {
+#line 1837 "std/truetype/module.ae"
+fit = truetype_least(truetype_cubic_fit(f), (tolerance / scale / 2.0));
+#line 1838 "std/truetype/module.ae"
+chord = (tolerance - (fit * scale));
+        }
+    }
+#line 1840 "std/truetype/module.ae"
+std_truetype__GlyphPoints* p = truetype_points_within(f, glyph, fit);
+#line 1841 "std/truetype/module.ae"
+if (p == NULL) {
+        {
+            {
+                std_truetype__GlyphOutline* _builder_ret = NULL;
+#line 1841 "std/truetype/module.ae"
+#line 1841 "std/truetype/module.ae"
+                return _builder_ret;
+            }
+        }
+    }
+#line 1842 "std/truetype/module.ae"
 std_truetype__GlyphOutline* o = truetype_outline_new();
-#line 1112 "std/truetype/module.ae"
+#line 1843 "std/truetype/module.ae"
 (o->points = p->count);
-#line 1113 "std/truetype/module.ae"
+#line 1844 "std/truetype/module.ae"
 (o->contours = p->contours);
-#line 1114 "std/truetype/module.ae"
+#line 1845 "std/truetype/module.ae"
 AetherSlice ends = aether_slice_view((void*)(p->ends));
     (void)ends;
-#line 1115 "std/truetype/module.ae"
+#line 1846 "std/truetype/module.ae"
 int first = 0;
-#line 1116 "std/truetype/module.ae"
+#line 1847 "std/truetype/module.ae"
 int c = 0;
     int last = 0;
 while (c < p->contours) {
         if (AETHER_RT_DATA_PRESENT(aether_caps_armed) && atomic_load_explicit(&aether_caps_armed, memory_order_relaxed) && aether_exec_poll()) { __aether_abort_call(); break; }
         {
-#line 1118 "std/truetype/module.ae"
-last = (*(int*)aether_slice_at(ends, (int64_t)(c), sizeof(int), "std/truetype/module.ae", 1118));
-#line 1119 "std/truetype/module.ae"
+#line 1849 "std/truetype/module.ae"
+last = (*(int*)aether_slice_at(ends, (int64_t)(c), sizeof(int), "std/truetype/module.ae", 1849));
+#line 1850 "std/truetype/module.ae"
 if ((last - first + 1) >= 2) {
                 {
-truetype_flatten_contour(p, first, (last - first + 1), scale, tolerance, o);
+truetype_flatten_contour(p, first, (last - first + 1), scale, chord, o);
                 }
             }
-#line 1120 "std/truetype/module.ae"
+#line 1851 "std/truetype/module.ae"
 first = (last + 1);
-#line 1121 "std/truetype/module.ae"
+#line 1852 "std/truetype/module.ae"
 c = (c + 1);
         }
     }
-#line 1123 "std/truetype/module.ae"
+#line 1854 "std/truetype/module.ae"
 truetype_points_free(p);
-#line 1124 "std/truetype/module.ae"
+#line 1855 "std/truetype/module.ae"
     {
         std_truetype__GlyphOutline* _builder_ret = o;
-#line 1124 "std/truetype/module.ae"
-#line 1124 "std/truetype/module.ae"
+#line 1855 "std/truetype/module.ae"
+#line 1855 "std/truetype/module.ae"
         return _builder_ret;
     }
 }
@@ -205245,10 +207982,10 @@ static AETHER_MAYBE_UNUSED _tuple_string_string tsid_generate(void) {
     aether_unwind_track_str_place((const void*)&raw, NULL);
     aether_unwind_track_str_place((const void*)&err, NULL);
 #line 41 "std/tsid/module.ae"
-    _tuple_string_int_string _tup814 = cryptography_random_bytes(3);
-    { const char* _tmp_old = raw; raw = _tup814._0; aether_heap_str_free(_tmp_old); }
-    int n = _tup814._1;
-    { const char* _tmp_old = err; err = _tup814._2; aether_heap_str_free(_tmp_old); }
+    _tuple_string_int_string _tup830 = cryptography_random_bytes(3);
+    { const char* _tmp_old = raw; raw = _tup830._0; aether_heap_str_free(_tmp_old); }
+    int n = _tup830._1;
+    { const char* _tmp_old = err; err = _tup830._2; aether_heap_str_free(_tmp_old); }
 #line 42 "std/tsid/module.ae"
 if (!string_equals(err, ((const char*)&_ae_slit_cbf29ce484222325))) {
         {
@@ -205718,10 +208455,10 @@ if ((aether_slice_len_int(buf)) < 0) {
 udp_unbounded(((const char*)&_ae_slit_b280e041de666212));
         }
     }
-_tuple_int_ptr_string _ae_ct1184; 
+_tuple_int_ptr_string _ae_ct1185; 
 #line 236 "std/udp/module.ae"
     {
-        _tuple_int_ptr_string _builder_ret = (_ae_ct1184 = udp_recv_from_raw(sock, ((unsigned char*)(buf).ptr), (aether_slice_len_int(buf))), _ae_ct1184._2 = aether_uniform_heap_str(_ae_ct1184._2, 0), _ae_ct1184);
+        _tuple_int_ptr_string _builder_ret = (_ae_ct1185 = udp_recv_from_raw(sock, ((unsigned char*)(buf).ptr), (aether_slice_len_int(buf))), _ae_ct1185._2 = aether_uniform_heap_str(_ae_ct1185._2, 0), _ae_ct1185);
 #line 236 "std/udp/module.ae"
 #line 236 "std/udp/module.ae"
         return _builder_ret;
@@ -205858,14 +208595,14 @@ if ((aether_slice_len_int(buf)) == 0) {
         }
     }
 #line 310 "std/udp/module.ae"
-    _tuple_int_ptr_string _tup815 = udp_recv_from_raw(sock, ((unsigned char*)(buf).ptr), (aether_slice_len_int(buf)));
-    int n = _tup815._0;
-    void* sender = _tup815._1;
-    { const char* _tmp_old = err; err = aether_uniform_heap_str((const char*)_tup815._2, 0); aether_heap_str_free(_tmp_old); }
-const char* _ae_mv1185; 
+    _tuple_int_ptr_string _tup831 = udp_recv_from_raw(sock, ((unsigned char*)(buf).ptr), (aether_slice_len_int(buf)));
+    int n = _tup831._0;
+    void* sender = _tup831._1;
+    { const char* _tmp_old = err; err = aether_uniform_heap_str((const char*)_tup831._2, 0); aether_heap_str_free(_tmp_old); }
+const char* _ae_mv1186; 
 #line 311 "std/udp/module.ae"
     {
-        _tuple_int_ptr_string _builder_ret = (_tuple_int_ptr_string){n, sender, (_ae_mv1185 = err, err = NULL, _ae_mv1185)};
+        _tuple_int_ptr_string _builder_ret = (_tuple_int_ptr_string){n, sender, (_ae_mv1186 = err, err = NULL, _ae_mv1186)};
 #line 311 "std/udp/module.ae"
         /* deferred */ aether_unwind_forget((const void*)&err); aether_heap_str_free(err); err = NULL;
 #line 311 "std/udp/module.ae"
@@ -205932,10 +208669,10 @@ static AETHER_MAYBE_UNUSED _tuple_string_string ulid_generate(void) {
     aether_unwind_track_str_place((const void*)&raw, NULL);
     aether_unwind_track_str_place((const void*)&err, NULL);
 #line 30 "std/ulid/module.ae"
-    _tuple_string_int_string _tup816 = cryptography_random_bytes(10);
-    { const char* _tmp_old = raw; raw = _tup816._0; aether_heap_str_free(_tmp_old); }
-    int n = _tup816._1;
-    { const char* _tmp_old = err; err = _tup816._2; aether_heap_str_free(_tmp_old); }
+    _tuple_string_int_string _tup832 = cryptography_random_bytes(10);
+    { const char* _tmp_old = raw; raw = _tup832._0; aether_heap_str_free(_tmp_old); }
+    int n = _tup832._1;
+    { const char* _tmp_old = err; err = _tup832._2; aether_heap_str_free(_tmp_old); }
 #line 31 "std/ulid/module.ae"
 if (!string_equals(err, ((const char*)&_ae_slit_cbf29ce484222325))) {
         {
@@ -206669,7 +209406,7 @@ start = 1;
     }
 #line 216 "std/url/module.ae"
 int i = start;
-char* _ad_1164; int _ad_1164_j; const char* _ad_r1186;     int end = 0;
+char* _ad_1164; int _ad_1164_j; const char* _ad_r1187;     int end = 0;
     int eq = 0;
 while (i <= n) {
         if (AETHER_RT_DATA_PRESENT(aether_caps_armed) && atomic_load_explicit(&aether_caps_armed, memory_order_relaxed) && aether_exec_poll()) { __aether_abort_call(); break; }
@@ -206721,9 +209458,9 @@ if (eq < end) {
                         }
                     }
 #line 241 "std/url/module.ae"
-                    _tuple_string_string _tup817 = url_decode(key_raw);
-                    { const char* _tmp_old = key; key = _tup817._0; aether_heap_str_free(_tmp_old); }
-                    { const char* _tmp_old = k_err; k_err = _tup817._1; aether_heap_str_free(_tmp_old); }
+                    _tuple_string_string _tup833 = url_decode(key_raw);
+                    { const char* _tmp_old = key; key = _tup833._0; aether_heap_str_free(_tmp_old); }
+                    { const char* _tmp_old = k_err; k_err = _tup833._1; aether_heap_str_free(_tmp_old); }
 #line 242 "std/url/module.ae"
 if (!string_equals(k_err, ((const char*)&_ae_slit_cbf29ce484222325))) {
                         {
@@ -206746,9 +209483,9 @@ string_list_free(list);
                         }
                     }
 #line 246 "std/url/module.ae"
-                    _tuple_string_string _tup818 = url_decode(val_raw);
-                    { const char* _tmp_old = val; val = _tup818._0; aether_heap_str_free(_tmp_old); }
-                    { const char* _tmp_old = v_err; v_err = _tup818._1; aether_heap_str_free(_tmp_old); }
+                    _tuple_string_string _tup834 = url_decode(val_raw);
+                    { const char* _tmp_old = val; val = _tup834._0; aether_heap_str_free(_tmp_old); }
+                    { const char* _tmp_old = v_err; v_err = _tup834._1; aether_heap_str_free(_tmp_old); }
 #line 247 "std/url/module.ae"
 if (!string_equals(v_err, ((const char*)&_ae_slit_cbf29ce484222325))) {
                         {
@@ -206771,7 +209508,7 @@ string_list_free(list);
                         }
                     }
 #line 251 "std/url/module.ae"
-{ const char* _ae_new = (const char*)((_ad_1164 = (char*)(url__query_key_escape(key)), _ad_1164_j = aether_unwind_track_str_place((const void*)&_ad_1164, NULL), _ad_r1186 = aether_string_adopt(string_concat(_ad_1164, ((const char*)&_ae_slit_af63b04c8601a1c8))), aether_unwind_forget_tok(_ad_1164_j, (const void*)&_ad_1164), aether_heap_str_free(_ad_1164), _ad_r1186)); const char* _tmp_old = entry; entry = _ae_new; aether_heap_str_free(_tmp_old); }
+{ const char* _ae_new = (const char*)((_ad_1164 = (char*)(url__query_key_escape(key)), _ad_1164_j = aether_unwind_track_str_place((const void*)&_ad_1164, NULL), _ad_r1187 = aether_string_adopt(string_concat(_ad_1164, ((const char*)&_ae_slit_af63b04c8601a1c8))), aether_unwind_forget_tok(_ad_1164_j, (const void*)&_ad_1164), aether_heap_str_free(_ad_1164), _ad_r1187)); const char* _tmp_old = entry; entry = _ae_new; aether_heap_str_free(_tmp_old); }
 #line 252 "std/url/module.ae"
 { const char* _ae_new = (const char*)(aether_string_adopt(string_concat(entry, val))); const char* _tmp_old = entry; entry = _ae_new; aether_heap_str_free(_tmp_old); }
 #line 253 "std/url/module.ae"
@@ -206819,10 +209556,10 @@ if ((string_contains(key, ((const char*)&_ae_slit_af63984c86017900)) == 0) && (s
             }
         }
     }
-char* _ad_1165; int _ad_1165_j; const char* _ad_r1187; 
+char* _ad_1165; int _ad_1165_j; const char* _ad_r1188; 
 #line 267 "std/url/module.ae"
     {
-        const char* _builder_ret = (const char*)((_ad_1165 = (char*)(aether_string_adopt(string_replace_all(key, ((const char*)&_ae_slit_af63984c86017900), ((const char*)&_ae_slit_99780417b7176859)))), _ad_1165_j = aether_unwind_track_str_place((const void*)&_ad_1165, NULL), _ad_r1187 = aether_string_adopt(string_replace_all(_ad_1165, ((const char*)&_ae_slit_af63b04c8601a1c8), ((const char*)&_ae_slit_997be117b71b15b7))), aether_unwind_forget_tok(_ad_1165_j, (const void*)&_ad_1165), aether_heap_str_free(_ad_1165), _ad_r1187));
+        const char* _builder_ret = (const char*)((_ad_1165 = (char*)(aether_string_adopt(string_replace_all(key, ((const char*)&_ae_slit_af63984c86017900), ((const char*)&_ae_slit_99780417b7176859)))), _ad_1165_j = aether_unwind_track_str_place((const void*)&_ad_1165, NULL), _ad_r1188 = aether_string_adopt(string_replace_all(_ad_1165, ((const char*)&_ae_slit_af63b04c8601a1c8), ((const char*)&_ae_slit_997be117b71b15b7))), aether_unwind_forget_tok(_ad_1165_j, (const void*)&_ad_1165), aether_heap_str_free(_ad_1165), _ad_r1188));
 #line 267 "std/url/module.ae"
 #line 267 "std/url/module.ae"
         return _builder_ret;
@@ -206837,14 +209574,14 @@ static AETHER_MAYBE_UNUSED const char* url_query_get(void* list, const char* nam
     aether_unwind_track_str_place((const void*)&entry, NULL);
 #line 274 "std/url/module.ae"
 int n = string_list_size(list);
-char* _ad_1166; int _ad_1166_j; const char* _ad_r1188; 
+char* _ad_1166; int _ad_1166_j; const char* _ad_r1189; 
 #line 275 "std/url/module.ae"
-{ const char* _ae_new = (const char*)((_ad_1166 = (char*)(url__query_key_escape(name)), _ad_1166_j = aether_unwind_track_str_place((const void*)&_ad_1166, NULL), _ad_r1188 = aether_string_adopt(string_concat(_ad_1166, ((const char*)&_ae_slit_af63b04c8601a1c8))), aether_unwind_forget_tok(_ad_1166_j, (const void*)&_ad_1166), aether_heap_str_free(_ad_1166), _ad_r1188)); const char* _tmp_old = name_eq; name_eq = _ae_new; aether_heap_str_free(_tmp_old); }
+{ const char* _ae_new = (const char*)((_ad_1166 = (char*)(url__query_key_escape(name)), _ad_1166_j = aether_unwind_track_str_place((const void*)&_ad_1166, NULL), _ad_r1189 = aether_string_adopt(string_concat(_ad_1166, ((const char*)&_ae_slit_af63b04c8601a1c8))), aether_unwind_forget_tok(_ad_1166_j, (const void*)&_ad_1166), aether_heap_str_free(_ad_1166), _ad_r1189)); const char* _tmp_old = name_eq; name_eq = _ae_new; aether_heap_str_free(_tmp_old); }
 #line 276 "std/url/module.ae"
 int name_eq_len = aether_string_length_inline(name_eq);
 #line 277 "std/url/module.ae"
 int i = 0;
-_AE_C11_ONLY(int _eo545;) while (i < n) {
+_AE_C11_ONLY(int _eo552;) while (i < n) {
         if (AETHER_RT_DATA_PRESENT(aether_caps_armed) && atomic_load_explicit(&aether_caps_armed, memory_order_relaxed) && aether_exec_poll()) { __aether_abort_call(); break; }
         {
 #line 279 "std/url/module.ae"
@@ -206854,7 +209591,7 @@ if (string_starts_with(entry, name_eq) == 1) {
                 {
 #line 281 "std/url/module.ae"
                     {
-                        const char* _builder_ret = (const char*)(_AE_SEQ_OPEN _AE_SEQ_LET(_eo545) (aether_string_length_inline(entry)) _AE_SEQ_NEXT aether_string_adopt(string_substring_n(entry, _eo545, name_eq_len, aether_string_length_inline(entry))) _AE_SEQ_CLOSE);
+                        const char* _builder_ret = (const char*)(_AE_SEQ_OPEN _AE_SEQ_LET(_eo552) (aether_string_length_inline(entry)) _AE_SEQ_NEXT aether_string_adopt(string_substring_n(entry, _eo552, name_eq_len, aether_string_length_inline(entry))) _AE_SEQ_CLOSE);
 #line 281 "std/url/module.ae"
                         /* deferred */ aether_unwind_forget((const void*)&entry); aether_heap_str_free(entry); entry = NULL;
                         /* deferred */ aether_unwind_forget((const void*)&name_eq); aether_heap_str_free(name_eq); name_eq = NULL;
@@ -206890,14 +209627,14 @@ static AETHER_MAYBE_UNUSED void* url_query_get_all(void* list, const char* name)
 void* out = string_list_new();
 #line 293 "std/url/module.ae"
 int n = string_list_size(list);
-char* _ad_1167; int _ad_1167_j; const char* _ad_r1189; 
+char* _ad_1167; int _ad_1167_j; const char* _ad_r1190; 
 #line 294 "std/url/module.ae"
-{ const char* _ae_new = (const char*)((_ad_1167 = (char*)(url__query_key_escape(name)), _ad_1167_j = aether_unwind_track_str_place((const void*)&_ad_1167, NULL), _ad_r1189 = aether_string_adopt(string_concat(_ad_1167, ((const char*)&_ae_slit_af63b04c8601a1c8))), aether_unwind_forget_tok(_ad_1167_j, (const void*)&_ad_1167), aether_heap_str_free(_ad_1167), _ad_r1189)); const char* _tmp_old = name_eq; name_eq = _ae_new; aether_heap_str_free(_tmp_old); }
+{ const char* _ae_new = (const char*)((_ad_1167 = (char*)(url__query_key_escape(name)), _ad_1167_j = aether_unwind_track_str_place((const void*)&_ad_1167, NULL), _ad_r1190 = aether_string_adopt(string_concat(_ad_1167, ((const char*)&_ae_slit_af63b04c8601a1c8))), aether_unwind_forget_tok(_ad_1167_j, (const void*)&_ad_1167), aether_heap_str_free(_ad_1167), _ad_r1190)); const char* _tmp_old = name_eq; name_eq = _ae_new; aether_heap_str_free(_tmp_old); }
 #line 295 "std/url/module.ae"
 int name_eq_len = aether_string_length_inline(name_eq);
 #line 296 "std/url/module.ae"
 int i = 0;
-char* _ad_1168; int _ad_1168_j; int _ad_r1190;     int entry_len = 0;
+char* _ad_1168; int _ad_1168_j; int _ad_r1191;     int entry_len = 0;
 while (i < n) {
         if (AETHER_RT_DATA_PRESENT(aether_caps_armed) && atomic_load_explicit(&aether_caps_armed, memory_order_relaxed) && aether_exec_poll()) { __aether_abort_call(); break; }
         {
@@ -206909,7 +209646,7 @@ if (string_starts_with(entry, name_eq) == 1) {
 #line 300 "std/url/module.ae"
 entry_len = aether_string_length_inline(entry);
 #line 301 "std/url/module.ae"
-(_ad_1168 = (char*)(aether_string_adopt(string_substring_n(entry, entry_len, name_eq_len, entry_len))), _ad_1168_j = aether_unwind_track_str_place((const void*)&_ad_1168, NULL), _ad_r1190 = string_list_add(out, _ad_1168), aether_unwind_forget_tok(_ad_1168_j, (const void*)&_ad_1168), aether_heap_str_free(_ad_1168), (void)_ad_r1190);
+(_ad_1168 = (char*)(aether_string_adopt(string_substring_n(entry, entry_len, name_eq_len, entry_len))), _ad_1168_j = aether_unwind_track_str_place((const void*)&_ad_1168, NULL), _ad_r1191 = string_list_add(out, _ad_1168), aether_unwind_forget_tok(_ad_1168_j, (const void*)&_ad_1168), aether_heap_str_free(_ad_1168), (void)_ad_r1191);
                 }
             }
 #line 303 "std/url/module.ae"
@@ -206990,10 +209727,10 @@ static AETHER_MAYBE_UNUSED _tuple_string_string uuid_v4(void) {
     aether_unwind_track_str_place((const void*)&raw, NULL);
     aether_unwind_track_str_place((const void*)&err, NULL);
 #line 55 "std/uuid/module.ae"
-    _tuple_string_int_string _tup819 = cryptography_random_bytes(16);
-    { const char* _tmp_old = raw; raw = _tup819._0; aether_heap_str_free(_tmp_old); }
-    int n = _tup819._1;
-    { const char* _tmp_old = err; err = _tup819._2; aether_heap_str_free(_tmp_old); }
+    _tuple_string_int_string _tup835 = cryptography_random_bytes(16);
+    { const char* _tmp_old = raw; raw = _tup835._0; aether_heap_str_free(_tmp_old); }
+    int n = _tup835._1;
+    { const char* _tmp_old = err; err = _tup835._2; aether_heap_str_free(_tmp_old); }
 #line 56 "std/uuid/module.ae"
 if (!string_equals(err, ((const char*)&_ae_slit_cbf29ce484222325))) {
         {
@@ -207039,10 +209776,10 @@ i = (i + 1);
 bytes_set(buf, 6, ((bytes_get(buf, 6) & 15) | 64));
 #line 74 "std/uuid/module.ae"
 bytes_set(buf, 8, ((bytes_get(buf, 8) & 63) | 128));
-char* _ad_1169; int _ad_1169_j; const char* _ad_r1191; 
+char* _ad_1169; int _ad_1169_j; const char* _ad_r1192; 
 #line 75 "std/uuid/module.ae"
     {
-        _tuple_string_string _builder_ret = (_tuple_string_string){(const char*)((_ad_1169 = (char*)(bytes_finish(buf, 16)), _ad_1169_j = aether_unwind_track_str_place((const void*)&_ad_1169, NULL), _ad_r1191 = uuid_format_uuid(_ad_1169), aether_unwind_forget_tok(_ad_1169_j, (const void*)&_ad_1169), aether_heap_str_free(_ad_1169), _ad_r1191)), ((const char*)&_ae_slit_cbf29ce484222325)};
+        _tuple_string_string _builder_ret = (_tuple_string_string){(const char*)((_ad_1169 = (char*)(bytes_finish(buf, 16)), _ad_1169_j = aether_unwind_track_str_place((const void*)&_ad_1169, NULL), _ad_r1192 = uuid_format_uuid(_ad_1169), aether_unwind_forget_tok(_ad_1169_j, (const void*)&_ad_1169), aether_heap_str_free(_ad_1169), _ad_r1192)), ((const char*)&_ae_slit_cbf29ce484222325)};
 #line 75 "std/uuid/module.ae"
         /* deferred */ aether_unwind_forget((const void*)&err); aether_heap_str_free(err); err = NULL;
         /* deferred */ aether_unwind_forget((const void*)&raw); aether_heap_str_free(raw); raw = NULL;
@@ -207060,10 +209797,10 @@ static AETHER_MAYBE_UNUSED _tuple_string_string uuid_v7(void) {
     aether_unwind_track_str_place((const void*)&raw, NULL);
     aether_unwind_track_str_place((const void*)&err, NULL);
 #line 90 "std/uuid/module.ae"
-    _tuple_string_int_string _tup820 = cryptography_random_bytes(16);
-    { const char* _tmp_old = raw; raw = _tup820._0; aether_heap_str_free(_tmp_old); }
-    int n = _tup820._1;
-    { const char* _tmp_old = err; err = _tup820._2; aether_heap_str_free(_tmp_old); }
+    _tuple_string_int_string _tup836 = cryptography_random_bytes(16);
+    { const char* _tmp_old = raw; raw = _tup836._0; aether_heap_str_free(_tmp_old); }
+    int n = _tup836._1;
+    { const char* _tmp_old = err; err = _tup836._2; aether_heap_str_free(_tmp_old); }
 #line 91 "std/uuid/module.ae"
 if (!string_equals(err, ((const char*)&_ae_slit_cbf29ce484222325))) {
         {
@@ -207123,10 +209860,10 @@ i = (i + 1);
 bytes_set(buf, 6, ((bytes_get(buf, 6) & 15) | 112));
 #line 115 "std/uuid/module.ae"
 bytes_set(buf, 8, ((bytes_get(buf, 8) & 63) | 128));
-char* _ad_1170; int _ad_1170_j; const char* _ad_r1192; 
+char* _ad_1170; int _ad_1170_j; const char* _ad_r1193; 
 #line 116 "std/uuid/module.ae"
     {
-        _tuple_string_string _builder_ret = (_tuple_string_string){(const char*)((_ad_1170 = (char*)(bytes_finish(buf, 16)), _ad_1170_j = aether_unwind_track_str_place((const void*)&_ad_1170, NULL), _ad_r1192 = uuid_format_uuid(_ad_1170), aether_unwind_forget_tok(_ad_1170_j, (const void*)&_ad_1170), aether_heap_str_free(_ad_1170), _ad_r1192)), ((const char*)&_ae_slit_cbf29ce484222325)};
+        _tuple_string_string _builder_ret = (_tuple_string_string){(const char*)((_ad_1170 = (char*)(bytes_finish(buf, 16)), _ad_1170_j = aether_unwind_track_str_place((const void*)&_ad_1170, NULL), _ad_r1193 = uuid_format_uuid(_ad_1170), aether_unwind_forget_tok(_ad_1170_j, (const void*)&_ad_1170), aether_heap_str_free(_ad_1170), _ad_r1193)), ((const char*)&_ae_slit_cbf29ce484222325)};
 #line 116 "std/uuid/module.ae"
         /* deferred */ aether_unwind_forget((const void*)&err); aether_heap_str_free(err); err = NULL;
         /* deferred */ aether_unwind_forget((const void*)&raw); aether_heap_str_free(raw); raw = NULL;
@@ -207208,13 +209945,13 @@ void* d = bytes_data(b);
 #line 131 "std/verify/module.ae"
 int n = bytes_length(b);
 #line 132 "std/verify/module.ae"
-    _tuple_ptr_string _tup821 = verify_open(d, n);
-    void* v = _tup821._0;
-    { const char* _tmp_old = e; e = _tup821._1; aether_heap_str_free(_tmp_old); }
-const char* _ae_mv1193; 
+    _tuple_ptr_string _tup837 = verify_open(d, n);
+    void* v = _tup837._0;
+    { const char* _tmp_old = e; e = _tup837._1; aether_heap_str_free(_tmp_old); }
+const char* _ae_mv1194; 
 #line 133 "std/verify/module.ae"
     {
-        _tuple_ptr_string _builder_ret = (_tuple_ptr_string){v, (_ae_mv1193 = e, e = NULL, _ae_mv1193)};
+        _tuple_ptr_string _builder_ret = (_tuple_ptr_string){v, (_ae_mv1194 = e, e = NULL, _ae_mv1194)};
 #line 133 "std/verify/module.ae"
         /* deferred */ aether_unwind_forget((const void*)&e); aether_heap_str_free(e); e = NULL;
 #line 133 "std/verify/module.ae"
@@ -207652,14 +210389,14 @@ if (n == 0) {
     }
 #line 209 "std/worker/module.ae"
 i = 0;
-_AeClosure _ad_1171; int _ad_1171_j; _AeClosure _ad_1172; int _ad_1172_j; int _ad_r1194;     int slot = 0;
+_AeClosure _ad_1171; int _ad_1171_j; _AeClosure _ad_1172; int _ad_1172_j; int _ad_r1195;     int slot = 0;
 while (i < n) {
         if (AETHER_RT_DATA_PRESENT(aether_caps_armed) && atomic_load_explicit(&aether_caps_armed, memory_order_relaxed) && aether_exec_poll()) { __aether_abort_call(); break; }
         {
 #line 211 "std/worker/module.ae"
-            _tuple_ptr_string _tup822 = list_get(items, i);
-            void* item = _tup822._0;
-            { const char* _tmp_old = _ierr; _ierr = _tup822._1; aether_heap_str_free(_tmp_old); }
+            _tuple_ptr_string _tup838 = list_get(items, i);
+            void* item = _tup838._0;
+            { const char* _tmp_old = _ierr; _ierr = _tup838._1; aether_heap_str_free(_tmp_old); }
 #line 212 "std/worker/module.ae"
 slot = i;
 #line 215 "std/worker/module.ae"
@@ -207681,7 +210418,7 @@ slot = i;
 (_AeClosure){ .fn = (void(*)(void))_closure_fn_5, .env = _aether_make_env_5(out, slot) }
 #endif
 #line 220 "std/worker/module.ae"
-, _ad_1172_j = aether_unwind_track((const void*)&_ad_1172, _aether_closure_drop_unwind), _ad_r1194 = worker_run(_ad_1171, _ad_1172), aether_unwind_forget_tok(_ad_1171_j, (const void*)&_ad_1171), _aether_closure_env_release(_ad_1171.env), aether_unwind_forget_tok(_ad_1172_j, (const void*)&_ad_1172), _aether_closure_env_release(_ad_1172.env), (void)_ad_r1194);
+, _ad_1172_j = aether_unwind_track((const void*)&_ad_1172, _aether_closure_drop_unwind), _ad_r1195 = worker_run(_ad_1171, _ad_1172), aether_unwind_forget_tok(_ad_1171_j, (const void*)&_ad_1171), _aether_closure_env_release(_ad_1171.env), aether_unwind_forget_tok(_ad_1172_j, (const void*)&_ad_1172), _aether_closure_env_release(_ad_1172.env), (void)_ad_r1195);
 #line 222 "std/worker/module.ae"
 i = (i + 1);
         }
@@ -207904,12 +210641,12 @@ static inline AETHER_MAYBE_UNUSED _tuple_string_string xml_pretty(const char* sr
     aether_unwind_track_str_place((const void*)&formatted, NULL);
     aether_unwind_track_str_place((const void*)&err, NULL);
 #line 230 "std/xml/module.ae"
-    _tuple_string_string _tup823 = xml_pretty_tuple(aether_string_data(src), indent);
-    { const char* _tmp_old = formatted; formatted = _tup823._0; aether_heap_str_free(_tmp_old); }
-    { const char* _tmp_old = err; err = _tup823._1; aether_heap_str_free(_tmp_old); }
+    _tuple_string_string _tup839 = xml_pretty_tuple(aether_string_data(src), indent);
+    { const char* _tmp_old = formatted; formatted = _tup839._0; aether_heap_str_free(_tmp_old); }
+    { const char* _tmp_old = err; err = _tup839._1; aether_heap_str_free(_tmp_old); }
 #line 231 "std/xml/module.ae"
     {
-        _AE_AUTO(const char*) _eo546 = (aether_string_adopt(string_concat(formatted, ((const char*)&_ae_slit_cbf29ce484222325)))); _tuple_string_string _builder_ret = (_tuple_string_string){(const char*)(_eo546), (const char*)(aether_string_adopt(string_concat(err, ((const char*)&_ae_slit_cbf29ce484222325))))};
+        _AE_AUTO(const char*) _eo553 = (aether_string_adopt(string_concat(formatted, ((const char*)&_ae_slit_cbf29ce484222325)))); _tuple_string_string _builder_ret = (_tuple_string_string){(const char*)(_eo553), (const char*)(aether_string_adopt(string_concat(err, ((const char*)&_ae_slit_cbf29ce484222325))))};
 #line 231 "std/xml/module.ae"
         /* deferred */ aether_unwind_forget((const void*)&err); aether_heap_str_free(err); err = NULL;
         /* deferred */ aether_unwind_forget((const void*)&formatted); aether_heap_str_free(formatted); formatted = NULL;
@@ -207958,10 +210695,10 @@ if (doc == NULL) {
             }
         }
     }
-const char* _ae_mv1195; 
+const char* _ae_mv1196; 
 #line 55 "std/yaml/module.ae"
     {
-        _tuple_ptr_string _builder_ret = (_tuple_ptr_string){doc, (_ae_mv1195 = ok, ok = NULL, _ae_mv1195)};
+        _tuple_ptr_string _builder_ret = (_tuple_ptr_string){doc, (_ae_mv1196 = ok, ok = NULL, _ae_mv1196)};
 #line 55 "std/yaml/module.ae"
         /* deferred */ aether_unwind_forget((const void*)&ok); aether_heap_str_free(ok); ok = NULL;
 #line 55 "std/yaml/module.ae"
@@ -208036,10 +210773,10 @@ if (raw == NULL) {
             }
         }
     }
-const char* _ae_mv1196; 
+const char* _ae_mv1197; 
 #line 84 "std/yaml/module.ae"
     {
-        _tuple_string_string _builder_ret = (_tuple_string_string){(const char*)(aether_string_adopt(string_concat(raw, ((const char*)&_ae_slit_cbf29ce484222325)))), (_ae_mv1196 = ok, ok = NULL, _ae_mv1196)};
+        _tuple_string_string _builder_ret = (_tuple_string_string){(const char*)(aether_string_adopt(string_concat(raw, ((const char*)&_ae_slit_cbf29ce484222325)))), (_ae_mv1197 = ok, ok = NULL, _ae_mv1197)};
 #line 84 "std/yaml/module.ae"
         /* deferred */ aether_unwind_forget((const void*)&raw); aether_heap_str_free(raw); raw = NULL;
         /* deferred */ aether_unwind_forget((const void*)&ok); aether_heap_str_free(ok); ok = NULL;
@@ -208140,10 +210877,10 @@ if (raw == NULL) {
             }
         }
     }
-const char* _ae_mv1197; 
+const char* _ae_mv1198; 
 #line 124 "std/yaml/module.ae"
     {
-        _tuple_string_string _builder_ret = (_tuple_string_string){(const char*)(aether_string_adopt(string_concat(raw, ((const char*)&_ae_slit_cbf29ce484222325)))), (_ae_mv1197 = ok, ok = NULL, _ae_mv1197)};
+        _tuple_string_string _builder_ret = (_tuple_string_string){(const char*)(aether_string_adopt(string_concat(raw, ((const char*)&_ae_slit_cbf29ce484222325)))), (_ae_mv1198 = ok, ok = NULL, _ae_mv1198)};
 #line 124 "std/yaml/module.ae"
         /* deferred */ aether_unwind_forget((const void*)&raw); aether_heap_str_free(raw); raw = NULL;
         /* deferred */ aether_unwind_forget((const void*)&ok); aether_heap_str_free(ok); ok = NULL;
@@ -208198,10 +210935,10 @@ if (!string_equals(why, ((const char*)&_ae_slit_cbf29ce484222325))) {
             }
         }
     }
-const char* _ae_mv1198; 
+const char* _ae_mv1199; 
 #line 140 "std/yaml/module.ae"
     {
-        _tuple_string_string _builder_ret = (_tuple_string_string){(const char*)(aether_string_adopt(string_concat(raw, ((const char*)&_ae_slit_cbf29ce484222325)))), (_ae_mv1198 = ok, ok = NULL, _ae_mv1198)};
+        _tuple_string_string _builder_ret = (_tuple_string_string){(const char*)(aether_string_adopt(string_concat(raw, ((const char*)&_ae_slit_cbf29ce484222325)))), (_ae_mv1199 = ok, ok = NULL, _ae_mv1199)};
 #line 140 "std/yaml/module.ae"
         /* deferred */ aether_unwind_forget((const void*)&why); aether_heap_str_free(why); why = NULL;
         /* deferred */ aether_unwind_forget((const void*)&raw); aether_heap_str_free(raw); raw = NULL;
@@ -208851,9 +211588,9 @@ bytes_free(buf);
         }
     }
 #line 382 "std/zip/module.ae"
-    _tuple_ptr_string _tup824 = zip_parse_central_dir(buf, len, cd_off, total);
-    void* entries = _tup824._0;
-    { const char* _tmp_old = perr; perr = _tup824._1; aether_heap_str_free(_tmp_old); }
+    _tuple_ptr_string _tup840 = zip_parse_central_dir(buf, len, cd_off, total);
+    void* entries = _tup840._0;
+    { const char* _tmp_old = perr; perr = _tup840._1; aether_heap_str_free(_tmp_old); }
 #line 383 "std/zip/module.ae"
 if (string_equals(perr, ((const char*)&_ae_slit_cbf29ce484222325)) != 1) {
         {
@@ -209231,7 +211968,7 @@ if ((e->comp_size < 0) || (e->comp_size > (blen_l - data_at_l))) {
 int data_at = ((int)(data_at_l));
 #line 500 "std/zip/module.ae"
 int comp = ((int)(e->comp_size));
-const char* _ae_mv1199; 
+const char* _ae_mv1200; 
 #line 502 "std/zip/module.ae"
 if (e->method == ae_const_zip_METHOD_STORED) {
         {
@@ -209273,7 +212010,7 @@ if (((int64_t)got & 0xFFFFFFFF) != ((int64_t)e->crc32 & 0xFFFFFFFF)) {
 { const char* _ae_new = (const char*)(zip_slice_string(b, data_at, comp)); const char* _tmp_old = out; out = _ae_new; aether_heap_str_free(_tmp_old); }
 #line 515 "std/zip/module.ae"
             {
-                _tuple_string_int_string _builder_ret = (_tuple_string_int_string){(_ae_mv1199 = out, out = NULL, _ae_mv1199), comp, ((const char*)&_ae_slit_cbf29ce484222325)};
+                _tuple_string_int_string _builder_ret = (_tuple_string_int_string){(_ae_mv1200 = out, out = NULL, _ae_mv1200), comp, ((const char*)&_ae_slit_cbf29ce484222325)};
 #line 515 "std/zip/module.ae"
                 /* deferred */ aether_unwind_forget((const void*)&ie); aether_heap_str_free(ie); ie = NULL;
                 /* deferred */ aether_unwind_forget((const void*)&body); aether_heap_str_free(body); body = NULL;
@@ -209302,12 +212039,12 @@ if (e->uncomp_size > 2147483647) {
     }
 #line 525 "std/zip/module.ae"
 { const char* _ae_new = (const char*)(zip_slice_string(b, data_at, comp)); const char* _tmp_old = comp_str; comp_str = _ae_new; aether_heap_str_free(_tmp_old); }
-AetherSlice _eo547 = {0}; int _eo547_j = 0; AetherSlice _ad_1173; int _ad_1173_j; _tuple_string_int_string _ad_r1200; 
+AetherSlice _eo554 = {0}; int _eo554_j = 0; AetherSlice _ad_1173; int _ad_1173_j; _tuple_string_int_string _ad_r1201; 
 #line 526 "std/zip/module.ae"
-    _tuple_string_int_string _tup825 = _AE_SEQ_OPEN (void)(aether_unwind_forget_tok(_eo547_j, (const void*)&_eo547), aether_slice_release(&_eo547), _eo547 = (aether_slice_copy(aether_slice_sub(string_bytes(comp_str), (int64_t)(0), (int64_t)(comp), sizeof(unsigned char), "std/zip/module.ae", 526))), _eo547_j = aether_slice_journal((const void*)&_eo547, _eo547, aether_slice_release_at), _eo547) _AE_SEQ_NEXT (_ad_1173 = _eo547, _ad_1173_j = aether_slice_journal((const void*)&_ad_1173, _ad_1173, aether_slice_release_at), _ad_r1200 = zlib_inflate_raw_max(_eo547, ((int)(e->uncomp_size))), aether_unwind_forget_tok(_ad_1173_j, (const void*)&_ad_1173), aether_slice_release_at((const void*)&_ad_1173), _ad_r1200) _AE_SEQ_CLOSE;
-    { const char* _tmp_old = body; body = _tup825._0; aether_heap_str_free(_tmp_old); }
-    int blen2 = _tup825._1;
-    { const char* _tmp_old = ie; ie = _tup825._2; aether_heap_str_free(_tmp_old); }
+    _tuple_string_int_string _tup841 = _AE_SEQ_OPEN (void)(aether_unwind_forget_tok(_eo554_j, (const void*)&_eo554), aether_slice_release(&_eo554), _eo554 = (aether_slice_copy(aether_slice_sub(string_bytes(comp_str), (int64_t)(0), (int64_t)(comp), sizeof(unsigned char), "std/zip/module.ae", 526))), _eo554_j = aether_slice_journal((const void*)&_eo554, _eo554, aether_slice_release_at), _eo554) _AE_SEQ_NEXT (_ad_1173 = _eo554, _ad_1173_j = aether_slice_journal((const void*)&_ad_1173, _ad_1173, aether_slice_release_at), _ad_r1201 = zlib_inflate_raw_max(_eo554, ((int)(e->uncomp_size))), aether_unwind_forget_tok(_ad_1173_j, (const void*)&_ad_1173), aether_slice_release_at((const void*)&_ad_1173), _ad_r1201) _AE_SEQ_CLOSE;
+    { const char* _tmp_old = body; body = _tup841._0; aether_heap_str_free(_tmp_old); }
+    int blen2 = _tup841._1;
+    { const char* _tmp_old = ie; ie = _tup841._2; aether_heap_str_free(_tmp_old); }
 #line 527 "std/zip/module.ae"
 if (string_equals(ie, ((const char*)&_ae_slit_cbf29ce484222325)) != 1) {
         {
@@ -209315,7 +212052,7 @@ if (string_equals(ie, ((const char*)&_ae_slit_cbf29ce484222325)) != 1) {
             {
                 _tuple_string_int_string _builder_ret = (_tuple_string_int_string){((const char*)&_ae_slit_cbf29ce484222325), 0, (const char*)(_aether_interp("zip: %s", (const void*)(ie)))};
 #line 528 "std/zip/module.ae"
-                /* deferred */ aether_unwind_forget_tok(_eo547_j, (const void*)&_eo547); _eo547_j = 0; aether_slice_release(&_eo547);
+                /* deferred */ aether_unwind_forget_tok(_eo554_j, (const void*)&_eo554); _eo554_j = 0; aether_slice_release(&_eo554);
                 /* deferred */ aether_unwind_forget((const void*)&ie); aether_heap_str_free(ie); ie = NULL;
                 /* deferred */ aether_unwind_forget((const void*)&body); aether_heap_str_free(body); body = NULL;
                 /* deferred */ aether_unwind_forget((const void*)&comp_str); aether_heap_str_free(comp_str); comp_str = NULL;
@@ -209332,7 +212069,7 @@ if (((int64_t)(blen2)) != e->uncomp_size) {
             {
                 _tuple_string_int_string _builder_ret = (_tuple_string_int_string){((const char*)&_ae_slit_cbf29ce484222325), 0, ((const char*)&_ae_slit_b3b585477725472f)};
 #line 533 "std/zip/module.ae"
-                /* deferred */ aether_unwind_forget_tok(_eo547_j, (const void*)&_eo547); _eo547_j = 0; aether_slice_release(&_eo547);
+                /* deferred */ aether_unwind_forget_tok(_eo554_j, (const void*)&_eo554); _eo554_j = 0; aether_slice_release(&_eo554);
                 /* deferred */ aether_unwind_forget((const void*)&ie); aether_heap_str_free(ie); ie = NULL;
                 /* deferred */ aether_unwind_forget((const void*)&body); aether_heap_str_free(body); body = NULL;
                 /* deferred */ aether_unwind_forget((const void*)&comp_str); aether_heap_str_free(comp_str); comp_str = NULL;
@@ -209363,7 +212100,7 @@ if (((int64_t)got & 0xFFFFFFFF) != ((int64_t)e->crc32 & 0xFFFFFFFF)) {
             {
                 _tuple_string_int_string _builder_ret = (_tuple_string_int_string){((const char*)&_ae_slit_cbf29ce484222325), 0, ((const char*)&_ae_slit_6fd16e1c43893d8a)};
 #line 541 "std/zip/module.ae"
-                /* deferred */ aether_unwind_forget_tok(_eo547_j, (const void*)&_eo547); _eo547_j = 0; aether_slice_release(&_eo547);
+                /* deferred */ aether_unwind_forget_tok(_eo554_j, (const void*)&_eo554); _eo554_j = 0; aether_slice_release(&_eo554);
                 /* deferred */ aether_unwind_forget((const void*)&ie); aether_heap_str_free(ie); ie = NULL;
                 /* deferred */ aether_unwind_forget((const void*)&body); aether_heap_str_free(body); body = NULL;
                 /* deferred */ aether_unwind_forget((const void*)&comp_str); aether_heap_str_free(comp_str); comp_str = NULL;
@@ -209377,7 +212114,7 @@ if (((int64_t)got & 0xFFFFFFFF) != ((int64_t)e->crc32 & 0xFFFFFFFF)) {
     {
         _tuple_string_int_string _builder_ret = (_tuple_string_int_string){aether_uniform_heap_str((const char*)(body), 0), blen2, ((const char*)&_ae_slit_cbf29ce484222325)};
 #line 543 "std/zip/module.ae"
-        /* deferred */ aether_unwind_forget_tok(_eo547_j, (const void*)&_eo547); _eo547_j = 0; aether_slice_release(&_eo547);
+        /* deferred */ aether_unwind_forget_tok(_eo554_j, (const void*)&_eo554); _eo554_j = 0; aether_slice_release(&_eo554);
         /* deferred */ aether_unwind_forget((const void*)&ie); aether_heap_str_free(ie); ie = NULL;
         /* deferred */ aether_unwind_forget((const void*)&body); aether_heap_str_free(body); body = NULL;
         /* deferred */ aether_unwind_forget((const void*)&comp_str); aether_heap_str_free(comp_str); comp_str = NULL;
@@ -209385,7 +212122,7 @@ if (((int64_t)got & 0xFFFFFFFF) != ((int64_t)e->crc32 & 0xFFFFFFFF)) {
 #line 543 "std/zip/module.ae"
         return _builder_ret;
     }
-    /* deferred */ aether_unwind_forget_tok(_eo547_j, (const void*)&_eo547); _eo547_j = 0; aether_slice_release(&_eo547);
+    /* deferred */ aether_unwind_forget_tok(_eo554_j, (const void*)&_eo554); _eo554_j = 0; aether_slice_release(&_eo554);
     /* deferred */ aether_unwind_forget((const void*)&ie); aether_heap_str_free(ie); ie = NULL;
     /* deferred */ aether_unwind_forget((const void*)&body); aether_heap_str_free(body); body = NULL;
     /* deferred */ aether_unwind_forget((const void*)&comp_str); aether_heap_str_free(comp_str); comp_str = NULL;
@@ -209410,10 +212147,10 @@ bytes_copy_from_bytes(tmp, 0, b, off, len);
 { const char* _ae_new = (const char*)(bytes_to_string(tmp, len)); const char* _tmp_old = s; s = _ae_new; aether_heap_str_free(_tmp_old); }
 #line 553 "std/zip/module.ae"
 bytes_free(tmp);
-const char* _ae_mv1201; 
+const char* _ae_mv1202; 
 #line 554 "std/zip/module.ae"
     {
-        const char* _builder_ret = (_ae_mv1201 = s, s = NULL, _ae_mv1201);
+        const char* _builder_ret = (_ae_mv1202 = s, s = NULL, _ae_mv1202);
 #line 554 "std/zip/module.ae"
         /* deferred */ aether_unwind_forget((const void*)&s); aether_heap_str_free(s); s = NULL;
 #line 554 "std/zip/module.ae"
@@ -209654,10 +212391,10 @@ int lfh_off = w->pos;
 if ((method == ae_const_zip_METHOD_DEFLATE) && (data_len > 0)) {
         {
 #line 729 "std/zip/module.ae"
-            _tuple_string_int_string _tup826 = zlib_deflate_raw(data, level);
-            { const char* _tmp_old = cc; cc = _tup826._0; aether_heap_str_free(_tmp_old); }
-            int cl = _tup826._1;
-            { const char* _tmp_old = derr; derr = _tup826._2; aether_heap_str_free(_tmp_old); }
+            _tuple_string_int_string _tup842 = zlib_deflate_raw(data, level);
+            { const char* _tmp_old = cc; cc = _tup842._0; aether_heap_str_free(_tmp_old); }
+            int cl = _tup842._1;
+            { const char* _tmp_old = derr; derr = _tup842._2; aether_heap_str_free(_tmp_old); }
 #line 730 "std/zip/module.ae"
 if (string_equals(derr, ((const char*)&_ae_slit_cbf29ce484222325)) != 1) {
                 {
@@ -209809,19 +212546,19 @@ nlen = (nlen + 1);
 owns = 1;
         }
     }
-AetherSlice _ad_1174; int _ad_1174_j; const char* _ad_r1202; 
+AetherSlice _ad_1174; int _ad_1174_j; const char* _ad_r1203; 
 #line 796 "std/zip/module.ae"
-{ const char* _ae_new = (const char*)((_ad_1174 = string_bytes(((const char*)&_ae_slit_cbf29ce484222325)), _ad_1174_j = aether_slice_journal((const void*)&_ad_1174, _ad_1174, aether_slice_release_at), _ad_r1202 = zip_w_add_entry(w, dname, nlen, _ad_1174, ae_const_zip_METHOD_STORED, 0), aether_unwind_forget_tok(_ad_1174_j, (const void*)&_ad_1174), aether_slice_release_at((const void*)&_ad_1174), _ad_r1202)); const char* _tmp_old = err; err = _ae_new; aether_heap_str_free(_tmp_old); }
+{ const char* _ae_new = (const char*)((_ad_1174 = string_bytes(((const char*)&_ae_slit_cbf29ce484222325)), _ad_1174_j = aether_slice_journal((const void*)&_ad_1174, _ad_1174, aether_slice_release_at), _ad_r1203 = zip_w_add_entry(w, dname, nlen, _ad_1174, ae_const_zip_METHOD_STORED, 0), aether_unwind_forget_tok(_ad_1174_j, (const void*)&_ad_1174), aether_slice_release_at((const void*)&_ad_1174), _ad_r1203)); const char* _tmp_old = err; err = _ae_new; aether_heap_str_free(_tmp_old); }
 #line 797 "std/zip/module.ae"
 if (owns == 1) {
         {
 (aether_heap_str_free((void*)dname), dname = NULL, (void)0);
         }
     }
-const char* _ae_mv1203; 
+const char* _ae_mv1204; 
 #line 798 "std/zip/module.ae"
     {
-        const char* _builder_ret = (_ae_mv1203 = err, err = NULL, _ae_mv1203);
+        const char* _builder_ret = (_ae_mv1204 = err, err = NULL, _ae_mv1204);
 #line 798 "std/zip/module.ae"
         /* deferred */ aether_unwind_forget((const void*)&err); aether_heap_str_free(err); err = NULL;
         /* deferred */ aether_unwind_forget((const void*)&dname); aether_heap_str_free(dname); dname = NULL;
@@ -210083,10 +212820,10 @@ zip_w_put_u32(w, cd_start);
 zip_w_put_u16(w, 0);
 #line 921 "std/zip/module.ae"
 { const char* _ae_new = (const char*)(bytes_to_string(w->buf, w->pos)); const char* _tmp_old = out; out = _ae_new; aether_heap_str_free(_tmp_old); }
-const char* _ae_mv1204; 
+const char* _ae_mv1205; 
 #line 922 "std/zip/module.ae"
     {
-        _tuple_string_int_string _builder_ret = (_tuple_string_int_string){(_ae_mv1204 = out, out = NULL, _ae_mv1204), w->pos, ((const char*)&_ae_slit_cbf29ce484222325)};
+        _tuple_string_int_string _builder_ret = (_tuple_string_int_string){(_ae_mv1205 = out, out = NULL, _ae_mv1205), w->pos, ((const char*)&_ae_slit_cbf29ce484222325)};
 #line 922 "std/zip/module.ae"
         /* deferred */ aether_unwind_forget((const void*)&out); aether_heap_str_free(out); out = NULL;
 #line 922 "std/zip/module.ae"
@@ -210107,20 +212844,20 @@ static inline AETHER_MAYBE_UNUSED _tuple_string_int_string zip_create(const char
 void* w = zip_writer_new();
 #line 929 "std/zip/module.ae"
 { const char* _ae_new = (const char*)(zip_writer_add(w, name, data, method, level)); const char* _tmp_old = err; err = _ae_new; aether_heap_str_free(_tmp_old); }
-const char* _ae_mv1205; const char* _ae_mv1206; 
+const char* _ae_mv1206; const char* _ae_mv1207; 
 #line 930 "std/zip/module.ae"
 if (string_equals(err, ((const char*)&_ae_slit_cbf29ce484222325)) == 1) {
         {
 #line 935 "std/zip/module.ae"
-            _tuple_string_int_string _tup827 = zip_writer_finish(w);
-            { const char* _tmp_old = out; out = _tup827._0; aether_heap_str_free(_tmp_old); }
-            int outlen = _tup827._1;
-            { const char* _tmp_old = ferr; ferr = _tup827._2; aether_heap_str_free(_tmp_old); }
+            _tuple_string_int_string _tup843 = zip_writer_finish(w);
+            { const char* _tmp_old = out; out = _tup843._0; aether_heap_str_free(_tmp_old); }
+            int outlen = _tup843._1;
+            { const char* _tmp_old = ferr; ferr = _tup843._2; aether_heap_str_free(_tmp_old); }
 #line 936 "std/zip/module.ae"
 zip_writer_free(w);
 #line 937 "std/zip/module.ae"
             {
-                _tuple_string_int_string _builder_ret = (_tuple_string_int_string){(_ae_mv1205 = out, out = NULL, _ae_mv1205), outlen, (_ae_mv1206 = ferr, ferr = NULL, _ae_mv1206)};
+                _tuple_string_int_string _builder_ret = (_tuple_string_int_string){(_ae_mv1206 = out, out = NULL, _ae_mv1206), outlen, (_ae_mv1207 = ferr, ferr = NULL, _ae_mv1207)};
 #line 937 "std/zip/module.ae"
                 /* deferred */ aether_unwind_forget((const void*)&ferr); aether_heap_str_free(ferr); ferr = NULL;
                 /* deferred */ aether_unwind_forget((const void*)&out); aether_heap_str_free(out); out = NULL;
@@ -210280,9 +213017,9 @@ bytes_copy_from_string(ctx->prefix, 0, pfx, plen);
 (ctx->level = level);
 #line 1020 "std/zip/module.ae"
 (ctx->err = NULL);
-_AeClosure _ad_1175; int _ad_1175_j; _tuple_int_string _ad_r1207; 
+_AeClosure _ad_1175; int _ad_1175_j; _tuple_int_string _ad_r1208; 
 #line 1022 "std/zip/module.ae"
-    _tuple_int_string _tup828 = (_ad_1175 = 
+    _tuple_int_string _tup844 = (_ad_1175 = 
 #if AETHER_GCC_COMPAT
 #line 1022 "std/zip/module.ae"
 ({ _closure_env_6* _ae_ce = (_closure_env_6*)_aether_alloc(sizeof(_closure_env_6), 0, "out of memory allocating a closure environment"); _ae_ce->_dtor = _closure_env_6_free; atomic_init(&_ae_ce->_refs, 1); _ae_ce->ctx = ctx; (_AeClosure){ .fn = (void(*)(void))_closure_fn_6, .env = _ae_ce }; })
@@ -210291,9 +213028,9 @@ _AeClosure _ad_1175; int _ad_1175_j; _tuple_int_string _ad_r1207;
 (_AeClosure){ .fn = (void(*)(void))_closure_fn_6, .env = _aether_make_env_6(ctx) }
 #endif
 #line 1022 "std/zip/module.ae"
-, _ad_1175_j = aether_unwind_track((const void*)&_ad_1175, _aether_closure_drop_unwind), _ad_r1207 = fs_walk(fs_root, _ad_1175), aether_unwind_forget_tok(_ad_1175_j, (const void*)&_ad_1175), _aether_closure_env_release(_ad_1175.env), _ad_r1207);
-    int _n = _tup828._0; (void)_n;
-    { const char* _tmp_old = walk_err; walk_err = _tup828._1; aether_heap_str_free(_tmp_old); }
+, _ad_1175_j = aether_unwind_track((const void*)&_ad_1175, _aether_closure_drop_unwind), _ad_r1208 = fs_walk(fs_root, _ad_1175), aether_unwind_forget_tok(_ad_1175_j, (const void*)&_ad_1175), _aether_closure_env_release(_ad_1175.env), _ad_r1208);
+    int _n = _tup844._0; (void)_n;
+    { const char* _tmp_old = walk_err; walk_err = _tup844._1; aether_heap_str_free(_tmp_old); }
 #line 1059 "std/zip/module.ae"
 { const char* _ae_new = ((const char*)&_ae_slit_cbf29ce484222325); const char* _tmp_old = out_err; out_err = _ae_new; aether_heap_str_free(_tmp_old); }
 #line 1060 "std/zip/module.ae"
@@ -210351,10 +213088,10 @@ if (pfx_owned == 1) {
 (aether_heap_str_free((void*)pfx), pfx = NULL, (void)0);
         }
     }
-const char* _ae_mv1208; 
+const char* _ae_mv1209; 
 #line 1074 "std/zip/module.ae"
     {
-        const char* _builder_ret = (_ae_mv1208 = out_err, out_err = NULL, _ae_mv1208);
+        const char* _builder_ret = (_ae_mv1209 = out_err, out_err = NULL, _ae_mv1209);
 #line 1074 "std/zip/module.ae"
         /* deferred */ aether_unwind_forget((const void*)&out_err); aether_heap_str_free(out_err); out_err = NULL;
         /* deferred */ aether_unwind_forget((const void*)&aerr); aether_heap_str_free(aerr); aerr = NULL;
@@ -210664,9 +213401,9 @@ if ((options.preserve_mode != 0) || (options.preserve_mtime != 0)) {
         }
     }
 #line 1212 "std/zip/module.ae"
-    _tuple_ptr_string _tup829 = zip_open(data);
-    void* ar = _tup829._0;
-    { const char* _tmp_old = oerr; oerr = _tup829._1; aether_heap_str_free(_tmp_old); }
+    _tuple_ptr_string _tup845 = zip_open(data);
+    void* ar = _tup845._0;
+    { const char* _tmp_old = oerr; oerr = _tup845._1; aether_heap_str_free(_tmp_old); }
 #line 1213 "std/zip/module.ae"
 if (string_equals(oerr, ((const char*)&_ae_slit_cbf29ce484222325)) != 1) {
         {
@@ -210736,7 +213473,7 @@ int64_t total = 0;
 int n = zip_count(ar);
 #line 1225 "std/zip/module.ae"
 int i = 0;
-AetherSlice _ad_1176; int _ad_1176_j; const char* _ad_r1209;     int64_t usize = 0;
+AetherSlice _ad_1176; int _ad_1176_j; const char* _ad_r1210;     int64_t usize = 0;
     int rlen = 0;
     int sp = 0;
 while (i < n) {
@@ -210881,10 +213618,10 @@ if ((existing == 1) && (options.overwrite == 0)) {
 if (string_equals(out_err, ((const char*)&_ae_slit_cbf29ce484222325)) == 1) {
                             {
 #line 1299 "std/zip/module.ae"
-                                _tuple_string_int_string _tup830 = zip_entry_read(ar, i);
-                                { const char* _tmp_old = body; body = _tup830._0; aether_heap_str_free(_tmp_old); }
-                                int blen = _tup830._1;
-                                { const char* _tmp_old = rerr; rerr = _tup830._2; aether_heap_str_free(_tmp_old); }
+                                _tuple_string_int_string _tup846 = zip_entry_read(ar, i);
+                                { const char* _tmp_old = body; body = _tup846._0; aether_heap_str_free(_tmp_old); }
+                                int blen = _tup846._1;
+                                { const char* _tmp_old = rerr; rerr = _tup846._2; aether_heap_str_free(_tmp_old); }
 #line 1300 "std/zip/module.ae"
 if (string_equals(rerr, ((const char*)&_ae_slit_cbf29ce484222325)) != 1) {
                                     {
@@ -210900,10 +213637,10 @@ if (string_equals(rerr, ((const char*)&_ae_slit_cbf29ce484222325)) != 1) {
 if (existing == 1) {
                                             {
 #line 1305 "std/zip/module.ae"
-                                                _tuple_int_int_string _tup831 = fs_unlink(full);
-                                                int _unlinked = _tup831._0; (void)_unlinked;
-                                                int _unlink_kind = _tup831._1; (void)_unlink_kind;
-                                                { const char* _tmp_old = unlink_msg; unlink_msg = _tup831._2; aether_heap_str_free(_tmp_old); }
+                                                _tuple_int_int_string _tup847 = fs_unlink(full);
+                                                int _unlinked = _tup847._0; (void)_unlinked;
+                                                int _unlink_kind = _tup847._1; (void)_unlink_kind;
+                                                { const char* _tmp_old = unlink_msg; unlink_msg = _tup847._2; aether_heap_str_free(_tmp_old); }
 #line 1306 "std/zip/module.ae"
 { const char* _ae_new = aether_uniform_heap_str((const char*)(unlink_msg), 0); const char* _tmp_old = uerr; uerr = _ae_new; aether_heap_str_free(_tmp_old); }
                                             }
@@ -210918,7 +213655,7 @@ if (string_equals(uerr, ((const char*)&_ae_slit_cbf29ce484222325)) != 1) {
                                         } else {
                                             {
 #line 1311 "std/zip/module.ae"
-{ const char* _ae_new = (const char*)((_ad_1176 = aether_slice_sub(string_bytes(body), (int64_t)(0), (int64_t)(blen), sizeof(unsigned char), "std/zip/module.ae", 1311), _ad_1176_j = aether_slice_journal((const void*)&_ad_1176, _ad_1176, aether_slice_release_at), _ad_r1209 = fs_write_binary(full, _ad_1176), aether_unwind_forget_tok(_ad_1176_j, (const void*)&_ad_1176), aether_slice_release_at((const void*)&_ad_1176), _ad_r1209)); const char* _tmp_old = werr; werr = _ae_new; aether_heap_str_free(_tmp_old); }
+{ const char* _ae_new = (const char*)((_ad_1176 = aether_slice_sub(string_bytes(body), (int64_t)(0), (int64_t)(blen), sizeof(unsigned char), "std/zip/module.ae", 1311), _ad_1176_j = aether_slice_journal((const void*)&_ad_1176, _ad_1176, aether_slice_release_at), _ad_r1210 = fs_write_binary(full, _ad_1176), aether_unwind_forget_tok(_ad_1176_j, (const void*)&_ad_1176), aether_slice_release_at((const void*)&_ad_1176), _ad_r1210)); const char* _tmp_old = werr; werr = _ae_new; aether_heap_str_free(_tmp_old); }
 #line 1312 "std/zip/module.ae"
 if (string_equals(werr, ((const char*)&_ae_slit_cbf29ce484222325)) != 1) {
                                                     {
@@ -211009,10 +213746,10 @@ static inline AETHER_MAYBE_UNUSED const char* zip_extract_file(const char* zip_p
     aether_unwind_track_str_place((const void*)&rerr, NULL);
     aether_unwind_track_str_place((const void*)&err, NULL);
 #line 1337 "std/zip/module.ae"
-    _tuple_string_int_string _tup832 = fs_read_binary(zip_path);
-    { const char* _tmp_old = data; data = _tup832._0; aether_heap_str_free(_tmp_old); }
-    int len = _tup832._1;
-    { const char* _tmp_old = rerr; rerr = _tup832._2; aether_heap_str_free(_tmp_old); }
+    _tuple_string_int_string _tup848 = fs_read_binary(zip_path);
+    { const char* _tmp_old = data; data = _tup848._0; aether_heap_str_free(_tmp_old); }
+    int len = _tup848._1;
+    { const char* _tmp_old = rerr; rerr = _tup848._2; aether_heap_str_free(_tmp_old); }
 #line 1338 "std/zip/module.ae"
 if (string_equals(rerr, ((const char*)&_ae_slit_cbf29ce484222325)) != 1) {
         {
@@ -211028,15 +213765,15 @@ if (string_equals(rerr, ((const char*)&_ae_slit_cbf29ce484222325)) != 1) {
             }
         }
     }
-AetherSlice _ad_1177; int _ad_1177_j; const char* _ad_r1210; 
+AetherSlice _ad_1177; int _ad_1177_j; const char* _ad_r1211; 
 #line 1341 "std/zip/module.ae"
-{ const char* _ae_new = (const char*)((_ad_1177 = aether_slice_sub(string_bytes(data), (int64_t)(0), (int64_t)(len), sizeof(unsigned char), "std/zip/module.ae", 1341), _ad_1177_j = aether_slice_journal((const void*)&_ad_1177, _ad_1177, aether_slice_release_at), _ad_r1210 = zip_extract(_ad_1177, dest_dir, options), aether_unwind_forget_tok(_ad_1177_j, (const void*)&_ad_1177), aether_slice_release_at((const void*)&_ad_1177), _ad_r1210)); const char* _tmp_old = err; err = _ae_new; aether_heap_str_free(_tmp_old); }
+{ const char* _ae_new = (const char*)((_ad_1177 = aether_slice_sub(string_bytes(data), (int64_t)(0), (int64_t)(len), sizeof(unsigned char), "std/zip/module.ae", 1341), _ad_1177_j = aether_slice_journal((const void*)&_ad_1177, _ad_1177, aether_slice_release_at), _ad_r1211 = zip_extract(_ad_1177, dest_dir, options), aether_unwind_forget_tok(_ad_1177_j, (const void*)&_ad_1177), aether_slice_release_at((const void*)&_ad_1177), _ad_r1211)); const char* _tmp_old = err; err = _ae_new; aether_heap_str_free(_tmp_old); }
 #line 1342 "std/zip/module.ae"
 (aether_heap_str_free((void*)data), data = NULL, (void)0);
-const char* _ae_mv1211; 
+const char* _ae_mv1212; 
 #line 1343 "std/zip/module.ae"
     {
-        const char* _builder_ret = (_ae_mv1211 = err, err = NULL, _ae_mv1211);
+        const char* _builder_ret = (_ae_mv1212 = err, err = NULL, _ae_mv1212);
 #line 1343 "std/zip/module.ae"
         /* deferred */ aether_unwind_forget((const void*)&err); aether_heap_str_free(err); err = NULL;
         /* deferred */ aether_unwind_forget((const void*)&rerr); aether_heap_str_free(rerr); rerr = NULL;
@@ -211112,10 +213849,10 @@ int n = zlib_get_deflate_length();
 { const char* _ae_new = (const char*)(aether_string_adopt(string_new_with_length(raw, n))); const char* _tmp_old = owned; owned = _ae_new; aether_heap_str_free(_tmp_old); }
 #line 114 "std/zlib/module.ae"
 zlib_release_deflate();
-const char* _ae_mv1212; 
+const char* _ae_mv1213; 
 #line 115 "std/zlib/module.ae"
     {
-        _tuple_string_int_string _builder_ret = (_tuple_string_int_string){(_ae_mv1212 = owned, owned = NULL, _ae_mv1212), n, ((const char*)&_ae_slit_cbf29ce484222325)};
+        _tuple_string_int_string _builder_ret = (_tuple_string_int_string){(_ae_mv1213 = owned, owned = NULL, _ae_mv1213), n, ((const char*)&_ae_slit_cbf29ce484222325)};
 #line 115 "std/zlib/module.ae"
         /* deferred */ aether_unwind_forget((const void*)&owned); aether_heap_str_free(owned); owned = NULL;
 #line 115 "std/zlib/module.ae"
@@ -211170,10 +213907,10 @@ int n = zlib_get_inflate_length();
 { const char* _ae_new = (const char*)(aether_string_adopt(string_new_with_length(raw, n))); const char* _tmp_old = owned; owned = _ae_new; aether_heap_str_free(_tmp_old); }
 #line 135 "std/zlib/module.ae"
 zlib_release_inflate();
-const char* _ae_mv1213; 
+const char* _ae_mv1214; 
 #line 136 "std/zlib/module.ae"
     {
-        _tuple_string_int_string _builder_ret = (_tuple_string_int_string){(_ae_mv1213 = owned, owned = NULL, _ae_mv1213), n, ((const char*)&_ae_slit_cbf29ce484222325)};
+        _tuple_string_int_string _builder_ret = (_tuple_string_int_string){(_ae_mv1214 = owned, owned = NULL, _ae_mv1214), n, ((const char*)&_ae_slit_cbf29ce484222325)};
 #line 136 "std/zlib/module.ae"
         /* deferred */ aether_unwind_forget((const void*)&owned); aether_heap_str_free(owned); owned = NULL;
 #line 136 "std/zlib/module.ae"
@@ -211228,10 +213965,10 @@ int n = zlib_get_deflate_length();
 { const char* _ae_new = (const char*)(aether_string_adopt(string_new_with_length(raw, n))); const char* _tmp_old = owned; owned = _ae_new; aether_heap_str_free(_tmp_old); }
 #line 153 "std/zlib/module.ae"
 zlib_release_deflate();
-const char* _ae_mv1214; 
+const char* _ae_mv1215; 
 #line 154 "std/zlib/module.ae"
     {
-        _tuple_string_int_string _builder_ret = (_tuple_string_int_string){(_ae_mv1214 = owned, owned = NULL, _ae_mv1214), n, ((const char*)&_ae_slit_cbf29ce484222325)};
+        _tuple_string_int_string _builder_ret = (_tuple_string_int_string){(_ae_mv1215 = owned, owned = NULL, _ae_mv1215), n, ((const char*)&_ae_slit_cbf29ce484222325)};
 #line 154 "std/zlib/module.ae"
         /* deferred */ aether_unwind_forget((const void*)&owned); aether_heap_str_free(owned); owned = NULL;
 #line 154 "std/zlib/module.ae"
@@ -211286,10 +214023,10 @@ int n = zlib_get_inflate_length();
 { const char* _ae_new = (const char*)(aether_string_adopt(string_new_with_length(raw, n))); const char* _tmp_old = owned; owned = _ae_new; aether_heap_str_free(_tmp_old); }
 #line 169 "std/zlib/module.ae"
 zlib_release_inflate();
-const char* _ae_mv1215; 
+const char* _ae_mv1216; 
 #line 170 "std/zlib/module.ae"
     {
-        _tuple_string_int_string _builder_ret = (_tuple_string_int_string){(_ae_mv1215 = owned, owned = NULL, _ae_mv1215), n, ((const char*)&_ae_slit_cbf29ce484222325)};
+        _tuple_string_int_string _builder_ret = (_tuple_string_int_string){(_ae_mv1216 = owned, owned = NULL, _ae_mv1216), n, ((const char*)&_ae_slit_cbf29ce484222325)};
 #line 170 "std/zlib/module.ae"
         /* deferred */ aether_unwind_forget((const void*)&owned); aether_heap_str_free(owned); owned = NULL;
 #line 170 "std/zlib/module.ae"
@@ -211344,10 +214081,10 @@ int n = zlib_get_deflate_length();
 { const char* _ae_new = (const char*)(aether_string_adopt(string_new_with_length(raw, n))); const char* _tmp_old = owned; owned = _ae_new; aether_heap_str_free(_tmp_old); }
 #line 190 "std/zlib/module.ae"
 zlib_release_deflate();
-const char* _ae_mv1216; 
+const char* _ae_mv1217; 
 #line 191 "std/zlib/module.ae"
     {
-        _tuple_string_int_string _builder_ret = (_tuple_string_int_string){(_ae_mv1216 = owned, owned = NULL, _ae_mv1216), n, ((const char*)&_ae_slit_cbf29ce484222325)};
+        _tuple_string_int_string _builder_ret = (_tuple_string_int_string){(_ae_mv1217 = owned, owned = NULL, _ae_mv1217), n, ((const char*)&_ae_slit_cbf29ce484222325)};
 #line 191 "std/zlib/module.ae"
         /* deferred */ aether_unwind_forget((const void*)&owned); aether_heap_str_free(owned); owned = NULL;
 #line 191 "std/zlib/module.ae"
@@ -211402,10 +214139,10 @@ int n = zlib_get_inflate_length();
 { const char* _ae_new = (const char*)(aether_string_adopt(string_new_with_length(raw, n))); const char* _tmp_old = owned; owned = _ae_new; aether_heap_str_free(_tmp_old); }
 #line 210 "std/zlib/module.ae"
 zlib_release_inflate();
-const char* _ae_mv1217; 
+const char* _ae_mv1218; 
 #line 211 "std/zlib/module.ae"
     {
-        _tuple_string_int_string _builder_ret = (_tuple_string_int_string){(_ae_mv1217 = owned, owned = NULL, _ae_mv1217), n, ((const char*)&_ae_slit_cbf29ce484222325)};
+        _tuple_string_int_string _builder_ret = (_tuple_string_int_string){(_ae_mv1218 = owned, owned = NULL, _ae_mv1218), n, ((const char*)&_ae_slit_cbf29ce484222325)};
 #line 211 "std/zlib/module.ae"
         /* deferred */ aether_unwind_forget((const void*)&owned); aether_heap_str_free(owned); owned = NULL;
 #line 211 "std/zlib/module.ae"
@@ -211473,10 +214210,10 @@ int n = zlib_get_inflate_length();
 { const char* _ae_new = (const char*)(aether_string_adopt(string_new_with_length(raw, n))); const char* _tmp_old = owned; owned = _ae_new; aether_heap_str_free(_tmp_old); }
 #line 234 "std/zlib/module.ae"
 zlib_release_inflate();
-const char* _ae_mv1218; 
+const char* _ae_mv1219; 
 #line 235 "std/zlib/module.ae"
     {
-        _tuple_string_int_string _builder_ret = (_tuple_string_int_string){(_ae_mv1218 = owned, owned = NULL, _ae_mv1218), n, ((const char*)&_ae_slit_cbf29ce484222325)};
+        _tuple_string_int_string _builder_ret = (_tuple_string_int_string){(_ae_mv1219 = owned, owned = NULL, _ae_mv1219), n, ((const char*)&_ae_slit_cbf29ce484222325)};
 #line 235 "std/zlib/module.ae"
         /* deferred */ aether_unwind_forget((const void*)&owned); aether_heap_str_free(owned); owned = NULL;
 #line 235 "std/zlib/module.ae"
@@ -211578,10 +214315,10 @@ if (ok == 0) {
             }
         }
     }
-_tuple_string_int_string _ae_ct1219; 
+_tuple_string_int_string _ae_ct1220; 
 #line 292 "std/zlib/module.ae"
     {
-        _tuple_string_int_string _builder_ret = (_ae_ct1219 = zlib_stream_take(handle), _ae_ct1219);
+        _tuple_string_int_string _builder_ret = (_ae_ct1220 = zlib_stream_take(handle), _ae_ct1220);
 #line 292 "std/zlib/module.ae"
 #line 292 "std/zlib/module.ae"
         return _builder_ret;
@@ -211614,10 +214351,10 @@ if (ok == 0) {
             }
         }
     }
-_tuple_string_int_string _ae_ct1220; 
+_tuple_string_int_string _ae_ct1221; 
 #line 302 "std/zlib/module.ae"
     {
-        _tuple_string_int_string _builder_ret = (_ae_ct1220 = zlib_stream_take(handle), _ae_ct1220);
+        _tuple_string_int_string _builder_ret = (_ae_ct1221 = zlib_stream_take(handle), _ae_ct1221);
 #line 302 "std/zlib/module.ae"
 #line 302 "std/zlib/module.ae"
         return _builder_ret;
@@ -211650,10 +214387,10 @@ if (ok == 0) {
             }
         }
     }
-_tuple_string_int_string _ae_ct1221; 
+_tuple_string_int_string _ae_ct1222; 
 #line 312 "std/zlib/module.ae"
     {
-        _tuple_string_int_string _builder_ret = (_ae_ct1221 = zlib_stream_take(handle), _ae_ct1221);
+        _tuple_string_int_string _builder_ret = (_ae_ct1222 = zlib_stream_take(handle), _ae_ct1222);
 #line 312 "std/zlib/module.ae"
 #line 312 "std/zlib/module.ae"
         return _builder_ret;
@@ -211682,10 +214419,10 @@ if (n == 0) {
     }
 #line 321 "std/zlib/module.ae"
 { const char* _ae_new = (const char*)(aether_string_adopt(string_new_with_length(raw, n))); const char* _tmp_old = owned; owned = _ae_new; aether_heap_str_free(_tmp_old); }
-const char* _ae_mv1222; 
+const char* _ae_mv1223; 
 #line 322 "std/zlib/module.ae"
     {
-        _tuple_string_int_string _builder_ret = (_tuple_string_int_string){(_ae_mv1222 = owned, owned = NULL, _ae_mv1222), n, ((const char*)&_ae_slit_cbf29ce484222325)};
+        _tuple_string_int_string _builder_ret = (_tuple_string_int_string){(_ae_mv1223 = owned, owned = NULL, _ae_mv1223), n, ((const char*)&_ae_slit_cbf29ce484222325)};
 #line 322 "std/zlib/module.ae"
         /* deferred */ aether_unwind_forget((const void*)&owned); aether_heap_str_free(owned); owned = NULL;
 #line 322 "std/zlib/module.ae"
@@ -211767,10 +214504,10 @@ int n = zstd_get_compress_length();
 { const char* _ae_new = (const char*)(aether_string_adopt(string_new_with_length(raw, n))); const char* _tmp_old = owned; owned = _ae_new; aether_heap_str_free(_tmp_old); }
 #line 87 "std/zstd/module.ae"
 zstd_release_compress();
-const char* _ae_mv1223; 
+const char* _ae_mv1224; 
 #line 88 "std/zstd/module.ae"
     {
-        _tuple_string_int_string _builder_ret = (_tuple_string_int_string){(_ae_mv1223 = owned, owned = NULL, _ae_mv1223), n, ((const char*)&_ae_slit_cbf29ce484222325)};
+        _tuple_string_int_string _builder_ret = (_tuple_string_int_string){(_ae_mv1224 = owned, owned = NULL, _ae_mv1224), n, ((const char*)&_ae_slit_cbf29ce484222325)};
 #line 88 "std/zstd/module.ae"
         /* deferred */ aether_unwind_forget((const void*)&owned); aether_heap_str_free(owned); owned = NULL;
 #line 88 "std/zstd/module.ae"
@@ -211848,10 +214585,10 @@ if (ok == 0) {
             }
         }
     }
-_tuple_string_int_string _ae_ct1224; 
+_tuple_string_int_string _ae_ct1225; 
 #line 113 "std/zstd/module.ae"
     {
-        _tuple_string_int_string _builder_ret = (_ae_ct1224 = zstd_stream_take(handle), _ae_ct1224);
+        _tuple_string_int_string _builder_ret = (_ae_ct1225 = zstd_stream_take(handle), _ae_ct1225);
 #line 113 "std/zstd/module.ae"
 #line 113 "std/zstd/module.ae"
         return _builder_ret;
@@ -211884,10 +214621,10 @@ if (ok == 0) {
             }
         }
     }
-_tuple_string_int_string _ae_ct1225; 
+_tuple_string_int_string _ae_ct1226; 
 #line 122 "std/zstd/module.ae"
     {
-        _tuple_string_int_string _builder_ret = (_ae_ct1225 = zstd_stream_take(handle), _ae_ct1225);
+        _tuple_string_int_string _builder_ret = (_ae_ct1226 = zstd_stream_take(handle), _ae_ct1226);
 #line 122 "std/zstd/module.ae"
 #line 122 "std/zstd/module.ae"
         return _builder_ret;
@@ -211920,10 +214657,10 @@ if (ok == 0) {
             }
         }
     }
-_tuple_string_int_string _ae_ct1226; 
+_tuple_string_int_string _ae_ct1227; 
 #line 131 "std/zstd/module.ae"
     {
-        _tuple_string_int_string _builder_ret = (_ae_ct1226 = zstd_stream_take(handle), _ae_ct1226);
+        _tuple_string_int_string _builder_ret = (_ae_ct1227 = zstd_stream_take(handle), _ae_ct1227);
 #line 131 "std/zstd/module.ae"
 #line 131 "std/zstd/module.ae"
         return _builder_ret;
@@ -211952,10 +214689,10 @@ if (n == 0) {
     }
 #line 140 "std/zstd/module.ae"
 { const char* _ae_new = (const char*)(aether_string_adopt(string_new_with_length(raw, n))); const char* _tmp_old = owned; owned = _ae_new; aether_heap_str_free(_tmp_old); }
-const char* _ae_mv1227; 
+const char* _ae_mv1228; 
 #line 141 "std/zstd/module.ae"
     {
-        _tuple_string_int_string _builder_ret = (_tuple_string_int_string){(_ae_mv1227 = owned, owned = NULL, _ae_mv1227), n, ((const char*)&_ae_slit_cbf29ce484222325)};
+        _tuple_string_int_string _builder_ret = (_tuple_string_int_string){(_ae_mv1228 = owned, owned = NULL, _ae_mv1228), n, ((const char*)&_ae_slit_cbf29ce484222325)};
 #line 141 "std/zstd/module.ae"
         /* deferred */ aether_unwind_forget((const void*)&owned); aether_heap_str_free(owned); owned = NULL;
 #line 141 "std/zstd/module.ae"
@@ -212327,11 +215064,11 @@ if ((p->pos + n) > p->len) {
     }
 #line 149 "std/jsonpath/parser.ae"
 int i = 0;
-_AE_C11_ONLY(int _eo548;) while (i < n) {
+_AE_C11_ONLY(int _eo555;) while (i < n) {
         if (AETHER_RT_DATA_PRESENT(aether_caps_armed) && atomic_load_explicit(&aether_caps_armed, memory_order_relaxed) && aether_exec_poll()) { __aether_abort_call(); break; }
         {
 #line 151 "std/jsonpath/parser.ae"
-if (_AE_SEQ_OPEN _AE_SEQ_LET(_eo548) (string_char_at_n(p->input, p->len, p->pos + i)) _AE_SEQ_NEXT (_eo548 != aether_string_char_at_inline(s, i)) _AE_SEQ_CLOSE) {
+if (_AE_SEQ_OPEN _AE_SEQ_LET(_eo555) (string_char_at_n(p->input, p->len, p->pos + i)) _AE_SEQ_NEXT (_eo555 != aether_string_char_at_inline(s, i)) _AE_SEQ_CLOSE) {
                 {
                     {
                         int _builder_ret = 0;
@@ -212356,12 +215093,12 @@ i = (i + 1);
 
 #line 158 "std/jsonpath/parser.ae"
 static inline AETHER_MAYBE_UNUSED int parser__match_str(std_jsonpath_parser__Parser* p, const char* s) {
-_AE_C11_ONLY(int _eo549;) 
+_AE_C11_ONLY(int _eo556;) 
 #line 159 "std/jsonpath/parser.ae"
 if (parser__starts_with(p, s) == 1) {
         {
 #line 160 "std/jsonpath/parser.ae"
-(p->pos = _AE_SEQ_OPEN _AE_SEQ_LET(_eo549) (p->pos) _AE_SEQ_NEXT (_eo549 + aether_string_length_inline(s)) _AE_SEQ_CLOSE);
+(p->pos = _AE_SEQ_OPEN _AE_SEQ_LET(_eo556) (p->pos) _AE_SEQ_NEXT (_eo556 + aether_string_length_inline(s)) _AE_SEQ_CLOSE);
 #line 161 "std/jsonpath/parser.ae"
             {
                 int _builder_ret = 1;
@@ -212588,12 +215325,12 @@ if (end > p->len) {
 end = p->len;
         }
     }
-char* _ad_1178; int _ad_1178_j; const char* _ad_r1228; 
+char* _ad_1178; int _ad_1178_j; const char* _ad_r1229; 
 #line 257 "std/jsonpath/parser.ae"
-{ const char* _ae_new = (const char*)((_ad_1178 = (char*)aether_uniform_heap_str((const char*)(p->input), 0), _ad_1178_j = aether_unwind_track_str_place((const void*)&_ad_1178, NULL), _ad_r1228 = aether_string_adopt(string_substring_n(_ad_1178, p->len, start, pos)), aether_unwind_forget_tok(_ad_1178_j, (const void*)&_ad_1178), aether_heap_str_free(_ad_1178), _ad_r1228)); const char* _tmp_old = before; before = _ae_new; aether_heap_str_free(_tmp_old); }
-char* _ad_1179; int _ad_1179_j; const char* _ad_r1229; 
+{ const char* _ae_new = (const char*)((_ad_1178 = (char*)aether_uniform_heap_str((const char*)(p->input), 0), _ad_1178_j = aether_unwind_track_str_place((const void*)&_ad_1178, NULL), _ad_r1229 = aether_string_adopt(string_substring_n(_ad_1178, p->len, start, pos)), aether_unwind_forget_tok(_ad_1178_j, (const void*)&_ad_1178), aether_heap_str_free(_ad_1178), _ad_r1229)); const char* _tmp_old = before; before = _ae_new; aether_heap_str_free(_tmp_old); }
+char* _ad_1179; int _ad_1179_j; const char* _ad_r1230; 
 #line 258 "std/jsonpath/parser.ae"
-{ const char* _ae_new = (const char*)((_ad_1179 = (char*)aether_uniform_heap_str((const char*)(p->input), 0), _ad_1179_j = aether_unwind_track_str_place((const void*)&_ad_1179, NULL), _ad_r1229 = aether_string_adopt(string_substring_n(_ad_1179, p->len, pos, end)), aether_unwind_forget_tok(_ad_1179_j, (const void*)&_ad_1179), aether_heap_str_free(_ad_1179), _ad_r1229)); const char* _tmp_old = after; after = _ae_new; aether_heap_str_free(_tmp_old); }
+{ const char* _ae_new = (const char*)((_ad_1179 = (char*)aether_uniform_heap_str((const char*)(p->input), 0), _ad_1179_j = aether_unwind_track_str_place((const void*)&_ad_1179, NULL), _ad_r1230 = aether_string_adopt(string_substring_n(_ad_1179, p->len, pos, end)), aether_unwind_forget_tok(_ad_1179_j, (const void*)&_ad_1179), aether_heap_str_free(_ad_1179), _ad_r1230)); const char* _tmp_old = after; after = _ae_new; aether_heap_str_free(_tmp_old); }
 #line 260 "std/jsonpath/parser.ae"
 { const char* _ae_new = ((const char*)&_ae_slit_cbf29ce484222325); const char* _tmp_old = left_ell; left_ell = _ae_new; aether_heap_str_free(_tmp_old); }
 #line 261 "std/jsonpath/parser.ae"
@@ -212610,9 +215347,9 @@ if (end < p->len) {
 { const char* _ae_new = ((const char*)&_ae_slit_f7d93e17ec4b1219); const char* _tmp_old = right_ell; right_ell = _ae_new; aether_heap_str_free(_tmp_old); }
         }
     }
-_AE_C11_ONLY(int _eo550;) 
+_AE_C11_ONLY(int _eo557;) 
 #line 265 "std/jsonpath/parser.ae"
-int pad = _AE_SEQ_OPEN _AE_SEQ_LET(_eo550) (aether_string_length_inline(left_ell)) _AE_SEQ_NEXT (_eo550 + aether_string_length_inline(before)) _AE_SEQ_CLOSE;
+int pad = _AE_SEQ_OPEN _AE_SEQ_LET(_eo557) (aether_string_length_inline(left_ell)) _AE_SEQ_NEXT (_eo557 + aether_string_length_inline(before)) _AE_SEQ_CLOSE;
 #line 266 "std/jsonpath/parser.ae"
 { const char* _ae_new = (const char*)(aether_string_adopt(string_pad_start(((const char*)&_ae_slit_af64134c86024a01), (pad + 1), 32))); const char* _tmp_old = caret; caret = _ae_new; aether_heap_str_free(_tmp_old); }
 #line 268 "std/jsonpath/parser.ae"
@@ -212804,14 +215541,14 @@ parser__parse_bracketed_into(p, seg);
             }
         }
     }
-_AE_C11_ONLY(void* _eo551;) 
+_AE_C11_ONLY(void* _eo558;) 
 #line 341 "std/jsonpath/parser.ae"
 if (parser__peek(p) == 42) {
         {
 #line 342 "std/jsonpath/parser.ae"
 (p->pos = (p->pos + 1));
 #line 343 "std/jsonpath/parser.ae"
-_AE_SEQ_OPEN _AE_SEQ_LET(_eo551) (((std_jsonpath_model__Segment*)(seg))->selectors) _AE_SEQ_NEXT list_add_raw(_eo551, model_new_selector(ae_const_model_SEL_WILDCARD)) _AE_SEQ_CLOSE;
+_AE_SEQ_OPEN _AE_SEQ_LET(_eo558) (((std_jsonpath_model__Segment*)(seg))->selectors) _AE_SEQ_NEXT list_add_raw(_eo558, model_new_selector(ae_const_model_SEL_WILDCARD)) _AE_SEQ_CLOSE;
 #line 344 "std/jsonpath/parser.ae"
             {
                 void* _builder_ret = seg;
@@ -212864,14 +215601,14 @@ static inline AETHER_MAYBE_UNUSED void* parser__parse_child_dot(std_jsonpath_par
     aether_unwind_track_str_place((const void*)&name, NULL);
 #line 361 "std/jsonpath/parser.ae"
 void* seg = model_new_segment(ae_const_model_SEG_CHILD);
-_AE_C11_ONLY(void* _eo552;) 
+_AE_C11_ONLY(void* _eo559;) 
 #line 362 "std/jsonpath/parser.ae"
 if (parser__peek(p) == 42) {
         {
 #line 363 "std/jsonpath/parser.ae"
 (p->pos = (p->pos + 1));
 #line 364 "std/jsonpath/parser.ae"
-_AE_SEQ_OPEN _AE_SEQ_LET(_eo552) (((std_jsonpath_model__Segment*)(seg))->selectors) _AE_SEQ_NEXT list_add_raw(_eo552, model_new_selector(ae_const_model_SEL_WILDCARD)) _AE_SEQ_CLOSE;
+_AE_SEQ_OPEN _AE_SEQ_LET(_eo559) (((std_jsonpath_model__Segment*)(seg))->selectors) _AE_SEQ_NEXT list_add_raw(_eo559, model_new_selector(ae_const_model_SEL_WILDCARD)) _AE_SEQ_CLOSE;
 #line 365 "std/jsonpath/parser.ae"
             {
                 void* _builder_ret = seg;
@@ -213412,9 +216149,9 @@ if (parser__is_digit(parser__peek(p)) == 0) {
 (p->pos = (p->pos + 1));
         }
     }
-char* _ad_1180; int _ad_1180_j; const char* _ad_r1230; 
+char* _ad_1180; int _ad_1180_j; const char* _ad_r1231; 
 #line 558 "std/jsonpath/parser.ae"
-{ const char* _ae_new = (const char*)((_ad_1180 = (char*)aether_uniform_heap_str((const char*)(p->input), 0), _ad_1180_j = aether_unwind_track_str_place((const void*)&_ad_1180, NULL), _ad_r1230 = aether_string_adopt(string_substring_n(_ad_1180, p->len, start, p->pos)), aether_unwind_forget_tok(_ad_1180_j, (const void*)&_ad_1180), aether_heap_str_free(_ad_1180), _ad_r1230)); const char* _tmp_old = s; s = _ae_new; aether_heap_str_free(_tmp_old); }
+{ const char* _ae_new = (const char*)((_ad_1180 = (char*)aether_uniform_heap_str((const char*)(p->input), 0), _ad_1180_j = aether_unwind_track_str_place((const void*)&_ad_1180, NULL), _ad_r1231 = aether_string_adopt(string_substring_n(_ad_1180, p->len, start, p->pos)), aether_unwind_forget_tok(_ad_1180_j, (const void*)&_ad_1180), aether_heap_str_free(_ad_1180), _ad_r1231)); const char* _tmp_old = s; s = _ae_new; aether_heap_str_free(_tmp_old); }
 #line 560 "std/jsonpath/parser.ae"
 int digits_start = start;
 #line 561 "std/jsonpath/parser.ae"
@@ -213543,9 +216280,9 @@ if (parser__is_name_char(parser__peek(p)) == 0) {
 (p->pos = (p->pos + 1));
         }
     }
-char* _ad_1181; int _ad_1181_j; const char* _ad_r1231; 
+char* _ad_1181; int _ad_1181_j; const char* _ad_r1232; 
 #line 614 "std/jsonpath/parser.ae"
-{ const char* _ae_new = (const char*)((_ad_1181 = (char*)aether_uniform_heap_str((const char*)(p->input), 0), _ad_1181_j = aether_unwind_track_str_place((const void*)&_ad_1181, NULL), _ad_r1231 = aether_string_adopt(string_substring_n(_ad_1181, p->len, start, p->pos)), aether_unwind_forget_tok(_ad_1181_j, (const void*)&_ad_1181), aether_heap_str_free(_ad_1181), _ad_r1231)); const char* _tmp_old = piece; piece = _ae_new; aether_heap_str_free(_tmp_old); }
+{ const char* _ae_new = (const char*)((_ad_1181 = (char*)aether_uniform_heap_str((const char*)(p->input), 0), _ad_1181_j = aether_unwind_track_str_place((const void*)&_ad_1181, NULL), _ad_r1232 = aether_string_adopt(string_substring_n(_ad_1181, p->len, start, p->pos)), aether_unwind_forget_tok(_ad_1181_j, (const void*)&_ad_1181), aether_heap_str_free(_ad_1181), _ad_r1232)); const char* _tmp_old = piece; piece = _ae_new; aether_heap_str_free(_tmp_old); }
 #line 615 "std/jsonpath/parser.ae"
 void* b = strbuilder_new((p->pos - start));
 #line 616 "std/jsonpath/parser.ae"
@@ -214446,9 +217183,9 @@ if (cmp != NULL) {
 (p->pos = save_pos);
 #line 876 "std/jsonpath/parser.ae"
 (p->failed = 0);
-const char* _ae_mv1232; 
+const char* _ae_mv1233; 
 #line 877 "std/jsonpath/parser.ae"
-    { const char* _tmp_old = p->err; p->err = (_ae_mv1232 = save_err, save_err = NULL, _ae_mv1232); aether_heap_str_free(_tmp_old); aether_string_publish(p->err); }
+    { const char* _tmp_old = p->err; p->err = (_ae_mv1233 = save_err, save_err = NULL, _ae_mv1233); aether_heap_str_free(_tmp_old); aether_string_publish(p->err); }
 #line 879 "std/jsonpath/parser.ae"
     {
         void* _builder_ret = parser__parse_test_expr(p);
@@ -214645,9 +217382,9 @@ void* c = model_new_comparable(ae_const_model_C_LITERAL);
 (p->pos = save_pos);
 #line 938 "std/jsonpath/parser.ae"
 (p->failed = 0);
-const char* _ae_mv1233; 
+const char* _ae_mv1234; 
 #line 939 "std/jsonpath/parser.ae"
-    { const char* _tmp_old = p->err; p->err = (_ae_mv1233 = save_err, save_err = NULL, _ae_mv1233); aether_heap_str_free(_tmp_old); aether_string_publish(p->err); }
+    { const char* _tmp_old = p->err; p->err = (_ae_mv1234 = save_err, save_err = NULL, _ae_mv1234); aether_heap_str_free(_tmp_old); aether_string_publish(p->err); }
 #line 941 "std/jsonpath/parser.ae"
 int ch = parser__peek(p);
 #line 942 "std/jsonpath/parser.ae"
@@ -215319,9 +218056,9 @@ void* a = model_new_fnarg(ae_const_model_C_LITERAL);
 (p->pos = save_pos);
 #line 1169 "std/jsonpath/parser.ae"
 (p->failed = 0);
-const char* _ae_mv1234; 
+const char* _ae_mv1235; 
 #line 1170 "std/jsonpath/parser.ae"
-    { const char* _tmp_old = p->err; p->err = (_ae_mv1234 = save_err, save_err = NULL, _ae_mv1234); aether_heap_str_free(_tmp_old); aether_string_publish(p->err); }
+    { const char* _tmp_old = p->err; p->err = (_ae_mv1235 = save_err, save_err = NULL, _ae_mv1235); aether_heap_str_free(_tmp_old); aether_string_publish(p->err); }
 #line 1172 "std/jsonpath/parser.ae"
 int ch = parser__peek(p);
 #line 1173 "std/jsonpath/parser.ae"
@@ -215741,9 +218478,9 @@ if (parser__is_digit(parser__peek(p)) == 0) {
             }
         }
     }
-char* _ad_1182; int _ad_1182_j; const char* _ad_r1235; 
+char* _ad_1182; int _ad_1182_j; const char* _ad_r1236; 
 #line 1310 "std/jsonpath/parser.ae"
-{ const char* _ae_new = (const char*)((_ad_1182 = (char*)aether_uniform_heap_str((const char*)(p->input), 0), _ad_1182_j = aether_unwind_track_str_place((const void*)&_ad_1182, NULL), _ad_r1235 = aether_string_adopt(string_substring_n(_ad_1182, p->len, start, p->pos)), aether_unwind_forget_tok(_ad_1182_j, (const void*)&_ad_1182), aether_heap_str_free(_ad_1182), _ad_r1235)); const char* _tmp_old = num_str; num_str = _ae_new; aether_heap_str_free(_tmp_old); }
+{ const char* _ae_new = (const char*)((_ad_1182 = (char*)aether_uniform_heap_str((const char*)(p->input), 0), _ad_1182_j = aether_unwind_track_str_place((const void*)&_ad_1182, NULL), _ad_r1236 = aether_string_adopt(string_substring_n(_ad_1182, p->len, start, p->pos)), aether_unwind_forget_tok(_ad_1182_j, (const void*)&_ad_1182), aether_heap_str_free(_ad_1182), _ad_r1236)); const char* _tmp_old = num_str; num_str = _ae_new; aether_heap_str_free(_tmp_old); }
 #line 1312 "std/jsonpath/parser.ae"
 if (is_float == 1) {
         {
@@ -216149,9 +218886,9 @@ static inline AETHER_MAYBE_UNUSED _tuple_ptr_string query_query(void* root, cons
     const char* parse_err = NULL;
     aether_unwind_track_str_place((const void*)&parse_err, NULL);
 #line 69 "std/jsonpath/query.ae"
-    _tuple_ptr_string _tup833 = query_parse_path(path);
-    void* ast = _tup833._0;
-    { const char* _tmp_old = parse_err; parse_err = _tup833._1; aether_heap_str_free(_tmp_old); }
+    _tuple_ptr_string _tup849 = query_parse_path(path);
+    void* ast = _tup849._0;
+    { const char* _tmp_old = parse_err; parse_err = _tup849._1; aether_heap_str_free(_tmp_old); }
 #line 70 "std/jsonpath/query.ae"
 if (ast == NULL) {
         {
@@ -216187,9 +218924,9 @@ static AETHER_MAYBE_UNUSED _tuple_ptr_string query_query_values(void* root, cons
     const char* err = NULL;
     aether_unwind_track_str_place((const void*)&err, NULL);
 #line 84 "std/jsonpath/query.ae"
-    _tuple_ptr_string _tup834 = query_query(root, path);
-    void* cursors = _tup834._0;
-    { const char* _tmp_old = err; err = _tup834._1; aether_heap_str_free(_tmp_old); }
+    _tuple_ptr_string _tup850 = query_query(root, path);
+    void* cursors = _tup850._0;
+    { const char* _tmp_old = err; err = _tup850._1; aether_heap_str_free(_tmp_old); }
 #line 85 "std/jsonpath/query.ae"
 if (!string_equals(err, ((const char*)&_ae_slit_cbf29ce484222325))) {
         {
@@ -216237,9 +218974,9 @@ static AETHER_MAYBE_UNUSED _tuple_ptr_string query_query_paths(void* root, const
     const char* err = NULL;
     aether_unwind_track_str_place((const void*)&err, NULL);
 #line 100 "std/jsonpath/query.ae"
-    _tuple_ptr_string _tup835 = query_query(root, path);
-    void* cursors = _tup835._0;
-    { const char* _tmp_old = err; err = _tup835._1; aether_heap_str_free(_tmp_old); }
+    _tuple_ptr_string _tup851 = query_query(root, path);
+    void* cursors = _tup851._0;
+    { const char* _tmp_old = err; err = _tup851._1; aether_heap_str_free(_tmp_old); }
 #line 101 "std/jsonpath/query.ae"
 if (!string_equals(err, ((const char*)&_ae_slit_cbf29ce484222325))) {
         {
@@ -216260,11 +218997,11 @@ void* out = list_new();
 int n = query_result_size(cursors);
 #line 105 "std/jsonpath/query.ae"
 int i = 0;
-void* _ae_cc1236; void* _ae_cv1237; char* _ad_1183; int _ad_1183_j; const char* _ad_r1238; while (i < n) {
+void* _ae_cc1237; void* _ae_cv1238; char* _ad_1183; int _ad_1183_j; const char* _ad_r1239; while (i < n) {
         if (AETHER_RT_DATA_PRESENT(aether_caps_armed) && atomic_load_explicit(&aether_caps_armed, memory_order_relaxed) && aether_exec_poll()) { __aether_abort_call(); break; }
         {
 #line 107 "std/jsonpath/query.ae"
-(_ae_cc1236 = (void*)(out), _ae_cv1237 = (void*)(const char*)((_ad_1183 = (char*)(query_result_path(cursors, i)), _ad_1183_j = aether_unwind_track_str_place((const void*)&_ad_1183, NULL), _ad_r1238 = string_copy(_ad_1183), aether_unwind_forget_tok(_ad_1183_j, (const void*)&_ad_1183), aether_heap_str_free(_ad_1183), _ad_r1238)), _aether_list_add_adopted(_ae_cc1236, _ae_cv1237));
+(_ae_cc1237 = (void*)(out), _ae_cv1238 = (void*)(const char*)((_ad_1183 = (char*)(query_result_path(cursors, i)), _ad_1183_j = aether_unwind_track_str_place((const void*)&_ad_1183, NULL), _ad_r1239 = string_copy(_ad_1183), aether_unwind_forget_tok(_ad_1183_j, (const void*)&_ad_1183), aether_heap_str_free(_ad_1183), _ad_r1239)), _aether_list_add_adopted(_ae_cc1237, _ae_cv1238));
 #line 108 "std/jsonpath/query.ae"
 i = (i + 1);
         }
@@ -216367,10 +219104,10 @@ free(cursors);
 
 #line 159 "std/jsonpath/query.ae"
 static inline AETHER_MAYBE_UNUSED _tuple_ptr_string query_parse_path(const char* path) {
-_tuple_ptr_string _ae_ct1239; 
+_tuple_ptr_string _ae_ct1240; 
 #line 160 "std/jsonpath/query.ae"
     {
-        _tuple_ptr_string _builder_ret = (_ae_ct1239 = parser_parse(path), _ae_ct1239);
+        _tuple_ptr_string _builder_ret = (_ae_ct1240 = parser_parse(path), _ae_ct1240);
 #line 160 "std/jsonpath/query.ae"
 #line 160 "std/jsonpath/query.ae"
         return _builder_ret;
@@ -216400,9 +219137,9 @@ static inline AETHER_MAYBE_UNUSED void query__push(void* cursors, void* value, c
 std_jsonpath_query__Cursor* c = ((std_jsonpath_query__Cursor*)(cursors));
 #line 180 "std/jsonpath/query.ae"
 list_add_raw(c->values, value);
-void* _ae_cc1240; void* _ae_cv1241; 
+void* _ae_cc1241; void* _ae_cv1242; 
 #line 181 "std/jsonpath/query.ae"
-(_ae_cc1240 = (void*)(c->paths), _ae_cv1241 = (void*)aether_uniform_heap_str((const char*)(path), 0), _aether_list_add_take(_ae_cc1240, _ae_cv1241));
+(_ae_cc1241 = (void*)(c->paths), _ae_cv1242 = (void*)aether_uniform_heap_str((const char*)(path), 0), _aether_list_add_take(_ae_cc1241, _ae_cv1242));
 }
 
 #line 186 "std/jsonpath/query.ae"
@@ -216419,11 +219156,11 @@ void* out = query__new_result();
 int n = query_result_size(cursors);
 #line 195 "std/jsonpath/query.ae"
 int i = 0;
-_AE_C11_ONLY(void* _eo553;) char* _ad_1184; int _ad_1184_j; while (i < n) {
+_AE_C11_ONLY(void* _eo560;) char* _ad_1184; int _ad_1184_j; while (i < n) {
         if (AETHER_RT_DATA_PRESENT(aether_caps_armed) && atomic_load_explicit(&aether_caps_armed, memory_order_relaxed) && aether_exec_poll()) { __aether_abort_call(); break; }
         {
 #line 197 "std/jsonpath/query.ae"
-_AE_SEQ_OPEN _AE_SEQ_LET(_eo553) (query_result_value(cursors, i)) _AE_SEQ_NEXT (_ad_1184 = (char*)(query_result_path(cursors, i)), _ad_1184_j = aether_unwind_track_str_place((const void*)&_ad_1184, NULL), query__push(out, _eo553, _ad_1184), aether_unwind_forget_tok(_ad_1184_j, (const void*)&_ad_1184), aether_heap_str_free(_ad_1184)) _AE_SEQ_CLOSE;
+_AE_SEQ_OPEN _AE_SEQ_LET(_eo560) (query_result_value(cursors, i)) _AE_SEQ_NEXT (_ad_1184 = (char*)(query_result_path(cursors, i)), _ad_1184_j = aether_unwind_track_str_place((const void*)&_ad_1184, NULL), query__push(out, _eo560, _ad_1184), aether_unwind_forget_tok(_ad_1184_j, (const void*)&_ad_1184), aether_heap_str_free(_ad_1184)) _AE_SEQ_CLOSE;
 #line 198 "std/jsonpath/query.ae"
 i = (i + 1);
         }
@@ -216454,9 +219191,9 @@ query__push(out, value, path);
 
 #line 219 "std/jsonpath/query.ae"
 static AETHER_MAYBE_UNUSED const char* query_normalize_name_segment(const char* base, const char* name) {
-_AE_C11_ONLY(int _eo554;) 
+_AE_C11_ONLY(int _eo561;) 
 #line 220 "std/jsonpath/query.ae"
-void* b = strbuilder_new((_AE_SEQ_OPEN _AE_SEQ_LET(_eo554) (aether_string_length_inline(base)) _AE_SEQ_NEXT _eo554 + aether_string_length_inline(name) _AE_SEQ_CLOSE + 8));
+void* b = strbuilder_new((_AE_SEQ_OPEN _AE_SEQ_LET(_eo561) (aether_string_length_inline(base)) _AE_SEQ_NEXT _eo561 + aether_string_length_inline(name) _AE_SEQ_CLOSE + 8));
 #line 221 "std/jsonpath/query.ae"
 strbuilder_append(b, base);
 #line 222 "std/jsonpath/query.ae"
@@ -216465,7 +219202,7 @@ strbuilder_append(b, ((const char*)&_ae_slit_09612107b5eca4a7));
 int n = aether_string_length_inline(name);
 #line 224 "std/jsonpath/query.ae"
 int i = 0;
-char* _ad_1185; int _ad_1185_j; int _ad_r1242;     int c = 0;
+char* _ad_1185; int _ad_1185_j; int _ad_r1243;     int c = 0;
 while (i < n) {
         if (AETHER_RT_DATA_PRESENT(aether_caps_armed) && atomic_load_explicit(&aether_caps_armed, memory_order_relaxed) && aether_exec_poll()) { __aether_abort_call(); break; }
         {
@@ -216533,7 +219270,7 @@ if (c < 32) {
 #line 242 "std/jsonpath/query.ae"
 strbuilder_append(b, ((const char*)&_ae_slit_09505307b5de866a));
 #line 243 "std/jsonpath/query.ae"
-(_ad_1185 = (char*)(query__hex4(c)), _ad_1185_j = aether_unwind_track_str_place((const void*)&_ad_1185, NULL), _ad_r1242 = strbuilder_append(b, _ad_1185), aether_unwind_forget_tok(_ad_1185_j, (const void*)&_ad_1185), aether_heap_str_free(_ad_1185), (void)_ad_r1242);
+(_ad_1185 = (char*)(query__hex4(c)), _ad_1185_j = aether_unwind_track_str_place((const void*)&_ad_1185, NULL), _ad_r1243 = strbuilder_append(b, _ad_1185), aether_unwind_forget_tok(_ad_1185_j, (const void*)&_ad_1185), aether_heap_str_free(_ad_1185), (void)_ad_r1243);
                                                                         }
 #line 244 "std/jsonpath/query.ae"
                                                                     } else {
@@ -216691,11 +219428,11 @@ void* out = query__new_result();
 int n = query_result_size(cursors);
 #line 321 "std/jsonpath/query.ae"
 int i = 0;
-_AE_C11_ONLY(void* _eo555;) char* _ad_1186; int _ad_1186_j; while (i < n) {
+_AE_C11_ONLY(void* _eo562;) char* _ad_1186; int _ad_1186_j; while (i < n) {
         if (AETHER_RT_DATA_PRESENT(aether_caps_armed) && atomic_load_explicit(&aether_caps_armed, memory_order_relaxed) && aether_exec_poll()) { __aether_abort_call(); break; }
         {
 #line 323 "std/jsonpath/query.ae"
-_AE_SEQ_OPEN _AE_SEQ_LET(_eo555) (query_result_value(cursors, i)) _AE_SEQ_NEXT (_ad_1186 = (char*)(query_result_path(cursors, i)), _ad_1186_j = aether_unwind_track_str_place((const void*)&_ad_1186, NULL), query__collect_descendants(_eo555, _ad_1186, out), aether_unwind_forget_tok(_ad_1186_j, (const void*)&_ad_1186), aether_heap_str_free(_ad_1186)) _AE_SEQ_CLOSE;
+_AE_SEQ_OPEN _AE_SEQ_LET(_eo562) (query_result_value(cursors, i)) _AE_SEQ_NEXT (_ad_1186 = (char*)(query_result_path(cursors, i)), _ad_1186_j = aether_unwind_track_str_place((const void*)&_ad_1186, NULL), query__collect_descendants(_eo562, _ad_1186, out), aether_unwind_forget_tok(_ad_1186_j, (const void*)&_ad_1186), aether_heap_str_free(_ad_1186)) _AE_SEQ_CLOSE;
 #line 324 "std/jsonpath/query.ae"
 i = (i + 1);
         }
@@ -216785,7 +219522,7 @@ static AETHER_MAYBE_UNUSED void query__apply_selector(void* sel, void* value, co
     aether_unwind_track_str_place((const void*)&k, NULL);
 #line 368 "std/jsonpath/query.ae"
 std_jsonpath_model__Selector* s = ((std_jsonpath_model__Selector*)(sel));
-char* _ad_1187; int _ad_1187_j; int _ad_r1243; char* _ad_1188 = NULL; void* _ad_r1244; char* _ad_1189; char* _ad_1190; int _ad_1190_j; const char* _ad_r1245; int _ad_1189_j; 
+char* _ad_1187; int _ad_1187_j; int _ad_r1244; char* _ad_1188 = NULL; void* _ad_r1245; char* _ad_1189; char* _ad_1190; int _ad_1190_j; const char* _ad_r1246; int _ad_1189_j; 
 #line 370 "std/jsonpath/query.ae"
 if (s->kind == ae_const_model_SEL_NAME) {
         {
@@ -216797,16 +219534,16 @@ if (json_type(value) != ae_const_json_JSON_OBJECT) {
                 }
             }
 #line 372 "std/jsonpath/query.ae"
-if ((_ad_1187 = (char*)aether_uniform_heap_str((const char*)(s->name), 0), _ad_1187_j = aether_unwind_track_str_place((const void*)&_ad_1187, NULL), _ad_r1243 = json_object_has(value, _ad_1187), aether_unwind_forget_tok(_ad_1187_j, (const void*)&_ad_1187), aether_heap_str_free(_ad_1187), _ad_r1243) == 0) {
+if ((_ad_1187 = (char*)aether_uniform_heap_str((const char*)(s->name), 0), _ad_1187_j = aether_unwind_track_str_place((const void*)&_ad_1187, NULL), _ad_r1244 = json_object_has(value, _ad_1187), aether_unwind_forget_tok(_ad_1187_j, (const void*)&_ad_1187), aether_heap_str_free(_ad_1187), _ad_r1244) == 0) {
                 {
                     /* deferred */ aether_unwind_forget((const void*)&k); aether_heap_str_free(k); k = NULL;
                     return;
                 }
             }
 #line 373 "std/jsonpath/query.ae"
-void* child = (aether_unwind_track_str_place((const void*)&_ad_1188, NULL), aether_heap_str_free(_ad_1188), _ad_1188 = (char*)(aether_uniform_heap_str((const char*)(s->name), 0)), _ad_r1244 = json_object_get_raw(value, _ad_1188), _ad_r1244);
+void* child = (aether_unwind_track_str_place((const void*)&_ad_1188, NULL), aether_heap_str_free(_ad_1188), _ad_1188 = (char*)(aether_uniform_heap_str((const char*)(s->name), 0)), _ad_r1245 = json_object_get_raw(value, _ad_1188), _ad_r1245);
 #line 374 "std/jsonpath/query.ae"
-(_ad_1189 = (char*)((_ad_1190 = (char*)aether_uniform_heap_str((const char*)(s->name), 0), _ad_1190_j = aether_unwind_track_str_place((const void*)&_ad_1190, NULL), _ad_r1245 = query_normalize_name_segment(path, _ad_1190), aether_unwind_forget_tok(_ad_1190_j, (const void*)&_ad_1190), aether_heap_str_free(_ad_1190), _ad_r1245)), _ad_1189_j = aether_unwind_track_str_place((const void*)&_ad_1189, NULL), query__push(out, child, _ad_1189), aether_unwind_forget_tok(_ad_1189_j, (const void*)&_ad_1189), aether_heap_str_free(_ad_1189));
+(_ad_1189 = (char*)((_ad_1190 = (char*)aether_uniform_heap_str((const char*)(s->name), 0), _ad_1190_j = aether_unwind_track_str_place((const void*)&_ad_1190, NULL), _ad_r1246 = query_normalize_name_segment(path, _ad_1190), aether_unwind_forget_tok(_ad_1190_j, (const void*)&_ad_1190), aether_heap_str_free(_ad_1190), _ad_r1246)), _ad_1189_j = aether_unwind_track_str_place((const void*)&_ad_1189, NULL), query__push(out, child, _ad_1189), aether_unwind_forget_tok(_ad_1189_j, (const void*)&_ad_1189), aether_heap_str_free(_ad_1189));
 #line 375 "std/jsonpath/query.ae"
             /* deferred */ aether_unwind_forget((const void*)&_ad_1188); aether_heap_str_free(_ad_1188); _ad_1188 = NULL;
             /* deferred */ aether_unwind_forget((const void*)&k); aether_heap_str_free(k); k = NULL;
@@ -216814,7 +219551,7 @@ void* child = (aether_unwind_track_str_place((const void*)&_ad_1188, NULL), aeth
             /* deferred */ aether_unwind_forget((const void*)&_ad_1188); aether_heap_str_free(_ad_1188); _ad_1188 = NULL;
         }
     }
-_AE_C11_ONLY(void* _eo556;) char* _ad_1191; int _ad_1191_j; _AE_C11_ONLY(void* _eo557;) char* _ad_1192; int _ad_1192_j; 
+_AE_C11_ONLY(void* _eo563;) char* _ad_1191; int _ad_1191_j; _AE_C11_ONLY(void* _eo564;) char* _ad_1192; int _ad_1192_j; 
 #line 378 "std/jsonpath/query.ae"
 if (s->kind == ae_const_model_SEL_WILDCARD) {
         {
@@ -216831,7 +219568,7 @@ while (i < n) {
                         if (AETHER_RT_DATA_PRESENT(aether_caps_armed) && atomic_load_explicit(&aether_caps_armed, memory_order_relaxed) && aether_exec_poll()) { __aether_abort_call(); break; }
                         {
 #line 384 "std/jsonpath/query.ae"
-_AE_SEQ_OPEN _AE_SEQ_LET(_eo556) (json_array_get_raw(value, i)) _AE_SEQ_NEXT (_ad_1191 = (char*)(query_normalize_index_segment(path, i)), _ad_1191_j = aether_unwind_track_str_place((const void*)&_ad_1191, NULL), query__push(out, _eo556, _ad_1191), aether_unwind_forget_tok(_ad_1191_j, (const void*)&_ad_1191), aether_heap_str_free(_ad_1191)) _AE_SEQ_CLOSE;
+_AE_SEQ_OPEN _AE_SEQ_LET(_eo563) (json_array_get_raw(value, i)) _AE_SEQ_NEXT (_ad_1191 = (char*)(query_normalize_index_segment(path, i)), _ad_1191_j = aether_unwind_track_str_place((const void*)&_ad_1191, NULL), query__push(out, _eo563, _ad_1191), aether_unwind_forget_tok(_ad_1191_j, (const void*)&_ad_1191), aether_heap_str_free(_ad_1191)) _AE_SEQ_CLOSE;
 #line 385 "std/jsonpath/query.ae"
 i = (i + 1);
                         }
@@ -216854,7 +219591,7 @@ while (i < n) {
 #line 393 "std/jsonpath/query.ae"
 { const char* _ae_new = aether_uniform_heap_str((const char*)(json_object_key_at(value, i)), 0); const char* _tmp_old = k; k = _ae_new; aether_heap_str_free(_tmp_old); }
 #line 394 "std/jsonpath/query.ae"
-_AE_SEQ_OPEN _AE_SEQ_LET(_eo557) (json_object_value_at(value, i)) _AE_SEQ_NEXT (_ad_1192 = (char*)(query_normalize_name_segment(path, k)), _ad_1192_j = aether_unwind_track_str_place((const void*)&_ad_1192, NULL), query__push(out, _eo557, _ad_1192), aether_unwind_forget_tok(_ad_1192_j, (const void*)&_ad_1192), aether_heap_str_free(_ad_1192)) _AE_SEQ_CLOSE;
+_AE_SEQ_OPEN _AE_SEQ_LET(_eo564) (json_object_value_at(value, i)) _AE_SEQ_NEXT (_ad_1192 = (char*)(query_normalize_name_segment(path, k)), _ad_1192_j = aether_unwind_track_str_place((const void*)&_ad_1192, NULL), query__push(out, _eo564, _ad_1192), aether_unwind_forget_tok(_ad_1192_j, (const void*)&_ad_1192), aether_heap_str_free(_ad_1192)) _AE_SEQ_CLOSE;
 #line 395 "std/jsonpath/query.ae"
 i = (i + 1);
                         }
@@ -216866,7 +219603,7 @@ i = (i + 1);
             return;
         }
     }
-_AE_C11_ONLY(void* _eo558;) char* _ad_1193; int _ad_1193_j; 
+_AE_C11_ONLY(void* _eo565;) char* _ad_1193; int _ad_1193_j; 
 #line 401 "std/jsonpath/query.ae"
 if (s->kind == ae_const_model_SEL_INDEX) {
         {
@@ -216896,7 +219633,7 @@ if (idx >= n) {
                 }
             }
 #line 407 "std/jsonpath/query.ae"
-_AE_SEQ_OPEN _AE_SEQ_LET(_eo558) (json_array_get_raw(value, idx)) _AE_SEQ_NEXT (_ad_1193 = (char*)(query_normalize_index_segment(path, idx)), _ad_1193_j = aether_unwind_track_str_place((const void*)&_ad_1193, NULL), query__push(out, _eo558, _ad_1193), aether_unwind_forget_tok(_ad_1193_j, (const void*)&_ad_1193), aether_heap_str_free(_ad_1193)) _AE_SEQ_CLOSE;
+_AE_SEQ_OPEN _AE_SEQ_LET(_eo565) (json_array_get_raw(value, idx)) _AE_SEQ_NEXT (_ad_1193 = (char*)(query_normalize_index_segment(path, idx)), _ad_1193_j = aether_unwind_track_str_place((const void*)&_ad_1193, NULL), query__push(out, _eo565, _ad_1193), aether_unwind_forget_tok(_ad_1193_j, (const void*)&_ad_1193), aether_heap_str_free(_ad_1193)) _AE_SEQ_CLOSE;
 #line 408 "std/jsonpath/query.ae"
             /* deferred */ aether_unwind_forget((const void*)&k); aether_heap_str_free(k); k = NULL;
             return;
@@ -216993,7 +219730,7 @@ if (step == 0) {
             return;
         }
     }
-_AE_C11_ONLY(void* _eo559;) char* _ad_1194; int _ad_1194_j; 
+_AE_C11_ONLY(void* _eo566;) char* _ad_1194; int _ad_1194_j; 
 #line 447 "std/jsonpath/query.ae"
 if (step > 0) {
         {
@@ -217023,7 +219760,7 @@ while (i < upper) {
                 if (AETHER_RT_DATA_PRESENT(aether_caps_armed) && atomic_load_explicit(&aether_caps_armed, memory_order_relaxed) && aether_exec_poll()) { __aether_abort_call(); break; }
                 {
 #line 458 "std/jsonpath/query.ae"
-_AE_SEQ_OPEN _AE_SEQ_LET(_eo559) (json_array_get_raw(value, ((int)(i)))) _AE_SEQ_NEXT (_ad_1194 = (char*)(query_normalize_index_segment(path, ((int)(i)))), _ad_1194_j = aether_unwind_track_str_place((const void*)&_ad_1194, NULL), query__push(out, _eo559, _ad_1194), aether_unwind_forget_tok(_ad_1194_j, (const void*)&_ad_1194), aether_heap_str_free(_ad_1194)) _AE_SEQ_CLOSE;
+_AE_SEQ_OPEN _AE_SEQ_LET(_eo566) (json_array_get_raw(value, ((int)(i)))) _AE_SEQ_NEXT (_ad_1194 = (char*)(query_normalize_index_segment(path, ((int)(i)))), _ad_1194_j = aether_unwind_track_str_place((const void*)&_ad_1194, NULL), query__push(out, _eo566, _ad_1194), aether_unwind_forget_tok(_ad_1194_j, (const void*)&_ad_1194), aether_heap_str_free(_ad_1194)) _AE_SEQ_CLOSE;
 #line 459 "std/jsonpath/query.ae"
 i = (i + step);
                 }
@@ -217054,11 +219791,11 @@ int64_t upper = query__clamp(start, (-(1)), (len - (int64_t)1));
 int64_t lower = query__clamp(end, (-(1)), (len - (int64_t)1));
 #line 472 "std/jsonpath/query.ae"
 int64_t i = upper;
-_AE_C11_ONLY(void* _eo560;) char* _ad_1195; int _ad_1195_j; while (i > lower) {
+_AE_C11_ONLY(void* _eo567;) char* _ad_1195; int _ad_1195_j; while (i > lower) {
         if (AETHER_RT_DATA_PRESENT(aether_caps_armed) && atomic_load_explicit(&aether_caps_armed, memory_order_relaxed) && aether_exec_poll()) { __aether_abort_call(); break; }
         {
 #line 474 "std/jsonpath/query.ae"
-_AE_SEQ_OPEN _AE_SEQ_LET(_eo560) (json_array_get_raw(value, ((int)(i)))) _AE_SEQ_NEXT (_ad_1195 = (char*)(query_normalize_index_segment(path, ((int)(i)))), _ad_1195_j = aether_unwind_track_str_place((const void*)&_ad_1195, NULL), query__push(out, _eo560, _ad_1195), aether_unwind_forget_tok(_ad_1195_j, (const void*)&_ad_1195), aether_heap_str_free(_ad_1195)) _AE_SEQ_CLOSE;
+_AE_SEQ_OPEN _AE_SEQ_LET(_eo567) (json_array_get_raw(value, ((int)(i)))) _AE_SEQ_NEXT (_ad_1195 = (char*)(query_normalize_index_segment(path, ((int)(i)))), _ad_1195_j = aether_unwind_track_str_place((const void*)&_ad_1195, NULL), query__push(out, _eo567, _ad_1195), aether_unwind_forget_tok(_ad_1195_j, (const void*)&_ad_1195), aether_heap_str_free(_ad_1195)) _AE_SEQ_CLOSE;
 #line 475 "std/jsonpath/query.ae"
 i = (i + step);
         }
@@ -217838,12 +220575,12 @@ if (lp->kind == ae_const_model_L_FLOAT) {
             }
         }
     }
-char* _ad_1198 = NULL; void* _ad_r1246; 
+char* _ad_1198 = NULL; void* _ad_r1247; 
 #line 745 "std/jsonpath/query.ae"
 if (lp->kind == ae_const_model_L_STRING) {
         {
             {
-                void* _builder_ret = (aether_unwind_track_str_place((const void*)&_ad_1198, NULL), aether_heap_str_free(_ad_1198), _ad_1198 = (char*)(aether_uniform_heap_str((const char*)(lp->sval), 0)), _ad_r1246 = json_str(_ad_1198), _ad_r1246);
+                void* _builder_ret = (aether_unwind_track_str_place((const void*)&_ad_1198, NULL), aether_heap_str_free(_ad_1198), _ad_1198 = (char*)(aether_uniform_heap_str((const char*)(lp->sval), 0)), _ad_r1247 = json_str(_ad_1198), _ad_r1247);
 #line 745 "std/jsonpath/query.ae"
                 /* deferred */ aether_unwind_forget((const void*)&_ad_1198); aether_heap_str_free(_ad_1198); _ad_1198 = NULL;
 #line 745 "std/jsonpath/query.ae"
@@ -217890,7 +220627,7 @@ void* segs = sp->segments;
 int n = list_size(segs);
 #line 759 "std/jsonpath/query.ae"
 int i = 0;
-char* _ad_1199; int _ad_1199_j; int _ad_r1247; char* _ad_1200 = NULL; void* _ad_r1248;     std_jsonpath_model__SingularSeg* seg = NULL;
+char* _ad_1199; int _ad_1199_j; int _ad_r1248; char* _ad_1200 = NULL; void* _ad_r1249;     std_jsonpath_model__SingularSeg* seg = NULL;
     int len = 0;
     int idx = 0;
 while (i < n) {
@@ -217924,7 +220661,7 @@ if (json_type(node) != ae_const_json_JSON_OBJECT) {
                         }
                     }
 #line 766 "std/jsonpath/query.ae"
-if ((_ad_1199 = (char*)aether_uniform_heap_str((const char*)(seg->name), 0), _ad_1199_j = aether_unwind_track_str_place((const void*)&_ad_1199, NULL), _ad_r1247 = json_object_has(node, _ad_1199), aether_unwind_forget_tok(_ad_1199_j, (const void*)&_ad_1199), aether_heap_str_free(_ad_1199), _ad_r1247) == 0) {
+if ((_ad_1199 = (char*)aether_uniform_heap_str((const char*)(seg->name), 0), _ad_1199_j = aether_unwind_track_str_place((const void*)&_ad_1199, NULL), _ad_r1248 = json_object_has(node, _ad_1199), aether_unwind_forget_tok(_ad_1199_j, (const void*)&_ad_1199), aether_heap_str_free(_ad_1199), _ad_r1248) == 0) {
                         {
                             {
                                 void* _builder_ret = NULL;
@@ -217935,7 +220672,7 @@ if ((_ad_1199 = (char*)aether_uniform_heap_str((const char*)(seg->name), 0), _ad
                         }
                     }
 #line 767 "std/jsonpath/query.ae"
-node = (aether_unwind_track_str_place((const void*)&_ad_1200, NULL), aether_heap_str_free(_ad_1200), _ad_1200 = (char*)(aether_uniform_heap_str((const char*)(seg->name), 0)), _ad_r1248 = json_object_get_raw(node, _ad_1200), _ad_r1248);
+node = (aether_unwind_track_str_place((const void*)&_ad_1200, NULL), aether_heap_str_free(_ad_1200), _ad_1200 = (char*)(aether_uniform_heap_str((const char*)(seg->name), 0)), _ad_r1249 = json_object_get_raw(node, _ad_1200), _ad_r1249);
                     /* deferred */ aether_unwind_forget((const void*)&_ad_1200); aether_heap_str_free(_ad_1200); _ad_1200 = NULL;
                 }
 #line 768 "std/jsonpath/query.ae"
@@ -217992,7 +220729,7 @@ static AETHER_MAYBE_UNUSED int query__json_eq(void* a, void* b) {
 int ta = json_type(a);
 #line 791 "std/jsonpath/query.ae"
 int tb = json_type(b);
-_AE_C11_ONLY(double _eo561;) 
+_AE_C11_ONLY(double _eo568;) 
 #line 794 "std/jsonpath/query.ae"
 if (ta == ae_const_json_JSON_NUMBER) {
         {
@@ -218000,7 +220737,7 @@ if (ta == ae_const_json_JSON_NUMBER) {
 if (tb == ae_const_json_JSON_NUMBER) {
                 {
 #line 796 "std/jsonpath/query.ae"
-if (_AE_SEQ_OPEN _AE_SEQ_LET(_eo561) (json_get_number(a)) _AE_SEQ_NEXT _eo561 == json_get_number(b) _AE_SEQ_CLOSE) {
+if (_AE_SEQ_OPEN _AE_SEQ_LET(_eo568) (json_get_number(a)) _AE_SEQ_NEXT _eo568 == json_get_number(b) _AE_SEQ_CLOSE) {
                         {
                             {
                                 int _builder_ret = 1;
@@ -218055,12 +220792,12 @@ if (ta == ae_const_json_JSON_NULL) {
             }
         }
     }
-_AE_C11_ONLY(int _eo562;) 
+_AE_C11_ONLY(int _eo569;) 
 #line 805 "std/jsonpath/query.ae"
 if (ta == ae_const_json_JSON_BOOL) {
         {
 #line 806 "std/jsonpath/query.ae"
-if (_AE_SEQ_OPEN _AE_SEQ_LET(_eo562) (json_get_bool(a)) _AE_SEQ_NEXT _eo562 == json_get_bool(b) _AE_SEQ_CLOSE) {
+if (_AE_SEQ_OPEN _AE_SEQ_LET(_eo569) (json_get_bool(a)) _AE_SEQ_NEXT _eo569 == json_get_bool(b) _AE_SEQ_CLOSE) {
                 {
                     {
                         int _builder_ret = 1;
@@ -218081,13 +220818,13 @@ if (_AE_SEQ_OPEN _AE_SEQ_LET(_eo562) (json_get_bool(a)) _AE_SEQ_NEXT _eo562 == j
             }
         }
     }
-_AE_C11_ONLY(const char* _eo563;) 
+_AE_C11_ONLY(const char* _eo570;) 
 #line 809 "std/jsonpath/query.ae"
 if (ta == ae_const_json_JSON_STRING) {
         {
 #line 810 "std/jsonpath/query.ae"
             {
-                int _builder_ret = _AE_SEQ_OPEN _AE_SEQ_LET(_eo563) (json_get_string_raw(a)) _AE_SEQ_NEXT string_equals(_eo563, json_get_string_raw(b)) _AE_SEQ_CLOSE;
+                int _builder_ret = _AE_SEQ_OPEN _AE_SEQ_LET(_eo570) (json_get_string_raw(a)) _AE_SEQ_NEXT string_equals(_eo570, json_get_string_raw(b)) _AE_SEQ_CLOSE;
 #line 810 "std/jsonpath/query.ae"
                 /* deferred */ aether_unwind_forget((const void*)&k); aether_heap_str_free(k); k = NULL;
 #line 810 "std/jsonpath/query.ae"
@@ -218095,7 +220832,7 @@ if (ta == ae_const_json_JSON_STRING) {
             }
         }
     }
-_AE_C11_ONLY(void* _eo564;) 
+_AE_C11_ONLY(void* _eo571;) 
 #line 813 "std/jsonpath/query.ae"
 if (ta == ae_const_json_JSON_ARRAY) {
         {
@@ -218119,7 +220856,7 @@ while (i < n) {
                 if (AETHER_RT_DATA_PRESENT(aether_caps_armed) && atomic_load_explicit(&aether_caps_armed, memory_order_relaxed) && aether_exec_poll()) { __aether_abort_call(); break; }
                 {
 #line 818 "std/jsonpath/query.ae"
-if (_AE_SEQ_OPEN _AE_SEQ_LET(_eo564) (json_array_get_raw(a, i)) _AE_SEQ_NEXT query__json_eq(_eo564, json_array_get_raw(b, i)) _AE_SEQ_CLOSE == 0) {
+if (_AE_SEQ_OPEN _AE_SEQ_LET(_eo571) (json_array_get_raw(a, i)) _AE_SEQ_NEXT query__json_eq(_eo571, json_array_get_raw(b, i)) _AE_SEQ_CLOSE == 0) {
                         {
                             {
                                 int _builder_ret = 0;
@@ -218278,7 +221015,7 @@ if (x > y) {
             }
         }
     }
-_AE_C11_ONLY(const char* _eo565;) 
+_AE_C11_ONLY(const char* _eo572;) 
 #line 866 "std/jsonpath/query.ae"
 if (ta == ae_const_json_JSON_STRING) {
         {
@@ -218294,7 +221031,7 @@ if (tb != ae_const_json_JSON_STRING) {
                 }
             }
 #line 873 "std/jsonpath/query.ae"
-int d = _AE_SEQ_OPEN _AE_SEQ_LET(_eo565) (json_get_string_raw(a)) _AE_SEQ_NEXT string_compare(_eo565, json_get_string_raw(b)) _AE_SEQ_CLOSE;
+int d = _AE_SEQ_OPEN _AE_SEQ_LET(_eo572) (json_get_string_raw(a)) _AE_SEQ_NEXT string_compare(_eo572, json_get_string_raw(b)) _AE_SEQ_CLOSE;
 #line 874 "std/jsonpath/query.ae"
 if (d < 0) {
                 {
@@ -218802,9 +221539,9 @@ if (substring == 0) {
         }
     }
 #line 1064 "std/jsonpath/query.ae"
-    _tuple_ptr_string _tup836 = std_regex_compile_flags(prepared, (ae_const_query_PCRE2_UTF + ae_const_query_PCRE2_UCP));
-    void* re = _tup836._0;
-    { const char* _tmp_old = err; err = _tup836._1; aether_heap_str_free(_tmp_old); }
+    _tuple_ptr_string _tup852 = std_regex_compile_flags(prepared, (ae_const_query_PCRE2_UTF + ae_const_query_PCRE2_UCP));
+    void* re = _tup852._0;
+    { const char* _tmp_old = err; err = _tup852._1; aether_heap_str_free(_tmp_old); }
 #line 1065 "std/jsonpath/query.ae"
 if (!string_equals(err, ((const char*)&_ae_slit_cbf29ce484222325))) {
         {
@@ -219108,11 +221845,11 @@ void* o = json_obj();
 int n = json_object_size_raw(v);
 #line 1175 "std/jsonpath/query.ae"
 int i = 0;
-_AE_C11_ONLY(const char* _eo566;) while (i < n) {
+_AE_C11_ONLY(const char* _eo573;) while (i < n) {
         if (AETHER_RT_DATA_PRESENT(aether_caps_armed) && atomic_load_explicit(&aether_caps_armed, memory_order_relaxed) && aether_exec_poll()) { __aether_abort_call(); break; }
         {
 #line 1177 "std/jsonpath/query.ae"
-_AE_SEQ_OPEN _AE_SEQ_LET(_eo566) (json_object_key_at(v, i)) _AE_SEQ_NEXT json_object_set_raw(o, _eo566, query__json_copy(json_object_value_at(v, i))) _AE_SEQ_CLOSE;
+_AE_SEQ_OPEN _AE_SEQ_LET(_eo573) (json_object_key_at(v, i)) _AE_SEQ_NEXT json_object_set_raw(o, _eo573, query__json_copy(json_object_value_at(v, i))) _AE_SEQ_CLOSE;
 #line 1178 "std/jsonpath/query.ae"
 i = (i + 1);
         }
@@ -219547,11 +222284,11 @@ if (s == NULL) {
     }
 #line 389 "std/jsonpath/model.ae"
 std_jsonpath_model__Selector* p = ((std_jsonpath_model__Selector*)(s));
-_AE_C11_ONLY(std_jsonpath_model__Selector* _ae_fo1249;) _AE_C11_ONLY(const char* _ae_fv1250;) 
+_AE_C11_ONLY(std_jsonpath_model__Selector* _ae_fo1250;) _AE_C11_ONLY(const char* _ae_fv1251;) 
 #line 390 "std/jsonpath/model.ae"
 if (p->name_owned == 1) {
         {
-_AE_SEQ_OPEN _AE_SEQ_LET(_ae_fo1249) p _AE_SEQ_NEXT _AE_SEQ_LET(_ae_fv1250) _ae_fo1249->name _AE_SEQ_NEXT _ae_fo1249->name = (const char*)0 _AE_SEQ_NEXT aether_heap_str_free(_ae_fv1250) _AE_SEQ_CLOSE;
+_AE_SEQ_OPEN _AE_SEQ_LET(_ae_fo1250) p _AE_SEQ_NEXT _AE_SEQ_LET(_ae_fv1251) _ae_fo1250->name _AE_SEQ_NEXT _ae_fo1250->name = (const char*)0 _AE_SEQ_NEXT aether_heap_str_free(_ae_fv1251) _AE_SEQ_CLOSE;
         }
     }
 #line 391 "std/jsonpath/model.ae"
@@ -219684,11 +222421,11 @@ if (l == NULL) {
     }
 #line 433 "std/jsonpath/model.ae"
 std_jsonpath_model__Literal* p = ((std_jsonpath_model__Literal*)(l));
-_AE_C11_ONLY(std_jsonpath_model__Literal* _ae_fo1251;) _AE_C11_ONLY(const char* _ae_fv1252;) 
+_AE_C11_ONLY(std_jsonpath_model__Literal* _ae_fo1252;) _AE_C11_ONLY(const char* _ae_fv1253;) 
 #line 434 "std/jsonpath/model.ae"
 if (p->sval_owned == 1) {
         {
-_AE_SEQ_OPEN _AE_SEQ_LET(_ae_fo1251) p _AE_SEQ_NEXT _AE_SEQ_LET(_ae_fv1252) _ae_fo1251->sval _AE_SEQ_NEXT _ae_fo1251->sval = (const char*)0 _AE_SEQ_NEXT aether_heap_str_free(_ae_fv1252) _AE_SEQ_CLOSE;
+_AE_SEQ_OPEN _AE_SEQ_LET(_ae_fo1252) p _AE_SEQ_NEXT _AE_SEQ_LET(_ae_fv1253) _ae_fo1252->sval _AE_SEQ_NEXT _ae_fo1252->sval = (const char*)0 _AE_SEQ_NEXT aether_heap_str_free(_ae_fv1253) _AE_SEQ_CLOSE;
         }
     }
 #line 435 "std/jsonpath/model.ae"
@@ -219779,11 +222516,11 @@ if (s == NULL) {
     }
 #line 464 "std/jsonpath/model.ae"
 std_jsonpath_model__SingularSeg* p = ((std_jsonpath_model__SingularSeg*)(s));
-_AE_C11_ONLY(std_jsonpath_model__SingularSeg* _ae_fo1253;) _AE_C11_ONLY(const char* _ae_fv1254;) 
+_AE_C11_ONLY(std_jsonpath_model__SingularSeg* _ae_fo1254;) _AE_C11_ONLY(const char* _ae_fv1255;) 
 #line 465 "std/jsonpath/model.ae"
 if (p->name_owned == 1) {
         {
-_AE_SEQ_OPEN _AE_SEQ_LET(_ae_fo1253) p _AE_SEQ_NEXT _AE_SEQ_LET(_ae_fv1254) _ae_fo1253->name _AE_SEQ_NEXT _ae_fo1253->name = (const char*)0 _AE_SEQ_NEXT aether_heap_str_free(_ae_fv1254) _AE_SEQ_CLOSE;
+_AE_SEQ_OPEN _AE_SEQ_LET(_ae_fo1254) p _AE_SEQ_NEXT _AE_SEQ_LET(_ae_fv1255) _ae_fo1254->name _AE_SEQ_NEXT _ae_fo1254->name = (const char*)0 _AE_SEQ_NEXT aether_heap_str_free(_ae_fv1255) _AE_SEQ_CLOSE;
         }
     }
 #line 466 "std/jsonpath/model.ae"
@@ -219947,7 +222684,7 @@ static int _closure_fn_6(_closure_env_6* _ae_env, const char* path, int kind, in
     aether_unwind_track_str_place((const void*)&ename, NULL);
     aether_unwind_track_str_place((const void*)&pfxs, NULL);
     aether_unwind_track_str_place((const void*)&aerr, NULL);
-_AE_C11_ONLY(void* _eo567;) AetherSlice _eo568 = {0}; int _eo568_j = 0; AetherSlice _ad_1203; int _ad_1203_j; const char* _ad_r1255; 
+_AE_C11_ONLY(void* _eo574;) AetherSlice _eo575 = {0}; int _eo575_j = 0; AetherSlice _ad_1203; int _ad_1203_j; const char* _ad_r1256; 
 #line 1023 "std/zip/module.ae"
 if (kind == ae_const_fs_STAT_KIND_FILE) {
         {
@@ -219963,10 +222700,10 @@ if ((plen2 >= ctx->root_len) && (ctx->root_len > 0)) {
                 }
             }
 #line 1031 "std/zip/module.ae"
-            _tuple_string_int_string _tup837 = fs_read_binary(path);
-            { const char* _tmp_old = data; data = _tup837._0; aether_heap_str_free(_tmp_old); }
-            int dlen = _tup837._1;
-            { const char* _tmp_old = rerr; rerr = _tup837._2; aether_heap_str_free(_tmp_old); }
+            _tuple_string_int_string _tup853 = fs_read_binary(path);
+            { const char* _tmp_old = data; data = _tup853._0; aether_heap_str_free(_tmp_old); }
+            int dlen = _tup853._1;
+            { const char* _tmp_old = rerr; rerr = _tup853._2; aether_heap_str_free(_tmp_old); }
 #line 1032 "std/zip/module.ae"
 if (string_equals(rerr, ((const char*)&_ae_slit_cbf29ce484222325)) != 1) {
                 {
@@ -220005,7 +222742,7 @@ ename_owned = 1;
                 }
             }
 #line 1045 "std/zip/module.ae"
-{ const char* _ae_new = (const char*)(_AE_SEQ_OPEN _AE_SEQ_LET(_eo567) (ctx->w) _AE_SEQ_NEXT (void)(aether_unwind_forget_tok(_eo568_j, (const void*)&_eo568), aether_slice_release(&_eo568), _eo568 = (aether_slice_copy(aether_slice_sub(string_bytes(data), (int64_t)(0), (int64_t)(dlen), sizeof(unsigned char), "std/zip/module.ae", 1045))), _eo568_j = aether_slice_journal((const void*)&_eo568, _eo568, aether_slice_release_at), _eo568) _AE_SEQ_NEXT (_ad_1203 = _eo568, _ad_1203_j = aether_slice_journal((const void*)&_ad_1203, _ad_1203, aether_slice_release_at), _ad_r1255 = zip_writer_add(_eo567, ename, _eo568, ctx->method, ctx->level), aether_unwind_forget_tok(_ad_1203_j, (const void*)&_ad_1203), aether_slice_release_at((const void*)&_ad_1203), _ad_r1255) _AE_SEQ_CLOSE); const char* _tmp_old = aerr; aerr = _ae_new; aether_heap_str_free(_tmp_old); }
+{ const char* _ae_new = (const char*)(_AE_SEQ_OPEN _AE_SEQ_LET(_eo574) (ctx->w) _AE_SEQ_NEXT (void)(aether_unwind_forget_tok(_eo575_j, (const void*)&_eo575), aether_slice_release(&_eo575), _eo575 = (aether_slice_copy(aether_slice_sub(string_bytes(data), (int64_t)(0), (int64_t)(dlen), sizeof(unsigned char), "std/zip/module.ae", 1045))), _eo575_j = aether_slice_journal((const void*)&_eo575, _eo575, aether_slice_release_at), _eo575) _AE_SEQ_NEXT (_ad_1203 = _eo575, _ad_1203_j = aether_slice_journal((const void*)&_ad_1203, _ad_1203, aether_slice_release_at), _ad_r1256 = zip_writer_add(_eo574, ename, _eo575, ctx->method, ctx->level), aether_unwind_forget_tok(_ad_1203_j, (const void*)&_ad_1203), aether_slice_release_at((const void*)&_ad_1203), _ad_r1256) _AE_SEQ_CLOSE); const char* _tmp_old = aerr; aerr = _ae_new; aether_heap_str_free(_tmp_old); }
 #line 1046 "std/zip/module.ae"
 if (ename_owned == 1) {
                 {
@@ -220023,7 +222760,7 @@ zip_dtc_set_err(ctx, aerr);
                     {
                         int _builder_ret = ae_const_fs_WALK_STOP;
 #line 1050 "std/zip/module.ae"
-                        /* deferred */ aether_unwind_forget_tok(_eo568_j, (const void*)&_eo568); _eo568_j = 0; aether_slice_release(&_eo568);
+                        /* deferred */ aether_unwind_forget_tok(_eo575_j, (const void*)&_eo575); _eo575_j = 0; aether_slice_release(&_eo575);
                         /* deferred */ aether_unwind_forget((const void*)&aerr); aether_heap_str_free(aerr); aerr = NULL;
                         /* deferred */ aether_unwind_forget((const void*)&pfxs); aether_heap_str_free(pfxs); pfxs = NULL;
                         /* deferred */ aether_unwind_forget((const void*)&ename); aether_heap_str_free(ename); ename = NULL;
@@ -220035,7 +222772,7 @@ zip_dtc_set_err(ctx, aerr);
                     }
                 }
             }
-            /* deferred */ aether_unwind_forget_tok(_eo568_j, (const void*)&_eo568); _eo568_j = 0; aether_slice_release(&_eo568);
+            /* deferred */ aether_unwind_forget_tok(_eo575_j, (const void*)&_eo575); _eo575_j = 0; aether_slice_release(&_eo575);
         }
     }
 #line 1053 "std/zip/module.ae"
@@ -220142,8 +222879,8 @@ AETHER_WEAK_DEF int aether_std_outcome(void) { return aether_last_outcome(); }
 AETHER_WEAK_DEF const char* aether_std_outcome_text(void) { return aether_last_outcome_text(); }
 
 #include "aether_abi.h"
-#if !defined(AETHER_RUNTIME_ABI_REV) || AETHER_VERSION_NUM != 1035000 || AETHER_RUNTIME_ABI_REV != 8
-#error "this C was generated by aetherc 0.1035.0 (runtime ABI 0.1035.0/abi8), and is compiled against the runtime headers of another Aether: generate it again with that Aether's aetherc"
+#if !defined(AETHER_RUNTIME_ABI_REV) || AETHER_VERSION_NUM != 1036000 || AETHER_RUNTIME_ABI_REV != 8
+#error "this C was generated by aetherc 0.1036.0 (runtime ABI 0.1036.0/abi8), and is compiled against the runtime headers of another Aether: generate it again with that Aether's aetherc"
 #endif
 extern void aether_exec_note_outcome(int outcome, const char* text);
 static _Atomic int _aether_lib_abi = 0;   /* 0 not yet asked, 1 the same, 2 another */
@@ -244251,27 +246988,27 @@ static const struct _AetherLibFn _aether_lib_fns[] = {
     { "bytes", "aether_std_tracking__bytes", "(ptr) -> long", "std/tracking/module.ae", 21 },
     { "report", "aether_std_tracking__report", "(ptr) -> int", "std/tracking/module.ae", 25 },
     { "destroy", "aether_std_tracking__destroy", "(ptr) -> void", "std/tracking/module.ae", 29 },
-    { "last_error", "aether_std_truetype__last_error", "() -> string", "std/truetype/module.ae", 123 },
-    { "load", "aether_std_truetype__load", "(string) -> ptr", "std/truetype/module.ae", 378 },
-    { "load_bytes", "aether_std_truetype__load_bytes", "(ptr, int, string) -> ptr", "std/truetype/module.ae", 392 },
-    { "typeface_free", "aether_std_truetype__typeface_free", "(ptr) -> void", "std/truetype/module.ae", 423 },
-    { "glyph_index", "aether_std_truetype__glyph_index", "(ptr, int) -> int", "std/truetype/module.ae", 432 },
-    { "advance", "aether_std_truetype__advance", "(ptr, int) -> int", "std/truetype/module.ae", 509 },
-    { "left_bearing", "aether_std_truetype__left_bearing", "(ptr, int) -> int", "std/truetype/module.ae", 517 },
-    { "kerning", "aether_std_truetype__kerning", "(ptr, int, int) -> int", "std/truetype/module.ae", 526 },
-    { "glyph_bounds", "aether_std_truetype__glyph_bounds", "(ptr, int) -> (int, int, int, int)", "std/truetype/module.ae", 568 },
-    { "is_monospace", "aether_std_truetype__is_monospace", "(ptr) -> bool", "std/truetype/module.ae", 579 },
-    { "is_serif", "aether_std_truetype__is_serif", "(ptr) -> bool", "std/truetype/module.ae", 587 },
-    { "full_name", "aether_std_truetype__full_name", "(ptr) -> string", "std/truetype/module.ae", 599 },
-    { "points_free", "aether_std_truetype__points_free", "(ptr) -> void", "std/truetype/module.ae", 672 },
-    { "point_x", "aether_std_truetype__point_x", "(ptr, int) -> float", "std/truetype/module.ae", 712 },
-    { "point_y", "aether_std_truetype__point_y", "(ptr, int) -> float", "std/truetype/module.ae", 718 },
-    { "point_on", "aether_std_truetype__point_on", "(ptr, int) -> bool", "std/truetype/module.ae", 725 },
-    { "contour_end", "aether_std_truetype__contour_end", "(ptr, int) -> int", "std/truetype/module.ae", 732 },
-    { "glyph_points", "aether_std_truetype__glyph_points", "(ptr, int) -> ptr", "std/truetype/module.ae", 938 },
-    { "outline_free", "aether_std_truetype__outline_free", "(ptr) -> void", "std/truetype/module.ae", 976 },
-    { "segment", "aether_std_truetype__segment", "(ptr, int) -> (float, float, float, float)", "std/truetype/module.ae", 983 },
-    { "outline", "aether_std_truetype__outline", "(ptr, int, float, float) -> ptr", "std/truetype/module.ae", 1108 },
+    { "last_error", "aether_std_truetype__last_error", "() -> string", "std/truetype/module.ae", 139 },
+    { "load", "aether_std_truetype__load", "(string) -> ptr", "std/truetype/module.ae", 405 },
+    { "load_bytes", "aether_std_truetype__load_bytes", "(ptr, int, string) -> ptr", "std/truetype/module.ae", 419 },
+    { "typeface_free", "aether_std_truetype__typeface_free", "(ptr) -> void", "std/truetype/module.ae", 454 },
+    { "glyph_index", "aether_std_truetype__glyph_index", "(ptr, int) -> int", "std/truetype/module.ae", 463 },
+    { "advance", "aether_std_truetype__advance", "(ptr, int) -> int", "std/truetype/module.ae", 540 },
+    { "left_bearing", "aether_std_truetype__left_bearing", "(ptr, int) -> int", "std/truetype/module.ae", 548 },
+    { "kerning", "aether_std_truetype__kerning", "(ptr, int, int) -> int", "std/truetype/module.ae", 557 },
+    { "glyph_bounds", "aether_std_truetype__glyph_bounds", "(ptr, int) -> (int, int, int, int)", "std/truetype/module.ae", 601 },
+    { "is_monospace", "aether_std_truetype__is_monospace", "(ptr) -> bool", "std/truetype/module.ae", 626 },
+    { "is_serif", "aether_std_truetype__is_serif", "(ptr) -> bool", "std/truetype/module.ae", 634 },
+    { "full_name", "aether_std_truetype__full_name", "(ptr) -> string", "std/truetype/module.ae", 646 },
+    { "points_free", "aether_std_truetype__points_free", "(ptr) -> void", "std/truetype/module.ae", 719 },
+    { "point_x", "aether_std_truetype__point_x", "(ptr, int) -> float", "std/truetype/module.ae", 759 },
+    { "point_y", "aether_std_truetype__point_y", "(ptr, int) -> float", "std/truetype/module.ae", 765 },
+    { "point_on", "aether_std_truetype__point_on", "(ptr, int) -> bool", "std/truetype/module.ae", 772 },
+    { "contour_end", "aether_std_truetype__contour_end", "(ptr, int) -> int", "std/truetype/module.ae", 779 },
+    { "glyph_points", "aether_std_truetype__glyph_points", "(ptr, int) -> ptr", "std/truetype/module.ae", 1654 },
+    { "outline_free", "aether_std_truetype__outline_free", "(ptr) -> void", "std/truetype/module.ae", 1698 },
+    { "segment", "aether_std_truetype__segment", "(ptr, int) -> (float, float, float, float)", "std/truetype/module.ae", 1705 },
+    { "outline", "aether_std_truetype__outline", "(ptr, int, float, float) -> ptr", "std/truetype/module.ae", 1830 },
     { "generate", "aether_std_tsid__generate", "() -> (string, string)", "std/tsid/module.ae", 40 },
     { "bind", "aether_std_udp__bind", "(string, int) -> (ptr, string)", "std/udp/module.ae", 60 },
     { "local_port", "aether_std_udp__local_port", "(ptr) -> int", "std/udp/module.ae", 70 },
@@ -245980,6 +248717,14 @@ static const struct _AetherLibField _aether_lib_fields_120[] = {
     { "loca", "int", "" },
     { "glyf", "int", "" },
     { "glyf_length", "int", "" },
+    { "cff", "int", "" },
+    { "cff_end", "int", "" },
+    { "cff_charstrings", "int", "" },
+    { "cff_gsubrs", "int", "" },
+    { "cff_subrs", "int", "" },
+    { "cff_fd_array", "int", "" },
+    { "cff_fd_select", "int", "" },
+    { "cff_charset", "int", "" },
     { "hmtx", "int", "" },
     { "hmtx_length", "int", "" },
     { "cmap", "int", "" },
@@ -246019,6 +248764,26 @@ static const struct _AetherLibField _aether_lib_fields_122[] = {
     { "y_max", "float", "" },
 };
 static const struct _AetherLibField _aether_lib_fields_123[] = {
+    { "f", "*std_truetype__Typeface", "" },
+    { "points", "*std_truetype__GlyphPoints", "" },
+    { "operands", "ptr", "" },
+    { "count", "int", "" },
+    { "x", "float", "" },
+    { "y", "float", "" },
+    { "first", "int", "" },
+    { "stems", "int", "" },
+    { "steps", "int", "" },
+    { "subrs", "int", "" },
+    { "done", "int", "" },
+    { "part", "int", "" },
+    { "fit", "float", "" },
+    { "boxed", "int", "" },
+    { "x_min", "float", "" },
+    { "y_min", "float", "" },
+    { "x_max", "float", "" },
+    { "y_max", "float", "" },
+};
+static const struct _AetherLibField _aether_lib_fields_124[] = {
     { "name", "ptr", "" },
     { "name_len", "int", "" },
     { "method", "int", "" },
@@ -246028,12 +248793,12 @@ static const struct _AetherLibField _aether_lib_fields_123[] = {
     { "uncomp_size", "long", "" },
     { "lfh_offset", "long", "" },
 };
-static const struct _AetherLibField _aether_lib_fields_124[] = {
+static const struct _AetherLibField _aether_lib_fields_125[] = {
     { "buf", "ptr", "" },
     { "buf_len", "int", "" },
     { "entries", "ptr", "" },
 };
-static const struct _AetherLibField _aether_lib_fields_125[] = {
+static const struct _AetherLibField _aether_lib_fields_126[] = {
     { "name", "ptr", "" },
     { "name_len", "int", "" },
     { "method", "int", "" },
@@ -246042,12 +248807,12 @@ static const struct _AetherLibField _aether_lib_fields_125[] = {
     { "uncomp_size", "long", "" },
     { "lfh_offset", "long", "" },
 };
-static const struct _AetherLibField _aether_lib_fields_126[] = {
+static const struct _AetherLibField _aether_lib_fields_127[] = {
     { "buf", "ptr", "" },
     { "pos", "int", "" },
     { "entries", "ptr", "" },
 };
-static const struct _AetherLibField _aether_lib_fields_127[] = {
+static const struct _AetherLibField _aether_lib_fields_128[] = {
     { "w", "ptr", "" },
     { "root", "ptr", "" },
     { "root_len", "int", "" },
@@ -246057,30 +248822,30 @@ static const struct _AetherLibField _aether_lib_fields_127[] = {
     { "level", "int", "" },
     { "err", "ptr", "" },
 };
-static const struct _AetherLibField _aether_lib_fields_128[] = {
+static const struct _AetherLibField _aether_lib_fields_129[] = {
     { "input", "string", "" },
     { "len", "int", "" },
     { "pos", "int", "" },
     { "failed", "int", "" },
     { "err", "string", "" },
 };
-static const struct _AetherLibField _aether_lib_fields_129[] = {
+static const struct _AetherLibField _aether_lib_fields_130[] = {
     { "values", "ptr", "" },
     { "paths", "ptr", "" },
 };
-static const struct _AetherLibField _aether_lib_fields_130[] = {
+static const struct _AetherLibField _aether_lib_fields_131[] = {
     { "found", "int", "" },
     { "value", "ptr", "" },
     { "owned", "ptr", "" },
 };
-static const struct _AetherLibField _aether_lib_fields_131[] = {
+static const struct _AetherLibField _aether_lib_fields_132[] = {
     { "segments", "ptr", "" },
 };
-static const struct _AetherLibField _aether_lib_fields_132[] = {
+static const struct _AetherLibField _aether_lib_fields_133[] = {
     { "kind", "int", "" },
     { "selectors", "ptr", "" },
 };
-static const struct _AetherLibField _aether_lib_fields_133[] = {
+static const struct _AetherLibField _aether_lib_fields_134[] = {
     { "kind", "int", "" },
     { "name", "string", "" },
     { "name_owned", "int", "" },
@@ -246088,7 +248853,7 @@ static const struct _AetherLibField _aether_lib_fields_133[] = {
     { "slice", "ptr", "" },
     { "filter", "ptr", "" },
 };
-static const struct _AetherLibField _aether_lib_fields_134[] = {
+static const struct _AetherLibField _aether_lib_fields_135[] = {
     { "has_start", "int", "" },
     { "start", "long", "" },
     { "has_end", "int", "" },
@@ -246096,29 +248861,29 @@ static const struct _AetherLibField _aether_lib_fields_134[] = {
     { "has_step", "int", "" },
     { "step", "long", "" },
 };
-static const struct _AetherLibField _aether_lib_fields_135[] = {
+static const struct _AetherLibField _aether_lib_fields_136[] = {
     { "kind", "int", "" },
     { "children", "ptr", "" },
     { "left", "ptr", "" },
     { "cmp", "ptr", "" },
     { "test", "ptr", "" },
 };
-static const struct _AetherLibField _aether_lib_fields_136[] = {
+static const struct _AetherLibField _aether_lib_fields_137[] = {
     { "kind", "int", "" },
     { "segments", "ptr", "" },
     { "func", "ptr", "" },
 };
-static const struct _AetherLibField _aether_lib_fields_137[] = {
+static const struct _AetherLibField _aether_lib_fields_138[] = {
     { "kind", "int", "" },
     { "args", "ptr", "" },
 };
-static const struct _AetherLibField _aether_lib_fields_138[] = {
+static const struct _AetherLibField _aether_lib_fields_139[] = {
     { "kind", "int", "" },
     { "lit", "ptr", "" },
     { "test", "ptr", "" },
     { "filter", "ptr", "" },
 };
-static const struct _AetherLibField _aether_lib_fields_139[] = {
+static const struct _AetherLibField _aether_lib_fields_140[] = {
     { "kind", "int", "" },
     { "ival", "long", "" },
     { "fval", "float", "" },
@@ -246126,22 +248891,22 @@ static const struct _AetherLibField _aether_lib_fields_139[] = {
     { "sval_owned", "int", "" },
     { "bval", "int", "" },
 };
-static const struct _AetherLibField _aether_lib_fields_140[] = {
+static const struct _AetherLibField _aether_lib_fields_141[] = {
     { "op", "int", "" },
     { "left", "ptr", "" },
     { "right", "ptr", "" },
 };
-static const struct _AetherLibField _aether_lib_fields_141[] = {
+static const struct _AetherLibField _aether_lib_fields_142[] = {
     { "kind", "int", "" },
     { "lit", "ptr", "" },
     { "singular", "ptr", "" },
     { "func", "ptr", "" },
 };
-static const struct _AetherLibField _aether_lib_fields_142[] = {
+static const struct _AetherLibField _aether_lib_fields_143[] = {
     { "kind", "int", "" },
     { "segments", "ptr", "" },
 };
-static const struct _AetherLibField _aether_lib_fields_143[] = {
+static const struct _AetherLibField _aether_lib_fields_144[] = {
     { "is_name", "int", "" },
     { "name", "string", "" },
     { "name_owned", "int", "" },
@@ -246268,30 +249033,31 @@ static const struct _AetherLibStruct _aether_lib_structs[] = {
     { "std_tar__ExtractOptions", "", 7, _aether_lib_fields_117, "std/tar/module.ae", 68 },
     { "std_time_calendar__DateTime", "", 9, _aether_lib_fields_118, "std/time/calendar/module.ae", 39 },
     { "std_time_jalali__JalaliDate", "", 3, _aether_lib_fields_119, "std/time/jalali/module.ae", 42 },
-    { "std_truetype__Typeface", "", 30, _aether_lib_fields_120, "std/truetype/module.ae", 58 },
-    { "std_truetype__GlyphPoints", "", 9, _aether_lib_fields_121, "std/truetype/module.ae", 93 },
-    { "std_truetype__GlyphOutline", "", 9, _aether_lib_fields_122, "std/truetype/module.ae", 107 },
-    { "std_zip__ZipEntry", "", 8, _aether_lib_fields_123, "std/zip/module.ae", 83 },
-    { "std_zip__ZipArchive", "", 3, _aether_lib_fields_124, "std/zip/module.ae", 95 },
-    { "std_zip__ZipWEntry", "", 7, _aether_lib_fields_125, "std/zip/module.ae", 582 },
-    { "std_zip__ZipWriter", "", 3, _aether_lib_fields_126, "std/zip/module.ae", 594 },
-    { "std_zip__DirTreeCtx", "", 8, _aether_lib_fields_127, "std/zip/module.ae", 959 },
-    { "std_jsonpath_parser__Parser", "", 5, _aether_lib_fields_128, "std/jsonpath/parser.ae", 33 },
-    { "std_jsonpath_query__Cursor", "", 2, _aether_lib_fields_129, "std/jsonpath/query.ae", 52 },
-    { "std_jsonpath_query__Slot", "", 3, _aether_lib_fields_130, "std/jsonpath/query.ae", 618 },
-    { "std_jsonpath_model__Query", "", 1, _aether_lib_fields_131, "std/jsonpath/model.ae", 125 },
-    { "std_jsonpath_model__Segment", "", 2, _aether_lib_fields_132, "std/jsonpath/model.ae", 131 },
-    { "std_jsonpath_model__Selector", "", 6, _aether_lib_fields_133, "std/jsonpath/model.ae", 136 },
-    { "std_jsonpath_model__Slice", "", 6, _aether_lib_fields_134, "std/jsonpath/model.ae", 148 },
-    { "std_jsonpath_model__Filter", "", 5, _aether_lib_fields_135, "std/jsonpath/model.ae", 154 },
-    { "std_jsonpath_model__Test", "", 3, _aether_lib_fields_136, "std/jsonpath/model.ae", 162 },
-    { "std_jsonpath_model__TestFn", "", 2, _aether_lib_fields_137, "std/jsonpath/model.ae", 168 },
-    { "std_jsonpath_model__FnArg", "", 4, _aether_lib_fields_138, "std/jsonpath/model.ae", 173 },
-    { "std_jsonpath_model__Literal", "", 6, _aether_lib_fields_139, "std/jsonpath/model.ae", 180 },
-    { "std_jsonpath_model__Comparison", "", 3, _aether_lib_fields_140, "std/jsonpath/model.ae", 189 },
-    { "std_jsonpath_model__Comparable", "", 4, _aether_lib_fields_141, "std/jsonpath/model.ae", 195 },
-    { "std_jsonpath_model__SingularQuery", "", 2, _aether_lib_fields_142, "std/jsonpath/model.ae", 205 },
-    { "std_jsonpath_model__SingularSeg", "", 4, _aether_lib_fields_143, "std/jsonpath/model.ae", 210 },
+    { "std_truetype__Typeface", "", 38, _aether_lib_fields_120, "std/truetype/module.ae", 66 },
+    { "std_truetype__GlyphPoints", "", 9, _aether_lib_fields_121, "std/truetype/module.ae", 109 },
+    { "std_truetype__GlyphOutline", "", 9, _aether_lib_fields_122, "std/truetype/module.ae", 123 },
+    { "std_truetype__Charstring", "", 18, _aether_lib_fields_123, "std/truetype/module.ae", 1233 },
+    { "std_zip__ZipEntry", "", 8, _aether_lib_fields_124, "std/zip/module.ae", 83 },
+    { "std_zip__ZipArchive", "", 3, _aether_lib_fields_125, "std/zip/module.ae", 95 },
+    { "std_zip__ZipWEntry", "", 7, _aether_lib_fields_126, "std/zip/module.ae", 582 },
+    { "std_zip__ZipWriter", "", 3, _aether_lib_fields_127, "std/zip/module.ae", 594 },
+    { "std_zip__DirTreeCtx", "", 8, _aether_lib_fields_128, "std/zip/module.ae", 959 },
+    { "std_jsonpath_parser__Parser", "", 5, _aether_lib_fields_129, "std/jsonpath/parser.ae", 33 },
+    { "std_jsonpath_query__Cursor", "", 2, _aether_lib_fields_130, "std/jsonpath/query.ae", 52 },
+    { "std_jsonpath_query__Slot", "", 3, _aether_lib_fields_131, "std/jsonpath/query.ae", 618 },
+    { "std_jsonpath_model__Query", "", 1, _aether_lib_fields_132, "std/jsonpath/model.ae", 125 },
+    { "std_jsonpath_model__Segment", "", 2, _aether_lib_fields_133, "std/jsonpath/model.ae", 131 },
+    { "std_jsonpath_model__Selector", "", 6, _aether_lib_fields_134, "std/jsonpath/model.ae", 136 },
+    { "std_jsonpath_model__Slice", "", 6, _aether_lib_fields_135, "std/jsonpath/model.ae", 148 },
+    { "std_jsonpath_model__Filter", "", 5, _aether_lib_fields_136, "std/jsonpath/model.ae", 154 },
+    { "std_jsonpath_model__Test", "", 3, _aether_lib_fields_137, "std/jsonpath/model.ae", 162 },
+    { "std_jsonpath_model__TestFn", "", 2, _aether_lib_fields_138, "std/jsonpath/model.ae", 168 },
+    { "std_jsonpath_model__FnArg", "", 4, _aether_lib_fields_139, "std/jsonpath/model.ae", 173 },
+    { "std_jsonpath_model__Literal", "", 6, _aether_lib_fields_140, "std/jsonpath/model.ae", 180 },
+    { "std_jsonpath_model__Comparison", "", 3, _aether_lib_fields_141, "std/jsonpath/model.ae", 189 },
+    { "std_jsonpath_model__Comparable", "", 4, _aether_lib_fields_142, "std/jsonpath/model.ae", 195 },
+    { "std_jsonpath_model__SingularQuery", "", 2, _aether_lib_fields_143, "std/jsonpath/model.ae", 205 },
+    { "std_jsonpath_model__SingularSeg", "", 4, _aether_lib_fields_144, "std/jsonpath/model.ae", 210 },
 };
 
 static const char* const _aether_lib_src_sigs[] = {
@@ -251785,6 +254551,7 @@ static const char* const _aether_lib_struct_modules[] = {
     "std.truetype",
     "std.truetype",
     "std.truetype",
+    "std.truetype",
     "std.zip",
     "std.zip",
     "std.zip",
@@ -251931,6 +254698,7 @@ static const char* const _aether_lib_struct_names[] = {
     "Typeface",
     "GlyphPoints",
     "GlyphOutline",
+    "Charstring",
     "ZipEntry",
     "ZipArchive",
     "ZipWEntry",
@@ -251955,7 +254723,7 @@ static const char* const _aether_lib_struct_names[] = {
 };
 
 static const struct _AetherLibMeta _aether_lib_meta = {
-    "1.14", "0.1035.0", "build/emitted-c/stdlib.ae", 2460, _aether_lib_fns, 4, _aether_lib_closures, 402, _aether_lib_consts, 144, _aether_lib_structs, _aether_lib_src_sigs, _aether_lib_fn_modules, _aether_lib_const_modules, NULL, _aether_lib_closure_modules, 1, NULL, "aether_std_string_release", "aether_std_outcome",
+    "1.14", "0.1036.0", "build/emitted-c/stdlib.ae", 2460, _aether_lib_fns, 4, _aether_lib_closures, 402, _aether_lib_consts, 145, _aether_lib_structs, _aether_lib_src_sigs, _aether_lib_fn_modules, _aether_lib_const_modules, NULL, _aether_lib_closure_modules, 1, NULL, "aether_std_string_release", "aether_std_outcome",
     1, AETHER_RUNTIME_ABI_ID, "outcome_check,string_release,actors,module_structs,builder_factory,distinct_types"
 #if defined(__ELF__)
     ",own_runtime"
