@@ -854,19 +854,19 @@ typedef struct {
 static void _closure_env_0_teardown(void* _p);
 static AETHER_MAYBE_UNUSED void _closure_env_0_free(void* _p) {
     if (!_p) return;
-    _closure_env_0* _e = (_closure_env_0*)_p;
-    if (atomic_fetch_sub_explicit(&_e->_refs, 1, memory_order_acq_rel) != 1) return;
-    _e->_dtor = _closure_env_0_teardown;
+    _closure_env_0* _ae_ce = (_closure_env_0*)_p;
+    if (atomic_fetch_sub_explicit(&_ae_ce->_refs, 1, memory_order_acq_rel) != 1) return;
+    _ae_ce->_dtor = _closure_env_0_teardown;
     aether_teardown(_p);
 }
 
 static void _closure_env_0_teardown(void* _p) {
-    _closure_env_0* _e = (_closure_env_0*)_p;
-    (void)_e;
+    _closure_env_0* _ae_ce = (_closure_env_0*)_p;
+    (void)_ae_ce;
     free(_p);
 }
 
-static void _closure_fn_0(_closure_env_0* _env, void* n, int d);
+static void _closure_fn_0(_closure_env_0* _ae_env, void* n, int d);
 typedef struct {
     _AE_ENV_HEAD_FIELDS
     int _dummy;
@@ -875,19 +875,19 @@ typedef struct {
 static void _closure_env_1_teardown(void* _p);
 static AETHER_MAYBE_UNUSED void _closure_env_1_free(void* _p) {
     if (!_p) return;
-    _closure_env_1* _e = (_closure_env_1*)_p;
-    if (atomic_fetch_sub_explicit(&_e->_refs, 1, memory_order_acq_rel) != 1) return;
-    _e->_dtor = _closure_env_1_teardown;
+    _closure_env_1* _ae_ce = (_closure_env_1*)_p;
+    if (atomic_fetch_sub_explicit(&_ae_ce->_refs, 1, memory_order_acq_rel) != 1) return;
+    _ae_ce->_dtor = _closure_env_1_teardown;
     aether_teardown(_p);
 }
 
 static void _closure_env_1_teardown(void* _p) {
-    _closure_env_1* _e = (_closure_env_1*)_p;
-    (void)_e;
+    _closure_env_1* _ae_ce = (_closure_env_1*)_p;
+    (void)_ae_ce;
     free(_p);
 }
 
-static void _closure_fn_1(_closure_env_1* _env, void* n, void* p, void* o, int v);
+static void _closure_fn_1(_closure_env_1* _ae_env, void* n, void* p, void* o, int v);
 typedef struct {
     _AE_ENV_HEAD_FIELDS
     _AeClosure digit;
@@ -897,19 +897,19 @@ typedef struct {
 static void _closure_env_2_teardown(void* _p);
 static AETHER_MAYBE_UNUSED void _closure_env_2_free(void* _p) {
     if (!_p) return;
-    _closure_env_2* _e = (_closure_env_2*)_p;
-    if (atomic_fetch_sub_explicit(&_e->_refs, 1, memory_order_acq_rel) != 1) return;
-    _e->_dtor = _closure_env_2_teardown;
+    _closure_env_2* _ae_ce = (_closure_env_2*)_p;
+    if (atomic_fetch_sub_explicit(&_ae_ce->_refs, 1, memory_order_acq_rel) != 1) return;
+    _ae_ce->_dtor = _closure_env_2_teardown;
     aether_teardown(_p);
 }
 
 static void _closure_env_2_teardown(void* _p) {
-    _closure_env_2* _e = (_closure_env_2*)_p;
-    _aether_closure_env_release(_e->digit.env);
+    _closure_env_2* _ae_ce = (_closure_env_2*)_p;
+    _aether_closure_env_release(_ae_ce->digit.env);
     free(_p);
 }
 
-static void _closure_fn_2(_closure_env_2* _env);
+static void _closure_fn_2(_closure_env_2* _ae_env);
 #if !AETHER_GCC_COMPAT
 static void* _aether_make_env_2(_AeClosure digit, void* num);
 #endif
@@ -922,19 +922,19 @@ typedef struct {
 static void _closure_env_3_teardown(void* _p);
 static AETHER_MAYBE_UNUSED void _closure_env_3_free(void* _p) {
     if (!_p) return;
-    _closure_env_3* _e = (_closure_env_3*)_p;
-    if (atomic_fetch_sub_explicit(&_e->_refs, 1, memory_order_acq_rel) != 1) return;
-    _e->_dtor = _closure_env_3_teardown;
+    _closure_env_3* _ae_ce = (_closure_env_3*)_p;
+    if (atomic_fetch_sub_explicit(&_ae_ce->_refs, 1, memory_order_acq_rel) != 1) return;
+    _ae_ce->_dtor = _closure_env_3_teardown;
     aether_teardown(_p);
 }
 
 static void _closure_env_3_teardown(void* _p) {
-    _closure_env_3* _e = (_closure_env_3*)_p;
-    _aether_closure_env_release(_e->digit.env);
+    _closure_env_3* _ae_ce = (_closure_env_3*)_p;
+    _aether_closure_env_release(_ae_ce->digit.env);
     free(_p);
 }
 
-static void _closure_fn_3(_closure_env_3* _env);
+static void _closure_fn_3(_closure_env_3* _ae_env);
 #if !AETHER_GCC_COMPAT
 static void* _aether_make_env_3(_AeClosure digit, void* num);
 #endif
@@ -947,19 +947,19 @@ typedef struct {
 static void _closure_env_4_teardown(void* _p);
 static AETHER_MAYBE_UNUSED void _closure_env_4_free(void* _p) {
     if (!_p) return;
-    _closure_env_4* _e = (_closure_env_4*)_p;
-    if (atomic_fetch_sub_explicit(&_e->_refs, 1, memory_order_acq_rel) != 1) return;
-    _e->_dtor = _closure_env_4_teardown;
+    _closure_env_4* _ae_ce = (_closure_env_4*)_p;
+    if (atomic_fetch_sub_explicit(&_ae_ce->_refs, 1, memory_order_acq_rel) != 1) return;
+    _ae_ce->_dtor = _closure_env_4_teardown;
     aether_teardown(_p);
 }
 
 static void _closure_env_4_teardown(void* _p) {
-    _closure_env_4* _e = (_closure_env_4*)_p;
-    _aether_closure_env_release(_e->digit.env);
+    _closure_env_4* _ae_ce = (_closure_env_4*)_p;
+    _aether_closure_env_release(_ae_ce->digit.env);
     free(_p);
 }
 
-static void _closure_fn_4(_closure_env_4* _env);
+static void _closure_fn_4(_closure_env_4* _ae_env);
 #if !AETHER_GCC_COMPAT
 static void* _aether_make_env_4(_AeClosure digit, void* num);
 #endif
@@ -974,19 +974,19 @@ typedef struct {
 static void _closure_env_5_teardown(void* _p);
 static AETHER_MAYBE_UNUSED void _closure_env_5_free(void* _p) {
     if (!_p) return;
-    _closure_env_5* _e = (_closure_env_5*)_p;
-    if (atomic_fetch_sub_explicit(&_e->_refs, 1, memory_order_acq_rel) != 1) return;
-    _e->_dtor = _closure_env_5_teardown;
+    _closure_env_5* _ae_ce = (_closure_env_5*)_p;
+    if (atomic_fetch_sub_explicit(&_ae_ce->_refs, 1, memory_order_acq_rel) != 1) return;
+    _ae_ce->_dtor = _closure_env_5_teardown;
     aether_teardown(_p);
 }
 
 static void _closure_env_5_teardown(void* _p) {
-    _closure_env_5* _e = (_closure_env_5*)_p;
-    _aether_closure_env_release(_e->set_op.env);
+    _closure_env_5* _ae_ce = (_closure_env_5*)_p;
+    _aether_closure_env_release(_ae_ce->set_op.env);
     free(_p);
 }
 
-static void _closure_fn_5(_closure_env_5* _env);
+static void _closure_fn_5(_closure_env_5* _ae_env);
 #if !AETHER_GCC_COMPAT
 static void* _aether_make_env_5(_AeClosure set_op, void* num, void* prev, void* op);
 #endif
@@ -999,19 +999,19 @@ typedef struct {
 static void _closure_env_6_teardown(void* _p);
 static AETHER_MAYBE_UNUSED void _closure_env_6_free(void* _p) {
     if (!_p) return;
-    _closure_env_6* _e = (_closure_env_6*)_p;
-    if (atomic_fetch_sub_explicit(&_e->_refs, 1, memory_order_acq_rel) != 1) return;
-    _e->_dtor = _closure_env_6_teardown;
+    _closure_env_6* _ae_ce = (_closure_env_6*)_p;
+    if (atomic_fetch_sub_explicit(&_ae_ce->_refs, 1, memory_order_acq_rel) != 1) return;
+    _ae_ce->_dtor = _closure_env_6_teardown;
     aether_teardown(_p);
 }
 
 static void _closure_env_6_teardown(void* _p) {
-    _closure_env_6* _e = (_closure_env_6*)_p;
-    _aether_closure_env_release(_e->digit.env);
+    _closure_env_6* _ae_ce = (_closure_env_6*)_p;
+    _aether_closure_env_release(_ae_ce->digit.env);
     free(_p);
 }
 
-static void _closure_fn_6(_closure_env_6* _env);
+static void _closure_fn_6(_closure_env_6* _ae_env);
 #if !AETHER_GCC_COMPAT
 static void* _aether_make_env_6(_AeClosure digit, void* num);
 #endif
@@ -1024,19 +1024,19 @@ typedef struct {
 static void _closure_env_7_teardown(void* _p);
 static AETHER_MAYBE_UNUSED void _closure_env_7_free(void* _p) {
     if (!_p) return;
-    _closure_env_7* _e = (_closure_env_7*)_p;
-    if (atomic_fetch_sub_explicit(&_e->_refs, 1, memory_order_acq_rel) != 1) return;
-    _e->_dtor = _closure_env_7_teardown;
+    _closure_env_7* _ae_ce = (_closure_env_7*)_p;
+    if (atomic_fetch_sub_explicit(&_ae_ce->_refs, 1, memory_order_acq_rel) != 1) return;
+    _ae_ce->_dtor = _closure_env_7_teardown;
     aether_teardown(_p);
 }
 
 static void _closure_env_7_teardown(void* _p) {
-    _closure_env_7* _e = (_closure_env_7*)_p;
-    _aether_closure_env_release(_e->digit.env);
+    _closure_env_7* _ae_ce = (_closure_env_7*)_p;
+    _aether_closure_env_release(_ae_ce->digit.env);
     free(_p);
 }
 
-static void _closure_fn_7(_closure_env_7* _env);
+static void _closure_fn_7(_closure_env_7* _ae_env);
 #if !AETHER_GCC_COMPAT
 static void* _aether_make_env_7(_AeClosure digit, void* num);
 #endif
@@ -1049,19 +1049,19 @@ typedef struct {
 static void _closure_env_8_teardown(void* _p);
 static AETHER_MAYBE_UNUSED void _closure_env_8_free(void* _p) {
     if (!_p) return;
-    _closure_env_8* _e = (_closure_env_8*)_p;
-    if (atomic_fetch_sub_explicit(&_e->_refs, 1, memory_order_acq_rel) != 1) return;
-    _e->_dtor = _closure_env_8_teardown;
+    _closure_env_8* _ae_ce = (_closure_env_8*)_p;
+    if (atomic_fetch_sub_explicit(&_ae_ce->_refs, 1, memory_order_acq_rel) != 1) return;
+    _ae_ce->_dtor = _closure_env_8_teardown;
     aether_teardown(_p);
 }
 
 static void _closure_env_8_teardown(void* _p) {
-    _closure_env_8* _e = (_closure_env_8*)_p;
-    _aether_closure_env_release(_e->digit.env);
+    _closure_env_8* _ae_ce = (_closure_env_8*)_p;
+    _aether_closure_env_release(_ae_ce->digit.env);
     free(_p);
 }
 
-static void _closure_fn_8(_closure_env_8* _env);
+static void _closure_fn_8(_closure_env_8* _ae_env);
 #if !AETHER_GCC_COMPAT
 static void* _aether_make_env_8(_AeClosure digit, void* num);
 #endif
@@ -1076,19 +1076,19 @@ typedef struct {
 static void _closure_env_9_teardown(void* _p);
 static AETHER_MAYBE_UNUSED void _closure_env_9_free(void* _p) {
     if (!_p) return;
-    _closure_env_9* _e = (_closure_env_9*)_p;
-    if (atomic_fetch_sub_explicit(&_e->_refs, 1, memory_order_acq_rel) != 1) return;
-    _e->_dtor = _closure_env_9_teardown;
+    _closure_env_9* _ae_ce = (_closure_env_9*)_p;
+    if (atomic_fetch_sub_explicit(&_ae_ce->_refs, 1, memory_order_acq_rel) != 1) return;
+    _ae_ce->_dtor = _closure_env_9_teardown;
     aether_teardown(_p);
 }
 
 static void _closure_env_9_teardown(void* _p) {
-    _closure_env_9* _e = (_closure_env_9*)_p;
-    _aether_closure_env_release(_e->set_op.env);
+    _closure_env_9* _ae_ce = (_closure_env_9*)_p;
+    _aether_closure_env_release(_ae_ce->set_op.env);
     free(_p);
 }
 
-static void _closure_fn_9(_closure_env_9* _env);
+static void _closure_fn_9(_closure_env_9* _ae_env);
 #if !AETHER_GCC_COMPAT
 static void* _aether_make_env_9(_AeClosure set_op, void* num, void* prev, void* op);
 #endif
@@ -1101,19 +1101,19 @@ typedef struct {
 static void _closure_env_10_teardown(void* _p);
 static AETHER_MAYBE_UNUSED void _closure_env_10_free(void* _p) {
     if (!_p) return;
-    _closure_env_10* _e = (_closure_env_10*)_p;
-    if (atomic_fetch_sub_explicit(&_e->_refs, 1, memory_order_acq_rel) != 1) return;
-    _e->_dtor = _closure_env_10_teardown;
+    _closure_env_10* _ae_ce = (_closure_env_10*)_p;
+    if (atomic_fetch_sub_explicit(&_ae_ce->_refs, 1, memory_order_acq_rel) != 1) return;
+    _ae_ce->_dtor = _closure_env_10_teardown;
     aether_teardown(_p);
 }
 
 static void _closure_env_10_teardown(void* _p) {
-    _closure_env_10* _e = (_closure_env_10*)_p;
-    _aether_closure_env_release(_e->digit.env);
+    _closure_env_10* _ae_ce = (_closure_env_10*)_p;
+    _aether_closure_env_release(_ae_ce->digit.env);
     free(_p);
 }
 
-static void _closure_fn_10(_closure_env_10* _env);
+static void _closure_fn_10(_closure_env_10* _ae_env);
 #if !AETHER_GCC_COMPAT
 static void* _aether_make_env_10(_AeClosure digit, void* num);
 #endif
@@ -1126,19 +1126,19 @@ typedef struct {
 static void _closure_env_11_teardown(void* _p);
 static AETHER_MAYBE_UNUSED void _closure_env_11_free(void* _p) {
     if (!_p) return;
-    _closure_env_11* _e = (_closure_env_11*)_p;
-    if (atomic_fetch_sub_explicit(&_e->_refs, 1, memory_order_acq_rel) != 1) return;
-    _e->_dtor = _closure_env_11_teardown;
+    _closure_env_11* _ae_ce = (_closure_env_11*)_p;
+    if (atomic_fetch_sub_explicit(&_ae_ce->_refs, 1, memory_order_acq_rel) != 1) return;
+    _ae_ce->_dtor = _closure_env_11_teardown;
     aether_teardown(_p);
 }
 
 static void _closure_env_11_teardown(void* _p) {
-    _closure_env_11* _e = (_closure_env_11*)_p;
-    _aether_closure_env_release(_e->digit.env);
+    _closure_env_11* _ae_ce = (_closure_env_11*)_p;
+    _aether_closure_env_release(_ae_ce->digit.env);
     free(_p);
 }
 
-static void _closure_fn_11(_closure_env_11* _env);
+static void _closure_fn_11(_closure_env_11* _ae_env);
 #if !AETHER_GCC_COMPAT
 static void* _aether_make_env_11(_AeClosure digit, void* num);
 #endif
@@ -1151,19 +1151,19 @@ typedef struct {
 static void _closure_env_12_teardown(void* _p);
 static AETHER_MAYBE_UNUSED void _closure_env_12_free(void* _p) {
     if (!_p) return;
-    _closure_env_12* _e = (_closure_env_12*)_p;
-    if (atomic_fetch_sub_explicit(&_e->_refs, 1, memory_order_acq_rel) != 1) return;
-    _e->_dtor = _closure_env_12_teardown;
+    _closure_env_12* _ae_ce = (_closure_env_12*)_p;
+    if (atomic_fetch_sub_explicit(&_ae_ce->_refs, 1, memory_order_acq_rel) != 1) return;
+    _ae_ce->_dtor = _closure_env_12_teardown;
     aether_teardown(_p);
 }
 
 static void _closure_env_12_teardown(void* _p) {
-    _closure_env_12* _e = (_closure_env_12*)_p;
-    _aether_closure_env_release(_e->digit.env);
+    _closure_env_12* _ae_ce = (_closure_env_12*)_p;
+    _aether_closure_env_release(_ae_ce->digit.env);
     free(_p);
 }
 
-static void _closure_fn_12(_closure_env_12* _env);
+static void _closure_fn_12(_closure_env_12* _ae_env);
 #if !AETHER_GCC_COMPAT
 static void* _aether_make_env_12(_AeClosure digit, void* num);
 #endif
@@ -1178,19 +1178,19 @@ typedef struct {
 static void _closure_env_13_teardown(void* _p);
 static AETHER_MAYBE_UNUSED void _closure_env_13_free(void* _p) {
     if (!_p) return;
-    _closure_env_13* _e = (_closure_env_13*)_p;
-    if (atomic_fetch_sub_explicit(&_e->_refs, 1, memory_order_acq_rel) != 1) return;
-    _e->_dtor = _closure_env_13_teardown;
+    _closure_env_13* _ae_ce = (_closure_env_13*)_p;
+    if (atomic_fetch_sub_explicit(&_ae_ce->_refs, 1, memory_order_acq_rel) != 1) return;
+    _ae_ce->_dtor = _closure_env_13_teardown;
     aether_teardown(_p);
 }
 
 static void _closure_env_13_teardown(void* _p) {
-    _closure_env_13* _e = (_closure_env_13*)_p;
-    _aether_closure_env_release(_e->set_op.env);
+    _closure_env_13* _ae_ce = (_closure_env_13*)_p;
+    _aether_closure_env_release(_ae_ce->set_op.env);
     free(_p);
 }
 
-static void _closure_fn_13(_closure_env_13* _env);
+static void _closure_fn_13(_closure_env_13* _ae_env);
 #if !AETHER_GCC_COMPAT
 static void* _aether_make_env_13(_AeClosure set_op, void* num, void* prev, void* op);
 #endif
@@ -1203,19 +1203,19 @@ typedef struct {
 static void _closure_env_14_teardown(void* _p);
 static AETHER_MAYBE_UNUSED void _closure_env_14_free(void* _p) {
     if (!_p) return;
-    _closure_env_14* _e = (_closure_env_14*)_p;
-    if (atomic_fetch_sub_explicit(&_e->_refs, 1, memory_order_acq_rel) != 1) return;
-    _e->_dtor = _closure_env_14_teardown;
+    _closure_env_14* _ae_ce = (_closure_env_14*)_p;
+    if (atomic_fetch_sub_explicit(&_ae_ce->_refs, 1, memory_order_acq_rel) != 1) return;
+    _ae_ce->_dtor = _closure_env_14_teardown;
     aether_teardown(_p);
 }
 
 static void _closure_env_14_teardown(void* _p) {
-    _closure_env_14* _e = (_closure_env_14*)_p;
-    _aether_closure_env_release(_e->digit.env);
+    _closure_env_14* _ae_ce = (_closure_env_14*)_p;
+    _aether_closure_env_release(_ae_ce->digit.env);
     free(_p);
 }
 
-static void _closure_fn_14(_closure_env_14* _env);
+static void _closure_fn_14(_closure_env_14* _ae_env);
 #if !AETHER_GCC_COMPAT
 static void* _aether_make_env_14(_AeClosure digit, void* num);
 #endif
@@ -1229,19 +1229,19 @@ typedef struct {
 static void _closure_env_15_teardown(void* _p);
 static AETHER_MAYBE_UNUSED void _closure_env_15_free(void* _p) {
     if (!_p) return;
-    _closure_env_15* _e = (_closure_env_15*)_p;
-    if (atomic_fetch_sub_explicit(&_e->_refs, 1, memory_order_acq_rel) != 1) return;
-    _e->_dtor = _closure_env_15_teardown;
+    _closure_env_15* _ae_ce = (_closure_env_15*)_p;
+    if (atomic_fetch_sub_explicit(&_ae_ce->_refs, 1, memory_order_acq_rel) != 1) return;
+    _ae_ce->_dtor = _closure_env_15_teardown;
     aether_teardown(_p);
 }
 
 static void _closure_env_15_teardown(void* _p) {
-    _closure_env_15* _e = (_closure_env_15*)_p;
-    (void)_e;
+    _closure_env_15* _ae_ce = (_closure_env_15*)_p;
+    (void)_ae_ce;
     free(_p);
 }
 
-static void _closure_fn_15(_closure_env_15* _env);
+static void _closure_fn_15(_closure_env_15* _ae_env);
 #if !AETHER_GCC_COMPAT
 static void* _aether_make_env_15(void* num, void* prev, void* op);
 #endif
@@ -1255,19 +1255,19 @@ typedef struct {
 static void _closure_env_16_teardown(void* _p);
 static AETHER_MAYBE_UNUSED void _closure_env_16_free(void* _p) {
     if (!_p) return;
-    _closure_env_16* _e = (_closure_env_16*)_p;
-    if (atomic_fetch_sub_explicit(&_e->_refs, 1, memory_order_acq_rel) != 1) return;
-    _e->_dtor = _closure_env_16_teardown;
+    _closure_env_16* _ae_ce = (_closure_env_16*)_p;
+    if (atomic_fetch_sub_explicit(&_ae_ce->_refs, 1, memory_order_acq_rel) != 1) return;
+    _ae_ce->_dtor = _closure_env_16_teardown;
     aether_teardown(_p);
 }
 
 static void _closure_env_16_teardown(void* _p) {
-    _closure_env_16* _e = (_closure_env_16*)_p;
-    (void)_e;
+    _closure_env_16* _ae_ce = (_closure_env_16*)_p;
+    (void)_ae_ce;
     free(_p);
 }
 
-static void _closure_fn_16(_closure_env_16* _env);
+static void _closure_fn_16(_closure_env_16* _ae_env);
 #if !AETHER_GCC_COMPAT
 static void* _aether_make_env_16(void* num, void* prev, void* op);
 #endif
@@ -1282,19 +1282,19 @@ typedef struct {
 static void _closure_env_17_teardown(void* _p);
 static AETHER_MAYBE_UNUSED void _closure_env_17_free(void* _p) {
     if (!_p) return;
-    _closure_env_17* _e = (_closure_env_17*)_p;
-    if (atomic_fetch_sub_explicit(&_e->_refs, 1, memory_order_acq_rel) != 1) return;
-    _e->_dtor = _closure_env_17_teardown;
+    _closure_env_17* _ae_ce = (_closure_env_17*)_p;
+    if (atomic_fetch_sub_explicit(&_ae_ce->_refs, 1, memory_order_acq_rel) != 1) return;
+    _ae_ce->_dtor = _closure_env_17_teardown;
     aether_teardown(_p);
 }
 
 static void _closure_env_17_teardown(void* _p) {
-    _closure_env_17* _e = (_closure_env_17*)_p;
-    _aether_closure_env_release(_e->set_op.env);
+    _closure_env_17* _ae_ce = (_closure_env_17*)_p;
+    _aether_closure_env_release(_ae_ce->set_op.env);
     free(_p);
 }
 
-static void _closure_fn_17(_closure_env_17* _env);
+static void _closure_fn_17(_closure_env_17* _ae_env);
 #if !AETHER_GCC_COMPAT
 static void* _aether_make_env_17(_AeClosure set_op, void* num, void* prev, void* op);
 #endif
@@ -1582,7 +1582,7 @@ int main(int argc, char** argv) {
     aether_args_init(argc, argv);
     aether_capsicum_autosandbox();
     
-_AeClosure _ad_0; int _ad_0_j; _AeClosure _ad_1; int _ad_1_j; _AeClosure _ad_2; int _ad_2_j; _AeClosure _ad_3; int _ad_3_j; _AeClosure _ad_4; int _ad_4_j; _AeClosure _ad_5; int _ad_5_j; _AeClosure _ad_6; int _ad_6_j; _AeClosure _ad_7; int _ad_7_j; _AeClosure _ad_8; int _ad_8_j; _AeClosure _ad_9; int _ad_9_j; _AeClosure _ad_10; int _ad_10_j; _AeClosure _ad_11; int _ad_11_j; _AeClosure _ad_12; int _ad_12_j; _AeClosure _ad_13; int _ad_13_j; _AeClosure _ad_14; int _ad_14_j; _AeClosure _ad_15; int _ad_15_j; _AE_C11_ONLY(int64_t _eo1;) _AE_C11_ONLY(int64_t _eo2;) _AeClosure _ad_16; int _ad_16_j; int _ad_r2; _AE_C11_ONLY(int64_t _eo3;) _AE_C11_ONLY(int64_t _eo4;) _AE_C11_ONLY(int64_t _eo5;) _AE_C11_ONLY(int64_t _eo6;)     {
+_AeClosure _ad_0; int _ad_0_j; _AeClosure _ad_1; int _ad_1_j; _AeClosure _ad_2; int _ad_2_j; _AeClosure _ad_3; int _ad_3_j; _AeClosure _ad_4; int _ad_4_j; _AeClosure _ad_5; int _ad_5_j; _AeClosure _ad_6; int _ad_6_j; _AeClosure _ad_7; int _ad_7_j; _AeClosure _ad_8; int _ad_8_j; _AeClosure _ad_9; int _ad_9_j; _AeClosure _ad_10; int _ad_10_j; _AeClosure _ad_11; int _ad_11_j; _AeClosure _ad_12; int _ad_12_j; _AeClosure _ad_13; int _ad_13_j; _AeClosure _ad_14; int _ad_14_j; _AeClosure _ad_15; int _ad_15_j; _AE_C11_ONLY(int64_t _eo1;) _AE_C11_ONLY(int64_t _eo2;) _AeClosure _ad_16; int _ad_16_j; _AE_C11_ONLY(int64_t _eo3;) _AE_C11_ONLY(int64_t _eo4;) _AE_C11_ONLY(int64_t _eo5;) _AE_C11_ONLY(int64_t _eo6;)     {
 #line 108 "examples/07-applications/04-calculator.ae"
 void* num = 
 #if AETHER_GCC_COMPAT
@@ -1633,7 +1633,7 @@ void* g = grid();
 (_ad_0 = 
 #if AETHER_GCC_COMPAT
 #line 126 "examples/07-applications/04-calculator.ae"
-({ _closure_env_2* _e = (_closure_env_2*)_aether_alloc(sizeof(_closure_env_2), 0, "out of memory allocating a closure environment"); _e->_dtor = _closure_env_2_free; atomic_init(&_e->_refs, 1); _e->digit = digit; _aether_closure_env_retain(digit.env); _e->num = num; (_AeClosure){ .fn = (void(*)(void))_closure_fn_2, .env = _e }; })
+({ _closure_env_2* _ae_ce = (_closure_env_2*)_aether_alloc(sizeof(_closure_env_2), 0, "out of memory allocating a closure environment"); _ae_ce->_dtor = _closure_env_2_free; atomic_init(&_ae_ce->_refs, 1); _ae_ce->digit = digit; _aether_closure_env_retain(digit.env); _ae_ce->num = num; (_AeClosure){ .fn = (void(*)(void))_closure_fn_2, .env = _ae_ce }; })
 #else
 #line 126 "examples/07-applications/04-calculator.ae"
 (_AeClosure){ .fn = (void(*)(void))_closure_fn_2, .env = _aether_make_env_2(digit, num) }
@@ -1644,7 +1644,7 @@ void* g = grid();
 (_ad_1 = 
 #if AETHER_GCC_COMPAT
 #line 127 "examples/07-applications/04-calculator.ae"
-({ _closure_env_3* _e = (_closure_env_3*)_aether_alloc(sizeof(_closure_env_3), 0, "out of memory allocating a closure environment"); _e->_dtor = _closure_env_3_free; atomic_init(&_e->_refs, 1); _e->digit = digit; _aether_closure_env_retain(digit.env); _e->num = num; (_AeClosure){ .fn = (void(*)(void))_closure_fn_3, .env = _e }; })
+({ _closure_env_3* _ae_ce = (_closure_env_3*)_aether_alloc(sizeof(_closure_env_3), 0, "out of memory allocating a closure environment"); _ae_ce->_dtor = _closure_env_3_free; atomic_init(&_ae_ce->_refs, 1); _ae_ce->digit = digit; _aether_closure_env_retain(digit.env); _ae_ce->num = num; (_AeClosure){ .fn = (void(*)(void))_closure_fn_3, .env = _ae_ce }; })
 #else
 #line 127 "examples/07-applications/04-calculator.ae"
 (_AeClosure){ .fn = (void(*)(void))_closure_fn_3, .env = _aether_make_env_3(digit, num) }
@@ -1655,7 +1655,7 @@ void* g = grid();
 (_ad_2 = 
 #if AETHER_GCC_COMPAT
 #line 128 "examples/07-applications/04-calculator.ae"
-({ _closure_env_4* _e = (_closure_env_4*)_aether_alloc(sizeof(_closure_env_4), 0, "out of memory allocating a closure environment"); _e->_dtor = _closure_env_4_free; atomic_init(&_e->_refs, 1); _e->digit = digit; _aether_closure_env_retain(digit.env); _e->num = num; (_AeClosure){ .fn = (void(*)(void))_closure_fn_4, .env = _e }; })
+({ _closure_env_4* _ae_ce = (_closure_env_4*)_aether_alloc(sizeof(_closure_env_4), 0, "out of memory allocating a closure environment"); _ae_ce->_dtor = _closure_env_4_free; atomic_init(&_ae_ce->_refs, 1); _ae_ce->digit = digit; _aether_closure_env_retain(digit.env); _ae_ce->num = num; (_AeClosure){ .fn = (void(*)(void))_closure_fn_4, .env = _ae_ce }; })
 #else
 #line 128 "examples/07-applications/04-calculator.ae"
 (_AeClosure){ .fn = (void(*)(void))_closure_fn_4, .env = _aether_make_env_4(digit, num) }
@@ -1666,7 +1666,7 @@ void* g = grid();
 (_ad_3 = 
 #if AETHER_GCC_COMPAT
 #line 129 "examples/07-applications/04-calculator.ae"
-({ _closure_env_5* _e = (_closure_env_5*)_aether_alloc(sizeof(_closure_env_5), 0, "out of memory allocating a closure environment"); _e->_dtor = _closure_env_5_free; atomic_init(&_e->_refs, 1); _e->set_op = set_op; _aether_closure_env_retain(set_op.env); _e->num = num; _e->prev = prev; _e->op = op; (_AeClosure){ .fn = (void(*)(void))_closure_fn_5, .env = _e }; })
+({ _closure_env_5* _ae_ce = (_closure_env_5*)_aether_alloc(sizeof(_closure_env_5), 0, "out of memory allocating a closure environment"); _ae_ce->_dtor = _closure_env_5_free; atomic_init(&_ae_ce->_refs, 1); _ae_ce->set_op = set_op; _aether_closure_env_retain(set_op.env); _ae_ce->num = num; _ae_ce->prev = prev; _ae_ce->op = op; (_AeClosure){ .fn = (void(*)(void))_closure_fn_5, .env = _ae_ce }; })
 #else
 #line 129 "examples/07-applications/04-calculator.ae"
 (_AeClosure){ .fn = (void(*)(void))_closure_fn_5, .env = _aether_make_env_5(set_op, num, prev, op) }
@@ -1677,7 +1677,7 @@ void* g = grid();
 (_ad_4 = 
 #if AETHER_GCC_COMPAT
 #line 131 "examples/07-applications/04-calculator.ae"
-({ _closure_env_6* _e = (_closure_env_6*)_aether_alloc(sizeof(_closure_env_6), 0, "out of memory allocating a closure environment"); _e->_dtor = _closure_env_6_free; atomic_init(&_e->_refs, 1); _e->digit = digit; _aether_closure_env_retain(digit.env); _e->num = num; (_AeClosure){ .fn = (void(*)(void))_closure_fn_6, .env = _e }; })
+({ _closure_env_6* _ae_ce = (_closure_env_6*)_aether_alloc(sizeof(_closure_env_6), 0, "out of memory allocating a closure environment"); _ae_ce->_dtor = _closure_env_6_free; atomic_init(&_ae_ce->_refs, 1); _ae_ce->digit = digit; _aether_closure_env_retain(digit.env); _ae_ce->num = num; (_AeClosure){ .fn = (void(*)(void))_closure_fn_6, .env = _ae_ce }; })
 #else
 #line 131 "examples/07-applications/04-calculator.ae"
 (_AeClosure){ .fn = (void(*)(void))_closure_fn_6, .env = _aether_make_env_6(digit, num) }
@@ -1688,7 +1688,7 @@ void* g = grid();
 (_ad_5 = 
 #if AETHER_GCC_COMPAT
 #line 132 "examples/07-applications/04-calculator.ae"
-({ _closure_env_7* _e = (_closure_env_7*)_aether_alloc(sizeof(_closure_env_7), 0, "out of memory allocating a closure environment"); _e->_dtor = _closure_env_7_free; atomic_init(&_e->_refs, 1); _e->digit = digit; _aether_closure_env_retain(digit.env); _e->num = num; (_AeClosure){ .fn = (void(*)(void))_closure_fn_7, .env = _e }; })
+({ _closure_env_7* _ae_ce = (_closure_env_7*)_aether_alloc(sizeof(_closure_env_7), 0, "out of memory allocating a closure environment"); _ae_ce->_dtor = _closure_env_7_free; atomic_init(&_ae_ce->_refs, 1); _ae_ce->digit = digit; _aether_closure_env_retain(digit.env); _ae_ce->num = num; (_AeClosure){ .fn = (void(*)(void))_closure_fn_7, .env = _ae_ce }; })
 #else
 #line 132 "examples/07-applications/04-calculator.ae"
 (_AeClosure){ .fn = (void(*)(void))_closure_fn_7, .env = _aether_make_env_7(digit, num) }
@@ -1699,7 +1699,7 @@ void* g = grid();
 (_ad_6 = 
 #if AETHER_GCC_COMPAT
 #line 133 "examples/07-applications/04-calculator.ae"
-({ _closure_env_8* _e = (_closure_env_8*)_aether_alloc(sizeof(_closure_env_8), 0, "out of memory allocating a closure environment"); _e->_dtor = _closure_env_8_free; atomic_init(&_e->_refs, 1); _e->digit = digit; _aether_closure_env_retain(digit.env); _e->num = num; (_AeClosure){ .fn = (void(*)(void))_closure_fn_8, .env = _e }; })
+({ _closure_env_8* _ae_ce = (_closure_env_8*)_aether_alloc(sizeof(_closure_env_8), 0, "out of memory allocating a closure environment"); _ae_ce->_dtor = _closure_env_8_free; atomic_init(&_ae_ce->_refs, 1); _ae_ce->digit = digit; _aether_closure_env_retain(digit.env); _ae_ce->num = num; (_AeClosure){ .fn = (void(*)(void))_closure_fn_8, .env = _ae_ce }; })
 #else
 #line 133 "examples/07-applications/04-calculator.ae"
 (_AeClosure){ .fn = (void(*)(void))_closure_fn_8, .env = _aether_make_env_8(digit, num) }
@@ -1710,7 +1710,7 @@ void* g = grid();
 (_ad_7 = 
 #if AETHER_GCC_COMPAT
 #line 134 "examples/07-applications/04-calculator.ae"
-({ _closure_env_9* _e = (_closure_env_9*)_aether_alloc(sizeof(_closure_env_9), 0, "out of memory allocating a closure environment"); _e->_dtor = _closure_env_9_free; atomic_init(&_e->_refs, 1); _e->set_op = set_op; _aether_closure_env_retain(set_op.env); _e->num = num; _e->prev = prev; _e->op = op; (_AeClosure){ .fn = (void(*)(void))_closure_fn_9, .env = _e }; })
+({ _closure_env_9* _ae_ce = (_closure_env_9*)_aether_alloc(sizeof(_closure_env_9), 0, "out of memory allocating a closure environment"); _ae_ce->_dtor = _closure_env_9_free; atomic_init(&_ae_ce->_refs, 1); _ae_ce->set_op = set_op; _aether_closure_env_retain(set_op.env); _ae_ce->num = num; _ae_ce->prev = prev; _ae_ce->op = op; (_AeClosure){ .fn = (void(*)(void))_closure_fn_9, .env = _ae_ce }; })
 #else
 #line 134 "examples/07-applications/04-calculator.ae"
 (_AeClosure){ .fn = (void(*)(void))_closure_fn_9, .env = _aether_make_env_9(set_op, num, prev, op) }
@@ -1721,7 +1721,7 @@ void* g = grid();
 (_ad_8 = 
 #if AETHER_GCC_COMPAT
 #line 136 "examples/07-applications/04-calculator.ae"
-({ _closure_env_10* _e = (_closure_env_10*)_aether_alloc(sizeof(_closure_env_10), 0, "out of memory allocating a closure environment"); _e->_dtor = _closure_env_10_free; atomic_init(&_e->_refs, 1); _e->digit = digit; _aether_closure_env_retain(digit.env); _e->num = num; (_AeClosure){ .fn = (void(*)(void))_closure_fn_10, .env = _e }; })
+({ _closure_env_10* _ae_ce = (_closure_env_10*)_aether_alloc(sizeof(_closure_env_10), 0, "out of memory allocating a closure environment"); _ae_ce->_dtor = _closure_env_10_free; atomic_init(&_ae_ce->_refs, 1); _ae_ce->digit = digit; _aether_closure_env_retain(digit.env); _ae_ce->num = num; (_AeClosure){ .fn = (void(*)(void))_closure_fn_10, .env = _ae_ce }; })
 #else
 #line 136 "examples/07-applications/04-calculator.ae"
 (_AeClosure){ .fn = (void(*)(void))_closure_fn_10, .env = _aether_make_env_10(digit, num) }
@@ -1732,7 +1732,7 @@ void* g = grid();
 (_ad_9 = 
 #if AETHER_GCC_COMPAT
 #line 137 "examples/07-applications/04-calculator.ae"
-({ _closure_env_11* _e = (_closure_env_11*)_aether_alloc(sizeof(_closure_env_11), 0, "out of memory allocating a closure environment"); _e->_dtor = _closure_env_11_free; atomic_init(&_e->_refs, 1); _e->digit = digit; _aether_closure_env_retain(digit.env); _e->num = num; (_AeClosure){ .fn = (void(*)(void))_closure_fn_11, .env = _e }; })
+({ _closure_env_11* _ae_ce = (_closure_env_11*)_aether_alloc(sizeof(_closure_env_11), 0, "out of memory allocating a closure environment"); _ae_ce->_dtor = _closure_env_11_free; atomic_init(&_ae_ce->_refs, 1); _ae_ce->digit = digit; _aether_closure_env_retain(digit.env); _ae_ce->num = num; (_AeClosure){ .fn = (void(*)(void))_closure_fn_11, .env = _ae_ce }; })
 #else
 #line 137 "examples/07-applications/04-calculator.ae"
 (_AeClosure){ .fn = (void(*)(void))_closure_fn_11, .env = _aether_make_env_11(digit, num) }
@@ -1743,7 +1743,7 @@ void* g = grid();
 (_ad_10 = 
 #if AETHER_GCC_COMPAT
 #line 138 "examples/07-applications/04-calculator.ae"
-({ _closure_env_12* _e = (_closure_env_12*)_aether_alloc(sizeof(_closure_env_12), 0, "out of memory allocating a closure environment"); _e->_dtor = _closure_env_12_free; atomic_init(&_e->_refs, 1); _e->digit = digit; _aether_closure_env_retain(digit.env); _e->num = num; (_AeClosure){ .fn = (void(*)(void))_closure_fn_12, .env = _e }; })
+({ _closure_env_12* _ae_ce = (_closure_env_12*)_aether_alloc(sizeof(_closure_env_12), 0, "out of memory allocating a closure environment"); _ae_ce->_dtor = _closure_env_12_free; atomic_init(&_ae_ce->_refs, 1); _ae_ce->digit = digit; _aether_closure_env_retain(digit.env); _ae_ce->num = num; (_AeClosure){ .fn = (void(*)(void))_closure_fn_12, .env = _ae_ce }; })
 #else
 #line 138 "examples/07-applications/04-calculator.ae"
 (_AeClosure){ .fn = (void(*)(void))_closure_fn_12, .env = _aether_make_env_12(digit, num) }
@@ -1754,7 +1754,7 @@ void* g = grid();
 (_ad_11 = 
 #if AETHER_GCC_COMPAT
 #line 139 "examples/07-applications/04-calculator.ae"
-({ _closure_env_13* _e = (_closure_env_13*)_aether_alloc(sizeof(_closure_env_13), 0, "out of memory allocating a closure environment"); _e->_dtor = _closure_env_13_free; atomic_init(&_e->_refs, 1); _e->set_op = set_op; _aether_closure_env_retain(set_op.env); _e->num = num; _e->prev = prev; _e->op = op; (_AeClosure){ .fn = (void(*)(void))_closure_fn_13, .env = _e }; })
+({ _closure_env_13* _ae_ce = (_closure_env_13*)_aether_alloc(sizeof(_closure_env_13), 0, "out of memory allocating a closure environment"); _ae_ce->_dtor = _closure_env_13_free; atomic_init(&_ae_ce->_refs, 1); _ae_ce->set_op = set_op; _aether_closure_env_retain(set_op.env); _ae_ce->num = num; _ae_ce->prev = prev; _ae_ce->op = op; (_AeClosure){ .fn = (void(*)(void))_closure_fn_13, .env = _ae_ce }; })
 #else
 #line 139 "examples/07-applications/04-calculator.ae"
 (_AeClosure){ .fn = (void(*)(void))_closure_fn_13, .env = _aether_make_env_13(set_op, num, prev, op) }
@@ -1765,7 +1765,7 @@ void* g = grid();
 (_ad_12 = 
 #if AETHER_GCC_COMPAT
 #line 141 "examples/07-applications/04-calculator.ae"
-({ _closure_env_14* _e = (_closure_env_14*)_aether_alloc(sizeof(_closure_env_14), 0, "out of memory allocating a closure environment"); _e->_dtor = _closure_env_14_free; atomic_init(&_e->_refs, 1); _e->digit = digit; _aether_closure_env_retain(digit.env); _e->num = num; (_AeClosure){ .fn = (void(*)(void))_closure_fn_14, .env = _e }; })
+({ _closure_env_14* _ae_ce = (_closure_env_14*)_aether_alloc(sizeof(_closure_env_14), 0, "out of memory allocating a closure environment"); _ae_ce->_dtor = _closure_env_14_free; atomic_init(&_ae_ce->_refs, 1); _ae_ce->digit = digit; _aether_closure_env_retain(digit.env); _ae_ce->num = num; (_AeClosure){ .fn = (void(*)(void))_closure_fn_14, .env = _ae_ce }; })
 #else
 #line 141 "examples/07-applications/04-calculator.ae"
 (_AeClosure){ .fn = (void(*)(void))_closure_fn_14, .env = _aether_make_env_14(digit, num) }
@@ -1776,7 +1776,7 @@ void* g = grid();
 (_ad_13 = 
 #if AETHER_GCC_COMPAT
 #line 142 "examples/07-applications/04-calculator.ae"
-({ _closure_env_15* _e = (_closure_env_15*)_aether_alloc(sizeof(_closure_env_15), 0, "out of memory allocating a closure environment"); _e->_dtor = _closure_env_15_free; atomic_init(&_e->_refs, 1); _e->num = num; _e->prev = prev; _e->op = op; (_AeClosure){ .fn = (void(*)(void))_closure_fn_15, .env = _e }; })
+({ _closure_env_15* _ae_ce = (_closure_env_15*)_aether_alloc(sizeof(_closure_env_15), 0, "out of memory allocating a closure environment"); _ae_ce->_dtor = _closure_env_15_free; atomic_init(&_ae_ce->_refs, 1); _ae_ce->num = num; _ae_ce->prev = prev; _ae_ce->op = op; (_AeClosure){ .fn = (void(*)(void))_closure_fn_15, .env = _ae_ce }; })
 #else
 #line 142 "examples/07-applications/04-calculator.ae"
 (_AeClosure){ .fn = (void(*)(void))_closure_fn_15, .env = _aether_make_env_15(num, prev, op) }
@@ -1787,7 +1787,7 @@ void* g = grid();
 (_ad_14 = 
 #if AETHER_GCC_COMPAT
 #line 147 "examples/07-applications/04-calculator.ae"
-({ _closure_env_16* _e = (_closure_env_16*)_aether_alloc(sizeof(_closure_env_16), 0, "out of memory allocating a closure environment"); _e->_dtor = _closure_env_16_free; atomic_init(&_e->_refs, 1); _e->num = num; _e->prev = prev; _e->op = op; (_AeClosure){ .fn = (void(*)(void))_closure_fn_16, .env = _e }; })
+({ _closure_env_16* _ae_ce = (_closure_env_16*)_aether_alloc(sizeof(_closure_env_16), 0, "out of memory allocating a closure environment"); _ae_ce->_dtor = _closure_env_16_free; atomic_init(&_ae_ce->_refs, 1); _ae_ce->num = num; _ae_ce->prev = prev; _ae_ce->op = op; (_AeClosure){ .fn = (void(*)(void))_closure_fn_16, .env = _ae_ce }; })
 #else
 #line 147 "examples/07-applications/04-calculator.ae"
 (_AeClosure){ .fn = (void(*)(void))_closure_fn_16, .env = _aether_make_env_16(num, prev, op) }
@@ -1798,7 +1798,7 @@ void* g = grid();
 (_ad_15 = 
 #if AETHER_GCC_COMPAT
 #line 152 "examples/07-applications/04-calculator.ae"
-({ _closure_env_17* _e = (_closure_env_17*)_aether_alloc(sizeof(_closure_env_17), 0, "out of memory allocating a closure environment"); _e->_dtor = _closure_env_17_free; atomic_init(&_e->_refs, 1); _e->set_op = set_op; _aether_closure_env_retain(set_op.env); _e->num = num; _e->prev = prev; _e->op = op; (_AeClosure){ .fn = (void(*)(void))_closure_fn_17, .env = _e }; })
+({ _closure_env_17* _ae_ce = (_closure_env_17*)_aether_alloc(sizeof(_closure_env_17), 0, "out of memory allocating a closure environment"); _ae_ce->_dtor = _closure_env_17_free; atomic_init(&_ae_ce->_refs, 1); _ae_ce->set_op = set_op; _aether_closure_env_retain(set_op.env); _ae_ce->num = num; _ae_ce->prev = prev; _ae_ce->op = op; (_AeClosure){ .fn = (void(*)(void))_closure_fn_17, .env = _ae_ce }; })
 #else
 #line 152 "examples/07-applications/04-calculator.ae"
 (_AeClosure){ .fn = (void(*)(void))_closure_fn_17, .env = _aether_make_env_17(set_op, num, prev, op) }
@@ -1888,7 +1888,7 @@ cursor = 15;
 if ((key == ae_const_SPACE) || (key == ae_const_ENTER)) {
                             {
 #line 183 "examples/07-applications/04-calculator.ae"
-(_ad_16 = _aether_unbox_closure_owned(list_at(list_at(g, 1), cursor)), _ad_16_j = aether_unwind_track((const void*)&_ad_16, _aether_closure_drop_unwind), _ad_r2 = ((int(*)(void*))_aether_callee_fn(_ad_16.fn, "empty_closure_call: call through an empty closure at " "examples/07-applications/04-calculator.ae" ":183:13"))(_ad_16.env), aether_unwind_forget_tok(_ad_16_j, (const void*)&_ad_16), _aether_closure_env_release(_ad_16.env), (void)_ad_r2);
+(_ad_16 = _aether_unbox_closure_owned(list_at(list_at(g, 1), cursor)), _ad_16_j = aether_unwind_track((const void*)&_ad_16, _aether_closure_drop_unwind), ((int(*)(void*))_aether_callee_fn(_ad_16.fn, "empty_closure_call: call through an empty closure at " "examples/07-applications/04-calculator.ae" ":183:13"))(_ad_16.env), aether_unwind_forget_tok(_ad_16_j, (const void*)&_ad_16), _aether_closure_env_release(_ad_16.env));
                             }
 #line 184 "examples/07-applications/04-calculator.ae"
                         } else {
@@ -1978,12 +1978,12 @@ free(num);
     return aether_main_status(0);
 }
 // Closure definitions
-static void _closure_fn_0(_closure_env_0* _env, void* n, int d) {
+static void _closure_fn_0(_closure_env_0* _ae_env, void* n, int d) {
 #line 116 "examples/07-applications/04-calculator.ae"
 (*(intptr_t*)n = (intptr_t)((((*(intptr_t*)n) * (int64_t)10) + (int64_t)d)));
 }
 
-static void _closure_fn_1(_closure_env_1* _env, void* n, void* p, void* o, int v) {
+static void _closure_fn_1(_closure_env_1* _ae_env, void* n, void* p, void* o, int v) {
 #line 119 "examples/07-applications/04-calculator.ae"
 (*(intptr_t*)p = (intptr_t)((*(intptr_t*)n)));
 #line 120 "examples/07-applications/04-calculator.ae"
@@ -1992,256 +1992,256 @@ static void _closure_fn_1(_closure_env_1* _env, void* n, void* p, void* o, int v
 (*(intptr_t*)o = (intptr_t)(v));
 }
 
-static void _closure_fn_2(_closure_env_2* _env) {
-    _AeClosure digit = _env->digit;
-    void* num = _env->num;
+static void _closure_fn_2(_closure_env_2* _ae_env) {
+    _AeClosure digit = _ae_env->digit;
+    void* num = _ae_env->num;
 #line 126 "examples/07-applications/04-calculator.ae"
 _closure_fn_0((_closure_env_0*)digit.env, num, 7);
 }
 
 #if !AETHER_GCC_COMPAT
 static void* _aether_make_env_2(_AeClosure digit, void* num) {
-    _closure_env_2* _e = (_closure_env_2*)_aether_alloc(sizeof(_closure_env_2), 0, "out of memory allocating a closure environment");
-    _e->_dtor = _closure_env_2_free;
-    atomic_init(&_e->_refs, 1);
-    _e->digit = digit; _aether_closure_env_retain(digit.env);
-    _e->num = num;
-    return _e;
+    _closure_env_2* _ae_ce = (_closure_env_2*)_aether_alloc(sizeof(_closure_env_2), 0, "out of memory allocating a closure environment");
+    _ae_ce->_dtor = _closure_env_2_free;
+    atomic_init(&_ae_ce->_refs, 1);
+    _ae_ce->digit = digit; _aether_closure_env_retain(digit.env);
+    _ae_ce->num = num;
+    return _ae_ce;
 }
 #endif
 
-static void _closure_fn_3(_closure_env_3* _env) {
-    _AeClosure digit = _env->digit;
-    void* num = _env->num;
+static void _closure_fn_3(_closure_env_3* _ae_env) {
+    _AeClosure digit = _ae_env->digit;
+    void* num = _ae_env->num;
 #line 127 "examples/07-applications/04-calculator.ae"
 _closure_fn_0((_closure_env_0*)digit.env, num, 8);
 }
 
 #if !AETHER_GCC_COMPAT
 static void* _aether_make_env_3(_AeClosure digit, void* num) {
-    _closure_env_3* _e = (_closure_env_3*)_aether_alloc(sizeof(_closure_env_3), 0, "out of memory allocating a closure environment");
-    _e->_dtor = _closure_env_3_free;
-    atomic_init(&_e->_refs, 1);
-    _e->digit = digit; _aether_closure_env_retain(digit.env);
-    _e->num = num;
-    return _e;
+    _closure_env_3* _ae_ce = (_closure_env_3*)_aether_alloc(sizeof(_closure_env_3), 0, "out of memory allocating a closure environment");
+    _ae_ce->_dtor = _closure_env_3_free;
+    atomic_init(&_ae_ce->_refs, 1);
+    _ae_ce->digit = digit; _aether_closure_env_retain(digit.env);
+    _ae_ce->num = num;
+    return _ae_ce;
 }
 #endif
 
-static void _closure_fn_4(_closure_env_4* _env) {
-    _AeClosure digit = _env->digit;
-    void* num = _env->num;
+static void _closure_fn_4(_closure_env_4* _ae_env) {
+    _AeClosure digit = _ae_env->digit;
+    void* num = _ae_env->num;
 #line 128 "examples/07-applications/04-calculator.ae"
 _closure_fn_0((_closure_env_0*)digit.env, num, 9);
 }
 
 #if !AETHER_GCC_COMPAT
 static void* _aether_make_env_4(_AeClosure digit, void* num) {
-    _closure_env_4* _e = (_closure_env_4*)_aether_alloc(sizeof(_closure_env_4), 0, "out of memory allocating a closure environment");
-    _e->_dtor = _closure_env_4_free;
-    atomic_init(&_e->_refs, 1);
-    _e->digit = digit; _aether_closure_env_retain(digit.env);
-    _e->num = num;
-    return _e;
+    _closure_env_4* _ae_ce = (_closure_env_4*)_aether_alloc(sizeof(_closure_env_4), 0, "out of memory allocating a closure environment");
+    _ae_ce->_dtor = _closure_env_4_free;
+    atomic_init(&_ae_ce->_refs, 1);
+    _ae_ce->digit = digit; _aether_closure_env_retain(digit.env);
+    _ae_ce->num = num;
+    return _ae_ce;
 }
 #endif
 
-static void _closure_fn_5(_closure_env_5* _env) {
-    _AeClosure set_op = _env->set_op;
-    void* num = _env->num;
-    void* prev = _env->prev;
-    void* op = _env->op;
+static void _closure_fn_5(_closure_env_5* _ae_env) {
+    _AeClosure set_op = _ae_env->set_op;
+    void* num = _ae_env->num;
+    void* prev = _ae_env->prev;
+    void* op = _ae_env->op;
 #line 129 "examples/07-applications/04-calculator.ae"
 _closure_fn_1((_closure_env_1*)set_op.env, num, prev, op, ae_const_PLUS);
 }
 
 #if !AETHER_GCC_COMPAT
 static void* _aether_make_env_5(_AeClosure set_op, void* num, void* prev, void* op) {
-    _closure_env_5* _e = (_closure_env_5*)_aether_alloc(sizeof(_closure_env_5), 0, "out of memory allocating a closure environment");
-    _e->_dtor = _closure_env_5_free;
-    atomic_init(&_e->_refs, 1);
-    _e->set_op = set_op; _aether_closure_env_retain(set_op.env);
-    _e->num = num;
-    _e->prev = prev;
-    _e->op = op;
-    return _e;
+    _closure_env_5* _ae_ce = (_closure_env_5*)_aether_alloc(sizeof(_closure_env_5), 0, "out of memory allocating a closure environment");
+    _ae_ce->_dtor = _closure_env_5_free;
+    atomic_init(&_ae_ce->_refs, 1);
+    _ae_ce->set_op = set_op; _aether_closure_env_retain(set_op.env);
+    _ae_ce->num = num;
+    _ae_ce->prev = prev;
+    _ae_ce->op = op;
+    return _ae_ce;
 }
 #endif
 
-static void _closure_fn_6(_closure_env_6* _env) {
-    _AeClosure digit = _env->digit;
-    void* num = _env->num;
+static void _closure_fn_6(_closure_env_6* _ae_env) {
+    _AeClosure digit = _ae_env->digit;
+    void* num = _ae_env->num;
 #line 131 "examples/07-applications/04-calculator.ae"
 _closure_fn_0((_closure_env_0*)digit.env, num, 4);
 }
 
 #if !AETHER_GCC_COMPAT
 static void* _aether_make_env_6(_AeClosure digit, void* num) {
-    _closure_env_6* _e = (_closure_env_6*)_aether_alloc(sizeof(_closure_env_6), 0, "out of memory allocating a closure environment");
-    _e->_dtor = _closure_env_6_free;
-    atomic_init(&_e->_refs, 1);
-    _e->digit = digit; _aether_closure_env_retain(digit.env);
-    _e->num = num;
-    return _e;
+    _closure_env_6* _ae_ce = (_closure_env_6*)_aether_alloc(sizeof(_closure_env_6), 0, "out of memory allocating a closure environment");
+    _ae_ce->_dtor = _closure_env_6_free;
+    atomic_init(&_ae_ce->_refs, 1);
+    _ae_ce->digit = digit; _aether_closure_env_retain(digit.env);
+    _ae_ce->num = num;
+    return _ae_ce;
 }
 #endif
 
-static void _closure_fn_7(_closure_env_7* _env) {
-    _AeClosure digit = _env->digit;
-    void* num = _env->num;
+static void _closure_fn_7(_closure_env_7* _ae_env) {
+    _AeClosure digit = _ae_env->digit;
+    void* num = _ae_env->num;
 #line 132 "examples/07-applications/04-calculator.ae"
 _closure_fn_0((_closure_env_0*)digit.env, num, 5);
 }
 
 #if !AETHER_GCC_COMPAT
 static void* _aether_make_env_7(_AeClosure digit, void* num) {
-    _closure_env_7* _e = (_closure_env_7*)_aether_alloc(sizeof(_closure_env_7), 0, "out of memory allocating a closure environment");
-    _e->_dtor = _closure_env_7_free;
-    atomic_init(&_e->_refs, 1);
-    _e->digit = digit; _aether_closure_env_retain(digit.env);
-    _e->num = num;
-    return _e;
+    _closure_env_7* _ae_ce = (_closure_env_7*)_aether_alloc(sizeof(_closure_env_7), 0, "out of memory allocating a closure environment");
+    _ae_ce->_dtor = _closure_env_7_free;
+    atomic_init(&_ae_ce->_refs, 1);
+    _ae_ce->digit = digit; _aether_closure_env_retain(digit.env);
+    _ae_ce->num = num;
+    return _ae_ce;
 }
 #endif
 
-static void _closure_fn_8(_closure_env_8* _env) {
-    _AeClosure digit = _env->digit;
-    void* num = _env->num;
+static void _closure_fn_8(_closure_env_8* _ae_env) {
+    _AeClosure digit = _ae_env->digit;
+    void* num = _ae_env->num;
 #line 133 "examples/07-applications/04-calculator.ae"
 _closure_fn_0((_closure_env_0*)digit.env, num, 6);
 }
 
 #if !AETHER_GCC_COMPAT
 static void* _aether_make_env_8(_AeClosure digit, void* num) {
-    _closure_env_8* _e = (_closure_env_8*)_aether_alloc(sizeof(_closure_env_8), 0, "out of memory allocating a closure environment");
-    _e->_dtor = _closure_env_8_free;
-    atomic_init(&_e->_refs, 1);
-    _e->digit = digit; _aether_closure_env_retain(digit.env);
-    _e->num = num;
-    return _e;
+    _closure_env_8* _ae_ce = (_closure_env_8*)_aether_alloc(sizeof(_closure_env_8), 0, "out of memory allocating a closure environment");
+    _ae_ce->_dtor = _closure_env_8_free;
+    atomic_init(&_ae_ce->_refs, 1);
+    _ae_ce->digit = digit; _aether_closure_env_retain(digit.env);
+    _ae_ce->num = num;
+    return _ae_ce;
 }
 #endif
 
-static void _closure_fn_9(_closure_env_9* _env) {
-    _AeClosure set_op = _env->set_op;
-    void* num = _env->num;
-    void* prev = _env->prev;
-    void* op = _env->op;
+static void _closure_fn_9(_closure_env_9* _ae_env) {
+    _AeClosure set_op = _ae_env->set_op;
+    void* num = _ae_env->num;
+    void* prev = _ae_env->prev;
+    void* op = _ae_env->op;
 #line 134 "examples/07-applications/04-calculator.ae"
 _closure_fn_1((_closure_env_1*)set_op.env, num, prev, op, ae_const_MINUS);
 }
 
 #if !AETHER_GCC_COMPAT
 static void* _aether_make_env_9(_AeClosure set_op, void* num, void* prev, void* op) {
-    _closure_env_9* _e = (_closure_env_9*)_aether_alloc(sizeof(_closure_env_9), 0, "out of memory allocating a closure environment");
-    _e->_dtor = _closure_env_9_free;
-    atomic_init(&_e->_refs, 1);
-    _e->set_op = set_op; _aether_closure_env_retain(set_op.env);
-    _e->num = num;
-    _e->prev = prev;
-    _e->op = op;
-    return _e;
+    _closure_env_9* _ae_ce = (_closure_env_9*)_aether_alloc(sizeof(_closure_env_9), 0, "out of memory allocating a closure environment");
+    _ae_ce->_dtor = _closure_env_9_free;
+    atomic_init(&_ae_ce->_refs, 1);
+    _ae_ce->set_op = set_op; _aether_closure_env_retain(set_op.env);
+    _ae_ce->num = num;
+    _ae_ce->prev = prev;
+    _ae_ce->op = op;
+    return _ae_ce;
 }
 #endif
 
-static void _closure_fn_10(_closure_env_10* _env) {
-    _AeClosure digit = _env->digit;
-    void* num = _env->num;
+static void _closure_fn_10(_closure_env_10* _ae_env) {
+    _AeClosure digit = _ae_env->digit;
+    void* num = _ae_env->num;
 #line 136 "examples/07-applications/04-calculator.ae"
 _closure_fn_0((_closure_env_0*)digit.env, num, 1);
 }
 
 #if !AETHER_GCC_COMPAT
 static void* _aether_make_env_10(_AeClosure digit, void* num) {
-    _closure_env_10* _e = (_closure_env_10*)_aether_alloc(sizeof(_closure_env_10), 0, "out of memory allocating a closure environment");
-    _e->_dtor = _closure_env_10_free;
-    atomic_init(&_e->_refs, 1);
-    _e->digit = digit; _aether_closure_env_retain(digit.env);
-    _e->num = num;
-    return _e;
+    _closure_env_10* _ae_ce = (_closure_env_10*)_aether_alloc(sizeof(_closure_env_10), 0, "out of memory allocating a closure environment");
+    _ae_ce->_dtor = _closure_env_10_free;
+    atomic_init(&_ae_ce->_refs, 1);
+    _ae_ce->digit = digit; _aether_closure_env_retain(digit.env);
+    _ae_ce->num = num;
+    return _ae_ce;
 }
 #endif
 
-static void _closure_fn_11(_closure_env_11* _env) {
-    _AeClosure digit = _env->digit;
-    void* num = _env->num;
+static void _closure_fn_11(_closure_env_11* _ae_env) {
+    _AeClosure digit = _ae_env->digit;
+    void* num = _ae_env->num;
 #line 137 "examples/07-applications/04-calculator.ae"
 _closure_fn_0((_closure_env_0*)digit.env, num, 2);
 }
 
 #if !AETHER_GCC_COMPAT
 static void* _aether_make_env_11(_AeClosure digit, void* num) {
-    _closure_env_11* _e = (_closure_env_11*)_aether_alloc(sizeof(_closure_env_11), 0, "out of memory allocating a closure environment");
-    _e->_dtor = _closure_env_11_free;
-    atomic_init(&_e->_refs, 1);
-    _e->digit = digit; _aether_closure_env_retain(digit.env);
-    _e->num = num;
-    return _e;
+    _closure_env_11* _ae_ce = (_closure_env_11*)_aether_alloc(sizeof(_closure_env_11), 0, "out of memory allocating a closure environment");
+    _ae_ce->_dtor = _closure_env_11_free;
+    atomic_init(&_ae_ce->_refs, 1);
+    _ae_ce->digit = digit; _aether_closure_env_retain(digit.env);
+    _ae_ce->num = num;
+    return _ae_ce;
 }
 #endif
 
-static void _closure_fn_12(_closure_env_12* _env) {
-    _AeClosure digit = _env->digit;
-    void* num = _env->num;
+static void _closure_fn_12(_closure_env_12* _ae_env) {
+    _AeClosure digit = _ae_env->digit;
+    void* num = _ae_env->num;
 #line 138 "examples/07-applications/04-calculator.ae"
 _closure_fn_0((_closure_env_0*)digit.env, num, 3);
 }
 
 #if !AETHER_GCC_COMPAT
 static void* _aether_make_env_12(_AeClosure digit, void* num) {
-    _closure_env_12* _e = (_closure_env_12*)_aether_alloc(sizeof(_closure_env_12), 0, "out of memory allocating a closure environment");
-    _e->_dtor = _closure_env_12_free;
-    atomic_init(&_e->_refs, 1);
-    _e->digit = digit; _aether_closure_env_retain(digit.env);
-    _e->num = num;
-    return _e;
+    _closure_env_12* _ae_ce = (_closure_env_12*)_aether_alloc(sizeof(_closure_env_12), 0, "out of memory allocating a closure environment");
+    _ae_ce->_dtor = _closure_env_12_free;
+    atomic_init(&_ae_ce->_refs, 1);
+    _ae_ce->digit = digit; _aether_closure_env_retain(digit.env);
+    _ae_ce->num = num;
+    return _ae_ce;
 }
 #endif
 
-static void _closure_fn_13(_closure_env_13* _env) {
-    _AeClosure set_op = _env->set_op;
-    void* num = _env->num;
-    void* prev = _env->prev;
-    void* op = _env->op;
+static void _closure_fn_13(_closure_env_13* _ae_env) {
+    _AeClosure set_op = _ae_env->set_op;
+    void* num = _ae_env->num;
+    void* prev = _ae_env->prev;
+    void* op = _ae_env->op;
 #line 139 "examples/07-applications/04-calculator.ae"
 _closure_fn_1((_closure_env_1*)set_op.env, num, prev, op, ae_const_STAR);
 }
 
 #if !AETHER_GCC_COMPAT
 static void* _aether_make_env_13(_AeClosure set_op, void* num, void* prev, void* op) {
-    _closure_env_13* _e = (_closure_env_13*)_aether_alloc(sizeof(_closure_env_13), 0, "out of memory allocating a closure environment");
-    _e->_dtor = _closure_env_13_free;
-    atomic_init(&_e->_refs, 1);
-    _e->set_op = set_op; _aether_closure_env_retain(set_op.env);
-    _e->num = num;
-    _e->prev = prev;
-    _e->op = op;
-    return _e;
+    _closure_env_13* _ae_ce = (_closure_env_13*)_aether_alloc(sizeof(_closure_env_13), 0, "out of memory allocating a closure environment");
+    _ae_ce->_dtor = _closure_env_13_free;
+    atomic_init(&_ae_ce->_refs, 1);
+    _ae_ce->set_op = set_op; _aether_closure_env_retain(set_op.env);
+    _ae_ce->num = num;
+    _ae_ce->prev = prev;
+    _ae_ce->op = op;
+    return _ae_ce;
 }
 #endif
 
-static void _closure_fn_14(_closure_env_14* _env) {
-    _AeClosure digit = _env->digit;
-    void* num = _env->num;
+static void _closure_fn_14(_closure_env_14* _ae_env) {
+    _AeClosure digit = _ae_env->digit;
+    void* num = _ae_env->num;
 #line 141 "examples/07-applications/04-calculator.ae"
 _closure_fn_0((_closure_env_0*)digit.env, num, 0);
 }
 
 #if !AETHER_GCC_COMPAT
 static void* _aether_make_env_14(_AeClosure digit, void* num) {
-    _closure_env_14* _e = (_closure_env_14*)_aether_alloc(sizeof(_closure_env_14), 0, "out of memory allocating a closure environment");
-    _e->_dtor = _closure_env_14_free;
-    atomic_init(&_e->_refs, 1);
-    _e->digit = digit; _aether_closure_env_retain(digit.env);
-    _e->num = num;
-    return _e;
+    _closure_env_14* _ae_ce = (_closure_env_14*)_aether_alloc(sizeof(_closure_env_14), 0, "out of memory allocating a closure environment");
+    _ae_ce->_dtor = _closure_env_14_free;
+    atomic_init(&_ae_ce->_refs, 1);
+    _ae_ce->digit = digit; _aether_closure_env_retain(digit.env);
+    _ae_ce->num = num;
+    return _ae_ce;
 }
 #endif
 
-static void _closure_fn_15(_closure_env_15* _env) {
-    void* num = _env->num;
-    void* prev = _env->prev;
-    void* op = _env->op;
+static void _closure_fn_15(_closure_env_15* _ae_env) {
+    void* num = _ae_env->num;
+    void* prev = _ae_env->prev;
+    void* op = _ae_env->op;
 #line 143 "examples/07-applications/04-calculator.ae"
 (*(intptr_t*)num = (intptr_t)(0));
 #line 144 "examples/07-applications/04-calculator.ae"
@@ -2252,20 +2252,20 @@ static void _closure_fn_15(_closure_env_15* _env) {
 
 #if !AETHER_GCC_COMPAT
 static void* _aether_make_env_15(void* num, void* prev, void* op) {
-    _closure_env_15* _e = (_closure_env_15*)_aether_alloc(sizeof(_closure_env_15), 0, "out of memory allocating a closure environment");
-    _e->_dtor = _closure_env_15_free;
-    atomic_init(&_e->_refs, 1);
-    _e->num = num;
-    _e->prev = prev;
-    _e->op = op;
-    return _e;
+    _closure_env_15* _ae_ce = (_closure_env_15*)_aether_alloc(sizeof(_closure_env_15), 0, "out of memory allocating a closure environment");
+    _ae_ce->_dtor = _closure_env_15_free;
+    atomic_init(&_ae_ce->_refs, 1);
+    _ae_ce->num = num;
+    _ae_ce->prev = prev;
+    _ae_ce->op = op;
+    return _ae_ce;
 }
 #endif
 
-static void _closure_fn_16(_closure_env_16* _env) {
-    void* num = _env->num;
-    void* prev = _env->prev;
-    void* op = _env->op;
+static void _closure_fn_16(_closure_env_16* _ae_env) {
+    void* num = _ae_env->num;
+    void* prev = _ae_env->prev;
+    void* op = _ae_env->op;
 _AE_C11_ONLY(int64_t _eo7;) _AE_C11_ONLY(int64_t _eo8;) 
 #line 148 "examples/07-applications/04-calculator.ae"
 (*(intptr_t*)num = (intptr_t)(_AE_SEQ_OPEN _AE_SEQ_LET(_eo7) ((*(intptr_t*)prev)) _AE_SEQ_NEXT _AE_SEQ_LET(_eo8) ((*(intptr_t*)op)) _AE_SEQ_NEXT apply(_eo7, _eo8, (*(intptr_t*)num)) _AE_SEQ_CLOSE));
@@ -2277,35 +2277,35 @@ _AE_C11_ONLY(int64_t _eo7;) _AE_C11_ONLY(int64_t _eo8;)
 
 #if !AETHER_GCC_COMPAT
 static void* _aether_make_env_16(void* num, void* prev, void* op) {
-    _closure_env_16* _e = (_closure_env_16*)_aether_alloc(sizeof(_closure_env_16), 0, "out of memory allocating a closure environment");
-    _e->_dtor = _closure_env_16_free;
-    atomic_init(&_e->_refs, 1);
-    _e->num = num;
-    _e->prev = prev;
-    _e->op = op;
-    return _e;
+    _closure_env_16* _ae_ce = (_closure_env_16*)_aether_alloc(sizeof(_closure_env_16), 0, "out of memory allocating a closure environment");
+    _ae_ce->_dtor = _closure_env_16_free;
+    atomic_init(&_ae_ce->_refs, 1);
+    _ae_ce->num = num;
+    _ae_ce->prev = prev;
+    _ae_ce->op = op;
+    return _ae_ce;
 }
 #endif
 
-static void _closure_fn_17(_closure_env_17* _env) {
-    _AeClosure set_op = _env->set_op;
-    void* num = _env->num;
-    void* prev = _env->prev;
-    void* op = _env->op;
+static void _closure_fn_17(_closure_env_17* _ae_env) {
+    _AeClosure set_op = _ae_env->set_op;
+    void* num = _ae_env->num;
+    void* prev = _ae_env->prev;
+    void* op = _ae_env->op;
 #line 152 "examples/07-applications/04-calculator.ae"
 _closure_fn_1((_closure_env_1*)set_op.env, num, prev, op, ae_const_SLASH);
 }
 
 #if !AETHER_GCC_COMPAT
 static void* _aether_make_env_17(_AeClosure set_op, void* num, void* prev, void* op) {
-    _closure_env_17* _e = (_closure_env_17*)_aether_alloc(sizeof(_closure_env_17), 0, "out of memory allocating a closure environment");
-    _e->_dtor = _closure_env_17_free;
-    atomic_init(&_e->_refs, 1);
-    _e->set_op = set_op; _aether_closure_env_retain(set_op.env);
-    _e->num = num;
-    _e->prev = prev;
-    _e->op = op;
-    return _e;
+    _closure_env_17* _ae_ce = (_closure_env_17*)_aether_alloc(sizeof(_closure_env_17), 0, "out of memory allocating a closure environment");
+    _ae_ce->_dtor = _closure_env_17_free;
+    atomic_init(&_ae_ce->_refs, 1);
+    _ae_ce->set_op = set_op; _aether_closure_env_retain(set_op.env);
+    _ae_ce->num = num;
+    _ae_ce->prev = prev;
+    _ae_ce->op = op;
+    return _ae_ce;
 }
 #endif
 

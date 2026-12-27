@@ -1715,19 +1715,19 @@ typedef struct {
 static void _closure_env_0_teardown(void* _p);
 static AETHER_MAYBE_UNUSED void _closure_env_0_free(void* _p) {
     if (!_p) return;
-    _closure_env_0* _e = (_closure_env_0*)_p;
-    if (atomic_fetch_sub_explicit(&_e->_refs, 1, memory_order_acq_rel) != 1) return;
-    _e->_dtor = _closure_env_0_teardown;
+    _closure_env_0* _ae_ce = (_closure_env_0*)_p;
+    if (atomic_fetch_sub_explicit(&_ae_ce->_refs, 1, memory_order_acq_rel) != 1) return;
+    _ae_ce->_dtor = _closure_env_0_teardown;
     aether_teardown(_p);
 }
 
 static void _closure_env_0_teardown(void* _p) {
-    _closure_env_0* _e = (_closure_env_0*)_p;
-    (void)_e;
+    _closure_env_0* _ae_ce = (_closure_env_0*)_p;
+    (void)_ae_ce;
     free(_p);
 }
 
-static void _closure_fn_0(_closure_env_0* _env);
+static void _closure_fn_0(_closure_env_0* _ae_env);
 typedef struct {
     _AE_ENV_HEAD_FIELDS
     int _dummy;
@@ -1736,19 +1736,19 @@ typedef struct {
 static void _closure_env_1_teardown(void* _p);
 static AETHER_MAYBE_UNUSED void _closure_env_1_free(void* _p) {
     if (!_p) return;
-    _closure_env_1* _e = (_closure_env_1*)_p;
-    if (atomic_fetch_sub_explicit(&_e->_refs, 1, memory_order_acq_rel) != 1) return;
-    _e->_dtor = _closure_env_1_teardown;
+    _closure_env_1* _ae_ce = (_closure_env_1*)_p;
+    if (atomic_fetch_sub_explicit(&_ae_ce->_refs, 1, memory_order_acq_rel) != 1) return;
+    _ae_ce->_dtor = _closure_env_1_teardown;
     aether_teardown(_p);
 }
 
 static void _closure_env_1_teardown(void* _p) {
-    _closure_env_1* _e = (_closure_env_1*)_p;
-    (void)_e;
+    _closure_env_1* _ae_ce = (_closure_env_1*)_p;
+    (void)_ae_ce;
     free(_p);
 }
 
-static void _closure_fn_1(_closure_env_1* _env);
+static void _closure_fn_1(_closure_env_1* _ae_env);
 typedef struct {
     _AE_ENV_HEAD_FIELDS
     int _dummy;
@@ -1757,19 +1757,19 @@ typedef struct {
 static void _closure_env_2_teardown(void* _p);
 static AETHER_MAYBE_UNUSED void _closure_env_2_free(void* _p) {
     if (!_p) return;
-    _closure_env_2* _e = (_closure_env_2*)_p;
-    if (atomic_fetch_sub_explicit(&_e->_refs, 1, memory_order_acq_rel) != 1) return;
-    _e->_dtor = _closure_env_2_teardown;
+    _closure_env_2* _ae_ce = (_closure_env_2*)_p;
+    if (atomic_fetch_sub_explicit(&_ae_ce->_refs, 1, memory_order_acq_rel) != 1) return;
+    _ae_ce->_dtor = _closure_env_2_teardown;
     aether_teardown(_p);
 }
 
 static void _closure_env_2_teardown(void* _p) {
-    _closure_env_2* _e = (_closure_env_2*)_p;
-    (void)_e;
+    _closure_env_2* _ae_ce = (_closure_env_2*)_p;
+    (void)_ae_ce;
     free(_p);
 }
 
-static void _closure_fn_2(_closure_env_2* _env);
+static void _closure_fn_2(_closure_env_2* _ae_env);
 typedef struct {
     _AE_ENV_HEAD_FIELDS
     int _dummy;
@@ -1778,19 +1778,19 @@ typedef struct {
 static void _closure_env_3_teardown(void* _p);
 static AETHER_MAYBE_UNUSED void _closure_env_3_free(void* _p) {
     if (!_p) return;
-    _closure_env_3* _e = (_closure_env_3*)_p;
-    if (atomic_fetch_sub_explicit(&_e->_refs, 1, memory_order_acq_rel) != 1) return;
-    _e->_dtor = _closure_env_3_teardown;
+    _closure_env_3* _ae_ce = (_closure_env_3*)_p;
+    if (atomic_fetch_sub_explicit(&_ae_ce->_refs, 1, memory_order_acq_rel) != 1) return;
+    _ae_ce->_dtor = _closure_env_3_teardown;
     aether_teardown(_p);
 }
 
 static void _closure_env_3_teardown(void* _p) {
-    _closure_env_3* _e = (_closure_env_3*)_p;
-    (void)_e;
+    _closure_env_3* _ae_ce = (_closure_env_3*)_p;
+    (void)_ae_ce;
     free(_p);
 }
 
-static void _closure_fn_3(_closure_env_3* _env);
+static void _closure_fn_3(_closure_env_3* _ae_env);
 typedef struct {
     _AE_ENV_HEAD_FIELDS
     int _dummy;
@@ -1799,19 +1799,19 @@ typedef struct {
 static void _closure_env_4_teardown(void* _p);
 static AETHER_MAYBE_UNUSED void _closure_env_4_free(void* _p) {
     if (!_p) return;
-    _closure_env_4* _e = (_closure_env_4*)_p;
-    if (atomic_fetch_sub_explicit(&_e->_refs, 1, memory_order_acq_rel) != 1) return;
-    _e->_dtor = _closure_env_4_teardown;
+    _closure_env_4* _ae_ce = (_closure_env_4*)_p;
+    if (atomic_fetch_sub_explicit(&_ae_ce->_refs, 1, memory_order_acq_rel) != 1) return;
+    _ae_ce->_dtor = _closure_env_4_teardown;
     aether_teardown(_p);
 }
 
 static void _closure_env_4_teardown(void* _p) {
-    _closure_env_4* _e = (_closure_env_4*)_p;
-    (void)_e;
+    _closure_env_4* _ae_ce = (_closure_env_4*)_p;
+    (void)_ae_ce;
     free(_p);
 }
 
-static void _closure_fn_4(_closure_env_4* _env);
+static void _closure_fn_4(_closure_env_4* _ae_env);
 typedef struct {
     _AE_ENV_HEAD_FIELDS
     int _dummy;
@@ -1820,19 +1820,19 @@ typedef struct {
 static void _closure_env_5_teardown(void* _p);
 static AETHER_MAYBE_UNUSED void _closure_env_5_free(void* _p) {
     if (!_p) return;
-    _closure_env_5* _e = (_closure_env_5*)_p;
-    if (atomic_fetch_sub_explicit(&_e->_refs, 1, memory_order_acq_rel) != 1) return;
-    _e->_dtor = _closure_env_5_teardown;
+    _closure_env_5* _ae_ce = (_closure_env_5*)_p;
+    if (atomic_fetch_sub_explicit(&_ae_ce->_refs, 1, memory_order_acq_rel) != 1) return;
+    _ae_ce->_dtor = _closure_env_5_teardown;
     aether_teardown(_p);
 }
 
 static void _closure_env_5_teardown(void* _p) {
-    _closure_env_5* _e = (_closure_env_5*)_p;
-    (void)_e;
+    _closure_env_5* _ae_ce = (_closure_env_5*)_p;
+    (void)_ae_ce;
     free(_p);
 }
 
-static void _closure_fn_5(_closure_env_5* _env);
+static void _closure_fn_5(_closure_env_5* _ae_env);
 
 // Import: std.spec
 // Import: discount
@@ -2096,7 +2096,7 @@ spec__run_befores(p);
 void* befores = map_get_raw(s, ((const char*)&_ae_slit_be7153fc698cd257));
 #line 299 "std/spec/module.ae"
 int n = list_size(befores);
-_AeClosure _ad_2; int _ad_2_j; int _ad_r8;     {
+_AeClosure _ad_2; int _ad_2_j;     {
 #line 300 "std/spec/module.ae"
 int i = 0;
         for (; (i < n); ((i)++)) {
@@ -2104,7 +2104,7 @@ int i = 0;
 #line 301 "std/spec/module.ae"
 void* bh = list_get_raw(befores, i);
 #line 302 "std/spec/module.ae"
-(_ad_2 = _aether_unbox_closure_owned(bh), _ad_2_j = aether_unwind_track((const void*)&_ad_2, _aether_closure_drop_unwind), _ad_r8 = ((int(*)(void*))_aether_callee_fn(_ad_2.fn, "empty_closure_call: call through an empty closure at " "std/spec/module.ae" ":302:9"))(_ad_2.env), aether_unwind_forget_tok(_ad_2_j, (const void*)&_ad_2), _aether_closure_env_release(_ad_2.env), (void)_ad_r8);
+(_ad_2 = _aether_unbox_closure_owned(bh), _ad_2_j = aether_unwind_track((const void*)&_ad_2, _aether_closure_drop_unwind), ((int(*)(void*))_aether_callee_fn(_ad_2.fn, "empty_closure_call: call through an empty closure at " "std/spec/module.ae" ":302:9"))(_ad_2.env), aether_unwind_forget_tok(_ad_2_j, (const void*)&_ad_2), _aether_closure_env_release(_ad_2.env));
             }
         }
     }
@@ -2116,7 +2116,7 @@ static AETHER_MAYBE_UNUSED void spec__run_afters(void* s) {
 void* afters = map_get_raw(s, ((const char*)&_ae_slit_dbd2673a5e91a3ae));
 #line 310 "std/spec/module.ae"
 int n = list_size(afters);
-_AeClosure _ad_3; int _ad_3_j; int _ad_r9;     {
+_AeClosure _ad_3; int _ad_3_j;     {
 #line 311 "std/spec/module.ae"
 int i = 0;
         for (; (i < n); ((i)++)) {
@@ -2124,7 +2124,7 @@ int i = 0;
 #line 312 "std/spec/module.ae"
 void* ah = list_get_raw(afters, i);
 #line 313 "std/spec/module.ae"
-(_ad_3 = _aether_unbox_closure_owned(ah), _ad_3_j = aether_unwind_track((const void*)&_ad_3, _aether_closure_drop_unwind), _ad_r9 = ((int(*)(void*))_aether_callee_fn(_ad_3.fn, "empty_closure_call: call through an empty closure at " "std/spec/module.ae" ":313:9"))(_ad_3.env), aether_unwind_forget_tok(_ad_3_j, (const void*)&_ad_3), _aether_closure_env_release(_ad_3.env), (void)_ad_r9);
+(_ad_3 = _aether_unbox_closure_owned(ah), _ad_3_j = aether_unwind_track((const void*)&_ad_3, _aether_closure_drop_unwind), ((int(*)(void*))_aether_callee_fn(_ad_3.fn, "empty_closure_call: call through an empty closure at " "std/spec/module.ae" ":313:9"))(_ad_3.env), aether_unwind_forget_tok(_ad_3_j, (const void*)&_ad_3), _aether_closure_env_release(_ad_3.env));
             }
         }
     }
@@ -2162,9 +2162,9 @@ void* failed_ref = map_get_raw(fw, ((const char*)&_ae_slit_d7338946b42394f4));
 spec__run_befores(_ctx);
 #line 475 "std/spec/module.ae"
 void* it_rec = map_new();
-void* _ae_cc10; const char* _ae_ck11; void* _ae_cv12; 
+void* _ae_cc8; const char* _ae_ck9; void* _ae_cv10; 
 #line 476 "std/spec/module.ae"
-(_ae_cc10 = (void*)(it_rec), _ae_ck11 = (const char*)(((const char*)&_ae_slit_c4bcadba8e631b86)), _ae_cv12 = (void*)aether_uniform_heap_str((const char*)(description), 0), _aether_map_put_take(_ae_cc10, _ae_ck11, _ae_cv12));
+(_ae_cc8 = (void*)(it_rec), _ae_ck9 = (const char*)(((const char*)&_ae_slit_c4bcadba8e631b86)), _ae_cv10 = (void*)aether_uniform_heap_str((const char*)(description), 0), _aether_map_put_take(_ae_cc8, _ae_ck9, _ae_cv10));
 #line 477 "std/spec/module.ae"
 map_put_raw(fw, ((const char*)&_ae_slit_60ebf334cf4202a2), it_rec);
 #line 481 "std/spec/module.ae"
@@ -2250,23 +2250,23 @@ fflush(stdout);
 is_fail = 1;
         }
     }
-void* _ae_cc13; const char* _ae_ck14; void* _ae_cv15; void* _ae_cc16; const char* _ae_ck17; void* _ae_cv18; 
+void* _ae_cc11; const char* _ae_ck12; void* _ae_cv13; void* _ae_cc14; const char* _ae_ck15; void* _ae_cv16; 
 #line 526 "std/spec/module.ae"
 if (is_fail == 1) {
         {
 #line 527 "std/spec/module.ae"
-(_ae_cc13 = (void*)(it_rec), _ae_ck14 = (const char*)(((const char*)&_ae_slit_c4d5696d6cc12c2f)), _ae_cv15 = (void*)((const char*)&_ae_slit_2c9f6785b31cebed), _aether_map_put_take(_ae_cc13, _ae_ck14, _ae_cv15));
+(_ae_cc11 = (void*)(it_rec), _ae_ck12 = (const char*)(((const char*)&_ae_slit_c4d5696d6cc12c2f)), _ae_cv13 = (void*)((const char*)&_ae_slit_2c9f6785b31cebed), _aether_map_put_take(_ae_cc11, _ae_ck12, _ae_cv13));
         }
 #line 528 "std/spec/module.ae"
     } else {
         {
 #line 529 "std/spec/module.ae"
-(_ae_cc16 = (void*)(it_rec), _ae_ck17 = (const char*)(((const char*)&_ae_slit_c4d5696d6cc12c2f)), _ae_cv18 = (void*)((const char*)&_ae_slit_17cc25194f234ff8), _aether_map_put_take(_ae_cc16, _ae_ck17, _ae_cv18));
+(_ae_cc14 = (void*)(it_rec), _ae_ck15 = (const char*)(((const char*)&_ae_slit_c4d5696d6cc12c2f)), _ae_cv16 = (void*)((const char*)&_ae_slit_17cc25194f234ff8), _aether_map_put_take(_ae_cc14, _ae_ck15, _ae_cv16));
         }
     }
-void* _ae_cc19; const char* _ae_ck20; void* _ae_cv21; 
+void* _ae_cc17; const char* _ae_ck18; void* _ae_cv19; 
 #line 535 "std/spec/module.ae"
-(_ae_cc19 = (void*)(it_rec), _ae_ck20 = (const char*)(((const char*)&_ae_slit_21ae19449c5e4aed)), _ae_cv21 = (void*)(const char*)(_aether_interp("%lld", (long long)elapsed_ns)), _aether_map_put_take(_ae_cc19, _ae_ck20, _ae_cv21));
+(_ae_cc17 = (void*)(it_rec), _ae_ck18 = (const char*)(((const char*)&_ae_slit_21ae19449c5e4aed)), _ae_cv19 = (void*)(const char*)(_aether_interp("%lld", (long long)elapsed_ns)), _aether_map_put_take(_ae_cc17, _ae_ck18, _ae_cv19));
 #line 536 "std/spec/module.ae"
 list_add(its_list, it_rec);
 #line 539 "std/spec/module.ae"
@@ -2278,14 +2278,14 @@ spec__run_afters(_ctx);
 static inline AETHER_MAYBE_UNUSED void spec_fail(const char* msg) {
 #line 556 "std/spec/module.ae"
 void* failed_ref = map_get_raw(spec_current_fw, ((const char*)&_ae_slit_d7338946b42394f4));
-char* _ad_5; char* _ad_6; int _ad_6_j; const char* _ad_r22; int _ad_5_j; 
+char* _ad_5; char* _ad_6; int _ad_6_j; const char* _ad_r20; int _ad_5_j; 
 #line 557 "std/spec/module.ae"
-(_ad_5 = (char*)((_ad_6 = (char*)(_aether_interp("      FAIL: %s", (const void*)(msg))), _ad_6_j = aether_unwind_track_str_place((const void*)&_ad_6, NULL), _ad_r22 = spec__paint(((const char*)&_ae_slit_07ff7f07b4c00709), _ad_6), aether_unwind_forget_tok(_ad_6_j, (const void*)&_ad_6), aether_heap_str_free(_ad_6), _ad_r22)), _ad_5_j = aether_unwind_track_str_place((const void*)&_ad_5, NULL), _aether_println_str(_ad_5), aether_unwind_forget_tok(_ad_5_j, (const void*)&_ad_5), aether_heap_str_free(_ad_5));
+(_ad_5 = (char*)((_ad_6 = (char*)(_aether_interp("      FAIL: %s", (const void*)(msg))), _ad_6_j = aether_unwind_track_str_place((const void*)&_ad_6, NULL), _ad_r20 = spec__paint(((const char*)&_ae_slit_07ff7f07b4c00709), _ad_6), aether_unwind_forget_tok(_ad_6_j, (const void*)&_ad_6), aether_heap_str_free(_ad_6), _ad_r20)), _ad_5_j = aether_unwind_track_str_place((const void*)&_ad_5, NULL), _aether_println_str(_ad_5), aether_unwind_forget_tok(_ad_5_j, (const void*)&_ad_5), aether_heap_str_free(_ad_5));
 #line 558 "std/spec/module.ae"
 (*(intptr_t*)failed_ref = (intptr_t)(((*(intptr_t*)failed_ref) + (int64_t)1)));
 #line 567 "std/spec/module.ae"
 void* cur = map_get_raw(spec_current_fw, ((const char*)&_ae_slit_60ebf334cf4202a2));
-void* _ae_cc23; const char* _ae_ck24; void* _ae_cv25; 
+void* _ae_cc21; const char* _ae_ck22; void* _ae_cv23; 
 #line 568 "std/spec/module.ae"
 if (cur != NULL) {
         {
@@ -2293,7 +2293,7 @@ if (cur != NULL) {
 if (map_has(cur, ((const char*)&_ae_slit_1f2798d2286de6d1)) == 0) {
                 {
 #line 570 "std/spec/module.ae"
-(_ae_cc23 = (void*)(cur), _ae_ck24 = (const char*)(((const char*)&_ae_slit_1f2798d2286de6d1)), _ae_cv25 = (void*)aether_uniform_heap_str((const char*)(msg), 0), _aether_map_put_take(_ae_cc23, _ae_ck24, _ae_cv25));
+(_ae_cc21 = (void*)(cur), _ae_ck22 = (const char*)(((const char*)&_ae_slit_1f2798d2286de6d1)), _ae_cv23 = (void*)aether_uniform_heap_str((const char*)(msg), 0), _aether_map_put_take(_ae_cc21, _ae_ck22, _ae_cv23));
                 }
             }
         }
@@ -2349,12 +2349,12 @@ if (name != NULL) {
 
 #line 606 "std/spec/module.ae"
 static inline AETHER_MAYBE_UNUSED void spec_assert_eq(int actual, int expected, const char* msg) {
-char* _ad_7; const char* _ad_8; int _ad_9; int _ad_10; const char* _it_r26; int _ad_7_j; 
+char* _ad_7; const char* _ad_8; int _ad_9; int _ad_10; const char* _it_r24; int _ad_7_j; 
 #line 607 "std/spec/module.ae"
 if (actual != expected) {
         {
 #line 608 "std/spec/module.ae"
-(_ad_7 = (char*)((_ad_8 = (const char*)(spec__label(msg)), _ad_9 = (int)(expected), _ad_10 = (int)(actual), _it_r26 = _aether_interp("%s: expected %d, got %d", (const void*)(_ad_8), (int)_ad_9, (int)_ad_10), aether_heap_str_free(_ad_8), _it_r26)), _ad_7_j = aether_unwind_track_str_place((const void*)&_ad_7, NULL), spec_fail(_ad_7), aether_unwind_forget_tok(_ad_7_j, (const void*)&_ad_7), aether_heap_str_free(_ad_7));
+(_ad_7 = (char*)((_ad_8 = (const char*)(spec__label(msg)), _ad_9 = (int)(expected), _ad_10 = (int)(actual), _it_r24 = _aether_interp("%s: expected %d, got %d", (const void*)(_ad_8), (int)_ad_9, (int)_ad_10), aether_heap_str_free(_ad_8), _it_r24)), _ad_7_j = aether_unwind_track_str_place((const void*)&_ad_7, NULL), spec_fail(_ad_7), aether_unwind_forget_tok(_ad_7_j, (const void*)&_ad_7), aether_heap_str_free(_ad_7));
         }
     }
 }
@@ -2442,28 +2442,28 @@ int64_t failed = (*(intptr_t*)failed_ref);
 int64_t skipped = (*(intptr_t*)skipped_ref);
 #line 1160 "std/spec/module.ae"
 puts("");
-char* _ad_12; char* _ad_13; int _ad_13_j; const char* _ad_r27; int _ad_12_j; char* _ad_14; char* _ad_15; int _ad_15_j; const char* _ad_r28; int _ad_14_j; char* _ad_16; char* _ad_17; int _ad_17_j; const char* _ad_r29; int _ad_16_j; 
+char* _ad_12; char* _ad_13; int _ad_13_j; const char* _ad_r25; int _ad_12_j; char* _ad_14; char* _ad_15; int _ad_15_j; const char* _ad_r26; int _ad_14_j; char* _ad_16; char* _ad_17; int _ad_17_j; const char* _ad_r27; int _ad_16_j; 
 #line 1161 "std/spec/module.ae"
 if (failed == 0) {
         {
 #line 1162 "std/spec/module.ae"
-(_ad_12 = (char*)((_ad_13 = (char*)(_aether_interp("  %lld passing", (long long)passed)), _ad_13_j = aether_unwind_track_str_place((const void*)&_ad_13, NULL), _ad_r27 = spec__paint(((const char*)&_ae_slit_07ff7c07b4c001f0), _ad_13), aether_unwind_forget_tok(_ad_13_j, (const void*)&_ad_13), aether_heap_str_free(_ad_13), _ad_r27)), _ad_12_j = aether_unwind_track_str_place((const void*)&_ad_12, NULL), _aether_println_str(_ad_12), aether_unwind_forget_tok(_ad_12_j, (const void*)&_ad_12), aether_heap_str_free(_ad_12));
+(_ad_12 = (char*)((_ad_13 = (char*)(_aether_interp("  %lld passing", (long long)passed)), _ad_13_j = aether_unwind_track_str_place((const void*)&_ad_13, NULL), _ad_r25 = spec__paint(((const char*)&_ae_slit_07ff7c07b4c001f0), _ad_13), aether_unwind_forget_tok(_ad_13_j, (const void*)&_ad_13), aether_heap_str_free(_ad_13), _ad_r25)), _ad_12_j = aether_unwind_track_str_place((const void*)&_ad_12, NULL), _aether_println_str(_ad_12), aether_unwind_forget_tok(_ad_12_j, (const void*)&_ad_12), aether_heap_str_free(_ad_12));
         }
 #line 1163 "std/spec/module.ae"
     } else {
         {
 #line 1164 "std/spec/module.ae"
-(_ad_14 = (char*)((_ad_15 = (char*)(_aether_interp("  %lld passing", (long long)passed)), _ad_15_j = aether_unwind_track_str_place((const void*)&_ad_15, NULL), _ad_r28 = spec__paint(((const char*)&_ae_slit_07ff7c07b4c001f0), _ad_15), aether_unwind_forget_tok(_ad_15_j, (const void*)&_ad_15), aether_heap_str_free(_ad_15), _ad_r28)), _ad_14_j = aether_unwind_track_str_place((const void*)&_ad_14, NULL), _aether_println_str(_ad_14), aether_unwind_forget_tok(_ad_14_j, (const void*)&_ad_14), aether_heap_str_free(_ad_14));
+(_ad_14 = (char*)((_ad_15 = (char*)(_aether_interp("  %lld passing", (long long)passed)), _ad_15_j = aether_unwind_track_str_place((const void*)&_ad_15, NULL), _ad_r26 = spec__paint(((const char*)&_ae_slit_07ff7c07b4c001f0), _ad_15), aether_unwind_forget_tok(_ad_15_j, (const void*)&_ad_15), aether_heap_str_free(_ad_15), _ad_r26)), _ad_14_j = aether_unwind_track_str_place((const void*)&_ad_14, NULL), _aether_println_str(_ad_14), aether_unwind_forget_tok(_ad_14_j, (const void*)&_ad_14), aether_heap_str_free(_ad_14));
 #line 1165 "std/spec/module.ae"
-(_ad_16 = (char*)((_ad_17 = (char*)(_aether_interp("  %lld failing", (long long)failed)), _ad_17_j = aether_unwind_track_str_place((const void*)&_ad_17, NULL), _ad_r29 = spec__paint(((const char*)&_ae_slit_07ff7f07b4c00709), _ad_17), aether_unwind_forget_tok(_ad_17_j, (const void*)&_ad_17), aether_heap_str_free(_ad_17), _ad_r29)), _ad_16_j = aether_unwind_track_str_place((const void*)&_ad_16, NULL), _aether_println_str(_ad_16), aether_unwind_forget_tok(_ad_16_j, (const void*)&_ad_16), aether_heap_str_free(_ad_16));
+(_ad_16 = (char*)((_ad_17 = (char*)(_aether_interp("  %lld failing", (long long)failed)), _ad_17_j = aether_unwind_track_str_place((const void*)&_ad_17, NULL), _ad_r27 = spec__paint(((const char*)&_ae_slit_07ff7f07b4c00709), _ad_17), aether_unwind_forget_tok(_ad_17_j, (const void*)&_ad_17), aether_heap_str_free(_ad_17), _ad_r27)), _ad_16_j = aether_unwind_track_str_place((const void*)&_ad_16, NULL), _aether_println_str(_ad_16), aether_unwind_forget_tok(_ad_16_j, (const void*)&_ad_16), aether_heap_str_free(_ad_16));
         }
     }
-char* _ad_18; char* _ad_19; int _ad_19_j; const char* _ad_r30; int _ad_18_j; 
+char* _ad_18; char* _ad_19; int _ad_19_j; const char* _ad_r28; int _ad_18_j; 
 #line 1171 "std/spec/module.ae"
 if (skipped > 0) {
         {
 #line 1172 "std/spec/module.ae"
-(_ad_18 = (char*)((_ad_19 = (char*)(_aether_interp("  %lld skipped", (long long)skipped)), _ad_19_j = aether_unwind_track_str_place((const void*)&_ad_19, NULL), _ad_r30 = spec__paint(((const char*)&_ae_slit_07ff7d07b4c003a3), _ad_19), aether_unwind_forget_tok(_ad_19_j, (const void*)&_ad_19), aether_heap_str_free(_ad_19), _ad_r30)), _ad_18_j = aether_unwind_track_str_place((const void*)&_ad_18, NULL), _aether_println_str(_ad_18), aether_unwind_forget_tok(_ad_18_j, (const void*)&_ad_18), aether_heap_str_free(_ad_18));
+(_ad_18 = (char*)((_ad_19 = (char*)(_aether_interp("  %lld skipped", (long long)skipped)), _ad_19_j = aether_unwind_track_str_place((const void*)&_ad_19, NULL), _ad_r28 = spec__paint(((const char*)&_ae_slit_07ff7d07b4c003a3), _ad_19), aether_unwind_forget_tok(_ad_19_j, (const void*)&_ad_19), aether_heap_str_free(_ad_19), _ad_r28)), _ad_18_j = aether_unwind_track_str_place((const void*)&_ad_18, NULL), _aether_println_str(_ad_18), aether_unwind_forget_tok(_ad_18_j, (const void*)&_ad_18), aether_heap_str_free(_ad_18));
         }
     }
 #line 1174 "std/spec/module.ae"
@@ -2614,7 +2614,7 @@ void* b = strbuilder_new(1024);
 strbuilder_append(b, ((const char*)&_ae_slit_5747476de67e1f80));
 #line 1289 "std/spec/module.ae"
 int i = 0;
-char* _ad_20; int _ad_20_j; int _ad_r31; char* _ad_21; int _ad_21_j; int _ad_r32;     void* it_rec = NULL;
+char* _ad_20; int _ad_20_j; int _ad_r29; char* _ad_21; int _ad_21_j; int _ad_r30;     void* it_rec = NULL;
     int idx = 0;
 while (i < n) {
         {
@@ -2648,7 +2648,7 @@ strbuilder_append_int(b, idx);
 #line 1301 "std/spec/module.ae"
 strbuilder_append(b, ((const char*)&_ae_slit_c384e417ce8da282));
 #line 1302 "std/spec/module.ae"
-(_ad_20 = (char*)(spec__tap_escape(name)), _ad_20_j = aether_unwind_track_str_place((const void*)&_ad_20, NULL), _ad_r31 = strbuilder_append(b, _ad_20), aether_unwind_forget_tok(_ad_20_j, (const void*)&_ad_20), aether_heap_str_free(_ad_20), (void)_ad_r31);
+(_ad_20 = (char*)(spec__tap_escape(name)), _ad_20_j = aether_unwind_track_str_place((const void*)&_ad_20, NULL), _ad_r29 = strbuilder_append(b, _ad_20), aether_unwind_forget_tok(_ad_20_j, (const void*)&_ad_20), aether_heap_str_free(_ad_20), (void)_ad_r29);
 #line 1303 "std/spec/module.ae"
 strbuilder_append_byte(b, 10);
 #line 1305 "std/spec/module.ae"
@@ -2664,7 +2664,7 @@ if (map_has(it_rec, ((const char*)&_ae_slit_1f2798d2286de6d1)) == 1) {
 #line 1308 "std/spec/module.ae"
 strbuilder_append(b, ((const char*)&_ae_slit_d9a4d94a06eaa679));
 #line 1309 "std/spec/module.ae"
-(_ad_21 = (char*)(spec__tap_yaml_scalar(msg)), _ad_21_j = aether_unwind_track_str_place((const void*)&_ad_21, NULL), _ad_r32 = strbuilder_append(b, _ad_21), aether_unwind_forget_tok(_ad_21_j, (const void*)&_ad_21), aether_heap_str_free(_ad_21), (void)_ad_r32);
+(_ad_21 = (char*)(spec__tap_yaml_scalar(msg)), _ad_21_j = aether_unwind_track_str_place((const void*)&_ad_21, NULL), _ad_r30 = strbuilder_append(b, _ad_21), aether_unwind_forget_tok(_ad_21_j, (const void*)&_ad_21), aether_heap_str_free(_ad_21), (void)_ad_r30);
 #line 1310 "std/spec/module.ae"
 strbuilder_append(b, ((const char*)&_ae_slit_4dc52db0e2dac449));
                         }
@@ -2791,7 +2791,7 @@ static AETHER_MAYBE_UNUSED const char* spec__build_rows(void* its, int n) {
 void* b = strbuilder_new(1024);
 #line 1396 "std/spec/module.ae"
 int i = 0;
-char* _ad_22; int _ad_22_j; int _ad_r33;     void* it_rec = NULL;
+char* _ad_22; int _ad_22_j; int _ad_r31;     void* it_rec = NULL;
     int idx = 0;
 while (i < n) {
         {
@@ -2842,7 +2842,7 @@ strbuilder_append_byte(b, 9);
 if (aether_string_length_inline(msg) > 256) {
                         {
 #line 1422 "std/spec/module.ae"
-(_ad_22 = (char*)(aether_string_adopt(string_substring(msg, 0, 256))), _ad_22_j = aether_unwind_track_str_place((const void*)&_ad_22, NULL), _ad_r33 = strbuilder_append(b, _ad_22), aether_unwind_forget_tok(_ad_22_j, (const void*)&_ad_22), aether_heap_str_free(_ad_22), (void)_ad_r33);
+(_ad_22 = (char*)(aether_string_adopt(string_substring(msg, 0, 256))), _ad_22_j = aether_unwind_track_str_place((const void*)&_ad_22, NULL), _ad_r31 = strbuilder_append(b, _ad_22), aether_unwind_forget_tok(_ad_22_j, (const void*)&_ad_22), aether_heap_str_free(_ad_22), (void)_ad_r31);
                         }
 #line 1423 "std/spec/module.ae"
                     } else {
@@ -3062,7 +3062,7 @@ if ((intptr_t)handle == 0) {
 int length = aether_string_length_inline(content);
 #line 97 "std/file/module.ae"
 int ok = file_write_raw(handle, aether_string_data(content), length);
-const char* _ae_mv34; 
+const char* _ae_mv32; 
 #line 98 "std/file/module.ae"
 if (ok == 0) {
         {
@@ -3072,7 +3072,7 @@ if (ok == 0) {
 file_close_raw(handle);
 #line 101 "std/file/module.ae"
             {
-                const char* _builder_ret = (_ae_mv34 = err, err = NULL, _ae_mv34);
+                const char* _builder_ret = (_ae_mv32 = err, err = NULL, _ae_mv32);
 #line 101 "std/file/module.ae"
                 /* deferred */ aether_unwind_forget((const void*)&err); aether_heap_str_free(err); err = NULL;
 #line 101 "std/file/module.ae"
@@ -3164,32 +3164,32 @@ void* fw = spec_init();
     return aether_main_status(main_exit_ret);
 }
 // Closure definitions
-static void _closure_fn_0(_closure_env_0* _env) {
+static void _closure_fn_0(_closure_env_0* _ae_env) {
 #line 28 "examples/06-tooling/01-testing/discount_test.ae"
 spec_assert_eq(discount_clamp_percent(40), 40, ((const char*)&_ae_slit_07ee8007b4b19589));
 }
 
-static void _closure_fn_1(_closure_env_1* _env) {
+static void _closure_fn_1(_closure_env_1* _ae_env) {
 #line 31 "examples/06-tooling/01-testing/discount_test.ae"
 spec_assert_eq(discount_clamp_percent((-(5))), 0, ((const char*)&_ae_slit_07d00f07b497d7f7));
 }
 
-static void _closure_fn_2(_closure_env_2* _env) {
+static void _closure_fn_2(_closure_env_2* _ae_env) {
 #line 34 "examples/06-tooling/01-testing/discount_test.ae"
 spec_assert_eq(discount_clamp_percent(150), 100, ((const char*)&_ae_slit_455ec518181456c1));
 }
 
-static void _closure_fn_3(_closure_env_3* _env) {
+static void _closure_fn_3(_closure_env_3* _ae_env) {
 #line 40 "examples/06-tooling/01-testing/discount_test.ae"
 spec_assert_eq(discount_apply(1000, 25), 750, ((const char*)&_ae_slit_052d1ac7fd3a26d1));
 }
 
-static void _closure_fn_4(_closure_env_4* _env) {
+static void _closure_fn_4(_closure_env_4* _ae_env) {
 #line 43 "examples/06-tooling/01-testing/discount_test.ae"
 spec_assert_eq(discount_apply(999, 10), 900, ((const char*)&_ae_slit_9c8847d54a5faf09));
 }
 
-static void _closure_fn_5(_closure_env_5* _env) {
+static void _closure_fn_5(_closure_env_5* _ae_env) {
 #line 46 "examples/06-tooling/01-testing/discount_test.ae"
 spec_assert_eq(discount_apply(500, 120), 0, ((const char*)&_ae_slit_2455176fb50dd48d));
 }

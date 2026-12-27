@@ -1377,19 +1377,19 @@ typedef struct {
 static void _closure_env_0_teardown(void* _p);
 static AETHER_MAYBE_UNUSED void _closure_env_0_free(void* _p) {
     if (!_p) return;
-    _closure_env_0* _e = (_closure_env_0*)_p;
-    if (atomic_fetch_sub_explicit(&_e->_refs, 1, memory_order_acq_rel) != 1) return;
-    _e->_dtor = _closure_env_0_teardown;
+    _closure_env_0* _ae_ce = (_closure_env_0*)_p;
+    if (atomic_fetch_sub_explicit(&_ae_ce->_refs, 1, memory_order_acq_rel) != 1) return;
+    _ae_ce->_dtor = _closure_env_0_teardown;
     aether_teardown(_p);
 }
 
 static void _closure_env_0_teardown(void* _p) {
-    _closure_env_0* _e = (_closure_env_0*)_p;
-    (void)_e;
+    _closure_env_0* _ae_ce = (_closure_env_0*)_p;
+    (void)_ae_ce;
     free(_p);
 }
 
-static void _closure_fn_0(_closure_env_0* _env);
+static void _closure_fn_0(_closure_env_0* _ae_env);
 
 static void _ae_defer_0(const void* _p);
 static void _ae_defer_1(const void* _p);
@@ -1796,7 +1796,7 @@ sandbox_free(perms);
     return aether_main_status(0);
 }
 // Closure definitions
-static void _closure_fn_0(_closure_env_0* _env) {
+static void _closure_fn_0(_closure_env_0* _ae_env) {
 #line 36 "examples/05-containment/03-audit.ae"
 plugin();
 }

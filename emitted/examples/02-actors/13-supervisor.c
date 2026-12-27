@@ -1038,19 +1038,19 @@ typedef struct {
 static void _closure_env_0_teardown(void* _p);
 static AETHER_MAYBE_UNUSED void _closure_env_0_free(void* _p) {
     if (!_p) return;
-    _closure_env_0* _e = (_closure_env_0*)_p;
-    if (atomic_fetch_sub_explicit(&_e->_refs, 1, memory_order_acq_rel) != 1) return;
-    _e->_dtor = _closure_env_0_teardown;
+    _closure_env_0* _ae_ce = (_closure_env_0*)_p;
+    if (atomic_fetch_sub_explicit(&_ae_ce->_refs, 1, memory_order_acq_rel) != 1) return;
+    _ae_ce->_dtor = _closure_env_0_teardown;
     aether_teardown(_p);
 }
 
 static void _closure_env_0_teardown(void* _p) {
-    _closure_env_0* _e = (_closure_env_0*)_p;
-    (void)_e;
+    _closure_env_0* _ae_ce = (_closure_env_0*)_p;
+    (void)_ae_ce;
     free(_p);
 }
 
-static Calculator* _closure_fn_0(_closure_env_0* _env);
+static Calculator* _closure_fn_0(_closure_env_0* _ae_env);
 
 static void _aether_release_message(int type, void* payload);
 // Message: Down (2 fields)
@@ -2456,7 +2456,7 @@ scheduler_wait();
     return aether_main_status(main_exit_ret);
 }
 // Closure definitions
-static Calculator* _closure_fn_0(_closure_env_0* _env) {
+static Calculator* _closure_fn_0(_closure_env_0* _ae_env) {
 #line 50 "examples/02-actors/13-supervisor.ae"
     {
         Calculator* _builder_ret = spawn_Calculator(-1);

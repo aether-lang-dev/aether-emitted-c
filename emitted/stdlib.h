@@ -3782,6 +3782,7 @@ void aether_std_tar__writer_abort(AetherValue* writer_ptr);
 /* aether_std_tcp__poll2 passes a struct, closure, tuple or slice by value, which only an
  * Aether importer declares (struct layouts are in the catalog's
  * struct records); it is not in this header. */
+const void* aether_std_tcp__shutdown_write(AetherValue* sock);
 void aether_std_tcp__close_reset(AetherValue* sock);
 void aether_std_tcp__close_drained(AetherValue* sock);
 /* aether_std_tcp__listen passes a struct, closure, tuple or slice by value, which only an

@@ -1814,19 +1814,19 @@ typedef struct {
 static void _closure_env_0_teardown(void* _p);
 static AETHER_MAYBE_UNUSED void _closure_env_0_free(void* _p) {
     if (!_p) return;
-    _closure_env_0* _e = (_closure_env_0*)_p;
-    if (atomic_fetch_sub_explicit(&_e->_refs, 1, memory_order_acq_rel) != 1) return;
-    _e->_dtor = _closure_env_0_teardown;
+    _closure_env_0* _ae_ce = (_closure_env_0*)_p;
+    if (atomic_fetch_sub_explicit(&_ae_ce->_refs, 1, memory_order_acq_rel) != 1) return;
+    _ae_ce->_dtor = _closure_env_0_teardown;
     aether_teardown(_p);
 }
 
 static void _closure_env_0_teardown(void* _p) {
-    _closure_env_0* _e = (_closure_env_0*)_p;
-    aether_string_release_captured(_e->dir);
+    _closure_env_0* _ae_ce = (_closure_env_0*)_p;
+    aether_string_release_captured(_ae_ce->dir);
     free(_p);
 }
 
-static void _closure_fn_0(_closure_env_0* _env);
+static void _closure_fn_0(_closure_env_0* _ae_env);
 #if !AETHER_GCC_COMPAT
 static void* _aether_make_env_0(const char* dir);
 #endif
@@ -2766,7 +2766,7 @@ puts("as report-worker:");
 (_ad_9 = 
 #if AETHER_GCC_COMPAT
 #line 81 "examples/05-containment/01-sandbox.ae"
-({ _closure_env_0* _e = (_closure_env_0*)_aether_alloc(sizeof(_closure_env_0), 0, "out of memory allocating a closure environment"); _e->_dtor = _closure_env_0_free; atomic_init(&_e->_refs, 1); _e->dir = (const char*)aether_str_capture(dir); (_AeClosure){ .fn = (void(*)(void))_closure_fn_0, .env = _e }; })
+({ _closure_env_0* _ae_ce = (_closure_env_0*)_aether_alloc(sizeof(_closure_env_0), 0, "out of memory allocating a closure environment"); _ae_ce->_dtor = _closure_env_0_free; atomic_init(&_ae_ce->_refs, 1); _ae_ce->dir = (const char*)aether_str_capture(dir); (_AeClosure){ .fn = (void(*)(void))_closure_fn_0, .env = _ae_ce }; })
 #else
 #line 81 "examples/05-containment/01-sandbox.ae"
 (_AeClosure){ .fn = (void(*)(void))_closure_fn_0, .env = _aether_make_env_0(dir) }
@@ -2795,8 +2795,8 @@ aether_heap_str_free((void*)(fs_remove_tree(dir)));
     return aether_main_status(0);
 }
 // Closure definitions
-static void _closure_fn_0(_closure_env_0* _env) {
-    const char* dir = _env->dir;
+static void _closure_fn_0(_closure_env_0* _ae_env) {
+    const char* dir = _ae_env->dir;
 #line 82 "examples/05-containment/01-sandbox.ae"
 try_read(dir, ((const char*)&_ae_slit_17eef0b98a53acc1));
 #line 83 "examples/05-containment/01-sandbox.ae"
@@ -2813,11 +2813,11 @@ try_env(((const char*)&_ae_slit_50efd5479076ad7e));
 
 #if !AETHER_GCC_COMPAT
 static void* _aether_make_env_0(const char* dir) {
-    _closure_env_0* _e = (_closure_env_0*)_aether_alloc(sizeof(_closure_env_0), 0, "out of memory allocating a closure environment");
-    _e->_dtor = _closure_env_0_free;
-    atomic_init(&_e->_refs, 1);
-    _e->dir = (const char*)aether_str_capture(dir);
-    return _e;
+    _closure_env_0* _ae_ce = (_closure_env_0*)_aether_alloc(sizeof(_closure_env_0), 0, "out of memory allocating a closure environment");
+    _ae_ce->_dtor = _closure_env_0_free;
+    atomic_init(&_ae_ce->_refs, 1);
+    _ae_ce->dir = (const char*)aether_str_capture(dir);
+    return _ae_ce;
 }
 #endif
 

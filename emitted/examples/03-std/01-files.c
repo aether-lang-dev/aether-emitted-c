@@ -1878,19 +1878,19 @@ typedef struct {
 static void _closure_env_0_teardown(void* _p);
 static AETHER_MAYBE_UNUSED void _closure_env_0_free(void* _p) {
     if (!_p) return;
-    _closure_env_0* _e = (_closure_env_0*)_p;
-    if (atomic_fetch_sub_explicit(&_e->_refs, 1, memory_order_acq_rel) != 1) return;
-    _e->_dtor = _closure_env_0_teardown;
+    _closure_env_0* _ae_ce = (_closure_env_0*)_p;
+    if (atomic_fetch_sub_explicit(&_ae_ce->_refs, 1, memory_order_acq_rel) != 1) return;
+    _ae_ce->_dtor = _closure_env_0_teardown;
     aether_teardown(_p);
 }
 
 static void _closure_env_0_teardown(void* _p) {
-    _closure_env_0* _e = (_closure_env_0*)_p;
-    aether_string_release_captured(_e->root);
+    _closure_env_0* _ae_ce = (_closure_env_0*)_p;
+    aether_string_release_captured(_ae_ce->root);
     free(_p);
 }
 
-static int _closure_fn_0(_closure_env_0* _env, const char* path, int kind, int depth);
+static int _closure_fn_0(_closure_env_0* _ae_env, const char* path, int kind, int depth);
 #if !AETHER_GCC_COMPAT
 static void* _aether_make_env_0(const char* root, void* found);
 #endif
@@ -2941,7 +2941,7 @@ void* found = list_new();
 { _tuple_int_string _ae_td0 = (_ad_10 = 
 #if AETHER_GCC_COMPAT
 #line 49 "examples/03-std/01-files.ae"
-({ _closure_env_0* _e = (_closure_env_0*)_aether_alloc(sizeof(_closure_env_0), 0, "out of memory allocating a closure environment"); _e->_dtor = _closure_env_0_free; atomic_init(&_e->_refs, 1); _e->root = (const char*)aether_str_capture(root); _e->found = found; (_AeClosure){ .fn = (void(*)(void))_closure_fn_0, .env = _e }; })
+({ _closure_env_0* _ae_ce = (_closure_env_0*)_aether_alloc(sizeof(_closure_env_0), 0, "out of memory allocating a closure environment"); _ae_ce->_dtor = _closure_env_0_free; atomic_init(&_ae_ce->_refs, 1); _ae_ce->root = (const char*)aether_str_capture(root); _ae_ce->found = found; (_AeClosure){ .fn = (void(*)(void))_closure_fn_0, .env = _ae_ce }; })
 #else
 #line 49 "examples/03-std/01-files.ae"
 (_AeClosure){ .fn = (void(*)(void))_closure_fn_0, .env = _aether_make_env_0(root, found) }
@@ -3024,9 +3024,9 @@ aether_heap_str_free((void*)(fs_remove_tree(root)));
     return aether_main_status(main_exit_ret);
 }
 // Closure definitions
-static int _closure_fn_0(_closure_env_0* _env, const char* path, int kind, int depth) {
-    const char* root = _env->root;
-    void* found = _env->found;
+static int _closure_fn_0(_closure_env_0* _ae_env, const char* path, int kind, int depth) {
+    const char* root = _ae_env->root;
+    void* found = _ae_env->found;
     const char* name = NULL;
     const char* tag = NULL;
     aether_unwind_track_str_place((const void*)&name, NULL);
@@ -3058,12 +3058,12 @@ if (depth > 0) {
 
 #if !AETHER_GCC_COMPAT
 static void* _aether_make_env_0(const char* root, void* found) {
-    _closure_env_0* _e = (_closure_env_0*)_aether_alloc(sizeof(_closure_env_0), 0, "out of memory allocating a closure environment");
-    _e->_dtor = _closure_env_0_free;
-    atomic_init(&_e->_refs, 1);
-    _e->root = (const char*)aether_str_capture(root);
-    _e->found = found;
-    return _e;
+    _closure_env_0* _ae_ce = (_closure_env_0*)_aether_alloc(sizeof(_closure_env_0), 0, "out of memory allocating a closure environment");
+    _ae_ce->_dtor = _closure_env_0_free;
+    atomic_init(&_ae_ce->_refs, 1);
+    _ae_ce->root = (const char*)aether_str_capture(root);
+    _ae_ce->found = found;
+    return _ae_ce;
 }
 #endif
 

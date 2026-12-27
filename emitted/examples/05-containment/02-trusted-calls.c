@@ -1601,20 +1601,20 @@ typedef struct {
 static void _closure_env_0_teardown(void* _p);
 static AETHER_MAYBE_UNUSED void _closure_env_0_free(void* _p) {
     if (!_p) return;
-    _closure_env_0* _e = (_closure_env_0*)_p;
-    if (atomic_fetch_sub_explicit(&_e->_refs, 1, memory_order_acq_rel) != 1) return;
-    _e->_dtor = _closure_env_0_teardown;
+    _closure_env_0* _ae_ce = (_closure_env_0*)_p;
+    if (atomic_fetch_sub_explicit(&_ae_ce->_refs, 1, memory_order_acq_rel) != 1) return;
+    _ae_ce->_dtor = _closure_env_0_teardown;
     aether_teardown(_p);
 }
 
 static void _closure_env_0_teardown(void* _p) {
-    _closure_env_0* _e = (_closure_env_0*)_p;
-    aether_string_release_captured(_e->dir);
-    aether_string_release_captured(_e->log);
+    _closure_env_0* _ae_ce = (_closure_env_0*)_p;
+    aether_string_release_captured(_ae_ce->dir);
+    aether_string_release_captured(_ae_ce->log);
     free(_p);
 }
 
-static void _closure_fn_0(_closure_env_0* _env);
+static void _closure_fn_0(_closure_env_0* _ae_env);
 #if !AETHER_GCC_COMPAT
 static void* _aether_make_env_0(const char* dir, const char* log);
 #endif
@@ -2463,7 +2463,7 @@ void* job = sandbox_new(((const char*)&_ae_slit_45627c193a5b605c));
 (aether_sandbox_tag_site(&_aether_sandbox_image, 1), (_ad_5 = 
 #if AETHER_GCC_COMPAT
 #line 48 "examples/05-containment/02-trusted-calls.ae"
-({ _closure_env_0* _e = (_closure_env_0*)_aether_alloc(sizeof(_closure_env_0), 0, "out of memory allocating a closure environment"); _e->_dtor = _closure_env_0_free; atomic_init(&_e->_refs, 1); _e->dir = (const char*)aether_str_capture(dir); _e->log = (const char*)aether_str_capture(log); (_AeClosure){ .fn = (void(*)(void))_closure_fn_0, .env = _e }; })
+({ _closure_env_0* _ae_ce = (_closure_env_0*)_aether_alloc(sizeof(_closure_env_0), 0, "out of memory allocating a closure environment"); _ae_ce->_dtor = _closure_env_0_free; atomic_init(&_ae_ce->_refs, 1); _ae_ce->dir = (const char*)aether_str_capture(dir); _ae_ce->log = (const char*)aether_str_capture(log); (_AeClosure){ .fn = (void(*)(void))_closure_fn_0, .env = _ae_ce }; })
 #else
 #line 48 "examples/05-containment/02-trusted-calls.ae"
 (_AeClosure){ .fn = (void(*)(void))_closure_fn_0, .env = _aether_make_env_0(dir, log) }
@@ -2496,9 +2496,9 @@ aether_heap_str_free((void*)(fs_remove_tree(dir)));
     return aether_main_status(0);
 }
 // Closure definitions
-static void _closure_fn_0(_closure_env_0* _env) {
-    const char* dir = _env->dir;
-    const char* log = _env->log;
+static void _closure_fn_0(_closure_env_0* _ae_env) {
+    const char* dir = _ae_env->dir;
+    const char* log = _ae_env->log;
     const char* text = NULL;
     const char* werr = NULL;
     const char* verdict = NULL;
@@ -2537,12 +2537,12 @@ record_from_helper(log, ((const char*)&_ae_slit_657ad93a45baccbf));
 
 #if !AETHER_GCC_COMPAT
 static void* _aether_make_env_0(const char* dir, const char* log) {
-    _closure_env_0* _e = (_closure_env_0*)_aether_alloc(sizeof(_closure_env_0), 0, "out of memory allocating a closure environment");
-    _e->_dtor = _closure_env_0_free;
-    atomic_init(&_e->_refs, 1);
-    _e->dir = (const char*)aether_str_capture(dir);
-    _e->log = (const char*)aether_str_capture(log);
-    return _e;
+    _closure_env_0* _ae_ce = (_closure_env_0*)_aether_alloc(sizeof(_closure_env_0), 0, "out of memory allocating a closure environment");
+    _ae_ce->_dtor = _closure_env_0_free;
+    atomic_init(&_ae_ce->_refs, 1);
+    _ae_ce->dir = (const char*)aether_str_capture(dir);
+    _ae_ce->log = (const char*)aether_str_capture(log);
+    return _ae_ce;
 }
 #endif
 

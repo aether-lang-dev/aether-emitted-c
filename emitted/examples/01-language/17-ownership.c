@@ -1173,19 +1173,19 @@ typedef struct {
 static void _closure_env_0_teardown(void* _p);
 static AETHER_MAYBE_UNUSED void _closure_env_0_free(void* _p) {
     if (!_p) return;
-    _closure_env_0* _e = (_closure_env_0*)_p;
-    if (atomic_fetch_sub_explicit(&_e->_refs, 1, memory_order_acq_rel) != 1) return;
-    _e->_dtor = _closure_env_0_teardown;
+    _closure_env_0* _ae_ce = (_closure_env_0*)_p;
+    if (atomic_fetch_sub_explicit(&_ae_ce->_refs, 1, memory_order_acq_rel) != 1) return;
+    _ae_ce->_dtor = _closure_env_0_teardown;
     aether_teardown(_p);
 }
 
 static void _closure_env_0_teardown(void* _p) {
-    _closure_env_0* _e = (_closure_env_0*)_p;
-    (void)_e;
+    _closure_env_0* _ae_ce = (_closure_env_0*)_p;
+    (void)_ae_ce;
     free(_p);
 }
 
-static const char* _closure_fn_0(_closure_env_0* _env, const char* who);
+static const char* _closure_fn_0(_closure_env_0* _ae_env, const char* who);
 
 static void _ae_defer_0(const void* _p);
 static void _ae_defer_1(const void* _p);
@@ -1540,7 +1540,7 @@ list_free(items);
     return aether_main_status(main_exit_ret);
 }
 // Closure definitions
-static const char* _closure_fn_0(_closure_env_0* _env, const char* who) {
+static const char* _closure_fn_0(_closure_env_0* _ae_env, const char* who) {
 #line 81 "examples/01-language/17-ownership.ae"
     {
         const char* _builder_ret = (const char*)(_aether_interp("hello, %s", (const void*)(who)));
