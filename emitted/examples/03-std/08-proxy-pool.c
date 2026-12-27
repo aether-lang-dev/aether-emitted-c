@@ -748,6 +748,162 @@ static const char _ae_slit_f21faed053603bdd_bytes[] = "weighted_rr";
 static const _AeStaticStr _ae_slit_f21faed053603bdd = { 0xAE57C0DEu, 0x7FFFFFFF, 11, 12, (char*)_ae_slit_f21faed053603bdd_bytes };
 static const char _ae_slit_3774339cb496f5ea_bytes[] = "/api";
 static const _AeStaticStr _ae_slit_3774339cb496f5ea = { 0xAE57C0DEu, 0x7FFFFFFF, 4, 5, (char*)_ae_slit_3774339cb496f5ea_bytes };
+typedef struct url_Url url_Url;
+typedef struct url_RefParts url_RefParts;
+typedef struct url_Url {
+    const char* scheme;
+    int has_authority;
+    int has_userinfo;
+    const char* userinfo;
+    const char* host;
+    int port;
+    int has_port;
+    const char* path;
+    int has_query;
+    const char* query;
+    int has_fragment;
+    const char* fragment;
+} url_Url;
+static inline AETHER_MAYBE_UNUSED void _aether_drop_url_Url(url_Url* s) {
+    if (!s) return;
+    aether_heap_str_free(s->scheme); s->scheme = (const char*)0;
+    aether_heap_str_free(s->userinfo); s->userinfo = (const char*)0;
+    aether_heap_str_free(s->host); s->host = (const char*)0;
+    aether_heap_str_free(s->path); s->path = (const char*)0;
+    aether_heap_str_free(s->query); s->query = (const char*)0;
+    aether_heap_str_free(s->fragment); s->fragment = (const char*)0;
+}
+static inline AETHER_MAYBE_UNUSED void url_Url_publish(url_Url* s) {
+    aether_string_publish(s->scheme);
+    aether_string_publish(s->userinfo);
+    aether_string_publish(s->host);
+    aether_string_publish(s->path);
+    aether_string_publish(s->query);
+    aether_string_publish(s->fragment);
+}
+static inline AETHER_MAYBE_UNUSED void _aether_heap_free_url_Url(url_Url* s) {
+    if (!s) return;
+    _aether_drop_url_Url(s);
+    free(s);
+}
+static inline AETHER_MAYBE_UNUSED void _aether_store_url_Url(url_Url* dst, url_Url src) {
+    url_Url old = *dst;
+    *dst = src;
+    _aether_drop_url_Url(&old);
+}
+static inline AETHER_MAYBE_UNUSED void _aether_vdrop_url_Url(url_Url volatile* s) {
+    url_Url _ae_v = *s; _aether_drop_url_Url(&_ae_v); *s = _ae_v;
+}
+static inline AETHER_MAYBE_UNUSED void _aether_udrop_url_Url(const void* p) {
+    _aether_vdrop_url_Url((url_Url volatile*)p);
+}
+static inline AETHER_MAYBE_UNUSED void _aether_vstore_url_Url(url_Url volatile* dst, url_Url src) {
+    url_Url _ae_v = *dst; _aether_store_url_Url(&_ae_v, src); *dst = _ae_v;
+}
+static inline AETHER_MAYBE_UNUSED url_Url _aether_copy_url_Url(url_Url src) {
+    src.scheme = aether_uniform_heap_str(src.scheme, 0);
+    src.userinfo = aether_uniform_heap_str(src.userinfo, 0);
+    src.host = aether_uniform_heap_str(src.host, 0);
+    src.path = aether_uniform_heap_str(src.path, 0);
+    src.query = aether_uniform_heap_str(src.query, 0);
+    src.fragment = aether_uniform_heap_str(src.fragment, 0);
+    return src;
+}
+static inline AETHER_MAYBE_UNUSED void _aether_dup_each_url_Url(url_Url* into, url_Url const volatile* src, int n) {
+    for (int _k = 0; _k < n; _k++) into[_k] = _aether_copy_url_Url(src[_k]);
+}
+static inline AETHER_MAYBE_UNUSED url_Url _aether_move_url_Url(url_Url* s) {
+    url_Url v = *s;
+    s->scheme = (const char*)0;
+    s->userinfo = (const char*)0;
+    s->host = (const char*)0;
+    s->path = (const char*)0;
+    s->query = (const char*)0;
+    s->fragment = (const char*)0;
+    return v;
+}
+static inline AETHER_MAYBE_UNUSED url_Url _aether_volatile_move_url_Url(url_Url volatile* s) {
+    url_Url v = *s; url_Url w = v; (void)_aether_move_url_Url(&w); *s = w; return v;
+}
+static inline AETHER_MAYBE_UNUSED void _aether_cell_drop_url_Url(const void* cell) {
+    if (!cell) return;
+    _AeCellHeader* h = (_AeCellHeader*)cell - 1;
+    if (_aether_cell_last(h)) { _aether_drop_url_Url((url_Url*)(void*)cell); free(h); }
+}
+
+typedef struct url_RefParts {
+    const char* scheme;
+    int has_authority;
+    const char* authority;
+    const char* path;
+    int has_query;
+    const char* query;
+    int has_fragment;
+    const char* fragment;
+} url_RefParts;
+static inline AETHER_MAYBE_UNUSED void _aether_drop_url_RefParts(url_RefParts* s) {
+    if (!s) return;
+    aether_heap_str_free(s->scheme); s->scheme = (const char*)0;
+    aether_heap_str_free(s->authority); s->authority = (const char*)0;
+    aether_heap_str_free(s->path); s->path = (const char*)0;
+    aether_heap_str_free(s->query); s->query = (const char*)0;
+    aether_heap_str_free(s->fragment); s->fragment = (const char*)0;
+}
+static inline AETHER_MAYBE_UNUSED void url_RefParts_publish(url_RefParts* s) {
+    aether_string_publish(s->scheme);
+    aether_string_publish(s->authority);
+    aether_string_publish(s->path);
+    aether_string_publish(s->query);
+    aether_string_publish(s->fragment);
+}
+static inline AETHER_MAYBE_UNUSED void _aether_heap_free_url_RefParts(url_RefParts* s) {
+    if (!s) return;
+    _aether_drop_url_RefParts(s);
+    free(s);
+}
+static inline AETHER_MAYBE_UNUSED void _aether_store_url_RefParts(url_RefParts* dst, url_RefParts src) {
+    url_RefParts old = *dst;
+    *dst = src;
+    _aether_drop_url_RefParts(&old);
+}
+static inline AETHER_MAYBE_UNUSED void _aether_vdrop_url_RefParts(url_RefParts volatile* s) {
+    url_RefParts _ae_v = *s; _aether_drop_url_RefParts(&_ae_v); *s = _ae_v;
+}
+static inline AETHER_MAYBE_UNUSED void _aether_udrop_url_RefParts(const void* p) {
+    _aether_vdrop_url_RefParts((url_RefParts volatile*)p);
+}
+static inline AETHER_MAYBE_UNUSED void _aether_vstore_url_RefParts(url_RefParts volatile* dst, url_RefParts src) {
+    url_RefParts _ae_v = *dst; _aether_store_url_RefParts(&_ae_v, src); *dst = _ae_v;
+}
+static inline AETHER_MAYBE_UNUSED url_RefParts _aether_copy_url_RefParts(url_RefParts src) {
+    src.scheme = aether_uniform_heap_str(src.scheme, 0);
+    src.authority = aether_uniform_heap_str(src.authority, 0);
+    src.path = aether_uniform_heap_str(src.path, 0);
+    src.query = aether_uniform_heap_str(src.query, 0);
+    src.fragment = aether_uniform_heap_str(src.fragment, 0);
+    return src;
+}
+static inline AETHER_MAYBE_UNUSED void _aether_dup_each_url_RefParts(url_RefParts* into, url_RefParts const volatile* src, int n) {
+    for (int _k = 0; _k < n; _k++) into[_k] = _aether_copy_url_RefParts(src[_k]);
+}
+static inline AETHER_MAYBE_UNUSED url_RefParts _aether_move_url_RefParts(url_RefParts* s) {
+    url_RefParts v = *s;
+    s->scheme = (const char*)0;
+    s->authority = (const char*)0;
+    s->path = (const char*)0;
+    s->query = (const char*)0;
+    s->fragment = (const char*)0;
+    return v;
+}
+static inline AETHER_MAYBE_UNUSED url_RefParts _aether_volatile_move_url_RefParts(url_RefParts volatile* s) {
+    url_RefParts v = *s; url_RefParts w = v; (void)_aether_move_url_RefParts(&w); *s = w; return v;
+}
+static inline AETHER_MAYBE_UNUSED void _aether_cell_drop_url_RefParts(const void* cell) {
+    if (!cell) return;
+    _AeCellHeader* h = (_AeCellHeader*)cell - 1;
+    if (_aether_cell_last(h)) { _aether_drop_url_RefParts((url_RefParts*)(void*)cell); free(h); }
+}
+
 typedef struct { const char* _0; const char* _1; } _tuple_string_string;
 
 /* Ownership of composite values (#2921): retain and drop every part. */

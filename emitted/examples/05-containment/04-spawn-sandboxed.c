@@ -1447,6 +1447,9 @@ void* aether_sandbox_grant_pattern(const char*, const char*);
 // Extern C function: aether_sandbox_shell_path
 const char* aether_sandbox_shell_path(void);
 
+// Extern C function: aether_sandbox_check_slow
+int aether_sandbox_check_slow(const char*, const char*);
+
 // Extern C function: os_run_capture_status_raw
 _tuple_string_int_string os_run_capture_status_raw(const char*, void*, void*);
 
@@ -2585,71 +2588,71 @@ if (ok == 0) {
 }
 
 // Import: std.list
-#line 83 "std/sandbox/module.ae"
+#line 85 "std/sandbox/module.ae"
 static inline AETHER_MAYBE_UNUSED void sandbox_add_grant(void* perms, const char* category, const char* pattern) {
-#line 84 "std/sandbox/module.ae"
+#line 86 "std/sandbox/module.ae"
 void* p = ((void*)(perms));
-#line 87 "std/sandbox/module.ae"
+#line 89 "std/sandbox/module.ae"
 if (p == NULL) {
         {
             return;
         }
     }
-#line 88 "std/sandbox/module.ae"
+#line 90 "std/sandbox/module.ae"
 list_add(p, strdup(aether_string_data(category)));
-#line 89 "std/sandbox/module.ae"
+#line 91 "std/sandbox/module.ae"
 list_add(p, aether_sandbox_grant_pattern(aether_string_data(category), aether_string_data(pattern)));
 }
 
-#line 113 "std/sandbox/module.ae"
-static inline AETHER_MAYBE_UNUSED void* sandbox_new(const char* name) {
-#line 114 "std/sandbox/module.ae"
-    (void)(name);
 #line 115 "std/sandbox/module.ae"
+static inline AETHER_MAYBE_UNUSED void* sandbox_new(const char* name) {
+#line 116 "std/sandbox/module.ae"
+    (void)(name);
+#line 117 "std/sandbox/module.ae"
     {
         void* _builder_ret = ((void*)(list_new()));
-#line 115 "std/sandbox/module.ae"
-#line 115 "std/sandbox/module.ae"
+#line 117 "std/sandbox/module.ae"
+#line 117 "std/sandbox/module.ae"
         return _builder_ret;
     }
 }
 
-#line 224 "std/sandbox/module.ae"
+#line 226 "std/sandbox/module.ae"
 static inline AETHER_MAYBE_UNUSED void sandbox_free(void* perms) {
-#line 225 "std/sandbox/module.ae"
+#line 227 "std/sandbox/module.ae"
 sandbox_free_list(((void*)(perms)));
 }
 
-#line 228 "std/sandbox/module.ae"
+#line 230 "std/sandbox/module.ae"
 static AETHER_MAYBE_UNUSED void sandbox_free_list(void* perms) {
-#line 229 "std/sandbox/module.ae"
+#line 231 "std/sandbox/module.ae"
 if (perms == NULL) {
         {
             return;
         }
     }
-#line 230 "std/sandbox/module.ae"
+#line 232 "std/sandbox/module.ae"
 int n = list_size(perms);
-#line 231 "std/sandbox/module.ae"
+#line 233 "std/sandbox/module.ae"
 int i = 0;
 while (i < n) {
         {
-#line 233 "std/sandbox/module.ae"
+#line 235 "std/sandbox/module.ae"
 free(list_at(perms, i));
-#line 234 "std/sandbox/module.ae"
+#line 236 "std/sandbox/module.ae"
 i = (i + 1);
         }
     }
-#line 236 "std/sandbox/module.ae"
+#line 238 "std/sandbox/module.ae"
 list_free(perms);
 }
 
-#line 280 "std/sandbox/module.ae"
+#line 282 "std/sandbox/module.ae"
 static inline AETHER_MAYBE_UNUSED void sandbox_grant_fs_read(void* _ctx, const char* path) {
 sandbox_add_grant(_ctx, ((const char*)&_ae_slit_14f1ebf405b43f67), path);
 }
 
-#line 283 "std/sandbox/module.ae"
+#line 285 "std/sandbox/module.ae"
 static inline AETHER_MAYBE_UNUSED void sandbox_grant_fs_write(void* _ctx, const char* path) {
 sandbox_add_grant(_ctx, ((const char*)&_ae_slit_048b3de6636c1446), path);
 }

@@ -2700,6 +2700,9 @@ AetherValue* aether_std_json__boolean(int32_t value);
 AetherValue* aether_std_json__null_value(void);
 const void* aether_std_json__set(AetherValue* obj, const char* key, AetherValue* value);
 const void* aether_std_json__push(AetherValue* arr, AetherValue* value);
+/* aether_std_json__clone passes a struct, closure, tuple or slice by value, which only an
+ * Aether importer declares (struct layouts are in the catalog's
+ * struct records); it is not in this header. */
 /* aether_std_json__encode passes a struct, closure, tuple or slice by value, which only an
  * Aether importer declares (struct layouts are in the catalog's
  * struct records); it is not in this header. */
@@ -3356,6 +3359,7 @@ void aether_std_sandbox__grant_udp(AetherValue* _ctx, const char* host, int32_t 
 void aether_std_sandbox__grant_native(AetherValue* _ctx, const char* path);
 void aether_std_sandbox__grant_fork(AetherValue* _ctx);
 void aether_std_sandbox__grant_without_landlock(AetherValue* _ctx);
+int32_t aether_std_sandbox__check(const char* category, const char* resource);
 const void* aether_std_sandbox__grant_runtime(AetherValue* _ctx, const char* name);
 int32_t aether_std_schema__array(int32_t item_type);
 AetherValue* aether_std_schema__record(void);
@@ -4045,6 +4049,13 @@ const void* aether_std_url__encode_strict(const char* s);
 const void* aether_std_url__query_get(AetherValue* list, const char* name);
 AetherValue* aether_std_url__query_get_all(AetherValue* list, const char* name);
 void aether_std_url__query_free(AetherValue* list);
+int32_t aether_std_url__default_port(const char* scheme);
+/* aether_std_url__parse passes a struct, closure, tuple or slice by value, which only an
+ * Aether importer declares (struct layouts are in the catalog's
+ * struct records); it is not in this header. */
+/* aether_std_url__resolve passes a struct, closure, tuple or slice by value, which only an
+ * Aether importer declares (struct layouts are in the catalog's
+ * struct records); it is not in this header. */
 /* aether_std_uuid__v4 passes a struct, closure, tuple or slice by value, which only an
  * Aether importer declares (struct layouts are in the catalog's
  * struct records); it is not in this header. */
