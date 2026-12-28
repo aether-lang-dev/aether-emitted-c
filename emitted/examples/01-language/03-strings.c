@@ -379,18 +379,18 @@ extern void aether_string_release_captured(const char*);
 static inline const char* aether_str_capture(const char* s) {
     return aether_string_capture_owned(s);
 }
-typedef union { atomic_long _refs; long double _ld; void* _p; long long _ll; } _AeCellHeader;
+typedef union { atomic_long _ae_refs; long double _ld; void* _p; long long _ll; } _AeCellHeader;
 static inline void* _aether_cell_new(size_t size) {
     _AeCellHeader* h = (_AeCellHeader*)_aether_alloc(sizeof(_AeCellHeader) + size, 1, "out of memory allocating a captured variable");
-    atomic_init(&h->_refs, 1);
+    atomic_init(&h->_ae_refs, 1);
     return (void*)(h + 1);
 }
 static inline void* _aether_cell_retain(void* cell) {
-    if (cell) atomic_fetch_add_explicit(&((_AeCellHeader*)cell - 1)->_refs, 1, memory_order_relaxed);
+    if (cell) atomic_fetch_add_explicit(&((_AeCellHeader*)cell - 1)->_ae_refs, 1, memory_order_relaxed);
     return cell;
 }
 static inline int _aether_cell_last(_AeCellHeader* h) {
-    return atomic_fetch_sub_explicit(&h->_refs, 1, memory_order_acq_rel) == 1;
+    return atomic_fetch_sub_explicit(&h->_ae_refs, 1, memory_order_acq_rel) == 1;
 }
 static inline void _aether_cell_release(const void* cell) {
     if (!cell) return;
@@ -568,11 +568,11 @@ static inline _AeFnPtr _aether_callee_fn(_AeFnPtr fn, const char* where) {
     if (!fn) aether_panic(where);
     return fn;
 }
-static inline void _aether_closure_env_retain(void* e) { if (e) atomic_fetch_add_explicit(&((_AeEnvHead*)e)->_refs, 1, memory_order_relaxed); }
+static inline void _aether_closure_env_retain(void* e) { if (e) atomic_fetch_add_explicit(&((_AeEnvHead*)e)->_ae_refs, 1, memory_order_relaxed); }
 static inline AETHER_MAYBE_UNUSED void _aether_closure_elems_take(_AeClosure* into, const volatile _AeClosure* src, int n) {
     for (int _k = 0; _k < n; _k++) { into[_k] = src[_k]; _aether_closure_env_retain(into[_k].env); }
 }
-static inline void _aether_closure_env_release(void* e) { if (e) ((_AeEnvHead*)e)->_dtor(e); }
+static inline void _aether_closure_env_release(void* e) { if (e) ((_AeEnvHead*)e)->_ae_dtor(e); }
 static inline _AeClosure _aether_closure_retain(_AeClosure c) { _aether_closure_env_retain(c.env); return c; }
 static inline AETHER_MAYBE_UNUSED int _aether_closure_holds_take(_AeClosure c) { int h = c.fn != 0; _aether_closure_env_release(c.env); return h; }
 static AETHER_MAYBE_UNUSED void _aether_closure_drop_unwind(const void* p) { _AeClosure* c = (_AeClosure*)p; _aether_closure_env_release(c->env); c->env = (void*)0; }
@@ -1060,19 +1060,19 @@ if (ok == 0) {
         {
 #line 416 "std/string/module.ae"
             {
-                _tuple_int_string _builder_ret = (_tuple_int_string){0, ((const char*)&_ae_slit_61074bca51aa180a)};
+                _tuple_int_string _ae_builder_ret = (_tuple_int_string){0, ((const char*)&_ae_slit_61074bca51aa180a)};
 #line 416 "std/string/module.ae"
 #line 416 "std/string/module.ae"
-                return _builder_ret;
+                return _ae_builder_ret;
             }
         }
     }
 #line 418 "std/string/module.ae"
     {
-        _tuple_int_string _builder_ret = (_tuple_int_string){string_get_int(s), ((const char*)&_ae_slit_cbf29ce484222325)};
+        _tuple_int_string _ae_builder_ret = (_tuple_int_string){string_get_int(s), ((const char*)&_ae_slit_cbf29ce484222325)};
 #line 418 "std/string/module.ae"
 #line 418 "std/string/module.ae"
-        return _builder_ret;
+        return _ae_builder_ret;
     }
 }
 
@@ -1080,10 +1080,10 @@ if (ok == 0) {
 static inline AETHER_MAYBE_UNUSED const char* ae_string_join(StringSeq* s, const char* sep) {
 #line 527 "std/string/module.ae"
     {
-        const char* _builder_ret = (const char*)(aether_string_adopt(string_seq_join(s, sep)));
+        const char* _ae_builder_ret = (const char*)(aether_string_adopt(string_seq_join(s, sep)));
 #line 527 "std/string/module.ae"
 #line 527 "std/string/module.ae"
-        return _builder_ret;
+        return _ae_builder_ret;
     }
 }
 
@@ -1114,43 +1114,43 @@ int main(int argc, char** argv) {
     aether_unwind_track_str_place((const void*)&value, NULL);
     aether_unwind_track_str_place((const void*)&err, NULL);
     aether_unwind_track_str_place((const void*)&err2, NULL);
-char* _ad_4; int _ad_4_j; const char* _ad_r0; char* _ad_5; int _ad_5_j; const char* _ad_r1; char* _ad_11; int _ad_11_j;     {
+char* _ae_ad_4; int _ae_ad_4_j; const char* _ae_ad_r0; char* _ae_ad_5; int _ae_ad_5_j; const char* _ae_ad_r1; char* _ae_ad_11; int _ae_ad_11_j;     {
 #line 16 "examples/01-language/03-strings.ae"
-{ const char* _ae_new = ((const char*)&_ae_slit_b4fd33b1e8a869f4); const char* _tmp_old = lang; lang = _ae_new; aether_heap_str_free(_tmp_old); }
+{ const char* _ae_new = ((const char*)&_ae_slit_b4fd33b1e8a869f4); const char* _ae_tmp_old = lang; lang = _ae_new; aether_heap_str_free(_ae_tmp_old); }
 #line 17 "examples/01-language/03-strings.ae"
 double version = 0.8;
 #line 18 "examples/01-language/03-strings.ae"
-{ const char* _ad_0 = (const char*)(lang); double _ad_1 = (double)(version); int _ad_2 = (int)(aether_string_length_inline(lang)); int _ad_3 = (int)(5); _aether_interp_print("%s %g: %d letters, %d is five\n", (const void*)(_ad_0), _ad_1, (int)_ad_2, (int)_ad_3); };
+{ const char* _ae_ad_0 = (const char*)(lang); double _ae_ad_1 = (double)(version); int _ae_ad_2 = (int)(aether_string_length_inline(lang)); int _ae_ad_3 = (int)(5); _aether_interp_print("%s %g: %d letters, %d is five\n", (const void*)(_ae_ad_0), _ae_ad_1, (int)_ae_ad_2, (int)_ae_ad_3); };
 #line 19 "examples/01-language/03-strings.ae"
 puts("quote:\" backslash:\\ hex:A newline:\nsecond line");
 #line 23 "examples/01-language/03-strings.ae"
-{ const char* _ae_new = ((const char*)&_ae_slit_b4fd33b1e8a869f4); const char* _tmp_old = built; built = _ae_new; aether_heap_str_free(_tmp_old); }
+{ const char* _ae_new = ((const char*)&_ae_slit_b4fd33b1e8a869f4); const char* _ae_tmp_old = built; built = _ae_new; aether_heap_str_free(_ae_tmp_old); }
 #line 24 "examples/01-language/03-strings.ae"
 _aether_interp_print("%s %s %s\n", (string_equals(built, lang)) ? "true" : "false", ((string_compare(((const char*)&_ae_slit_f74a62a458befdbf), ((const char*)&_ae_slit_b4d3b6b1c372c890)) < 0)) ? "true" : "false", ((string_compare(((const char*)&_ae_slit_af63df4c8601f1a5), ((const char*)&_ae_slit_e71fa2190541574b)) > 0)) ? "true" : "false");
 #line 26 "examples/01-language/03-strings.ae"
-{ const char* _ae_new = ((const char*)&_ae_slit_738a34a87bba60ec); const char* _tmp_old = line; line = _ae_new; aether_heap_str_free(_tmp_old); }
+{ const char* _ae_new = ((const char*)&_ae_slit_738a34a87bba60ec); const char* _ae_tmp_old = line; line = _ae_new; aether_heap_str_free(_ae_tmp_old); }
 #line 27 "examples/01-language/03-strings.ae"
-{ const char* _ae_new = (const char*)(aether_string_adopt(string_trim(line))); const char* _tmp_old = trimmed; trimmed = _ae_new; aether_heap_str_free(_tmp_old); }
+{ const char* _ae_new = (const char*)(aether_string_adopt(string_trim(line))); const char* _ae_tmp_old = trimmed; trimmed = _ae_new; aether_heap_str_free(_ae_tmp_old); }
 #line 28 "examples/01-language/03-strings.ae"
 int eq = string_index_of(trimmed, ((const char*)&_ae_slit_af63b04c8601a1c8));
 #line 29 "examples/01-language/03-strings.ae"
-{ const char* _ae_new = (const char*)((_ad_4 = (char*)(aether_string_adopt(string_substring(trimmed, 0, eq))), _ad_4_j = aether_unwind_track_str_place((const void*)&_ad_4, NULL), _ad_r0 = aether_string_adopt(string_trim(_ad_4)), aether_unwind_forget_tok(_ad_4_j, (const void*)&_ad_4), aether_heap_str_free(_ad_4), _ad_r0)); const char* _tmp_old = key; key = _ae_new; aether_heap_str_free(_tmp_old); }
+{ const char* _ae_new = (const char*)((_ae_ad_4 = (char*)(aether_string_adopt(string_substring(trimmed, 0, eq))), _ae_ad_4_j = aether_unwind_track_str_place((const void*)&_ae_ad_4, NULL), _ae_ad_r0 = aether_string_adopt(string_trim(_ae_ad_4)), aether_unwind_forget_tok(_ae_ad_4_j, (const void*)&_ae_ad_4), aether_heap_str_free(_ae_ad_4), _ae_ad_r0)); const char* _ae_tmp_old = key; key = _ae_new; aether_heap_str_free(_ae_tmp_old); }
 #line 30 "examples/01-language/03-strings.ae"
-{ const char* _ae_new = (const char*)((_ad_5 = (char*)(aether_string_adopt(string_substring(trimmed, (eq + 1), aether_string_length_inline(trimmed)))), _ad_5_j = aether_unwind_track_str_place((const void*)&_ad_5, NULL), _ad_r1 = aether_string_adopt(string_trim(_ad_5)), aether_unwind_forget_tok(_ad_5_j, (const void*)&_ad_5), aether_heap_str_free(_ad_5), _ad_r1)); const char* _tmp_old = value; value = _ae_new; aether_heap_str_free(_tmp_old); }
+{ const char* _ae_new = (const char*)((_ae_ad_5 = (char*)(aether_string_adopt(string_substring(trimmed, (eq + 1), aether_string_length_inline(trimmed)))), _ae_ad_5_j = aether_unwind_track_str_place((const void*)&_ae_ad_5, NULL), _ae_ad_r1 = aether_string_adopt(string_trim(_ae_ad_5)), aether_unwind_forget_tok(_ae_ad_5_j, (const void*)&_ae_ad_5), aether_heap_str_free(_ae_ad_5), _ae_ad_r1)); const char* _ae_tmp_old = value; value = _ae_new; aether_heap_str_free(_ae_tmp_old); }
 #line 31 "examples/01-language/03-strings.ae"
-{ const char* _ad_6 = (const char*)(key); const char* _ad_7 = (const char*)(value); const char* _ad_8 = (const char*)(aether_string_adopt(string_to_upper(value))); _aether_interp_print("[%s] [%s] upper=%s\n", (const void*)(_ad_6), (const void*)(_ad_7), (const void*)(_ad_8)); aether_heap_str_free(_ad_8); };
+{ const char* _ae_ad_6 = (const char*)(key); const char* _ae_ad_7 = (const char*)(value); const char* _ae_ad_8 = (const char*)(aether_string_adopt(string_to_upper(value))); _aether_interp_print("[%s] [%s] upper=%s\n", (const void*)(_ae_ad_6), (const void*)(_ae_ad_7), (const void*)(_ae_ad_8)); aether_heap_str_free(_ae_ad_8); };
 #line 32 "examples/01-language/03-strings.ae"
-{ int _ad_9 = (int)(string_starts_with(value, ((const char*)&_ae_slit_f9aee019a006c49b))); int _ad_10 = (int)(string_contains(value, ((const char*)&_ae_slit_4f4ddcb48a8958d1))); _aether_interp_print("starts=%d contains=%d\n", (int)_ad_9, (int)_ad_10); };
+{ int _ae_ad_9 = (int)(string_starts_with(value, ((const char*)&_ae_slit_f9aee019a006c49b))); int _ae_ad_10 = (int)(string_contains(value, ((const char*)&_ae_slit_4f4ddcb48a8958d1))); _aether_interp_print("starts=%d contains=%d\n", (int)_ae_ad_9, (int)_ae_ad_10); };
 #line 33 "examples/01-language/03-strings.ae"
-(_ad_11 = (char*)(aether_string_adopt(string_replace_all(((const char*)&_ae_slit_bc4759af31de228b), ((const char*)&_ae_slit_af63a04c86018698), ((const char*)&_ae_slit_af63a64c860190ca)))), _ad_11_j = aether_unwind_track_str_place((const void*)&_ad_11, NULL), _aether_println_str(_ad_11), aether_unwind_forget_tok(_ad_11_j, (const void*)&_ad_11), aether_heap_str_free(_ad_11));
+(_ae_ad_11 = (char*)(aether_string_adopt(string_replace_all(((const char*)&_ae_slit_bc4759af31de228b), ((const char*)&_ae_slit_af63a04c86018698), ((const char*)&_ae_slit_af63a64c860190ca)))), _ae_ad_11_j = aether_unwind_track_str_place((const void*)&_ae_ad_11, NULL), _aether_println_str(_ae_ad_11), aether_unwind_forget_tok(_ae_ad_11_j, (const void*)&_ae_ad_11), aether_heap_str_free(_ae_ad_11));
 #line 37 "examples/01-language/03-strings.ae"
-        _tuple_int_string _tup0 = string_to_int(((const char*)&_ae_slit_1fabbdf10314a21d));
-        int n = _tup0._0;
-        { const char* _tmp_old = err; err = _tup0._1; aether_heap_str_free(_tmp_old); }
+        _tuple_int_string _ae_tup0 = string_to_int(((const char*)&_ae_slit_1fabbdf10314a21d));
+        int n = _ae_tup0._0;
+        { const char* _ae_tmp_old = err; err = _ae_tup0._1; aether_heap_str_free(_ae_tmp_old); }
 #line 38 "examples/01-language/03-strings.ae"
-        _tuple_int_string _tup1 = string_to_int(((const char*)&_ae_slit_456ffb18182325b6));
-        int bad = _tup1._0;
-        { const char* _tmp_old = err2; err2 = _tup1._1; aether_heap_str_free(_tmp_old); }
+        _tuple_int_string _ae_tup1 = string_to_int(((const char*)&_ae_slit_456ffb18182325b6));
+        int bad = _ae_tup1._0;
+        { const char* _ae_tmp_old = err2; err2 = _ae_tup1._1; aether_heap_str_free(_ae_tmp_old); }
 #line 39 "examples/01-language/03-strings.ae"
 _aether_interp_print("%d [%s] %d [%s]\n", (int)(n + 1), (const void*)(err), (int)bad, (const void*)(err2));
 #line 40 "examples/01-language/03-strings.ae"
@@ -1159,7 +1159,7 @@ _aether_interp_print("255!\n");
         StringSeq* parts = string_split_to_seq(((const char*)&_ae_slit_aeb971791053f275), ((const char*)&_ae_slit_af63a14c8601884b));
         aether_unwind_track((const void*)&parts, _aether_seq_drop_unwind);
 #line 44 "examples/01-language/03-strings.ae"
-{ int _ad_12 = (int)(string_seq_length(parts)); const char* _ad_13 = (const char*)(ae_string_join(parts, ((const char*)&_ae_slit_c37dd817ce876f70))); _aether_interp_print("%d parts: %s\n", (int)_ad_12, (const void*)(_ad_13)); aether_heap_str_free(_ad_13); };
+{ int _ae_ad_12 = (int)(string_seq_length(parts)); const char* _ae_ad_13 = (const char*)(ae_string_join(parts, ((const char*)&_ae_slit_c37dd817ce876f70))); _aether_interp_print("%d parts: %s\n", (int)_ae_ad_12, (const void*)(_ae_ad_13)); aether_heap_str_free(_ae_ad_13); };
         aether_unwind_forget((const void*)&parts);
         /* deferred */
     string_seq_free((*(StringSeq**)&parts)); (*(StringSeq**)&parts) = (StringSeq*)0;

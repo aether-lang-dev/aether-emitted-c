@@ -377,18 +377,18 @@ extern void aether_string_release_captured(const char*);
 static inline const char* aether_str_capture(const char* s) {
     return aether_string_capture_owned(s);
 }
-typedef union { atomic_long _refs; long double _ld; void* _p; long long _ll; } _AeCellHeader;
+typedef union { atomic_long _ae_refs; long double _ld; void* _p; long long _ll; } _AeCellHeader;
 static inline void* _aether_cell_new(size_t size) {
     _AeCellHeader* h = (_AeCellHeader*)_aether_alloc(sizeof(_AeCellHeader) + size, 1, "out of memory allocating a captured variable");
-    atomic_init(&h->_refs, 1);
+    atomic_init(&h->_ae_refs, 1);
     return (void*)(h + 1);
 }
 static inline void* _aether_cell_retain(void* cell) {
-    if (cell) atomic_fetch_add_explicit(&((_AeCellHeader*)cell - 1)->_refs, 1, memory_order_relaxed);
+    if (cell) atomic_fetch_add_explicit(&((_AeCellHeader*)cell - 1)->_ae_refs, 1, memory_order_relaxed);
     return cell;
 }
 static inline int _aether_cell_last(_AeCellHeader* h) {
-    return atomic_fetch_sub_explicit(&h->_refs, 1, memory_order_acq_rel) == 1;
+    return atomic_fetch_sub_explicit(&h->_ae_refs, 1, memory_order_acq_rel) == 1;
 }
 static inline void _aether_cell_release(const void* cell) {
     if (!cell) return;
@@ -566,11 +566,11 @@ static inline _AeFnPtr _aether_callee_fn(_AeFnPtr fn, const char* where) {
     if (!fn) aether_panic(where);
     return fn;
 }
-static inline void _aether_closure_env_retain(void* e) { if (e) atomic_fetch_add_explicit(&((_AeEnvHead*)e)->_refs, 1, memory_order_relaxed); }
+static inline void _aether_closure_env_retain(void* e) { if (e) atomic_fetch_add_explicit(&((_AeEnvHead*)e)->_ae_refs, 1, memory_order_relaxed); }
 static inline AETHER_MAYBE_UNUSED void _aether_closure_elems_take(_AeClosure* into, const volatile _AeClosure* src, int n) {
     for (int _k = 0; _k < n; _k++) { into[_k] = src[_k]; _aether_closure_env_retain(into[_k].env); }
 }
-static inline void _aether_closure_env_release(void* e) { if (e) ((_AeEnvHead*)e)->_dtor(e); }
+static inline void _aether_closure_env_release(void* e) { if (e) ((_AeEnvHead*)e)->_ae_dtor(e); }
 static inline _AeClosure _aether_closure_retain(_AeClosure c) { _aether_closure_env_retain(c.env); return c; }
 static inline AETHER_MAYBE_UNUSED int _aether_closure_holds_take(_AeClosure c) { int h = c.fn != 0; _aether_closure_env_release(c.env); return h; }
 static AETHER_MAYBE_UNUSED void _aether_closure_drop_unwind(const void* p) { _AeClosure* c = (_AeClosure*)p; _aether_closure_env_release(c->env); c->env = (void*)0; }
@@ -723,10 +723,10 @@ ae_opt_int search(AetherSlice, int, int, int);
 #line 12 "examples/08-rosetta/15-binary-search.ae"
 static inline AETHER_MAYBE_UNUSED ae_opt_int _aether_clause0_search(AetherSlice xs, int value, int low, int high) {
     {
-        ae_opt_int _builder_ret = (ae_opt_int){0};
+        ae_opt_int _ae_builder_ret = (ae_opt_int){0};
 #line 12 "examples/08-rosetta/15-binary-search.ae"
 #line 12 "examples/08-rosetta/15-binary-search.ae"
-        return _builder_ret;
+        return _ae_builder_ret;
     }
 }
 
@@ -739,10 +739,10 @@ if ((*(int*)aether_slice_at(xs, (int64_t)(mid), sizeof(int), "examples/08-rosett
         {
 #line 16 "examples/08-rosetta/15-binary-search.ae"
             {
-                ae_opt_int _builder_ret = search(xs, value, low, (mid - 1));
+                ae_opt_int _ae_builder_ret = search(xs, value, low, (mid - 1));
 #line 16 "examples/08-rosetta/15-binary-search.ae"
 #line 16 "examples/08-rosetta/15-binary-search.ae"
-                return _builder_ret;
+                return _ae_builder_ret;
             }
         }
     }
@@ -751,30 +751,30 @@ if ((*(int*)aether_slice_at(xs, (int64_t)(mid), sizeof(int), "examples/08-rosett
         {
 #line 19 "examples/08-rosetta/15-binary-search.ae"
             {
-                ae_opt_int _builder_ret = search(xs, value, (mid + 1), high);
+                ae_opt_int _ae_builder_ret = search(xs, value, (mid + 1), high);
 #line 19 "examples/08-rosetta/15-binary-search.ae"
 #line 19 "examples/08-rosetta/15-binary-search.ae"
-                return _builder_ret;
+                return _ae_builder_ret;
             }
         }
     }
 #line 21 "examples/08-rosetta/15-binary-search.ae"
     {
-        ae_opt_int _builder_ret = (ae_opt_int){ .has = 1, .val = mid };
+        ae_opt_int _ae_builder_ret = (ae_opt_int){ .has = 1, .val = mid };
 #line 21 "examples/08-rosetta/15-binary-search.ae"
 #line 21 "examples/08-rosetta/15-binary-search.ae"
-        return _builder_ret;
+        return _ae_builder_ret;
     }
 }
 
 #line 12 "examples/08-rosetta/15-binary-search.ae"
-ae_opt_int search(AetherSlice _arg0, int _arg1, int _arg2, int _arg3) {
+ae_opt_int search(AetherSlice _ae_arg0, int _ae_arg1, int _ae_arg2, int _ae_arg3) {
     {
-        int low = _arg2; (void)low;
-        int high = _arg3; (void)high;
-        if ((high < low)) return _aether_clause0_search(_arg0, _arg1, _arg2, _arg3);
+        int low = _ae_arg2; (void)low;
+        int high = _ae_arg3; (void)high;
+        if ((high < low)) return _aether_clause0_search(_ae_arg0, _ae_arg1, _ae_arg2, _ae_arg3);
     }
-    return _aether_clause1_search(_arg0, _arg1, _arg2, _arg3);
+    return _aether_clause1_search(_ae_arg0, _ae_arg1, _ae_arg2, _ae_arg3);
 }
 
 #ifdef ESP_PLATFORM
@@ -808,11 +808,11 @@ int64_t _fi_i_0 = 0;
                     {
 int value = _fi_xs_0[aether_array_index((int64_t)(_fi_i_0), 5, "examples/08-rosetta/15-binary-search.ae", 26)];
                         {
-                            ae_opt_int _om0 = search(aether_slice_borrowed(aether_slice_make((void*)(xs), 10)), value, 0, ((10) - 1));
-                            if (!_om0.has) {
+                            ae_opt_int _ae_om0 = search(aether_slice_borrowed(aether_slice_make((void*)(xs), 10)), value, 0, ((10) - 1));
+                            if (!_ae_om0.has) {
                                 (void)(_aether_interp_print("%d is not in the array\n", (int)value));
                             } else {
-                                int i = _om0.val;
+                                int i = _ae_om0.val;
                                 (void)(_aether_interp_print("%d is at index %d\n", (int)value, (int)i));
                             }
                         }

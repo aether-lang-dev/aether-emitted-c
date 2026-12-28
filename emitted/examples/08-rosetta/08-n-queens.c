@@ -377,18 +377,18 @@ extern void aether_string_release_captured(const char*);
 static inline const char* aether_str_capture(const char* s) {
     return aether_string_capture_owned(s);
 }
-typedef union { atomic_long _refs; long double _ld; void* _p; long long _ll; } _AeCellHeader;
+typedef union { atomic_long _ae_refs; long double _ld; void* _p; long long _ll; } _AeCellHeader;
 static inline void* _aether_cell_new(size_t size) {
     _AeCellHeader* h = (_AeCellHeader*)_aether_alloc(sizeof(_AeCellHeader) + size, 1, "out of memory allocating a captured variable");
-    atomic_init(&h->_refs, 1);
+    atomic_init(&h->_ae_refs, 1);
     return (void*)(h + 1);
 }
 static inline void* _aether_cell_retain(void* cell) {
-    if (cell) atomic_fetch_add_explicit(&((_AeCellHeader*)cell - 1)->_refs, 1, memory_order_relaxed);
+    if (cell) atomic_fetch_add_explicit(&((_AeCellHeader*)cell - 1)->_ae_refs, 1, memory_order_relaxed);
     return cell;
 }
 static inline int _aether_cell_last(_AeCellHeader* h) {
-    return atomic_fetch_sub_explicit(&h->_refs, 1, memory_order_acq_rel) == 1;
+    return atomic_fetch_sub_explicit(&h->_ae_refs, 1, memory_order_acq_rel) == 1;
 }
 static inline void _aether_cell_release(const void* cell) {
     if (!cell) return;
@@ -566,11 +566,11 @@ static inline _AeFnPtr _aether_callee_fn(_AeFnPtr fn, const char* where) {
     if (!fn) aether_panic(where);
     return fn;
 }
-static inline void _aether_closure_env_retain(void* e) { if (e) atomic_fetch_add_explicit(&((_AeEnvHead*)e)->_refs, 1, memory_order_relaxed); }
+static inline void _aether_closure_env_retain(void* e) { if (e) atomic_fetch_add_explicit(&((_AeEnvHead*)e)->_ae_refs, 1, memory_order_relaxed); }
 static inline AETHER_MAYBE_UNUSED void _aether_closure_elems_take(_AeClosure* into, const volatile _AeClosure* src, int n) {
     for (int _k = 0; _k < n; _k++) { into[_k] = src[_k]; _aether_closure_env_retain(into[_k].env); }
 }
-static inline void _aether_closure_env_release(void* e) { if (e) ((_AeEnvHead*)e)->_dtor(e); }
+static inline void _aether_closure_env_release(void* e) { if (e) ((_AeEnvHead*)e)->_ae_dtor(e); }
 static inline _AeClosure _aether_closure_retain(_AeClosure c) { _aether_closure_env_retain(c.env); return c; }
 static inline AETHER_MAYBE_UNUSED int _aether_closure_holds_take(_AeClosure c) { int h = c.fn != 0; _aether_closure_env_release(c.env); return h; }
 static AETHER_MAYBE_UNUSED void _aether_closure_drop_unwind(const void* p) { _AeClosure* c = (_AeClosure*)p; _aether_closure_env_release(c->env); c->env = (void*)0; }
@@ -734,8 +734,8 @@ int place(AetherSlice, int, AetherSlice);
 void draw(AetherSlice);
 
 
-static void _ae_defer_0(const void* _p);
-static void _ae_defer_1(const void* _p);
+static void _ae_defer_0(const void* _ae_p);
+static void _ae_defer_1(const void* _ae_p);
 #line 12 "examples/08-rosetta/08-n-queens.ae"
 static AETHER_MAYBE_UNUSED int safe__aether_view(AetherSlice cols, int row, int col) {
 #line 13 "examples/08-rosetta/08-n-queens.ae"
@@ -752,10 +752,10 @@ if ((d == 0) || (d == (row - r)) || (d == (r - row))) {
                     {
 #line 16 "examples/08-rosetta/08-n-queens.ae"
                         {
-                            int _builder_ret = false;
+                            int _ae_builder_ret = false;
 #line 16 "examples/08-rosetta/08-n-queens.ae"
 #line 16 "examples/08-rosetta/08-n-queens.ae"
-                            return _builder_ret;
+                            return _ae_builder_ret;
                         }
                     }
                 }
@@ -764,10 +764,10 @@ if ((d == 0) || (d == (row - r)) || (d == (r - row))) {
     }
 #line 19 "examples/08-rosetta/08-n-queens.ae"
     {
-        int _builder_ret = true;
+        int _ae_builder_ret = true;
 #line 19 "examples/08-rosetta/08-n-queens.ae"
 #line 19 "examples/08-rosetta/08-n-queens.ae"
-        return _builder_ret;
+        return _ae_builder_ret;
     }
 }
 
@@ -788,10 +788,10 @@ if ((d == 0) || (d == (row - r)) || (d == (r - row))) {
                     {
 #line 16 "examples/08-rosetta/08-n-queens.ae"
                         {
-                            int _builder_ret = false;
+                            int _ae_builder_ret = false;
 #line 16 "examples/08-rosetta/08-n-queens.ae"
 #line 16 "examples/08-rosetta/08-n-queens.ae"
-                            return _builder_ret;
+                            return _ae_builder_ret;
                         }
                     }
                 }
@@ -800,10 +800,10 @@ if ((d == 0) || (d == (row - r)) || (d == (r - row))) {
     }
 #line 19 "examples/08-rosetta/08-n-queens.ae"
     {
-        int _builder_ret = true;
+        int _ae_builder_ret = true;
 #line 19 "examples/08-rosetta/08-n-queens.ae"
 #line 19 "examples/08-rosetta/08-n-queens.ae"
-        return _builder_ret;
+        return _ae_builder_ret;
     }
 }
 
@@ -831,10 +831,10 @@ int r = 0;
             }
 #line 31 "examples/08-rosetta/08-n-queens.ae"
             {
-                int _builder_ret = 1;
+                int _ae_builder_ret = 1;
 #line 31 "examples/08-rosetta/08-n-queens.ae"
 #line 31 "examples/08-rosetta/08-n-queens.ae"
-                return _builder_ret;
+                return _ae_builder_ret;
             }
         }
     }
@@ -861,10 +861,10 @@ count += place__aether_body(cols, (row + 1), first);
     }
 #line 40 "examples/08-rosetta/08-n-queens.ae"
     {
-        int _builder_ret = count;
+        int _ae_builder_ret = count;
 #line 40 "examples/08-rosetta/08-n-queens.ae"
 #line 40 "examples/08-rosetta/08-n-queens.ae"
-        return _builder_ret;
+        return _ae_builder_ret;
     }
 }
 
@@ -893,10 +893,10 @@ int r = 0;
             }
 #line 31 "examples/08-rosetta/08-n-queens.ae"
             {
-                int _builder_ret = 1;
+                int _ae_builder_ret = 1;
 #line 31 "examples/08-rosetta/08-n-queens.ae"
 #line 31 "examples/08-rosetta/08-n-queens.ae"
-                return _builder_ret;
+                return _ae_builder_ret;
             }
         }
     }
@@ -923,16 +923,16 @@ count += place__aether_body(cols, (row + 1), first);
     }
 #line 40 "examples/08-rosetta/08-n-queens.ae"
     {
-        int _builder_ret = count;
+        int _ae_builder_ret = count;
 #line 40 "examples/08-rosetta/08-n-queens.ae"
 #line 40 "examples/08-rosetta/08-n-queens.ae"
-        return _builder_ret;
+        return _ae_builder_ret;
     }
 }
 
 #ifdef AETHER_OWN_BODIES
-int place(AetherSlice _arg0, int _arg1, AetherSlice _arg2) {
-    return place__aether_body(_arg0, _arg1, _arg2);
+int place(AetherSlice _ae_arg0, int _ae_arg1, AetherSlice _ae_arg2) {
+    return place__aether_body(_ae_arg0, _ae_arg1, _ae_arg2);
 }
 #endif
 
@@ -950,7 +950,7 @@ int r = 0;
         for (; (r < (aether_slice_len_int(cols))); (++(r))) {
             {
 #line 45 "examples/08-rosetta/08-n-queens.ae"
-{ const char* _ae_new = ((const char*)&_ae_slit_cbf29ce484222325); const char* _tmp_old = line; line = _ae_new; aether_heap_str_free(_tmp_old); }
+{ const char* _ae_new = ((const char*)&_ae_slit_cbf29ce484222325); const char* _ae_tmp_old = line; line = _ae_new; aether_heap_str_free(_ae_tmp_old); }
 #line 46 "examples/08-rosetta/08-n-queens.ae"
                 {
 #line 46 "examples/08-rosetta/08-n-queens.ae"
@@ -959,9 +959,9 @@ int c = 0;
                     for (; (c < (aether_slice_len_int(cols))); (++(c))) {
                         {
 #line 47 "examples/08-rosetta/08-n-queens.ae"
-{ const char* _ae_new = ((((*(int*)aether_slice_view_at(cols, (int64_t)(r), sizeof(int))) == c)) ? ((const char*)&_ae_slit_af640c4c86023e1c) : ((const char*)&_ae_slit_af63a34c86018bb1)); const char* _tmp_old = square; square = _ae_new; aether_heap_str_free(_tmp_old); }
+{ const char* _ae_new = ((((*(int*)aether_slice_view_at(cols, (int64_t)(r), sizeof(int))) == c)) ? ((const char*)&_ae_slit_af640c4c86023e1c) : ((const char*)&_ae_slit_af63a34c86018bb1)); const char* _ae_tmp_old = square; square = _ae_new; aether_heap_str_free(_ae_tmp_old); }
 #line 48 "examples/08-rosetta/08-n-queens.ae"
-{ const char* _ae_new = (const char*)(_aether_interp("%s%s", (const void*)(line), (const void*)(square))); const char* _tmp_old = line; line = _ae_new; aether_heap_str_free(_tmp_old); }
+{ const char* _ae_new = (const char*)(_aether_interp("%s%s", (const void*)(line), (const void*)(square))); const char* _ae_tmp_old = line; line = _ae_new; aether_heap_str_free(_ae_tmp_old); }
                         }
                     }
                 }
@@ -989,7 +989,7 @@ int r = 0;
         for (; (r < (aether_slice_len_int(cols))); (++(r))) {
             {
 #line 45 "examples/08-rosetta/08-n-queens.ae"
-{ const char* _ae_new = ((const char*)&_ae_slit_cbf29ce484222325); const char* _tmp_old = line; line = _ae_new; aether_heap_str_free(_tmp_old); }
+{ const char* _ae_new = ((const char*)&_ae_slit_cbf29ce484222325); const char* _ae_tmp_old = line; line = _ae_new; aether_heap_str_free(_ae_tmp_old); }
 #line 46 "examples/08-rosetta/08-n-queens.ae"
                 {
 #line 46 "examples/08-rosetta/08-n-queens.ae"
@@ -998,9 +998,9 @@ int c = 0;
                     for (; (c < (aether_slice_len_int(cols))); (++(c))) {
                         {
 #line 47 "examples/08-rosetta/08-n-queens.ae"
-{ const char* _ae_new = ((((*(int*)aether_slice_view_at(cols, (int64_t)(r), sizeof(int))) == c)) ? ((const char*)&_ae_slit_af640c4c86023e1c) : ((const char*)&_ae_slit_af63a34c86018bb1)); const char* _tmp_old = square; square = _ae_new; aether_heap_str_free(_tmp_old); }
+{ const char* _ae_new = ((((*(int*)aether_slice_view_at(cols, (int64_t)(r), sizeof(int))) == c)) ? ((const char*)&_ae_slit_af640c4c86023e1c) : ((const char*)&_ae_slit_af63a34c86018bb1)); const char* _ae_tmp_old = square; square = _ae_new; aether_heap_str_free(_ae_tmp_old); }
 #line 48 "examples/08-rosetta/08-n-queens.ae"
-{ const char* _ae_new = (const char*)(_aether_interp("%s%s", (const void*)(line), (const void*)(square))); const char* _tmp_old = line; line = _ae_new; aether_heap_str_free(_tmp_old); }
+{ const char* _ae_new = (const char*)(_aether_interp("%s%s", (const void*)(line), (const void*)(square))); const char* _ae_tmp_old = line; line = _ae_new; aether_heap_str_free(_ae_tmp_old); }
                         }
                     }
                 }
@@ -1045,7 +1045,7 @@ AetherSlice first = aether_slice_alloc((int64_t)(n), sizeof(int), NULL);
 #line 58 "examples/08-rosetta/08-n-queens.ae"
 ((*(int*)aether_slice_at_w(first, (int64_t)(0), sizeof(int), "examples/08-rosetta/08-n-queens.ae", 58)) = (-(1)));
 #line 59 "examples/08-rosetta/08-n-queens.ae"
-{ int _ad_0 = (int)(n); int _ad_1 = (int)(n); int _ad_2 = (int)(place__aether_body(cols, 0, first)); _aether_interp_print("%d x %d: %d\n", (int)_ad_0, (int)_ad_1, (int)_ad_2); };
+{ int _ae_ad_0 = (int)(n); int _ae_ad_1 = (int)(n); int _ae_ad_2 = (int)(place__aether_body(cols, 0, first)); _aether_interp_print("%d x %d: %d\n", (int)_ae_ad_0, (int)_ae_ad_1, (int)_ae_ad_2); };
 #line 60 "examples/08-rosetta/08-n-queens.ae"
 if (n == 8) {
                         {
@@ -1071,17 +1071,17 @@ aether_slice_release((AetherSlice*)&(cols));
 }
 
 // Deferred statements a panic runs (#2923)
-static void _ae_defer_0(const void* _p) {
-    void* const* _c = (void* const*)_p; (void)_c;
-    AetherSlice cols; memcpy(&cols, _c[0], sizeof(cols));
+static void _ae_defer_0(const void* _ae_p) {
+    void* const* _ae_c = (void* const*)_ae_p; (void)_ae_c;
+    AetherSlice cols; memcpy(&cols, _ae_c[0], sizeof(cols));
 #line 56 "examples/08-rosetta/08-n-queens.ae"
 aether_slice_release((AetherSlice*)&(cols));
-    memcpy(_c[0], &cols, sizeof(cols));
+    memcpy(_ae_c[0], &cols, sizeof(cols));
 }
-static void _ae_defer_1(const void* _p) {
-    void* const* _c = (void* const*)_p; (void)_c;
-    AetherSlice first; memcpy(&first, _c[0], sizeof(first));
+static void _ae_defer_1(const void* _ae_p) {
+    void* const* _ae_c = (void* const*)_ae_p; (void)_ae_c;
+    AetherSlice first; memcpy(&first, _ae_c[0], sizeof(first));
 #line 57 "examples/08-rosetta/08-n-queens.ae"
 aether_slice_release((AetherSlice*)&(first));
-    memcpy(_c[0], &first, sizeof(first));
+    memcpy(_ae_c[0], &first, sizeof(first));
 }

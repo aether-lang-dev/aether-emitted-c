@@ -381,18 +381,18 @@ extern void aether_string_release_captured(const char*);
 static inline const char* aether_str_capture(const char* s) {
     return aether_string_capture_owned(s);
 }
-typedef union { atomic_long _refs; long double _ld; void* _p; long long _ll; } _AeCellHeader;
+typedef union { atomic_long _ae_refs; long double _ld; void* _p; long long _ll; } _AeCellHeader;
 static inline void* _aether_cell_new(size_t size) {
     _AeCellHeader* h = (_AeCellHeader*)_aether_alloc(sizeof(_AeCellHeader) + size, 1, "out of memory allocating a captured variable");
-    atomic_init(&h->_refs, 1);
+    atomic_init(&h->_ae_refs, 1);
     return (void*)(h + 1);
 }
 static inline void* _aether_cell_retain(void* cell) {
-    if (cell) atomic_fetch_add_explicit(&((_AeCellHeader*)cell - 1)->_refs, 1, memory_order_relaxed);
+    if (cell) atomic_fetch_add_explicit(&((_AeCellHeader*)cell - 1)->_ae_refs, 1, memory_order_relaxed);
     return cell;
 }
 static inline int _aether_cell_last(_AeCellHeader* h) {
-    return atomic_fetch_sub_explicit(&h->_refs, 1, memory_order_acq_rel) == 1;
+    return atomic_fetch_sub_explicit(&h->_ae_refs, 1, memory_order_acq_rel) == 1;
 }
 static inline void _aether_cell_release(const void* cell) {
     if (!cell) return;
@@ -570,11 +570,11 @@ static inline _AeFnPtr _aether_callee_fn(_AeFnPtr fn, const char* where) {
     if (!fn) aether_panic(where);
     return fn;
 }
-static inline void _aether_closure_env_retain(void* e) { if (e) atomic_fetch_add_explicit(&((_AeEnvHead*)e)->_refs, 1, memory_order_relaxed); }
+static inline void _aether_closure_env_retain(void* e) { if (e) atomic_fetch_add_explicit(&((_AeEnvHead*)e)->_ae_refs, 1, memory_order_relaxed); }
 static inline AETHER_MAYBE_UNUSED void _aether_closure_elems_take(_AeClosure* into, const volatile _AeClosure* src, int n) {
     for (int _k = 0; _k < n; _k++) { into[_k] = src[_k]; _aether_closure_env_retain(into[_k].env); }
 }
-static inline void _aether_closure_env_release(void* e) { if (e) ((_AeEnvHead*)e)->_dtor(e); }
+static inline void _aether_closure_env_release(void* e) { if (e) ((_AeEnvHead*)e)->_ae_dtor(e); }
 static inline _AeClosure _aether_closure_retain(_AeClosure c) { _aether_closure_env_retain(c.env); return c; }
 static inline AETHER_MAYBE_UNUSED int _aether_closure_holds_take(_AeClosure c) { int h = c.fn != 0; _aether_closure_env_release(c.env); return h; }
 static AETHER_MAYBE_UNUSED void _aether_closure_drop_unwind(const void* p) { _AeClosure* c = (_AeClosure*)p; _aether_closure_env_release(c->env); c->env = (void*)0; }
@@ -1377,25 +1377,25 @@ typedef struct {
     int _dummy;
 } _closure_env_0;
 
-static void _closure_env_0_teardown(void* _p);
-static AETHER_MAYBE_UNUSED void _closure_env_0_free(void* _p) {
-    if (!_p) return;
-    _closure_env_0* _ae_ce = (_closure_env_0*)_p;
-    if (atomic_fetch_sub_explicit(&_ae_ce->_refs, 1, memory_order_acq_rel) != 1) return;
-    _ae_ce->_dtor = _closure_env_0_teardown;
-    aether_teardown(_p);
+static void _closure_env_0_teardown(void* _ae_p);
+static AETHER_MAYBE_UNUSED void _closure_env_0_free(void* _ae_p) {
+    if (!_ae_p) return;
+    _closure_env_0* _ae_ce = (_closure_env_0*)_ae_p;
+    if (atomic_fetch_sub_explicit(&_ae_ce->_ae_refs, 1, memory_order_acq_rel) != 1) return;
+    _ae_ce->_ae_dtor = _closure_env_0_teardown;
+    aether_teardown(_ae_p);
 }
 
-static void _closure_env_0_teardown(void* _p) {
-    _closure_env_0* _ae_ce = (_closure_env_0*)_p;
+static void _closure_env_0_teardown(void* _ae_p) {
+    _closure_env_0* _ae_ce = (_closure_env_0*)_ae_p;
     (void)_ae_ce;
-    free(_p);
+    free(_ae_p);
 }
 
 static void _closure_fn_0(_closure_env_0* _ae_env);
 
-static void _ae_defer_0(const void* _p);
-static void _ae_defer_1(const void* _p);
+static void _ae_defer_0(const void* _ae_p);
+static void _ae_defer_1(const void* _ae_p);
 // Import: std.audit
 // Import: std.os
 // Import: std.sandbox
@@ -1408,19 +1408,19 @@ void plugin(void) {
 #line 23 "examples/05-containment/03-audit.ae"
     aether_heap_str_free((void*)(aether_string_adopt(os_getenv("AWS_SECRET_KEY"))));
 #line 24 "examples/05-containment/03-audit.ae"
-    _tuple_string_string _tup0 = os_exec(((const char*)&_ae_slit_5e75ade63205480c));
-    if (_tup0._0) aether_heap_str_free(_tup0._0);
-    if (_tup0._1) aether_heap_str_free(_tup0._1);
+    _tuple_string_string _ae_tup0 = os_exec(((const char*)&_ae_slit_5e75ade63205480c));
+    if (_ae_tup0._0) aether_heap_str_free(_ae_tup0._0);
+    if (_ae_tup0._1) aether_heap_str_free(_ae_tup0._1);
 }
 
 #line 65 "std/audit/module.ae"
 static inline AETHER_MAYBE_UNUSED int audit_count(void) {
 #line 66 "std/audit/module.ae"
     {
-        int _builder_ret = aether_audit_count();
+        int _ae_builder_ret = aether_audit_count();
 #line 66 "std/audit/module.ae"
 #line 66 "std/audit/module.ae"
-        return _builder_ret;
+        return _ae_builder_ret;
     }
 }
 
@@ -1435,26 +1435,26 @@ static inline AETHER_MAYBE_UNUSED _tuple_string_string_int audit_entry(int i) {
     aether_unwind_track_str_place((const void*)&cat_copy, NULL);
     aether_unwind_track_str_place((const void*)&res_copy, NULL);
 #line 74 "std/audit/module.ae"
-{ const char* _ae_new = aether_uniform_heap_str((const char*)(aether_audit_entry_category(i)), 0); const char* _tmp_old = cat; cat = _ae_new; aether_heap_str_free(_tmp_old); }
+{ const char* _ae_new = aether_uniform_heap_str((const char*)(aether_audit_entry_category(i)), 0); const char* _ae_tmp_old = cat; cat = _ae_new; aether_heap_str_free(_ae_tmp_old); }
 #line 75 "std/audit/module.ae"
-{ const char* _ae_new = aether_uniform_heap_str((const char*)(aether_audit_entry_resource(i)), 0); const char* _tmp_old = res; res = _ae_new; aether_heap_str_free(_tmp_old); }
+{ const char* _ae_new = aether_uniform_heap_str((const char*)(aether_audit_entry_resource(i)), 0); const char* _ae_tmp_old = res; res = _ae_new; aether_heap_str_free(_ae_tmp_old); }
 #line 76 "std/audit/module.ae"
 int allowed = aether_audit_entry_allowed(i);
 #line 77 "std/audit/module.ae"
-{ const char* _ae_new = (const char*)(aether_string_adopt(string_concat(cat, ((const char*)&_ae_slit_cbf29ce484222325)))); const char* _tmp_old = cat_copy; cat_copy = _ae_new; aether_heap_str_free(_tmp_old); }
+{ const char* _ae_new = (const char*)(aether_string_adopt(string_concat(cat, ((const char*)&_ae_slit_cbf29ce484222325)))); const char* _ae_tmp_old = cat_copy; cat_copy = _ae_new; aether_heap_str_free(_ae_tmp_old); }
 #line 78 "std/audit/module.ae"
-{ const char* _ae_new = (const char*)(aether_string_adopt(string_concat(res, ((const char*)&_ae_slit_cbf29ce484222325)))); const char* _tmp_old = res_copy; res_copy = _ae_new; aether_heap_str_free(_tmp_old); }
+{ const char* _ae_new = (const char*)(aether_string_adopt(string_concat(res, ((const char*)&_ae_slit_cbf29ce484222325)))); const char* _ae_tmp_old = res_copy; res_copy = _ae_new; aether_heap_str_free(_ae_tmp_old); }
 const char* _ae_mv0; const char* _ae_mv1; 
 #line 79 "std/audit/module.ae"
     {
-        _tuple_string_string_int _builder_ret = (_tuple_string_string_int){(_ae_mv0 = cat_copy, cat_copy = NULL, _ae_mv0), (_ae_mv1 = res_copy, res_copy = NULL, _ae_mv1), allowed};
+        _tuple_string_string_int _ae_builder_ret = (_tuple_string_string_int){(_ae_mv0 = cat_copy, cat_copy = NULL, _ae_mv0), (_ae_mv1 = res_copy, res_copy = NULL, _ae_mv1), allowed};
 #line 79 "std/audit/module.ae"
         /* deferred */ aether_unwind_forget((const void*)&res_copy); aether_heap_str_free(res_copy); res_copy = NULL;
         /* deferred */ aether_unwind_forget((const void*)&cat_copy); aether_heap_str_free(cat_copy); cat_copy = NULL;
         /* deferred */ aether_unwind_forget((const void*)&res); aether_heap_str_free(res); res = NULL;
         /* deferred */ aether_unwind_forget((const void*)&cat); aether_heap_str_free(cat); cat = NULL;
 #line 79 "std/audit/module.ae"
-        return _builder_ret;
+        return _ae_builder_ret;
     }
     /* deferred */ aether_unwind_forget((const void*)&res_copy); aether_heap_str_free(res_copy); res_copy = NULL;
     /* deferred */ aether_unwind_forget((const void*)&cat_copy); aether_heap_str_free(cat_copy); cat_copy = NULL;
@@ -1493,10 +1493,10 @@ i = (i + 1);
     }
 #line 99 "std/audit/module.ae"
     {
-        int _builder_ret = denials;
+        int _ae_builder_ret = denials;
 #line 99 "std/audit/module.ae"
 #line 99 "std/audit/module.ae"
-        return _builder_ret;
+        return _ae_builder_ret;
     }
 }
 
@@ -1507,32 +1507,32 @@ static inline AETHER_MAYBE_UNUSED _tuple_string_string os_exec(const char* cmd) 
     aether_unwind_track_str_place((const void*)&output, NULL);
     aether_unwind_track_str_place((const void*)&output_copy, NULL);
 #line 352 "std/os/module.ae"
-{ const char* _ae_new = (const char*)(aether_string_adopt(os_exec_raw(aether_string_data(cmd)))); const char* _tmp_old = output; output = _ae_new; aether_heap_str_free(_tmp_old); }
+{ const char* _ae_new = (const char*)(aether_string_adopt(os_exec_raw(aether_string_data(cmd)))); const char* _ae_tmp_old = output; output = _ae_new; aether_heap_str_free(_ae_tmp_old); }
 #line 353 "std/os/module.ae"
 if (output == NULL) {
         {
 #line 354 "std/os/module.ae"
             {
-                _tuple_string_string _builder_ret = (_tuple_string_string){((const char*)&_ae_slit_cbf29ce484222325), ((const char*)&_ae_slit_740039edbce5c6d7)};
+                _tuple_string_string _ae_builder_ret = (_tuple_string_string){((const char*)&_ae_slit_cbf29ce484222325), ((const char*)&_ae_slit_740039edbce5c6d7)};
 #line 354 "std/os/module.ae"
                 /* deferred */ aether_unwind_forget((const void*)&output_copy); aether_heap_str_free(output_copy); output_copy = NULL;
                 /* deferred */ aether_unwind_forget((const void*)&output); aether_heap_str_free(output); output = NULL;
 #line 354 "std/os/module.ae"
-                return _builder_ret;
+                return _ae_builder_ret;
             }
         }
     }
 #line 356 "std/os/module.ae"
-{ const char* _ae_new = (const char*)(aether_string_adopt(string_concat(output, ((const char*)&_ae_slit_cbf29ce484222325)))); const char* _tmp_old = output_copy; output_copy = _ae_new; aether_heap_str_free(_tmp_old); }
+{ const char* _ae_new = (const char*)(aether_string_adopt(string_concat(output, ((const char*)&_ae_slit_cbf29ce484222325)))); const char* _ae_tmp_old = output_copy; output_copy = _ae_new; aether_heap_str_free(_ae_tmp_old); }
 const char* _ae_mv2; 
 #line 357 "std/os/module.ae"
     {
-        _tuple_string_string _builder_ret = (_tuple_string_string){(_ae_mv2 = output_copy, output_copy = NULL, _ae_mv2), ((const char*)&_ae_slit_cbf29ce484222325)};
+        _tuple_string_string _ae_builder_ret = (_tuple_string_string){(_ae_mv2 = output_copy, output_copy = NULL, _ae_mv2), ((const char*)&_ae_slit_cbf29ce484222325)};
 #line 357 "std/os/module.ae"
         /* deferred */ aether_unwind_forget((const void*)&output_copy); aether_heap_str_free(output_copy); output_copy = NULL;
         /* deferred */ aether_unwind_forget((const void*)&output); aether_heap_str_free(output); output = NULL;
 #line 357 "std/os/module.ae"
-        return _builder_ret;
+        return _ae_builder_ret;
     }
     /* deferred */ aether_unwind_forget((const void*)&output_copy); aether_heap_str_free(output_copy); output_copy = NULL;
     /* deferred */ aether_unwind_forget((const void*)&output); aether_heap_str_free(output); output = NULL;
@@ -1547,19 +1547,19 @@ if (ok == 0) {
         {
 #line 1147 "std/os/module.ae"
             {
-                const char* _builder_ret = ((const char*)&_ae_slit_eb818f5722690794);
+                const char* _ae_builder_ret = ((const char*)&_ae_slit_eb818f5722690794);
 #line 1147 "std/os/module.ae"
 #line 1147 "std/os/module.ae"
-                return _builder_ret;
+                return _ae_builder_ret;
             }
         }
     }
 #line 1149 "std/os/module.ae"
     {
-        const char* _builder_ret = ((const char*)&_ae_slit_cbf29ce484222325);
+        const char* _ae_builder_ret = ((const char*)&_ae_slit_cbf29ce484222325);
 #line 1149 "std/os/module.ae"
 #line 1149 "std/os/module.ae"
-        return _builder_ret;
+        return _ae_builder_ret;
     }
 }
 
@@ -1587,10 +1587,10 @@ static inline AETHER_MAYBE_UNUSED void* sandbox_new(const char* name) {
     (void)(name);
 #line 117 "std/sandbox/module.ae"
     {
-        void* _builder_ret = ((void*)(list_new()));
+        void* _ae_builder_ret = ((void*)(list_new()));
 #line 117 "std/sandbox/module.ae"
 #line 117 "std/sandbox/module.ae"
-        return _builder_ret;
+        return _ae_builder_ret;
     }
 }
 
@@ -1620,10 +1620,10 @@ static AETHER_MAYBE_UNUSED void* sandbox_freeze(void* perms) {
 if (perms == NULL) {
         {
             {
-                void* _builder_ret = NULL;
+                void* _ae_builder_ret = NULL;
 #line 209 "std/sandbox/module.ae"
 #line 209 "std/sandbox/module.ae"
-                return _builder_ret;
+                return _ae_builder_ret;
             }
         }
     }
@@ -1657,10 +1657,10 @@ i = (i + 1);
     }
 #line 222 "std/sandbox/module.ae"
     {
-        void* _builder_ret = frozen;
+        void* _ae_builder_ret = frozen;
 #line 222 "std/sandbox/module.ae"
 #line 222 "std/sandbox/module.ae"
-        return _builder_ret;
+        return _ae_builder_ret;
     }
 }
 
@@ -1721,10 +1721,10 @@ if ((index < 0) || (index >= n)) {
     }
 #line 69 "std/list/module.ae"
     {
-        void* _builder_ret = list_get_raw(list, index);
+        void* _ae_builder_ret = list_get_raw(list, index);
 #line 69 "std/list/module.ae"
 #line 69 "std/list/module.ae"
-        return _builder_ret;
+        return _ae_builder_ret;
     }
 }
 
@@ -1745,7 +1745,7 @@ int main(int argc, char** argv) {
     aether_unwind_track_str_place((const void*)&category, NULL);
     aether_unwind_track_str_place((const void*)&resource, NULL);
     aether_unwind_track_str_place((const void*)&verdict, NULL);
-_AeClosure _ad_0; int _ad_0_j;     {
+_AeClosure _ae_ad_0; int _ae_ad_0_j;     {
 #line 28 "examples/05-containment/03-audit.ae"
 aether_heap_str_free((void*)(os_setenv(((const char*)&_ae_slit_d66b4157acc0031c), ((const char*)&_ae_slit_2491c20b0fc799dc))));
 #line 29 "examples/05-containment/03-audit.ae"
@@ -1763,11 +1763,11 @@ sandbox_grant_env(_aether_ctx_get(), ((const char*)&_ae_slit_d66b4157acc0031c));
 #line 34 "examples/05-containment/03-audit.ae"
 audit_clear();
 #line 35 "examples/05-containment/03-audit.ae"
-(_ad_0 = (_AeClosure){ .fn = (void(*)(void))_closure_fn_0, .env = NULL }, _ad_0_j = aether_unwind_track((const void*)&_ad_0, _aether_closure_drop_unwind), sandbox_enforce(perms, _ad_0), aether_unwind_forget_tok(_ad_0_j, (const void*)&_ad_0), _aether_closure_env_release(_ad_0.env));
+(_ae_ad_0 = (_AeClosure){ .fn = (void(*)(void))_closure_fn_0, .env = NULL }, _ae_ad_0_j = aether_unwind_track((const void*)&_ae_ad_0, _aether_closure_drop_unwind), sandbox_enforce(perms, _ae_ad_0), aether_unwind_forget_tok(_ae_ad_0_j, (const void*)&_ae_ad_0), _aether_closure_env_release(_ae_ad_0.env));
 #line 39 "examples/05-containment/03-audit.ae"
 int n = audit_count();
 #line 40 "examples/05-containment/03-audit.ae"
-{ int _ad_1 = (int)(n); int _ad_2 = (int)(audit_denied_count()); _aether_interp_print("%d checks, %d refused:\n", (int)_ad_1, (int)_ad_2); };
+{ int _ae_ad_1 = (int)(n); int _ae_ad_2 = (int)(audit_denied_count()); _aether_interp_print("%d checks, %d refused:\n", (int)_ae_ad_1, (int)_ae_ad_2); };
 #line 41 "examples/05-containment/03-audit.ae"
         {
 #line 41 "examples/05-containment/03-audit.ae"
@@ -1776,12 +1776,12 @@ int i = 0;
             for (; (i < n); (++(i))) {
                 {
 #line 42 "examples/05-containment/03-audit.ae"
-                    _tuple_string_string_int _tup1 = audit_entry(i);
-                    { const char* _tmp_old = category; category = _tup1._0; aether_heap_str_free(_tmp_old); }
-                    { const char* _tmp_old = resource; resource = _tup1._1; aether_heap_str_free(_tmp_old); }
-                    int allowed = _tup1._2;
+                    _tuple_string_string_int _ae_tup1 = audit_entry(i);
+                    { const char* _ae_tmp_old = category; category = _ae_tup1._0; aether_heap_str_free(_ae_tmp_old); }
+                    { const char* _ae_tmp_old = resource; resource = _ae_tup1._1; aether_heap_str_free(_ae_tmp_old); }
+                    int allowed = _ae_tup1._2;
 #line 43 "examples/05-containment/03-audit.ae"
-{ const char* _ae_new = (((allowed == 1)) ? ((const char*)&_ae_slit_acc7621b51cc2743) : ((const char*)&_ae_slit_dd362779f48a4b03)); const char* _tmp_old = verdict; verdict = _ae_new; aether_heap_str_free(_tmp_old); }
+{ const char* _ae_new = (((allowed == 1)) ? ((const char*)&_ae_slit_acc7621b51cc2743) : ((const char*)&_ae_slit_dd362779f48a4b03)); const char* _ae_tmp_old = verdict; verdict = _ae_new; aether_heap_str_free(_ae_tmp_old); }
 #line 44 "examples/05-containment/03-audit.ae"
 _aether_interp_print("  %s  %s %s\n", (const void*)(verdict), (const void*)(category), (const void*)(resource));
                 }
@@ -1806,17 +1806,17 @@ plugin();
 
 
 // Deferred statements a panic runs (#2923)
-static void _ae_defer_0(const void* _p) {
-    void* const* _c = (void* const*)_p; (void)_c;
-    void* frozen; memcpy(&frozen, _c[0], sizeof(frozen));
+static void _ae_defer_0(const void* _ae_p) {
+    void* const* _ae_c = (void* const*)_ae_p; (void)_ae_c;
+    void* frozen; memcpy(&frozen, _ae_c[0], sizeof(frozen));
 #line 159 "std/sandbox/module.ae"
 sandbox_free_list(frozen);
-    memcpy(_c[0], &frozen, sizeof(frozen));
+    memcpy(_ae_c[0], &frozen, sizeof(frozen));
 }
-static void _ae_defer_1(const void* _p) {
-    void* const* _c = (void* const*)_p; (void)_c;
-    void* perms; memcpy(&perms, _c[0], sizeof(perms));
+static void _ae_defer_1(const void* _ae_p) {
+    void* const* _ae_c = (void* const*)_ae_p; (void)_ae_c;
+    void* perms; memcpy(&perms, _ae_c[0], sizeof(perms));
 #line 32 "examples/05-containment/03-audit.ae"
 sandbox_free(perms);
-    memcpy(_c[0], &perms, sizeof(perms));
+    memcpy(_ae_c[0], &perms, sizeof(perms));
 }

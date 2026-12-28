@@ -377,18 +377,18 @@ extern void aether_string_release_captured(const char*);
 static inline const char* aether_str_capture(const char* s) {
     return aether_string_capture_owned(s);
 }
-typedef union { atomic_long _refs; long double _ld; void* _p; long long _ll; } _AeCellHeader;
+typedef union { atomic_long _ae_refs; long double _ld; void* _p; long long _ll; } _AeCellHeader;
 static inline void* _aether_cell_new(size_t size) {
     _AeCellHeader* h = (_AeCellHeader*)_aether_alloc(sizeof(_AeCellHeader) + size, 1, "out of memory allocating a captured variable");
-    atomic_init(&h->_refs, 1);
+    atomic_init(&h->_ae_refs, 1);
     return (void*)(h + 1);
 }
 static inline void* _aether_cell_retain(void* cell) {
-    if (cell) atomic_fetch_add_explicit(&((_AeCellHeader*)cell - 1)->_refs, 1, memory_order_relaxed);
+    if (cell) atomic_fetch_add_explicit(&((_AeCellHeader*)cell - 1)->_ae_refs, 1, memory_order_relaxed);
     return cell;
 }
 static inline int _aether_cell_last(_AeCellHeader* h) {
-    return atomic_fetch_sub_explicit(&h->_refs, 1, memory_order_acq_rel) == 1;
+    return atomic_fetch_sub_explicit(&h->_ae_refs, 1, memory_order_acq_rel) == 1;
 }
 static inline void _aether_cell_release(const void* cell) {
     if (!cell) return;
@@ -566,11 +566,11 @@ static inline _AeFnPtr _aether_callee_fn(_AeFnPtr fn, const char* where) {
     if (!fn) aether_panic(where);
     return fn;
 }
-static inline void _aether_closure_env_retain(void* e) { if (e) atomic_fetch_add_explicit(&((_AeEnvHead*)e)->_refs, 1, memory_order_relaxed); }
+static inline void _aether_closure_env_retain(void* e) { if (e) atomic_fetch_add_explicit(&((_AeEnvHead*)e)->_ae_refs, 1, memory_order_relaxed); }
 static inline AETHER_MAYBE_UNUSED void _aether_closure_elems_take(_AeClosure* into, const volatile _AeClosure* src, int n) {
     for (int _k = 0; _k < n; _k++) { into[_k] = src[_k]; _aether_closure_env_retain(into[_k].env); }
 }
-static inline void _aether_closure_env_release(void* e) { if (e) ((_AeEnvHead*)e)->_dtor(e); }
+static inline void _aether_closure_env_release(void* e) { if (e) ((_AeEnvHead*)e)->_ae_dtor(e); }
 static inline _AeClosure _aether_closure_retain(_AeClosure c) { _aether_closure_env_retain(c.env); return c; }
 static inline AETHER_MAYBE_UNUSED int _aether_closure_holds_take(_AeClosure c) { int h = c.fn != 0; _aether_closure_env_release(c.env); return h; }
 static AETHER_MAYBE_UNUSED void _aether_closure_drop_unwind(const void* p) { _AeClosure* c = (_AeClosure*)p; _aether_closure_env_release(c->env); c->env = (void*)0; }
@@ -845,8 +845,8 @@ Counter {
     atomic_int changes;
     AetherMsgInline _aether_step_inline;
 } Counter;
-static void _aether_state_drop_Counter(void* _p) {
-    Counter* self = (Counter*)_p;
+static void _aether_state_drop_Counter(void* _ae_p) {
+    Counter* self = (Counter*)_ae_p;
     (void)self;
     aether_heap_str_free(self->label); self->label = (const char*)0;
 }
@@ -856,24 +856,24 @@ _Static_assert(offsetof(Counter, _aether_base) == 0,
                "Counter's ActorBase must be its first member");
 #endif
 
-static AETHER_HOT void Counter_handle_Increment(Counter* self, void* _msg_data) {
-    Increment* _pattern = (Increment*)_msg_data;
-    intptr_t amount = _pattern->amount;
+static AETHER_HOT void Counter_handle_Increment(Counter* self, void* _ae_msg_data) {
+    Increment* _ae_pattern = (Increment*)_ae_msg_data;
+    intptr_t amount = _ae_pattern->amount;
 #line 30 "examples/02-actors/02-state.ae"
 aether_state_store32(&self->count, (AETHER_STATE_LOAD(self->count) + amount));
 #line 31 "examples/02-actors/02-state.ae"
 aether_state_store32(&self->changes, (AETHER_STATE_LOAD(self->changes) + 1));
 }
 
-static AETHER_HOT void Counter_handle_Name(Counter* self, void* _msg_data) {
-    Name* _pattern = (Name*)_msg_data;
-    const char* text = _pattern->text;
+static AETHER_HOT void Counter_handle_Name(Counter* self, void* _ae_msg_data) {
+    Name* _ae_pattern = (Name*)_ae_msg_data;
+    const char* text = _ae_pattern->text;
 #line 34 "examples/02-actors/02-state.ae"
-{ const char* _ae_new = aether_uniform_heap_str((const char*)(text), 0); const char* _tmp_old = self->label; self->label = _ae_new; aether_heap_str_free(_tmp_old); }
+{ const char* _ae_new = aether_uniform_heap_str((const char*)(text), 0); const char* _ae_tmp_old = self->label; self->label = _ae_new; aether_heap_str_free(_ae_tmp_old); }
 }
 
-static AETHER_HOT void Counter_handle_Show(Counter* self, void* _msg_data) {
-    Show* _pattern = (Show*)_msg_data; (void)_pattern;
+static AETHER_HOT void Counter_handle_Show(Counter* self, void* _ae_msg_data) {
+    Show* _ae_pattern = (Show*)_ae_msg_data; (void)_ae_pattern;
 #line 37 "examples/02-actors/02-state.ae"
 _aether_interp_print("%s: Current value: %d after %d changes\n", (const void*)(self->label), (int)AETHER_STATE_LOAD(self->count), (int)AETHER_STATE_LOAD(self->changes));
 }
@@ -900,8 +900,8 @@ void _aether_step_Counter(Counter* self) {
     }
     if (msg._reply_slot) aether_reply_slot_set(msg._reply_slot);
     
-    void* _msg_data = aether_message_take_payload(&self->_aether_base, &msg, &self->_aether_step_inline);
-    int _msg_id = msg.type;
+    void* _ae_msg_data = aether_message_take_payload(&self->_aether_base, &msg, &self->_aether_step_inline);
+    int _ae_msg_id = msg.type;
     
     #if AETHER_GCC_COMPAT && !defined(__EMSCRIPTEN__) && \
         !defined(__wasi__) && !defined(__wasm__)
@@ -911,12 +911,12 @@ void _aether_step_Counter(Counter* self) {
         [2] = &&handle_Name,
         [1] = &&handle_Show,
     };
-    if (likely(_msg_id >= 0 && _msg_id < 256 && dispatch_table[_msg_id])) {
-        goto *dispatch_table[_msg_id];
+    if (likely(_ae_msg_id >= 0 && _ae_msg_id < 256 && dispatch_table[_ae_msg_id])) {
+        goto *dispatch_table[_ae_msg_id];
     }
     #else
     // MSVC: switch-case dispatch fallback
-    switch (_msg_id) {
+    switch (_ae_msg_id) {
     case 0: goto handle_Increment;
     case 2: goto handle_Name;
     case 1: goto handle_Show;
@@ -927,50 +927,50 @@ void _aether_step_Counter(Counter* self) {
     return;  // Unknown message type
     
     handle_Increment:
-        if (_msg_data) {
-            self->_aether_base.step_payload = _msg_data;
-            self->_aether_base.step_type = _msg_id;
-            Counter_handle_Increment(self, _msg_data);
+        if (_ae_msg_data) {
+            self->_aether_base.step_payload = _ae_msg_data;
+            self->_aether_base.step_type = _ae_msg_id;
+            Counter_handle_Increment(self, _ae_msg_data);
             self->_aether_base.step_payload = NULL;
-            aether_message_payload_done(_msg_data, &self->_aether_step_inline);
+            aether_message_payload_done(_ae_msg_data, &self->_aether_step_inline);
         } else {
-            Increment _msg_val = { ._message_id = msg.type, .amount = msg.payload_int };
-            Counter_handle_Increment(self, &_msg_val);
+            Increment _ae_msg_val = { ._message_id = msg.type, .amount = msg.payload_int };
+            Counter_handle_Increment(self, &_ae_msg_val);
         }
         return;
     
     handle_Name:
-        self->_aether_base.step_payload = _msg_data;
-        self->_aether_base.step_type = _msg_id;
-        Counter_handle_Name(self, _msg_data);
+        self->_aether_base.step_payload = _ae_msg_data;
+        self->_aether_base.step_type = _ae_msg_id;
+        Counter_handle_Name(self, _ae_msg_data);
         self->_aether_base.step_payload = NULL;
-        _aether_msg_release_Name((Name*)_msg_data);
-        aether_message_payload_done(_msg_data, &self->_aether_step_inline);
+        _aether_msg_release_Name((Name*)_ae_msg_data);
+        aether_message_payload_done(_ae_msg_data, &self->_aether_step_inline);
         return;
     
     handle_Show:
-        if (unlikely(_msg_data != NULL)) {
-            self->_aether_base.step_payload = _msg_data;
-            self->_aether_base.step_type = _msg_id;
-            Counter_handle_Show(self, _msg_data);
+        if (unlikely(_ae_msg_data != NULL)) {
+            self->_aether_base.step_payload = _ae_msg_data;
+            self->_aether_base.step_type = _ae_msg_id;
+            Counter_handle_Show(self, _ae_msg_data);
             self->_aether_base.step_payload = NULL;
         } else {
-            Counter_handle_Show(self, _msg_data);
+            Counter_handle_Show(self, _ae_msg_data);
         }
-        aether_message_payload_done(_msg_data, &self->_aether_step_inline);
+        aether_message_payload_done(_ae_msg_data, &self->_aether_step_inline);
         return;
     
 }
 
 Counter* spawn_Counter(int preferred_core) {
     // AETHER_SINGLE_CORE=1 forces all actors to core 0 (eliminates cross-core overhead)
-    static _Atomic int _single_core_cached = -1;
-    int _single_core = atomic_load_explicit(&_single_core_cached, memory_order_relaxed);
-    if (_single_core < 0) {
-        _single_core = (getenv("AETHER_SINGLE_CORE") != NULL);
-        atomic_store_explicit(&_single_core_cached, _single_core, memory_order_relaxed);
+    static _Atomic int _ae_single_core_cached = -1;
+    int _ae_single_core = atomic_load_explicit(&_ae_single_core_cached, memory_order_relaxed);
+    if (_ae_single_core < 0) {
+        _ae_single_core = (getenv("AETHER_SINGLE_CORE") != NULL);
+        atomic_store_explicit(&_ae_single_core_cached, _ae_single_core, memory_order_relaxed);
     }
-    int core = (preferred_core >= 0) ? preferred_core : (_single_core ? 0 : -1);
+    int core = (preferred_core >= 0) ? preferred_core : (_ae_single_core ? 0 : -1);
     Counter* actor = (Counter*)scheduler_spawn_actor(core, (void (*)(void*))_aether_step_Counter, sizeof(Counter));
     if (!actor) return NULL;
     
@@ -1044,23 +1044,23 @@ static const char* const _aether_trace_msg_names[3] = {
 #line 43 "examples/02-actors/02-state.ae"
 Counter* c = spawn_Counter(-1);
 #line 44 "examples/02-actors/02-state.ae"
-{ void* _ae_to = (void*)(c); Message _imsg = {0, 0, 5, NULL, {NULL, 0, 0}}; scheduler_send_remote((ActorBase*)_aether_send_target(_ae_to, "null_actor_send: send to a null actor reference at " "examples/02-actors/02-state.ae" ":44:5"), _imsg, aether_core_id_get()); };
+{ void* _ae_to = (void*)(c); Message _ae_imsg = {0, 0, 5, NULL, {NULL, 0, 0}}; scheduler_send_remote((ActorBase*)_aether_send_target(_ae_to, "null_actor_send: send to a null actor reference at " "examples/02-actors/02-state.ae" ":44:5"), _ae_imsg, aether_core_id_get()); };
 #line 45 "examples/02-actors/02-state.ae"
-{ void* _ae_to = (void*)(c); Message _imsg = {0, 0, 3, NULL, {NULL, 0, 0}}; scheduler_send_remote((ActorBase*)_aether_send_target(_ae_to, "null_actor_send: send to a null actor reference at " "examples/02-actors/02-state.ae" ":45:5"), _imsg, aether_core_id_get()); };
+{ void* _ae_to = (void*)(c); Message _ae_imsg = {0, 0, 3, NULL, {NULL, 0, 0}}; scheduler_send_remote((ActorBase*)_aether_send_target(_ae_to, "null_actor_send: send to a null actor reference at " "examples/02-actors/02-state.ae" ":45:5"), _ae_imsg, aether_core_id_get()); };
 #line 46 "examples/02-actors/02-state.ae"
-{ void* _ae_to = (void*)(c); Message _imsg = {0, 0, 10, NULL, {NULL, 0, 0}}; scheduler_send_remote((ActorBase*)_aether_send_target(_ae_to, "null_actor_send: send to a null actor reference at " "examples/02-actors/02-state.ae" ":46:5"), _imsg, aether_core_id_get()); };
+{ void* _ae_to = (void*)(c); Message _ae_imsg = {0, 0, 10, NULL, {NULL, 0, 0}}; scheduler_send_remote((ActorBase*)_aether_send_target(_ae_to, "null_actor_send: send to a null actor reference at " "examples/02-actors/02-state.ae" ":46:5"), _ae_imsg, aether_core_id_get()); };
 #line 47 "examples/02-actors/02-state.ae"
-{ void* _ae_to = (void*)(c); Message _imsg = {1, 0, 0, NULL, {NULL, 0, 0}}; scheduler_send_remote((ActorBase*)_aether_send_target(_ae_to, "null_actor_send: send to a null actor reference at " "examples/02-actors/02-state.ae" ":47:5"), _imsg, aether_core_id_get()); };
+{ void* _ae_to = (void*)(c); Message _ae_imsg = {1, 0, 0, NULL, {NULL, 0, 0}}; scheduler_send_remote((ActorBase*)_aether_send_target(_ae_to, "null_actor_send: send to a null actor reference at " "examples/02-actors/02-state.ae" ":47:5"), _ae_imsg, aether_core_id_get()); };
 #line 48 "examples/02-actors/02-state.ae"
 scheduler_wait();
 #line 51 "examples/02-actors/02-state.ae"
 Counter* other = spawn_Counter(-1);
 #line 52 "examples/02-actors/02-state.ae"
-{ void* _ae_to = (void*)(other); Name _msg = { ._message_id = 2, .text = ((const char*)&_ae_slit_0a24ad61c2562a55) }; _msg.text = _aether_msg_str(_msg.text, 0); if (!_ae_to) (void)(_aether_msg_release_Name(&_msg)); aether_send_message((ActorBase*)_aether_send_target(_ae_to, "null_actor_send: send to a null actor reference at " "examples/02-actors/02-state.ae" ":52:5"), &_msg, sizeof(Name)); };
+{ void* _ae_to = (void*)(other); Name _ae_msg = { ._message_id = 2, .text = ((const char*)&_ae_slit_0a24ad61c2562a55) }; _ae_msg.text = _aether_msg_str(_ae_msg.text, 0); if (!_ae_to) (void)(_aether_msg_release_Name(&_ae_msg)); aether_send_message((ActorBase*)_aether_send_target(_ae_to, "null_actor_send: send to a null actor reference at " "examples/02-actors/02-state.ae" ":52:5"), &_ae_msg, sizeof(Name)); };
 #line 53 "examples/02-actors/02-state.ae"
-{ void* _ae_to = (void*)(other); Message _imsg = {0, 0, 1, NULL, {NULL, 0, 0}}; scheduler_send_remote((ActorBase*)_aether_send_target(_ae_to, "null_actor_send: send to a null actor reference at " "examples/02-actors/02-state.ae" ":53:5"), _imsg, aether_core_id_get()); };
+{ void* _ae_to = (void*)(other); Message _ae_imsg = {0, 0, 1, NULL, {NULL, 0, 0}}; scheduler_send_remote((ActorBase*)_aether_send_target(_ae_to, "null_actor_send: send to a null actor reference at " "examples/02-actors/02-state.ae" ":53:5"), _ae_imsg, aether_core_id_get()); };
 #line 54 "examples/02-actors/02-state.ae"
-{ void* _ae_to = (void*)(other); Message _imsg = {1, 0, 0, NULL, {NULL, 0, 0}}; scheduler_send_remote((ActorBase*)_aether_send_target(_ae_to, "null_actor_send: send to a null actor reference at " "examples/02-actors/02-state.ae" ":54:5"), _imsg, aether_core_id_get()); };
+{ void* _ae_to = (void*)(other); Message _ae_imsg = {1, 0, 0, NULL, {NULL, 0, 0}}; scheduler_send_remote((ActorBase*)_aether_send_target(_ae_to, "null_actor_send: send to a null actor reference at " "examples/02-actors/02-state.ae" ":54:5"), _ae_imsg, aether_core_id_get()); };
 #line 55 "examples/02-actors/02-state.ae"
 scheduler_wait();
     }

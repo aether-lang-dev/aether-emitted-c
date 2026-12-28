@@ -377,18 +377,18 @@ extern void aether_string_release_captured(const char*);
 static inline const char* aether_str_capture(const char* s) {
     return aether_string_capture_owned(s);
 }
-typedef union { atomic_long _refs; long double _ld; void* _p; long long _ll; } _AeCellHeader;
+typedef union { atomic_long _ae_refs; long double _ld; void* _p; long long _ll; } _AeCellHeader;
 static inline void* _aether_cell_new(size_t size) {
     _AeCellHeader* h = (_AeCellHeader*)_aether_alloc(sizeof(_AeCellHeader) + size, 1, "out of memory allocating a captured variable");
-    atomic_init(&h->_refs, 1);
+    atomic_init(&h->_ae_refs, 1);
     return (void*)(h + 1);
 }
 static inline void* _aether_cell_retain(void* cell) {
-    if (cell) atomic_fetch_add_explicit(&((_AeCellHeader*)cell - 1)->_refs, 1, memory_order_relaxed);
+    if (cell) atomic_fetch_add_explicit(&((_AeCellHeader*)cell - 1)->_ae_refs, 1, memory_order_relaxed);
     return cell;
 }
 static inline int _aether_cell_last(_AeCellHeader* h) {
-    return atomic_fetch_sub_explicit(&h->_refs, 1, memory_order_acq_rel) == 1;
+    return atomic_fetch_sub_explicit(&h->_ae_refs, 1, memory_order_acq_rel) == 1;
 }
 static inline void _aether_cell_release(const void* cell) {
     if (!cell) return;
@@ -566,11 +566,11 @@ static inline _AeFnPtr _aether_callee_fn(_AeFnPtr fn, const char* where) {
     if (!fn) aether_panic(where);
     return fn;
 }
-static inline void _aether_closure_env_retain(void* e) { if (e) atomic_fetch_add_explicit(&((_AeEnvHead*)e)->_refs, 1, memory_order_relaxed); }
+static inline void _aether_closure_env_retain(void* e) { if (e) atomic_fetch_add_explicit(&((_AeEnvHead*)e)->_ae_refs, 1, memory_order_relaxed); }
 static inline AETHER_MAYBE_UNUSED void _aether_closure_elems_take(_AeClosure* into, const volatile _AeClosure* src, int n) {
     for (int _k = 0; _k < n; _k++) { into[_k] = src[_k]; _aether_closure_env_retain(into[_k].env); }
 }
-static inline void _aether_closure_env_release(void* e) { if (e) ((_AeEnvHead*)e)->_dtor(e); }
+static inline void _aether_closure_env_release(void* e) { if (e) ((_AeEnvHead*)e)->_ae_dtor(e); }
 static inline _AeClosure _aether_closure_retain(_AeClosure c) { _aether_closure_env_retain(c.env); return c; }
 static inline AETHER_MAYBE_UNUSED int _aether_closure_holds_take(_AeClosure c) { int h = c.fn != 0; _aether_closure_env_release(c.env); return h; }
 static AETHER_MAYBE_UNUSED void _aether_closure_drop_unwind(const void* p) { _AeClosure* c = (_AeClosure*)p; _aether_closure_env_release(c->env); c->env = (void*)0; }
@@ -827,10 +827,10 @@ if (b == 0) {
     }
 #line 30 "examples/02-actors/10-crash-isolation.ae"
     {
-        int _builder_ret = _ae_div_i32(a, b, "division_by_zero: division by zero at " "examples/02-actors/10-crash-isolation.ae" ":30:14");
+        int _ae_builder_ret = _ae_div_i32(a, b, "division_by_zero: division by zero at " "examples/02-actors/10-crash-isolation.ae" ":30:14");
 #line 30 "examples/02-actors/10-crash-isolation.ae"
 #line 30 "examples/02-actors/10-crash-isolation.ae"
-        return _builder_ret;
+        return _ae_builder_ret;
     }
 }
 
@@ -846,8 +846,8 @@ Fragile {
     
     AetherMsgInline _aether_step_inline;
 } Fragile;
-static void _aether_state_drop_Fragile(void* _p) {
-    Fragile* self = (Fragile*)_p;
+static void _aether_state_drop_Fragile(void* _ae_p) {
+    Fragile* self = (Fragile*)_ae_p;
     (void)self;
 }
 
@@ -856,12 +856,12 @@ _Static_assert(offsetof(Fragile, _aether_base) == 0,
                "Fragile's ActorBase must be its first member");
 #endif
 
-static AETHER_HOT void Fragile_handle_Divide(Fragile* self, void* _msg_data) {
-    Divide* _pattern = (Divide*)_msg_data;
-    int a = _pattern->a;
-    int b = _pattern->b;
+static AETHER_HOT void Fragile_handle_Divide(Fragile* self, void* _ae_msg_data) {
+    Divide* _ae_pattern = (Divide*)_ae_msg_data;
+    int a = _ae_pattern->a;
+    int b = _ae_pattern->b;
 #line 37 "examples/02-actors/10-crash-isolation.ae"
-{ int _ad_0 = (int)(a); int _ad_1 = (int)(b); int _ad_2 = (int)(divide(a, b)); _aether_interp_print("fragile: %d / %d = %d\n", (int)_ad_0, (int)_ad_1, (int)_ad_2); };
+{ int _ae_ad_0 = (int)(a); int _ae_ad_1 = (int)(b); int _ae_ad_2 = (int)(divide(a, b)); _aether_interp_print("fragile: %d / %d = %d\n", (int)_ae_ad_0, (int)_ae_ad_1, (int)_ae_ad_2); };
 }
 
 typedef void (*Fragile_MessageHandler)(Fragile*, void*);
@@ -884,8 +884,8 @@ void _aether_step_Fragile(Fragile* self) {
     }
     if (msg._reply_slot) aether_reply_slot_set(msg._reply_slot);
     
-    void* _msg_data = aether_message_take_payload(&self->_aether_base, &msg, &self->_aether_step_inline);
-    int _msg_id = msg.type;
+    void* _ae_msg_data = aether_message_take_payload(&self->_aether_base, &msg, &self->_aether_step_inline);
+    int _ae_msg_id = msg.type;
     
     #if AETHER_GCC_COMPAT && !defined(__EMSCRIPTEN__) && \
         !defined(__wasi__) && !defined(__wasm__)
@@ -893,12 +893,12 @@ void _aether_step_Fragile(Fragile* self) {
     static void* dispatch_table[256] = {
         [0] = &&handle_Divide,
     };
-    if (likely(_msg_id >= 0 && _msg_id < 256 && dispatch_table[_msg_id])) {
-        goto *dispatch_table[_msg_id];
+    if (likely(_ae_msg_id >= 0 && _ae_msg_id < 256 && dispatch_table[_ae_msg_id])) {
+        goto *dispatch_table[_ae_msg_id];
     }
     #else
     // MSVC: switch-case dispatch fallback
-    switch (_msg_id) {
+    switch (_ae_msg_id) {
     case 0: goto handle_Divide;
     default: break;
     }
@@ -907,24 +907,24 @@ void _aether_step_Fragile(Fragile* self) {
     return;  // Unknown message type
     
     handle_Divide:
-        self->_aether_base.step_payload = _msg_data;
-        self->_aether_base.step_type = _msg_id;
-        Fragile_handle_Divide(self, _msg_data);
+        self->_aether_base.step_payload = _ae_msg_data;
+        self->_aether_base.step_type = _ae_msg_id;
+        Fragile_handle_Divide(self, _ae_msg_data);
         self->_aether_base.step_payload = NULL;
-        aether_message_payload_done(_msg_data, &self->_aether_step_inline);
+        aether_message_payload_done(_ae_msg_data, &self->_aether_step_inline);
         return;
     
 }
 
 Fragile* spawn_Fragile(int preferred_core) {
     // AETHER_SINGLE_CORE=1 forces all actors to core 0 (eliminates cross-core overhead)
-    static _Atomic int _single_core_cached = -1;
-    int _single_core = atomic_load_explicit(&_single_core_cached, memory_order_relaxed);
-    if (_single_core < 0) {
-        _single_core = (getenv("AETHER_SINGLE_CORE") != NULL);
-        atomic_store_explicit(&_single_core_cached, _single_core, memory_order_relaxed);
+    static _Atomic int _ae_single_core_cached = -1;
+    int _ae_single_core = atomic_load_explicit(&_ae_single_core_cached, memory_order_relaxed);
+    if (_ae_single_core < 0) {
+        _ae_single_core = (getenv("AETHER_SINGLE_CORE") != NULL);
+        atomic_store_explicit(&_ae_single_core_cached, _ae_single_core, memory_order_relaxed);
     }
-    int core = (preferred_core >= 0) ? preferred_core : (_single_core ? 0 : -1);
+    int core = (preferred_core >= 0) ? preferred_core : (_ae_single_core ? 0 : -1);
     Fragile* actor = (Fragile*)scheduler_spawn_actor(core, (void (*)(void*))_aether_step_Fragile, sizeof(Fragile));
     if (!actor) return NULL;
     
@@ -966,8 +966,8 @@ Careful {
     atomic_int handled;
     AetherMsgInline _aether_step_inline;
 } Careful;
-static void _aether_state_drop_Careful(void* _p) {
-    Careful* self = (Careful*)_p;
+static void _aether_state_drop_Careful(void* _ae_p) {
+    Careful* self = (Careful*)_ae_p;
     (void)self;
 }
 
@@ -976,10 +976,10 @@ _Static_assert(offsetof(Careful, _aether_base) == 0,
                "Careful's ActorBase must be its first member");
 #endif
 
-static AETHER_HOT void Careful_handle_Divide(Careful* self, void* _msg_data) {
-    Divide* _pattern = (Divide*)_msg_data;
-    int a = _pattern->a;
-    int b = _pattern->b;
+static AETHER_HOT void Careful_handle_Divide(Careful* self, void* _ae_msg_data) {
+    Divide* _ae_pattern = (Divide*)_ae_msg_data;
+    int a = _ae_pattern->a;
+    int b = _ae_pattern->b;
 #line 48 "examples/02-actors/10-crash-isolation.ae"
     {
         int _aether_try_ctx_1 = _aether_ctx_depth;
@@ -987,7 +987,7 @@ static AETHER_HOT void Careful_handle_Divide(Careful* self, void* _msg_data) {
         if (AETHER_SIGSETJMP(_aether_try_1->buf, 1) == 0) {
             {
 #line 49 "examples/02-actors/10-crash-isolation.ae"
-{ int _ad_3 = (int)(a); int _ad_4 = (int)(b); int _ad_5 = (int)(divide(a, b)); _aether_interp_print("careful: %d / %d = %d\n", (int)_ad_3, (int)_ad_4, (int)_ad_5); };
+{ int _ae_ad_3 = (int)(a); int _ae_ad_4 = (int)(b); int _ae_ad_5 = (int)(divide(a, b)); _aether_interp_print("careful: %d / %d = %d\n", (int)_ae_ad_3, (int)_ae_ad_4, (int)_ae_ad_5); };
             }
             aether_try_pop();
         } else {
@@ -1011,10 +1011,10 @@ _aether_interp_print("careful: %d / %d refused: %s\n", (int)a, (int)b, (const vo
 aether_state_store32(&self->handled, (AETHER_STATE_LOAD(self->handled) + 1));
 }
 
-static AETHER_HOT void Careful_handle_Done(Careful* self, void* _msg_data) {
-    Done* _pattern = (Done*)_msg_data; (void)_pattern;
+static AETHER_HOT void Careful_handle_Done(Careful* self, void* _ae_msg_data) {
+    Done* _ae_pattern = (Done*)_ae_msg_data; (void)_ae_pattern;
 #line 56 "examples/02-actors/10-crash-isolation.ae"
-    { int _reply_val = (int)(AETHER_STATE_LOAD(self->handled)); scheduler_reply((ActorBase*)self, &_reply_val, sizeof(_reply_val)); }
+    { int _ae_reply_val = (int)(AETHER_STATE_LOAD(self->handled)); scheduler_reply((ActorBase*)self, &_ae_reply_val, sizeof(_ae_reply_val)); }
 }
 
 typedef void (*Careful_MessageHandler)(Careful*, void*);
@@ -1038,8 +1038,8 @@ void _aether_step_Careful(Careful* self) {
     }
     if (msg._reply_slot) aether_reply_slot_set(msg._reply_slot);
     
-    void* _msg_data = aether_message_take_payload(&self->_aether_base, &msg, &self->_aether_step_inline);
-    int _msg_id = msg.type;
+    void* _ae_msg_data = aether_message_take_payload(&self->_aether_base, &msg, &self->_aether_step_inline);
+    int _ae_msg_id = msg.type;
     
     #if AETHER_GCC_COMPAT && !defined(__EMSCRIPTEN__) && \
         !defined(__wasi__) && !defined(__wasm__)
@@ -1048,12 +1048,12 @@ void _aether_step_Careful(Careful* self) {
         [0] = &&handle_Divide,
         [1] = &&handle_Done,
     };
-    if (likely(_msg_id >= 0 && _msg_id < 256 && dispatch_table[_msg_id])) {
-        goto *dispatch_table[_msg_id];
+    if (likely(_ae_msg_id >= 0 && _ae_msg_id < 256 && dispatch_table[_ae_msg_id])) {
+        goto *dispatch_table[_ae_msg_id];
     }
     #else
     // MSVC: switch-case dispatch fallback
-    switch (_msg_id) {
+    switch (_ae_msg_id) {
     case 0: goto handle_Divide;
     case 1: goto handle_Done;
     default: break;
@@ -1063,36 +1063,36 @@ void _aether_step_Careful(Careful* self) {
     return;  // Unknown message type
     
     handle_Divide:
-        self->_aether_base.step_payload = _msg_data;
-        self->_aether_base.step_type = _msg_id;
-        Careful_handle_Divide(self, _msg_data);
+        self->_aether_base.step_payload = _ae_msg_data;
+        self->_aether_base.step_type = _ae_msg_id;
+        Careful_handle_Divide(self, _ae_msg_data);
         self->_aether_base.step_payload = NULL;
-        aether_message_payload_done(_msg_data, &self->_aether_step_inline);
+        aether_message_payload_done(_ae_msg_data, &self->_aether_step_inline);
         return;
     
     handle_Done:
-        if (unlikely(_msg_data != NULL)) {
-            self->_aether_base.step_payload = _msg_data;
-            self->_aether_base.step_type = _msg_id;
-            Careful_handle_Done(self, _msg_data);
+        if (unlikely(_ae_msg_data != NULL)) {
+            self->_aether_base.step_payload = _ae_msg_data;
+            self->_aether_base.step_type = _ae_msg_id;
+            Careful_handle_Done(self, _ae_msg_data);
             self->_aether_base.step_payload = NULL;
         } else {
-            Careful_handle_Done(self, _msg_data);
+            Careful_handle_Done(self, _ae_msg_data);
         }
-        aether_message_payload_done(_msg_data, &self->_aether_step_inline);
+        aether_message_payload_done(_ae_msg_data, &self->_aether_step_inline);
         return;
     
 }
 
 Careful* spawn_Careful(int preferred_core) {
     // AETHER_SINGLE_CORE=1 forces all actors to core 0 (eliminates cross-core overhead)
-    static _Atomic int _single_core_cached = -1;
-    int _single_core = atomic_load_explicit(&_single_core_cached, memory_order_relaxed);
-    if (_single_core < 0) {
-        _single_core = (getenv("AETHER_SINGLE_CORE") != NULL);
-        atomic_store_explicit(&_single_core_cached, _single_core, memory_order_relaxed);
+    static _Atomic int _ae_single_core_cached = -1;
+    int _ae_single_core = atomic_load_explicit(&_ae_single_core_cached, memory_order_relaxed);
+    if (_ae_single_core < 0) {
+        _ae_single_core = (getenv("AETHER_SINGLE_CORE") != NULL);
+        atomic_store_explicit(&_ae_single_core_cached, _ae_single_core, memory_order_relaxed);
     }
-    int core = (preferred_core >= 0) ? preferred_core : (_single_core ? 0 : -1);
+    int core = (preferred_core >= 0) ? preferred_core : (_ae_single_core ? 0 : -1);
     Careful* actor = (Careful*)scheduler_spawn_actor(core, (void (*)(void*))_aether_step_Careful, sizeof(Careful));
     if (!actor) return NULL;
     
@@ -1162,23 +1162,23 @@ Fragile* fragile = spawn_Fragile(-1);
 #line 63 "examples/02-actors/10-crash-isolation.ae"
 Careful* careful = spawn_Careful(-1);
 #line 65 "examples/02-actors/10-crash-isolation.ae"
-{ void* _ae_to = (void*)(fragile); Divide _msg = { ._message_id = 0, .a = 1, .b = 0 }; aether_send_message((ActorBase*)_aether_send_target(_ae_to, "null_actor_send: send to a null actor reference at " "examples/02-actors/10-crash-isolation.ae" ":65:5"), &_msg, sizeof(Divide)); };
+{ void* _ae_to = (void*)(fragile); Divide _ae_msg = { ._message_id = 0, .a = 1, .b = 0 }; aether_send_message((ActorBase*)_aether_send_target(_ae_to, "null_actor_send: send to a null actor reference at " "examples/02-actors/10-crash-isolation.ae" ":65:5"), &_ae_msg, sizeof(Divide)); };
 #line 66 "examples/02-actors/10-crash-isolation.ae"
 scheduler_wait();
 #line 67 "examples/02-actors/10-crash-isolation.ae"
-{ void* _ae_to = (void*)(fragile); Divide _msg = { ._message_id = 0, .a = 8, .b = 2 }; aether_send_message((ActorBase*)_aether_send_target(_ae_to, "null_actor_send: send to a null actor reference at " "examples/02-actors/10-crash-isolation.ae" ":67:5"), &_msg, sizeof(Divide)); };
+{ void* _ae_to = (void*)(fragile); Divide _ae_msg = { ._message_id = 0, .a = 8, .b = 2 }; aether_send_message((ActorBase*)_aether_send_target(_ae_to, "null_actor_send: send to a null actor reference at " "examples/02-actors/10-crash-isolation.ae" ":67:5"), &_ae_msg, sizeof(Divide)); };
 #line 68 "examples/02-actors/10-crash-isolation.ae"
 scheduler_wait();
 #line 70 "examples/02-actors/10-crash-isolation.ae"
-{ void* _ae_to = (void*)(careful); Divide _msg = { ._message_id = 0, .a = 9, .b = 3 }; aether_send_message((ActorBase*)_aether_send_target(_ae_to, "null_actor_send: send to a null actor reference at " "examples/02-actors/10-crash-isolation.ae" ":70:5"), &_msg, sizeof(Divide)); };
+{ void* _ae_to = (void*)(careful); Divide _ae_msg = { ._message_id = 0, .a = 9, .b = 3 }; aether_send_message((ActorBase*)_aether_send_target(_ae_to, "null_actor_send: send to a null actor reference at " "examples/02-actors/10-crash-isolation.ae" ":70:5"), &_ae_msg, sizeof(Divide)); };
 #line 71 "examples/02-actors/10-crash-isolation.ae"
-{ void* _ae_to = (void*)(careful); Divide _msg = { ._message_id = 0, .a = 1, .b = 0 }; aether_send_message((ActorBase*)_aether_send_target(_ae_to, "null_actor_send: send to a null actor reference at " "examples/02-actors/10-crash-isolation.ae" ":71:5"), &_msg, sizeof(Divide)); };
+{ void* _ae_to = (void*)(careful); Divide _ae_msg = { ._message_id = 0, .a = 1, .b = 0 }; aether_send_message((ActorBase*)_aether_send_target(_ae_to, "null_actor_send: send to a null actor reference at " "examples/02-actors/10-crash-isolation.ae" ":71:5"), &_ae_msg, sizeof(Divide)); };
 #line 72 "examples/02-actors/10-crash-isolation.ae"
-{ void* _ae_to = (void*)(careful); Divide _msg = { ._message_id = 0, .a = 8, .b = 2 }; aether_send_message((ActorBase*)_aether_send_target(_ae_to, "null_actor_send: send to a null actor reference at " "examples/02-actors/10-crash-isolation.ae" ":72:5"), &_msg, sizeof(Divide)); };
+{ void* _ae_to = (void*)(careful); Divide _ae_msg = { ._message_id = 0, .a = 8, .b = 2 }; aether_send_message((ActorBase*)_aether_send_target(_ae_to, "null_actor_send: send to a null actor reference at " "examples/02-actors/10-crash-isolation.ae" ":72:5"), &_ae_msg, sizeof(Divide)); };
 #line 73 "examples/02-actors/10-crash-isolation.ae"
 _aether_interp_print("careful handled %d messages\n", (int)
 #if AETHER_GCC_COMPAT
-({ void* _ask_to = (void*)(careful); Done _msg = { ._message_id = 1 }; void* _ask_r = scheduler_ask_message_status((ActorBase*)_aether_send_target(_ask_to, "null_actor_ask: ask to a null actor reference at " "examples/02-actors/10-crash-isolation.ae" ":73:32"), &_msg, sizeof(Done), 5000, NULL); int _ask_val = _ask_r ? *(int*)_ask_r : (int){0}; free(_ask_r); _ask_val; })
+({ void* _ae_ask_to = (void*)(careful); Done _ae_msg = { ._message_id = 1 }; void* _ae_ask_r = scheduler_ask_message_status((ActorBase*)_aether_send_target(_ae_ask_to, "null_actor_ask: ask to a null actor reference at " "examples/02-actors/10-crash-isolation.ae" ":73:32"), &_ae_msg, sizeof(Done), 5000, NULL); int _ae_ask_val = _ae_ask_r ? *(int*)_ae_ask_r : (int){0}; free(_ae_ask_r); _ae_ask_val; })
 #else
 _AE_SEQ_OPEN _AE_SEQ_LET(_ae_at0) (void*)(careful) _AE_SEQ_NEXT (*(int*)_aether_ask_helper((ActorBase*)_aether_send_target(_ae_at0, "null_actor_ask: ask to a null actor reference at " "examples/02-actors/10-crash-isolation.ae" ":73:32"), &(Done){ ._message_id = 1 }, sizeof(Done), 5000, 0, sizeof(int), NULL, (void*)&(int){0}, NULL)) _AE_SEQ_CLOSE
 #endif

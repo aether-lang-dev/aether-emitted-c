@@ -378,18 +378,18 @@ extern void aether_string_release_captured(const char*);
 static inline const char* aether_str_capture(const char* s) {
     return aether_string_capture_owned(s);
 }
-typedef union { atomic_long _refs; long double _ld; void* _p; long long _ll; } _AeCellHeader;
+typedef union { atomic_long _ae_refs; long double _ld; void* _p; long long _ll; } _AeCellHeader;
 static inline void* _aether_cell_new(size_t size) {
     _AeCellHeader* h = (_AeCellHeader*)_aether_alloc(sizeof(_AeCellHeader) + size, 1, "out of memory allocating a captured variable");
-    atomic_init(&h->_refs, 1);
+    atomic_init(&h->_ae_refs, 1);
     return (void*)(h + 1);
 }
 static inline void* _aether_cell_retain(void* cell) {
-    if (cell) atomic_fetch_add_explicit(&((_AeCellHeader*)cell - 1)->_refs, 1, memory_order_relaxed);
+    if (cell) atomic_fetch_add_explicit(&((_AeCellHeader*)cell - 1)->_ae_refs, 1, memory_order_relaxed);
     return cell;
 }
 static inline int _aether_cell_last(_AeCellHeader* h) {
-    return atomic_fetch_sub_explicit(&h->_refs, 1, memory_order_acq_rel) == 1;
+    return atomic_fetch_sub_explicit(&h->_ae_refs, 1, memory_order_acq_rel) == 1;
 }
 static inline void _aether_cell_release(const void* cell) {
     if (!cell) return;
@@ -567,11 +567,11 @@ static inline _AeFnPtr _aether_callee_fn(_AeFnPtr fn, const char* where) {
     if (!fn) aether_panic(where);
     return fn;
 }
-static inline void _aether_closure_env_retain(void* e) { if (e) atomic_fetch_add_explicit(&((_AeEnvHead*)e)->_refs, 1, memory_order_relaxed); }
+static inline void _aether_closure_env_retain(void* e) { if (e) atomic_fetch_add_explicit(&((_AeEnvHead*)e)->_ae_refs, 1, memory_order_relaxed); }
 static inline AETHER_MAYBE_UNUSED void _aether_closure_elems_take(_AeClosure* into, const volatile _AeClosure* src, int n) {
     for (int _k = 0; _k < n; _k++) { into[_k] = src[_k]; _aether_closure_env_retain(into[_k].env); }
 }
-static inline void _aether_closure_env_release(void* e) { if (e) ((_AeEnvHead*)e)->_dtor(e); }
+static inline void _aether_closure_env_release(void* e) { if (e) ((_AeEnvHead*)e)->_ae_dtor(e); }
 static inline _AeClosure _aether_closure_retain(_AeClosure c) { _aether_closure_env_retain(c.env); return c; }
 static inline AETHER_MAYBE_UNUSED int _aether_closure_holds_take(_AeClosure c) { int h = c.fn != 0; _aether_closure_env_release(c.env); return h; }
 static AETHER_MAYBE_UNUSED void _aether_closure_drop_unwind(const void* p) { _AeClosure* c = (_AeClosure*)p; _aether_closure_env_release(c->env); c->env = (void*)0; }
@@ -737,7 +737,7 @@ const char* shim_version(void);
 void shim_mirror(Point*);
 
 
-static void _ae_defer_0(const void* _p);
+static void _ae_defer_0(const void* _ae_p);
 #ifdef ESP_PLATFORM
 int main(int argc, char** argv);
 void app_main(void) { static char* argv[] = { "aether", 0 }; (void)main(1, argv); }
@@ -764,7 +764,7 @@ shim_fill_squares(((int*)(squares).ptr), (aether_slice_len_int(squares)));
 #line 33 "examples/04-interop/02-own-c/main.ae"
 _aether_interp_print("squares: %d %d %d %d %d\n", (int)(*(int*)aether_slice_at(squares, (int64_t)(0), sizeof(int), "examples/04-interop/02-own-c/main.ae", 33)), (int)(*(int*)aether_slice_at(squares, (int64_t)(1), sizeof(int), "examples/04-interop/02-own-c/main.ae", 33)), (int)(*(int*)aether_slice_at(squares, (int64_t)(2), sizeof(int), "examples/04-interop/02-own-c/main.ae", 33)), (int)(*(int*)aether_slice_at(squares, (int64_t)(3), sizeof(int), "examples/04-interop/02-own-c/main.ae", 33)), (int)(*(int*)aether_slice_at(squares, (int64_t)(4), sizeof(int), "examples/04-interop/02-own-c/main.ae", 33)));
 #line 35 "examples/04-interop/02-own-c/main.ae"
-{ const char* _ae_new = aether_uniform_heap_str((const char*)(shim_version()), 0); const char* _tmp_old = v; v = _ae_new; aether_heap_str_free(_tmp_old); }
+{ const char* _ae_new = aether_uniform_heap_str((const char*)(shim_version()), 0); const char* _ae_tmp_old = v; v = _ae_new; aether_heap_str_free(_ae_tmp_old); }
 #line 36 "examples/04-interop/02-own-c/main.ae"
 _aether_interp_print("version: %s\n", (const void*)(v));
 #line 38 "examples/04-interop/02-own-c/main.ae"
@@ -784,10 +784,10 @@ aether_slice_release((AetherSlice*)&(squares));
 }
 
 // Deferred statements a panic runs (#2923)
-static void _ae_defer_0(const void* _p) {
-    void* const* _c = (void* const*)_p; (void)_c;
-    AetherSlice squares; memcpy(&squares, _c[0], sizeof(squares));
+static void _ae_defer_0(const void* _ae_p) {
+    void* const* _ae_c = (void* const*)_ae_p; (void)_ae_c;
+    AetherSlice squares; memcpy(&squares, _ae_c[0], sizeof(squares));
 #line 31 "examples/04-interop/02-own-c/main.ae"
 aether_slice_release((AetherSlice*)&(squares));
-    memcpy(_c[0], &squares, sizeof(squares));
+    memcpy(_ae_c[0], &squares, sizeof(squares));
 }

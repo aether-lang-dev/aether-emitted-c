@@ -380,18 +380,18 @@ extern void aether_string_release_captured(const char*);
 static inline const char* aether_str_capture(const char* s) {
     return aether_string_capture_owned(s);
 }
-typedef union { atomic_long _refs; long double _ld; void* _p; long long _ll; } _AeCellHeader;
+typedef union { atomic_long _ae_refs; long double _ld; void* _p; long long _ll; } _AeCellHeader;
 static inline void* _aether_cell_new(size_t size) {
     _AeCellHeader* h = (_AeCellHeader*)_aether_alloc(sizeof(_AeCellHeader) + size, 1, "out of memory allocating a captured variable");
-    atomic_init(&h->_refs, 1);
+    atomic_init(&h->_ae_refs, 1);
     return (void*)(h + 1);
 }
 static inline void* _aether_cell_retain(void* cell) {
-    if (cell) atomic_fetch_add_explicit(&((_AeCellHeader*)cell - 1)->_refs, 1, memory_order_relaxed);
+    if (cell) atomic_fetch_add_explicit(&((_AeCellHeader*)cell - 1)->_ae_refs, 1, memory_order_relaxed);
     return cell;
 }
 static inline int _aether_cell_last(_AeCellHeader* h) {
-    return atomic_fetch_sub_explicit(&h->_refs, 1, memory_order_acq_rel) == 1;
+    return atomic_fetch_sub_explicit(&h->_ae_refs, 1, memory_order_acq_rel) == 1;
 }
 static inline void _aether_cell_release(const void* cell) {
     if (!cell) return;
@@ -569,11 +569,11 @@ static inline _AeFnPtr _aether_callee_fn(_AeFnPtr fn, const char* where) {
     if (!fn) aether_panic(where);
     return fn;
 }
-static inline void _aether_closure_env_retain(void* e) { if (e) atomic_fetch_add_explicit(&((_AeEnvHead*)e)->_refs, 1, memory_order_relaxed); }
+static inline void _aether_closure_env_retain(void* e) { if (e) atomic_fetch_add_explicit(&((_AeEnvHead*)e)->_ae_refs, 1, memory_order_relaxed); }
 static inline AETHER_MAYBE_UNUSED void _aether_closure_elems_take(_AeClosure* into, const volatile _AeClosure* src, int n) {
     for (int _k = 0; _k < n; _k++) { into[_k] = src[_k]; _aether_closure_env_retain(into[_k].env); }
 }
-static inline void _aether_closure_env_release(void* e) { if (e) ((_AeEnvHead*)e)->_dtor(e); }
+static inline void _aether_closure_env_release(void* e) { if (e) ((_AeEnvHead*)e)->_ae_dtor(e); }
 static inline _AeClosure _aether_closure_retain(_AeClosure c) { _aether_closure_env_retain(c.env); return c; }
 static inline AETHER_MAYBE_UNUSED int _aether_closure_holds_take(_AeClosure c) { int h = c.fn != 0; _aether_closure_env_release(c.env); return h; }
 static AETHER_MAYBE_UNUSED void _aether_closure_drop_unwind(const void* p) { _AeClosure* c = (_AeClosure*)p; _aether_closure_env_release(c->env); c->env = (void*)0; }
@@ -833,7 +833,7 @@ static inline AETHER_MAYBE_UNUSED hmac_HmacCtx _aether_copy_hmac_HmacCtx(hmac_Hm
     return src;
 }
 static inline AETHER_MAYBE_UNUSED void _aether_dup_each_hmac_HmacCtx(hmac_HmacCtx* into, hmac_HmacCtx const volatile* src, int n) {
-    for (int _k = 0; _k < n; _k++) into[_k] = _aether_copy_hmac_HmacCtx(src[_k]);
+    for (int _ae_g_k = 0; _ae_g_k < n; _ae_g_k++) into[_ae_g_k] = _aether_copy_hmac_HmacCtx(src[_ae_g_k]);
 }
 static inline AETHER_MAYBE_UNUSED hmac_HmacCtx _aether_move_hmac_HmacCtx(hmac_HmacCtx* s) {
     hmac_HmacCtx v = *s;
@@ -1751,30 +1751,30 @@ static void* ct_declassify_hook = NULL;
 // Import: std.cryptography.sha2
 #line 28 "examples/03-std/11-cryptography.ae"
 int tag_ok(const char* key, const char* msg, void* received) {
-_AE_C11_ONLY(AetherSlice _eo0;) AetherSlice _ad_0; int _ad_0_j; AetherSlice _ad_1; int _ad_1_j; void* _ad_r0; 
+_AE_C11_ONLY(AetherSlice _ae_eo0;) AetherSlice _ae_ad_0; int _ae_ad_0_j; AetherSlice _ae_ad_1; int _ae_ad_1_j; void* _ae_ad_r0; 
 #line 29 "examples/03-std/11-cryptography.ae"
-void* expected = _AE_SEQ_OPEN _AE_SEQ_LET(_eo0) (string_bytes(key)) _AE_SEQ_NEXT (_ad_0 = _eo0, _ad_0_j = aether_slice_journal((const void*)&_ad_0, _ad_0, aether_slice_release_at), _ad_1 = string_bytes(msg), _ad_1_j = aether_slice_journal((const void*)&_ad_1, _ad_1, aether_slice_release_at), _ad_r0 = hmac_hmac_sha256(_eo0, _ad_1), aether_unwind_forget_tok(_ad_0_j, (const void*)&_ad_0), aether_slice_release_at((const void*)&_ad_0), aether_unwind_forget_tok(_ad_1_j, (const void*)&_ad_1), aether_slice_release_at((const void*)&_ad_1), _ad_r0) _AE_SEQ_CLOSE;
-_AE_C11_ONLY(AetherSlice _eo1;) AetherSlice _ad_2; int _ad_2_j; AetherSlice _ad_3; int _ad_3_j; int _ad_r1; 
+void* expected = _AE_SEQ_OPEN _AE_SEQ_LET(_ae_eo0) (string_bytes(key)) _AE_SEQ_NEXT (_ae_ad_0 = _ae_eo0, _ae_ad_0_j = aether_slice_journal((const void*)&_ae_ad_0, _ae_ad_0, aether_slice_release_at), _ae_ad_1 = string_bytes(msg), _ae_ad_1_j = aether_slice_journal((const void*)&_ae_ad_1, _ae_ad_1, aether_slice_release_at), _ae_ad_r0 = hmac_hmac_sha256(_ae_eo0, _ae_ad_1), aether_unwind_forget_tok(_ae_ad_0_j, (const void*)&_ae_ad_0), aether_slice_release_at((const void*)&_ae_ad_0), aether_unwind_forget_tok(_ae_ad_1_j, (const void*)&_ae_ad_1), aether_slice_release_at((const void*)&_ae_ad_1), _ae_ad_r0) _AE_SEQ_CLOSE;
+_AE_C11_ONLY(AetherSlice _ae_eo1;) AetherSlice _ae_ad_2; int _ae_ad_2_j; AetherSlice _ae_ad_3; int _ae_ad_3_j; int _ae_ad_r1; 
 #line 30 "examples/03-std/11-cryptography.ae"
-int same = (_AE_SEQ_OPEN _AE_SEQ_LET(_eo1) (bytes_view(expected)) _AE_SEQ_NEXT (_ad_2 = _eo1, _ad_2_j = aether_slice_journal((const void*)&_ad_2, _ad_2, aether_slice_release_at), _ad_3 = bytes_view(received), _ad_3_j = aether_slice_journal((const void*)&_ad_3, _ad_3, aether_slice_release_at), _ad_r1 = ct_bytes_eq_slice(_eo1, _ad_3), aether_unwind_forget_tok(_ad_2_j, (const void*)&_ad_2), aether_slice_release_at((const void*)&_ad_2), aether_unwind_forget_tok(_ad_3_j, (const void*)&_ad_3), aether_slice_release_at((const void*)&_ad_3), _ad_r1) _AE_SEQ_CLOSE == 1);
+int same = (_AE_SEQ_OPEN _AE_SEQ_LET(_ae_eo1) (bytes_view(expected)) _AE_SEQ_NEXT (_ae_ad_2 = _ae_eo1, _ae_ad_2_j = aether_slice_journal((const void*)&_ae_ad_2, _ae_ad_2, aether_slice_release_at), _ae_ad_3 = bytes_view(received), _ae_ad_3_j = aether_slice_journal((const void*)&_ae_ad_3, _ae_ad_3, aether_slice_release_at), _ae_ad_r1 = ct_bytes_eq_slice(_ae_eo1, _ae_ad_3), aether_unwind_forget_tok(_ae_ad_2_j, (const void*)&_ae_ad_2), aether_slice_release_at((const void*)&_ae_ad_2), aether_unwind_forget_tok(_ae_ad_3_j, (const void*)&_ae_ad_3), aether_slice_release_at((const void*)&_ae_ad_3), _ae_ad_r1) _AE_SEQ_CLOSE == 1);
 #line 31 "examples/03-std/11-cryptography.ae"
 bytes_free(expected);
 #line 32 "examples/03-std/11-cryptography.ae"
     {
-        int _builder_ret = same;
+        int _ae_builder_ret = same;
 #line 32 "examples/03-std/11-cryptography.ae"
 #line 32 "examples/03-std/11-cryptography.ae"
-        return _builder_ret;
+        return _ae_builder_ret;
     }
 }
 
 #line 91 "std/bytes/module.ae"
 static inline AETHER_MAYBE_UNUSED int bytes_set_length(void* b, int length) {
     {
-        int _builder_ret = aether_bytes_set_length(b, length);
+        int _ae_builder_ret = aether_bytes_set_length(b, length);
 #line 91 "std/bytes/module.ae"
 #line 91 "std/bytes/module.ae"
-        return _builder_ret;
+        return _ae_builder_ret;
     }
 }
 
@@ -1782,10 +1782,10 @@ static inline AETHER_MAYBE_UNUSED int bytes_set_length(void* b, int length) {
 static inline AETHER_MAYBE_UNUSED void* bytes_new(int initial_capacity) {
 #line 94 "std/bytes/module.ae"
     {
-        void* _builder_ret = aether_bytes_new(initial_capacity);
+        void* _ae_builder_ret = aether_bytes_new(initial_capacity);
 #line 94 "std/bytes/module.ae"
 #line 94 "std/bytes/module.ae"
-        return _builder_ret;
+        return _ae_builder_ret;
     }
 }
 
@@ -1796,19 +1796,19 @@ if (b == NULL) {
         {
 #line 107 "std/bytes/module.ae"
             {
-                AetherSlice _builder_ret = aether_slice_make((void*)0, 0);
+                AetherSlice _ae_builder_ret = aether_slice_make((void*)0, 0);
 #line 107 "std/bytes/module.ae"
 #line 107 "std/bytes/module.ae"
-                return _builder_ret;
+                return _ae_builder_ret;
             }
         }
     }
 #line 109 "std/bytes/module.ae"
     {
-        AetherSlice _builder_ret = aether_slice_copy(aether_slice_sub(aether_slice_view((void*)(aether_bytes_data(b))), (int64_t)(0), (int64_t)(aether_bytes_length(b)), sizeof(unsigned char), "std/bytes/module.ae", 109));
+        AetherSlice _ae_builder_ret = aether_slice_copy(aether_slice_sub(aether_slice_view((void*)(aether_bytes_data(b))), (int64_t)(0), (int64_t)(aether_bytes_length(b)), sizeof(unsigned char), "std/bytes/module.ae", 109));
 #line 109 "std/bytes/module.ae"
 #line 109 "std/bytes/module.ae"
-        return _builder_ret;
+        return _ae_builder_ret;
     }
 }
 
@@ -1830,10 +1830,10 @@ bytes_unbounded(((const char*)&_ae_slit_cce699745b3ce668));
     }
 #line 142 "std/bytes/module.ae"
     {
-        int _builder_ret = aether_bytes_copy_from_ptr(b, dst, ((unsigned char*)(s).ptr), (aether_slice_len_int(s)));
+        int _ae_builder_ret = aether_bytes_copy_from_ptr(b, dst, ((unsigned char*)(s).ptr), (aether_slice_len_int(s)));
 #line 142 "std/bytes/module.ae"
 #line 142 "std/bytes/module.ae"
-        return _builder_ret;
+        return _ae_builder_ret;
     }
 }
 
@@ -1841,10 +1841,10 @@ bytes_unbounded(((const char*)&_ae_slit_cce699745b3ce668));
 static inline AETHER_MAYBE_UNUSED int bytes_length(void* b) {
 #line 173 "std/bytes/module.ae"
     {
-        int _builder_ret = aether_bytes_length(b);
+        int _ae_builder_ret = aether_bytes_length(b);
 #line 173 "std/bytes/module.ae"
 #line 173 "std/bytes/module.ae"
-        return _builder_ret;
+        return _ae_builder_ret;
     }
 }
 
@@ -1852,10 +1852,10 @@ static inline AETHER_MAYBE_UNUSED int bytes_length(void* b) {
 static inline AETHER_MAYBE_UNUSED int bytes_set(void* b, int index, int value) {
 #line 183 "std/bytes/module.ae"
     {
-        int _builder_ret = aether_bytes_set(b, index, value);
+        int _ae_builder_ret = aether_bytes_set(b, index, value);
 #line 183 "std/bytes/module.ae"
 #line 183 "std/bytes/module.ae"
-        return _builder_ret;
+        return _ae_builder_ret;
     }
 }
 
@@ -1863,10 +1863,10 @@ static inline AETHER_MAYBE_UNUSED int bytes_set(void* b, int index, int value) {
 static inline AETHER_MAYBE_UNUSED int bytes_get(void* b, int index) {
 #line 192 "std/bytes/module.ae"
     {
-        int _builder_ret = aether_bytes_get(b, index);
+        int _ae_builder_ret = aether_bytes_get(b, index);
 #line 192 "std/bytes/module.ae"
 #line 192 "std/bytes/module.ae"
-        return _builder_ret;
+        return _ae_builder_ret;
     }
 }
 
@@ -1874,10 +1874,10 @@ static inline AETHER_MAYBE_UNUSED int bytes_get(void* b, int index) {
 static inline AETHER_MAYBE_UNUSED int bytes_get_be32(void* b, int index) {
 #line 261 "std/bytes/module.ae"
     {
-        int _builder_ret = aether_bytes_get_be32(b, index);
+        int _ae_builder_ret = aether_bytes_get_be32(b, index);
 #line 261 "std/bytes/module.ae"
 #line 261 "std/bytes/module.ae"
-        return _builder_ret;
+        return _ae_builder_ret;
     }
 }
 
@@ -1885,10 +1885,10 @@ static inline AETHER_MAYBE_UNUSED int bytes_get_be32(void* b, int index) {
 static inline AETHER_MAYBE_UNUSED int bytes_set_be64(void* b, int index, int64_t value) {
 #line 268 "std/bytes/module.ae"
     {
-        int _builder_ret = aether_bytes_set_be64(b, index, value);
+        int _ae_builder_ret = aether_bytes_set_be64(b, index, value);
 #line 268 "std/bytes/module.ae"
 #line 268 "std/bytes/module.ae"
-        return _builder_ret;
+        return _ae_builder_ret;
     }
 }
 
@@ -1896,10 +1896,10 @@ static inline AETHER_MAYBE_UNUSED int bytes_set_be64(void* b, int index, int64_t
 static inline AETHER_MAYBE_UNUSED int64_t bytes_get_be64(void* b, int index) {
 #line 274 "std/bytes/module.ae"
     {
-        int64_t _builder_ret = aether_bytes_get_be64(b, index);
+        int64_t _ae_builder_ret = aether_bytes_get_be64(b, index);
 #line 274 "std/bytes/module.ae"
 #line 274 "std/bytes/module.ae"
-        return _builder_ret;
+        return _ae_builder_ret;
     }
 }
 
@@ -1907,10 +1907,10 @@ static inline AETHER_MAYBE_UNUSED int64_t bytes_get_be64(void* b, int index) {
 static inline AETHER_MAYBE_UNUSED int bytes_copy_from_bytes(void* dst, int dst_off, void* src, int src_off, int length) {
 #line 295 "std/bytes/module.ae"
     {
-        int _builder_ret = aether_bytes_copy_from_bytes(dst, dst_off, src, src_off, length);
+        int _ae_builder_ret = aether_bytes_copy_from_bytes(dst, dst_off, src, src_off, length);
 #line 295 "std/bytes/module.ae"
 #line 295 "std/bytes/module.ae"
-        return _builder_ret;
+        return _ae_builder_ret;
     }
 }
 
@@ -1918,10 +1918,10 @@ static inline AETHER_MAYBE_UNUSED int bytes_copy_from_bytes(void* dst, int dst_o
 static inline AETHER_MAYBE_UNUSED const char* bytes_finish(void* b, int length) {
 #line 313 "std/bytes/module.ae"
     {
-        const char* _builder_ret = (const char*)(aether_string_adopt(aether_bytes_finish(b, length)));
+        const char* _ae_builder_ret = (const char*)(aether_string_adopt(aether_bytes_finish(b, length)));
 #line 313 "std/bytes/module.ae"
 #line 313 "std/bytes/module.ae"
-        return _builder_ret;
+        return _ae_builder_ret;
     }
 }
 
@@ -1943,19 +1943,19 @@ static inline AETHER_MAYBE_UNUSED int encoding_hex_digit(int nibble) {
 if (nibble < 10) {
         {
             {
-                int _builder_ret = (48 + nibble);
+                int _ae_builder_ret = (48 + nibble);
 #line 40 "std/encoding/module.ae"
 #line 40 "std/encoding/module.ae"
-                return _builder_ret;
+                return _ae_builder_ret;
             }
         }
     }
 #line 41 "std/encoding/module.ae"
     {
-        int _builder_ret = (87 + nibble);
+        int _ae_builder_ret = (87 + nibble);
 #line 41 "std/encoding/module.ae"
 #line 41 "std/encoding/module.ae"
-        return _builder_ret;
+        return _ae_builder_ret;
     }
 }
 
@@ -1980,10 +1980,10 @@ int length = (aether_slice_len_int(data));
 if (length <= 0) {
         {
             {
-                const char* _builder_ret = ((const char*)&_ae_slit_cbf29ce484222325);
+                const char* _ae_builder_ret = ((const char*)&_ae_slit_cbf29ce484222325);
 #line 63 "std/encoding/module.ae"
 #line 63 "std/encoding/module.ae"
-                return _builder_ret;
+                return _ae_builder_ret;
             }
         }
     }
@@ -2006,10 +2006,10 @@ i = (i + 1);
     }
 #line 72 "std/encoding/module.ae"
     {
-        const char* _builder_ret = (const char*)(bytes_finish(buf, (length * 2)));
+        const char* _ae_builder_ret = (const char*)(bytes_finish(buf, (length * 2)));
 #line 72 "std/encoding/module.ae"
 #line 72 "std/encoding/module.ae"
-        return _builder_ret;
+        return _ae_builder_ret;
     }
 }
 
@@ -2028,10 +2028,10 @@ int length = (aether_slice_len_int(data));
 if (length <= 0) {
         {
             {
-                const char* _builder_ret = ((const char*)&_ae_slit_cbf29ce484222325);
+                const char* _ae_builder_ret = ((const char*)&_ae_slit_cbf29ce484222325);
 #line 63 "std/encoding/module.ae"
 #line 63 "std/encoding/module.ae"
-                return _builder_ret;
+                return _ae_builder_ret;
             }
         }
     }
@@ -2054,10 +2054,10 @@ i = (i + 1);
     }
 #line 72 "std/encoding/module.ae"
     {
-        const char* _builder_ret = (const char*)(bytes_finish(buf, (length * 2)));
+        const char* _ae_builder_ret = (const char*)(bytes_finish(buf, (length * 2)));
 #line 72 "std/encoding/module.ae"
 #line 72 "std/encoding/module.ae"
-        return _builder_ret;
+        return _ae_builder_ret;
     }
 }
 
@@ -2075,19 +2075,19 @@ int n = aether_string_length_inline(s);
 if (n <= 0) {
         {
             {
-                AetherSlice _builder_ret = aether_slice_make((void*)0, 0);
+                AetherSlice _ae_builder_ret = aether_slice_make((void*)0, 0);
 #line 879 "std/string/module.ae"
 #line 879 "std/string/module.ae"
-                return _builder_ret;
+                return _ae_builder_ret;
             }
         }
     }
 #line 880 "std/string/module.ae"
     {
-        AetherSlice _builder_ret = aether_string_view(aether_slice_sub(aether_slice_view((void*)(aether_string_raw_ptr((void*)(s)))), (int64_t)(0), (int64_t)(n), sizeof(unsigned char), "std/string/module.ae", 880), (const void*)(s));
+        AetherSlice _ae_builder_ret = aether_string_view(aether_slice_sub(aether_slice_view((void*)(aether_string_raw_ptr((void*)(s)))), (int64_t)(0), (int64_t)(n), sizeof(unsigned char), "std/string/module.ae", 880), (const void*)(s));
 #line 880 "std/string/module.ae"
 #line 880 "std/string/module.ae"
-        return _builder_ret;
+        return _ae_builder_ret;
     }
 }
 
@@ -2097,10 +2097,10 @@ static inline AETHER_MAYBE_UNUSED int ct_eq(int a, int b) {
 uint32_t x = ((uint32_t)((a ^ b)));
 #line 59 "std/cryptography/ct/module.ae"
     {
-        int _builder_ret = ((int)(((((x | (0 - x)) >> 31) ^ 1) & 1)));
+        int _ae_builder_ret = ((int)(((((x | (0 - x)) >> 31) ^ 1) & 1)));
 #line 59 "std/cryptography/ct/module.ae"
 #line 59 "std/cryptography/ct/module.ae"
-        return _builder_ret;
+        return _ae_builder_ret;
     }
 }
 
@@ -2111,10 +2111,10 @@ if ((aether_slice_len_int(a)) != (aether_slice_len_int(b))) {
         {
 #line 90 "std/cryptography/ct/module.ae"
             {
-                int _builder_ret = 0;
+                int _ae_builder_ret = 0;
 #line 90 "std/cryptography/ct/module.ae"
 #line 90 "std/cryptography/ct/module.ae"
-                return _builder_ret;
+                return _ae_builder_ret;
             }
         }
     }
@@ -2132,10 +2132,10 @@ i = (i + 1);
     }
 #line 98 "std/cryptography/ct/module.ae"
     {
-        int _builder_ret = ct_eq(acc, 0);
+        int _ae_builder_ret = ct_eq(acc, 0);
 #line 98 "std/cryptography/ct/module.ae"
 #line 98 "std/cryptography/ct/module.ae"
-        return _builder_ret;
+        return _ae_builder_ret;
     }
 }
 
@@ -2147,10 +2147,10 @@ if ((aether_slice_len_int(a)) != (aether_slice_len_int(b))) {
         {
 #line 90 "std/cryptography/ct/module.ae"
             {
-                int _builder_ret = 0;
+                int _ae_builder_ret = 0;
 #line 90 "std/cryptography/ct/module.ae"
 #line 90 "std/cryptography/ct/module.ae"
-                return _builder_ret;
+                return _ae_builder_ret;
             }
         }
     }
@@ -2168,10 +2168,10 @@ i = (i + 1);
     }
 #line 98 "std/cryptography/ct/module.ae"
     {
-        int _builder_ret = ct_eq(acc, 0);
+        int _ae_builder_ret = ct_eq(acc, 0);
 #line 98 "std/cryptography/ct/module.ae"
 #line 98 "std/cryptography/ct/module.ae"
-        return _builder_ret;
+        return _ae_builder_ret;
     }
 }
 
@@ -2181,19 +2181,19 @@ static inline AETHER_MAYBE_UNUSED void* ed25519_sha512(AetherSlice b) {
     const char* err = NULL;
     aether_unwind_track_str_place((const void*)&err, NULL);
 #line 42 "std/cryptography/ed25519/module.ae"
-    _tuple_ptr_string _tup0 = sha2_new(((const char*)&_ae_slit_f611536fffbffeeb));
-    void* ctx = _tup0._0;
-    { const char* _tmp_old = err; err = _tup0._1; aether_heap_str_free(_tmp_old); }
+    _tuple_ptr_string _ae_tup0 = sha2_new(((const char*)&_ae_slit_f611536fffbffeeb));
+    void* ctx = _ae_tup0._0;
+    { const char* _ae_tmp_old = err; err = _ae_tup0._1; aether_heap_str_free(_ae_tmp_old); }
 #line 43 "std/cryptography/ed25519/module.ae"
 if (!string_equals(err, ((const char*)&_ae_slit_cbf29ce484222325))) {
         {
 #line 44 "std/cryptography/ed25519/module.ae"
             {
-                void* _builder_ret = NULL;
+                void* _ae_builder_ret = NULL;
 #line 44 "std/cryptography/ed25519/module.ae"
                 /* deferred */ aether_unwind_forget((const void*)&err); aether_heap_str_free(err); err = NULL;
 #line 44 "std/cryptography/ed25519/module.ae"
-                return _builder_ret;
+                return _ae_builder_ret;
             }
         }
     }
@@ -2201,11 +2201,11 @@ if (!string_equals(err, ((const char*)&_ae_slit_cbf29ce484222325))) {
 sha2_update(ctx, b);
 #line 47 "std/cryptography/ed25519/module.ae"
     {
-        void* _builder_ret = sha2_final_bytes(ctx);
+        void* _ae_builder_ret = sha2_final_bytes(ctx);
 #line 47 "std/cryptography/ed25519/module.ae"
         /* deferred */ aether_unwind_forget((const void*)&err); aether_heap_str_free(err); err = NULL;
 #line 47 "std/cryptography/ed25519/module.ae"
-        return _builder_ret;
+        return _ae_builder_ret;
     }
     /* deferred */ aether_unwind_forget((const void*)&err); aether_heap_str_free(err); err = NULL;
 }
@@ -2218,9 +2218,9 @@ bytes_wipe_free(b);
 
 #line 56 "std/cryptography/ed25519/module.ae"
 static inline AETHER_MAYBE_UNUSED void ed25519_expand_seed(void* seed, void* a_le, void* prefix) {
-AetherSlice _ad_4; int _ad_4_j; void* _ad_r2; 
+AetherSlice _ae_ad_4; int _ae_ad_4_j; void* _ae_ad_r2; 
 #line 57 "std/cryptography/ed25519/module.ae"
-void* h = (_ad_4 = aether_slice_sub(bytes_view(seed), (int64_t)(0), (int64_t)(32), sizeof(unsigned char), "std/cryptography/ed25519/module.ae", 57), _ad_4_j = aether_slice_journal((const void*)&_ad_4, _ad_4, aether_slice_release_at), _ad_r2 = ed25519_sha512(_ad_4), aether_unwind_forget_tok(_ad_4_j, (const void*)&_ad_4), aether_slice_release_at((const void*)&_ad_4), _ad_r2);
+void* h = (_ae_ad_4 = aether_slice_sub(bytes_view(seed), (int64_t)(0), (int64_t)(32), sizeof(unsigned char), "std/cryptography/ed25519/module.ae", 57), _ae_ad_4_j = aether_slice_journal((const void*)&_ae_ad_4, _ae_ad_4, aether_slice_release_at), _ae_ad_r2 = ed25519_sha512(_ae_ad_4), aether_unwind_forget_tok(_ae_ad_4_j, (const void*)&_ae_ad_4), aether_slice_release_at((const void*)&_ae_ad_4), _ae_ad_r2);
 #line 58 "std/cryptography/ed25519/module.ae"
 bytes_copy_from_bytes(a_le, 0, h, 0, 32);
 #line 59 "std/cryptography/ed25519/module.ae"
@@ -2249,10 +2249,10 @@ ed25519_wipe_free(a_le);
 ed25519_wipe_free(prefix);
 #line 73 "std/cryptography/ed25519/module.ae"
     {
-        void* _builder_ret = pub;
+        void* _ae_builder_ret = pub;
 #line 73 "std/cryptography/ed25519/module.ae"
 #line 73 "std/cryptography/ed25519/module.ae"
-        return _builder_ret;
+        return _ae_builder_ret;
     }
 }
 
@@ -2267,10 +2267,10 @@ if ((aether_slice_len_int(msg)) < 0) {
     }
 #line 79 "std/cryptography/ed25519/module.ae"
     {
-        void* _builder_ret = ed25519_sign_with(seed, msg, NULL);
+        void* _ae_builder_ret = ed25519_sign_with(seed, msg, NULL);
 #line 79 "std/cryptography/ed25519/module.ae"
 #line 79 "std/cryptography/ed25519/module.ae"
-        return _builder_ret;
+        return _ae_builder_ret;
     }
 }
 
@@ -2330,9 +2330,9 @@ if (msg_len > 0) {
 bytes_copy_from_slice(rin, (zpad + 32), aether_slice_sub(msg, (int64_t)(0), (int64_t)(msg_len), sizeof(unsigned char), "std/cryptography/ed25519/module.ae", 118));
         }
     }
-AetherSlice _ad_5; int _ad_5_j; void* _ad_r3; 
+AetherSlice _ae_ad_5; int _ae_ad_5_j; void* _ae_ad_r3; 
 #line 119 "std/cryptography/ed25519/module.ae"
-void* rh = (_ad_5 = aether_slice_sub(bytes_view(rin), (int64_t)(0), (int64_t)(rin_len), sizeof(unsigned char), "std/cryptography/ed25519/module.ae", 119), _ad_5_j = aether_slice_journal((const void*)&_ad_5, _ad_5, aether_slice_release_at), _ad_r3 = ed25519_sha512(_ad_5), aether_unwind_forget_tok(_ad_5_j, (const void*)&_ad_5), aether_slice_release_at((const void*)&_ad_5), _ad_r3);
+void* rh = (_ae_ad_5 = aether_slice_sub(bytes_view(rin), (int64_t)(0), (int64_t)(rin_len), sizeof(unsigned char), "std/cryptography/ed25519/module.ae", 119), _ae_ad_5_j = aether_slice_journal((const void*)&_ae_ad_5, _ae_ad_5, aether_slice_release_at), _ae_ad_r3 = ed25519_sha512(_ae_ad_5), aether_unwind_forget_tok(_ae_ad_5_j, (const void*)&_ae_ad_5), aether_slice_release_at((const void*)&_ae_ad_5), _ae_ad_r3);
 #line 120 "std/cryptography/ed25519/module.ae"
 void* r = ecc_ed_reduce(ae_const_ecc_ED25519, rh);
 #line 121 "std/cryptography/ed25519/module.ae"
@@ -2351,9 +2351,9 @@ if (msg_len > 0) {
 bytes_copy_from_slice(kin, 64, aether_slice_sub(msg, (int64_t)(0), (int64_t)(msg_len), sizeof(unsigned char), "std/cryptography/ed25519/module.ae", 128));
         }
     }
-AetherSlice _ad_6; int _ad_6_j; void* _ad_r4; 
+AetherSlice _ae_ad_6; int _ae_ad_6_j; void* _ae_ad_r4; 
 #line 129 "std/cryptography/ed25519/module.ae"
-void* kh = (_ad_6 = aether_slice_sub(bytes_view(kin), (int64_t)(0), (int64_t)(kin_len), sizeof(unsigned char), "std/cryptography/ed25519/module.ae", 129), _ad_6_j = aether_slice_journal((const void*)&_ad_6, _ad_6, aether_slice_release_at), _ad_r4 = ed25519_sha512(_ad_6), aether_unwind_forget_tok(_ad_6_j, (const void*)&_ad_6), aether_slice_release_at((const void*)&_ad_6), _ad_r4);
+void* kh = (_ae_ad_6 = aether_slice_sub(bytes_view(kin), (int64_t)(0), (int64_t)(kin_len), sizeof(unsigned char), "std/cryptography/ed25519/module.ae", 129), _ae_ad_6_j = aether_slice_journal((const void*)&_ae_ad_6, _ae_ad_6, aether_slice_release_at), _ae_ad_r4 = ed25519_sha512(_ae_ad_6), aether_unwind_forget_tok(_ae_ad_6_j, (const void*)&_ae_ad_6), aether_slice_release_at((const void*)&_ae_ad_6), _ae_ad_r4);
 #line 130 "std/cryptography/ed25519/module.ae"
 void* k = ecc_ed_reduce(ae_const_ecc_ED25519, kh);
 #line 133 "std/cryptography/ed25519/module.ae"
@@ -2379,10 +2379,10 @@ bytes_wipe_free(k);
 bytes_wipe_free(s);
 #line 141 "std/cryptography/ed25519/module.ae"
     {
-        void* _builder_ret = sig;
+        void* _ae_builder_ret = sig;
 #line 141 "std/cryptography/ed25519/module.ae"
 #line 141 "std/cryptography/ed25519/module.ae"
-        return _builder_ret;
+        return _ae_builder_ret;
     }
 }
 
@@ -2406,10 +2406,10 @@ if ((aether_slice_len_int(sig)) < 0) {
 if (((aether_slice_len_int(sig)) != 64) || (public == NULL) || (bytes_length(public) != 32)) {
         {
             {
-                int _builder_ret = 0;
+                int _ae_builder_ret = 0;
 #line 149 "std/cryptography/ed25519/module.ae"
 #line 149 "std/cryptography/ed25519/module.ae"
-                return _builder_ret;
+                return _ae_builder_ret;
             }
         }
     }
@@ -2437,9 +2437,9 @@ if (msg_len > 0) {
 bytes_copy_from_slice(kin, 64, aether_slice_sub(msg, (int64_t)(0), (int64_t)(msg_len), sizeof(unsigned char), "std/cryptography/ed25519/module.ae", 161));
         }
     }
-AetherSlice _ad_7; int _ad_7_j; void* _ad_r5; 
+AetherSlice _ae_ad_7; int _ae_ad_7_j; void* _ae_ad_r5; 
 #line 162 "std/cryptography/ed25519/module.ae"
-void* kh = (_ad_7 = aether_slice_sub(bytes_view(kin), (int64_t)(0), (int64_t)(kin_len), sizeof(unsigned char), "std/cryptography/ed25519/module.ae", 162), _ad_7_j = aether_slice_journal((const void*)&_ad_7, _ad_7, aether_slice_release_at), _ad_r5 = ed25519_sha512(_ad_7), aether_unwind_forget_tok(_ad_7_j, (const void*)&_ad_7), aether_slice_release_at((const void*)&_ad_7), _ad_r5);
+void* kh = (_ae_ad_7 = aether_slice_sub(bytes_view(kin), (int64_t)(0), (int64_t)(kin_len), sizeof(unsigned char), "std/cryptography/ed25519/module.ae", 162), _ae_ad_7_j = aether_slice_journal((const void*)&_ae_ad_7, _ae_ad_7, aether_slice_release_at), _ae_ad_r5 = ed25519_sha512(_ae_ad_7), aether_unwind_forget_tok(_ae_ad_7_j, (const void*)&_ae_ad_7), aether_slice_release_at((const void*)&_ae_ad_7), _ae_ad_r5);
 #line 163 "std/cryptography/ed25519/module.ae"
 void* k = ecc_ed_reduce(ae_const_ecc_ED25519, kh);
 #line 165 "std/cryptography/ed25519/module.ae"
@@ -2452,10 +2452,10 @@ bytes_wipe_free(kh);
 bytes_wipe_free(k);
 #line 167 "std/cryptography/ed25519/module.ae"
     {
-        int _builder_ret = ok;
+        int _ae_builder_ret = ok;
 #line 167 "std/cryptography/ed25519/module.ae"
 #line 167 "std/cryptography/ed25519/module.ae"
-        return _builder_ret;
+        return _ae_builder_ret;
     }
 }
 
@@ -2468,10 +2468,10 @@ if (string_equals(algo, ((const char*)&_ae_slit_31c5f470214e1c5a))) {
         {
 #line 62 "std/cryptography/hmac/module.ae"
             {
-                int _builder_ret = 64;
+                int _ae_builder_ret = 64;
 #line 62 "std/cryptography/hmac/module.ae"
 #line 62 "std/cryptography/hmac/module.ae"
-                return _builder_ret;
+                return _ae_builder_ret;
             }
         }
 #line 63 "std/cryptography/hmac/module.ae"
@@ -2480,10 +2480,10 @@ if (string_equals(algo, ((const char*)&_ae_slit_31dd74702161d4bb))) {
             {
 #line 64 "std/cryptography/hmac/module.ae"
                 {
-                    int _builder_ret = 64;
+                    int _ae_builder_ret = 64;
 #line 64 "std/cryptography/hmac/module.ae"
 #line 64 "std/cryptography/hmac/module.ae"
-                    return _builder_ret;
+                    return _ae_builder_ret;
                 }
             }
 #line 65 "std/cryptography/hmac/module.ae"
@@ -2492,10 +2492,10 @@ if (string_equals(algo, ((const char*)&_ae_slit_f611536fffbffeeb))) {
                 {
 #line 66 "std/cryptography/hmac/module.ae"
                     {
-                        int _builder_ret = 128;
+                        int _ae_builder_ret = 128;
 #line 66 "std/cryptography/hmac/module.ae"
 #line 66 "std/cryptography/hmac/module.ae"
-                        return _builder_ret;
+                        return _ae_builder_ret;
                     }
                 }
 #line 67 "std/cryptography/hmac/module.ae"
@@ -2504,10 +2504,10 @@ if (string_equals(algo, ((const char*)&_ae_slit_28a53d701c009156))) {
                     {
 #line 68 "std/cryptography/hmac/module.ae"
                         {
-                            int _builder_ret = 128;
+                            int _ae_builder_ret = 128;
 #line 68 "std/cryptography/hmac/module.ae"
 #line 68 "std/cryptography/hmac/module.ae"
-                            return _builder_ret;
+                            return _ae_builder_ret;
                         }
                     }
 #line 69 "std/cryptography/hmac/module.ae"
@@ -2516,10 +2516,10 @@ if (string_equals(algo, ((const char*)&_ae_slit_1349a4c62916fe66))) {
                         {
 #line 70 "std/cryptography/hmac/module.ae"
                             {
-                                int _builder_ret = 128;
+                                int _ae_builder_ret = 128;
 #line 70 "std/cryptography/hmac/module.ae"
 #line 70 "std/cryptography/hmac/module.ae"
-                                return _builder_ret;
+                                return _ae_builder_ret;
                             }
                         }
 #line 71 "std/cryptography/hmac/module.ae"
@@ -2528,10 +2528,10 @@ if (string_equals(algo, ((const char*)&_ae_slit_135434c62920479b))) {
                             {
 #line 72 "std/cryptography/hmac/module.ae"
                                 {
-                                    int _builder_ret = 128;
+                                    int _ae_builder_ret = 128;
 #line 72 "std/cryptography/hmac/module.ae"
 #line 72 "std/cryptography/hmac/module.ae"
-                                    return _builder_ret;
+                                    return _ae_builder_ret;
                                 }
                             }
                         }
@@ -2542,10 +2542,10 @@ if (string_equals(algo, ((const char*)&_ae_slit_135434c62920479b))) {
     }
 #line 74 "std/cryptography/hmac/module.ae"
     {
-        int _builder_ret = 0;
+        int _ae_builder_ret = 0;
 #line 74 "std/cryptography/hmac/module.ae"
 #line 74 "std/cryptography/hmac/module.ae"
-        return _builder_ret;
+        return _ae_builder_ret;
     }
 }
 
@@ -2579,9 +2579,9 @@ j = (j + 1);
 if (key_len > block_size) {
         {
 #line 93 "std/cryptography/hmac/module.ae"
-            _tuple_ptr_string _tup1 = sha2_new(algo);
-            void* hctx = _tup1._0;
-            { const char* _tmp_old = herr; herr = _tup1._1; aether_heap_str_free(_tmp_old); }
+            _tuple_ptr_string _ae_tup1 = sha2_new(algo);
+            void* hctx = _ae_tup1._0;
+            { const char* _ae_tmp_old = herr; herr = _ae_tup1._1; aether_heap_str_free(_ae_tmp_old); }
 #line 94 "std/cryptography/hmac/module.ae"
 if (!string_equals(herr, ((const char*)&_ae_slit_cbf29ce484222325))) {
                 {
@@ -2589,11 +2589,11 @@ if (!string_equals(herr, ((const char*)&_ae_slit_cbf29ce484222325))) {
 bytes_wipe_free(k0);
 #line 96 "std/cryptography/hmac/module.ae"
                     {
-                        void* _builder_ret = NULL;
+                        void* _ae_builder_ret = NULL;
 #line 96 "std/cryptography/hmac/module.ae"
                         /* deferred */ aether_unwind_forget((const void*)&herr); aether_heap_str_free(herr); herr = NULL;
 #line 96 "std/cryptography/hmac/module.ae"
-                        return _builder_ret;
+                        return _ae_builder_ret;
                     }
                 }
             }
@@ -2633,11 +2633,11 @@ i = (i + 1);
     }
 #line 114 "std/cryptography/hmac/module.ae"
     {
-        void* _builder_ret = k0;
+        void* _ae_builder_ret = k0;
 #line 114 "std/cryptography/hmac/module.ae"
         /* deferred */ aether_unwind_forget((const void*)&herr); aether_heap_str_free(herr); herr = NULL;
 #line 114 "std/cryptography/hmac/module.ae"
-        return _builder_ret;
+        return _ae_builder_ret;
     }
     /* deferred */ aether_unwind_forget((const void*)&herr); aether_heap_str_free(herr); herr = NULL;
 }
@@ -2673,9 +2673,9 @@ j = (j + 1);
 if (key_len > block_size) {
         {
 #line 93 "std/cryptography/hmac/module.ae"
-            _tuple_ptr_string _tup2 = sha2_new(algo);
-            void* hctx = _tup2._0;
-            { const char* _tmp_old = herr; herr = _tup2._1; aether_heap_str_free(_tmp_old); }
+            _tuple_ptr_string _ae_tup2 = sha2_new(algo);
+            void* hctx = _ae_tup2._0;
+            { const char* _ae_tmp_old = herr; herr = _ae_tup2._1; aether_heap_str_free(_ae_tmp_old); }
 #line 94 "std/cryptography/hmac/module.ae"
 if (!string_equals(herr, ((const char*)&_ae_slit_cbf29ce484222325))) {
                 {
@@ -2683,11 +2683,11 @@ if (!string_equals(herr, ((const char*)&_ae_slit_cbf29ce484222325))) {
 bytes_wipe_free(k0);
 #line 96 "std/cryptography/hmac/module.ae"
                     {
-                        void* _builder_ret = NULL;
+                        void* _ae_builder_ret = NULL;
 #line 96 "std/cryptography/hmac/module.ae"
                         /* deferred */ aether_unwind_forget((const void*)&herr); aether_heap_str_free(herr); herr = NULL;
 #line 96 "std/cryptography/hmac/module.ae"
-                        return _builder_ret;
+                        return _ae_builder_ret;
                     }
                 }
             }
@@ -2727,11 +2727,11 @@ i = (i + 1);
     }
 #line 114 "std/cryptography/hmac/module.ae"
     {
-        void* _builder_ret = k0;
+        void* _ae_builder_ret = k0;
 #line 114 "std/cryptography/hmac/module.ae"
         /* deferred */ aether_unwind_forget((const void*)&herr); aether_heap_str_free(herr); herr = NULL;
 #line 114 "std/cryptography/hmac/module.ae"
-        return _builder_ret;
+        return _ae_builder_ret;
     }
     /* deferred */ aether_unwind_forget((const void*)&herr); aether_heap_str_free(herr); herr = NULL;
 }
@@ -2747,11 +2747,11 @@ if (bs == 0) {
         {
 #line 124 "std/cryptography/hmac/module.ae"
             {
-                _tuple_ptr_string _builder_ret = (_tuple_ptr_string){NULL, ((const char*)&_ae_slit_049a4de10bff2ed8)};
+                _tuple_ptr_string _ae_builder_ret = (_tuple_ptr_string){NULL, ((const char*)&_ae_slit_049a4de10bff2ed8)};
 #line 124 "std/cryptography/hmac/module.ae"
                 /* deferred */ aether_unwind_forget((const void*)&ierr); aether_heap_str_free(ierr); ierr = NULL;
 #line 124 "std/cryptography/hmac/module.ae"
-                return _builder_ret;
+                return _ae_builder_ret;
             }
         }
     }
@@ -2762,11 +2762,11 @@ if (ctx == NULL) {
         {
 #line 128 "std/cryptography/hmac/module.ae"
             {
-                _tuple_ptr_string _builder_ret = (_tuple_ptr_string){NULL, ((const char*)&_ae_slit_b9e086e32551d9d4)};
+                _tuple_ptr_string _ae_builder_ret = (_tuple_ptr_string){NULL, ((const char*)&_ae_slit_b9e086e32551d9d4)};
 #line 128 "std/cryptography/hmac/module.ae"
                 /* deferred */ aether_unwind_forget((const void*)&ierr); aether_heap_str_free(ierr); ierr = NULL;
 #line 128 "std/cryptography/hmac/module.ae"
-                return _builder_ret;
+                return _ae_builder_ret;
             }
         }
     }
@@ -2781,11 +2781,11 @@ mem_wipe(ctx, ((int)sizeof(struct hmac_HmacCtx)));
 free((void*)ctx);
 #line 134 "std/cryptography/hmac/module.ae"
             {
-                _tuple_ptr_string _builder_ret = (_tuple_ptr_string){NULL, ((const char*)&_ae_slit_049a4de10bff2ed8)};
+                _tuple_ptr_string _ae_builder_ret = (_tuple_ptr_string){NULL, ((const char*)&_ae_slit_049a4de10bff2ed8)};
 #line 134 "std/cryptography/hmac/module.ae"
                 /* deferred */ aether_unwind_forget((const void*)&ierr); aether_heap_str_free(ierr); ierr = NULL;
 #line 134 "std/cryptography/hmac/module.ae"
-                return _builder_ret;
+                return _ae_builder_ret;
             }
         }
     }
@@ -2811,9 +2811,9 @@ i = (i + 1);
 #line 147 "std/cryptography/hmac/module.ae"
 bytes_wipe_free(k0);
 #line 150 "std/cryptography/hmac/module.ae"
-    _tuple_ptr_string _tup3 = sha2_new(algo);
-    void* inner = _tup3._0;
-    { const char* _tmp_old = ierr; ierr = _tup3._1; aether_heap_str_free(_tmp_old); }
+    _tuple_ptr_string _ae_tup3 = sha2_new(algo);
+    void* inner = _ae_tup3._0;
+    { const char* _ae_tmp_old = ierr; ierr = _ae_tup3._1; aether_heap_str_free(_ae_tmp_old); }
 #line 151 "std/cryptography/hmac/module.ae"
 if (!string_equals(ierr, ((const char*)&_ae_slit_cbf29ce484222325))) {
         {
@@ -2827,17 +2827,17 @@ mem_wipe(ctx, ((int)sizeof(struct hmac_HmacCtx)));
 free((void*)ctx);
 #line 156 "std/cryptography/hmac/module.ae"
             {
-                _tuple_ptr_string _builder_ret = (_tuple_ptr_string){NULL, aether_uniform_heap_str((const char*)(ierr), 0)};
+                _tuple_ptr_string _ae_builder_ret = (_tuple_ptr_string){NULL, aether_uniform_heap_str((const char*)(ierr), 0)};
 #line 156 "std/cryptography/hmac/module.ae"
                 /* deferred */ aether_unwind_forget((const void*)&ierr); aether_heap_str_free(ierr); ierr = NULL;
 #line 156 "std/cryptography/hmac/module.ae"
-                return _builder_ret;
+                return _ae_builder_ret;
             }
         }
     }
-AetherSlice _ad_8; int _ad_8_j; 
+AetherSlice _ae_ad_8; int _ae_ad_8_j; 
 #line 158 "std/cryptography/hmac/module.ae"
-(_ad_8 = aether_slice_sub(bytes_view(ipad), (int64_t)(0), (int64_t)(bs), sizeof(unsigned char), "std/cryptography/hmac/module.ae", 158), _ad_8_j = aether_slice_journal((const void*)&_ad_8, _ad_8, aether_slice_release_at), sha2_update(inner, _ad_8), aether_unwind_forget_tok(_ad_8_j, (const void*)&_ad_8), aether_slice_release_at((const void*)&_ad_8));
+(_ae_ad_8 = aether_slice_sub(bytes_view(ipad), (int64_t)(0), (int64_t)(bs), sizeof(unsigned char), "std/cryptography/hmac/module.ae", 158), _ae_ad_8_j = aether_slice_journal((const void*)&_ae_ad_8, _ae_ad_8, aether_slice_release_at), sha2_update(inner, _ae_ad_8), aether_unwind_forget_tok(_ae_ad_8_j, (const void*)&_ae_ad_8), aether_slice_release_at((const void*)&_ae_ad_8));
 #line 159 "std/cryptography/hmac/module.ae"
 bytes_wipe_free(ipad);
 #line 161 "std/cryptography/hmac/module.ae"
@@ -2847,16 +2847,16 @@ bytes_wipe_free(ipad);
 #line 163 "std/cryptography/hmac/module.ae"
 (ctx->block_size = bs);
 #line 164 "std/cryptography/hmac/module.ae"
-    { const char* _tmp_old = ctx->algo; ctx->algo = aether_uniform_heap_str((const char*)(algo), 0); aether_heap_str_free(_tmp_old); aether_string_publish(ctx->algo); }
+    { const char* _ae_tmp_old = ctx->algo; ctx->algo = aether_uniform_heap_str((const char*)(algo), 0); aether_heap_str_free(_ae_tmp_old); aether_string_publish(ctx->algo); }
 #line 165 "std/cryptography/hmac/module.ae"
 (ctx->digest_len = 0);
 #line 166 "std/cryptography/hmac/module.ae"
     {
-        _tuple_ptr_string _builder_ret = (_tuple_ptr_string){ctx, ((const char*)&_ae_slit_cbf29ce484222325)};
+        _tuple_ptr_string _ae_builder_ret = (_tuple_ptr_string){ctx, ((const char*)&_ae_slit_cbf29ce484222325)};
 #line 166 "std/cryptography/hmac/module.ae"
         /* deferred */ aether_unwind_forget((const void*)&ierr); aether_heap_str_free(ierr); ierr = NULL;
 #line 166 "std/cryptography/hmac/module.ae"
-        return _builder_ret;
+        return _ae_builder_ret;
     }
     /* deferred */ aether_unwind_forget((const void*)&ierr); aether_heap_str_free(ierr); ierr = NULL;
 }
@@ -2888,11 +2888,11 @@ void* inner_digest = sha2_final_bytes(c->inner);
 (c->inner = NULL);
 #line 184 "std/cryptography/hmac/module.ae"
 int idl = bytes_length(inner_digest);
-char* _ad_9; int _ad_9_j; _tuple_ptr_string _ad_r6; 
+char* _ae_ad_9; int _ae_ad_9_j; _tuple_ptr_string _ae_ad_r6; 
 #line 186 "std/cryptography/hmac/module.ae"
-    _tuple_ptr_string _tup4 = (_ad_9 = (char*)aether_uniform_heap_str((const char*)(c->algo), 0), _ad_9_j = aether_unwind_track_str_place((const void*)&_ad_9, NULL), _ad_r6 = sha2_new(_ad_9), aether_unwind_forget_tok(_ad_9_j, (const void*)&_ad_9), aether_heap_str_free(_ad_9), _ad_r6);
-    void* outer = _tup4._0;
-    { const char* _tmp_old = oerr; oerr = _tup4._1; aether_heap_str_free(_tmp_old); }
+    _tuple_ptr_string _ae_tup4 = (_ae_ad_9 = (char*)aether_uniform_heap_str((const char*)(c->algo), 0), _ae_ad_9_j = aether_unwind_track_str_place((const void*)&_ae_ad_9, NULL), _ae_ad_r6 = sha2_new(_ae_ad_9), aether_unwind_forget_tok(_ae_ad_9_j, (const void*)&_ae_ad_9), aether_heap_str_free(_ae_ad_9), _ae_ad_r6);
+    void* outer = _ae_tup4._0;
+    { const char* _ae_tmp_old = oerr; oerr = _ae_tup4._1; aether_heap_str_free(_ae_tmp_old); }
 #line 187 "std/cryptography/hmac/module.ae"
 if (!string_equals(oerr, ((const char*)&_ae_slit_cbf29ce484222325))) {
         {
@@ -2901,27 +2901,27 @@ bytes_wipe_free(inner_digest);
 #line 189 "std/cryptography/hmac/module.ae"
 bytes_wipe_free(c->opad);
 #line 190 "std/cryptography/hmac/module.ae"
-            { const char* _tmp_old = c->algo; c->algo = ((const char*)&_ae_slit_cbf29ce484222325); aether_heap_str_free(_tmp_old); aether_string_publish(c->algo); }
+            { const char* _ae_tmp_old = c->algo; c->algo = ((const char*)&_ae_slit_cbf29ce484222325); aether_heap_str_free(_ae_tmp_old); aether_string_publish(c->algo); }
 #line 191 "std/cryptography/hmac/module.ae"
 mem_wipe(ctx, ((int)sizeof(struct hmac_HmacCtx)));
 #line 192 "std/cryptography/hmac/module.ae"
 free((void*)ctx);
 #line 193 "std/cryptography/hmac/module.ae"
             {
-                void* _builder_ret = NULL;
+                void* _ae_builder_ret = NULL;
 #line 193 "std/cryptography/hmac/module.ae"
                 /* deferred */ aether_unwind_forget((const void*)&oerr); aether_heap_str_free(oerr); oerr = NULL;
 #line 193 "std/cryptography/hmac/module.ae"
-                return _builder_ret;
+                return _ae_builder_ret;
             }
         }
     }
-AetherSlice _ad_10; int _ad_10_j; 
+AetherSlice _ae_ad_10; int _ae_ad_10_j; 
 #line 195 "std/cryptography/hmac/module.ae"
-(_ad_10 = aether_slice_sub(bytes_view(c->opad), (int64_t)(0), (int64_t)(c->block_size), sizeof(unsigned char), "std/cryptography/hmac/module.ae", 195), _ad_10_j = aether_slice_journal((const void*)&_ad_10, _ad_10, aether_slice_release_at), sha2_update(outer, _ad_10), aether_unwind_forget_tok(_ad_10_j, (const void*)&_ad_10), aether_slice_release_at((const void*)&_ad_10));
-AetherSlice _ad_11; int _ad_11_j; 
+(_ae_ad_10 = aether_slice_sub(bytes_view(c->opad), (int64_t)(0), (int64_t)(c->block_size), sizeof(unsigned char), "std/cryptography/hmac/module.ae", 195), _ae_ad_10_j = aether_slice_journal((const void*)&_ae_ad_10, _ae_ad_10, aether_slice_release_at), sha2_update(outer, _ae_ad_10), aether_unwind_forget_tok(_ae_ad_10_j, (const void*)&_ae_ad_10), aether_slice_release_at((const void*)&_ae_ad_10));
+AetherSlice _ae_ad_11; int _ae_ad_11_j; 
 #line 196 "std/cryptography/hmac/module.ae"
-(_ad_11 = aether_slice_sub(bytes_view(inner_digest), (int64_t)(0), (int64_t)(idl), sizeof(unsigned char), "std/cryptography/hmac/module.ae", 196), _ad_11_j = aether_slice_journal((const void*)&_ad_11, _ad_11, aether_slice_release_at), sha2_update(outer, _ad_11), aether_unwind_forget_tok(_ad_11_j, (const void*)&_ad_11), aether_slice_release_at((const void*)&_ad_11));
+(_ae_ad_11 = aether_slice_sub(bytes_view(inner_digest), (int64_t)(0), (int64_t)(idl), sizeof(unsigned char), "std/cryptography/hmac/module.ae", 196), _ae_ad_11_j = aether_slice_journal((const void*)&_ae_ad_11, _ae_ad_11, aether_slice_release_at), sha2_update(outer, _ae_ad_11), aether_unwind_forget_tok(_ae_ad_11_j, (const void*)&_ae_ad_11), aether_slice_release_at((const void*)&_ae_ad_11));
 #line 197 "std/cryptography/hmac/module.ae"
 bytes_wipe_free(inner_digest);
 #line 198 "std/cryptography/hmac/module.ae"
@@ -2931,18 +2931,18 @@ bytes_wipe_free(c->opad);
 #line 201 "std/cryptography/hmac/module.ae"
 (c->opad = NULL);
 #line 202 "std/cryptography/hmac/module.ae"
-    { const char* _tmp_old = c->algo; c->algo = ((const char*)&_ae_slit_cbf29ce484222325); aether_heap_str_free(_tmp_old); aether_string_publish(c->algo); }
+    { const char* _ae_tmp_old = c->algo; c->algo = ((const char*)&_ae_slit_cbf29ce484222325); aether_heap_str_free(_ae_tmp_old); aether_string_publish(c->algo); }
 #line 203 "std/cryptography/hmac/module.ae"
 mem_wipe(ctx, ((int)sizeof(struct hmac_HmacCtx)));
 #line 204 "std/cryptography/hmac/module.ae"
 free((void*)ctx);
 #line 205 "std/cryptography/hmac/module.ae"
     {
-        void* _builder_ret = result;
+        void* _ae_builder_ret = result;
 #line 205 "std/cryptography/hmac/module.ae"
         /* deferred */ aether_unwind_forget((const void*)&oerr); aether_heap_str_free(oerr); oerr = NULL;
 #line 205 "std/cryptography/hmac/module.ae"
-        return _builder_ret;
+        return _ae_builder_ret;
     }
     /* deferred */ aether_unwind_forget((const void*)&oerr); aether_heap_str_free(oerr); oerr = NULL;
 }
@@ -2952,19 +2952,19 @@ static inline AETHER_MAYBE_UNUSED void* hmac_hmac_bytes(const char* algo, Aether
     const char* err = NULL;
     aether_unwind_track_str_place((const void*)&err, NULL);
 #line 243 "std/cryptography/hmac/module.ae"
-    _tuple_ptr_string _tup5 = hmac_new(algo, key);
-    void* ctx = _tup5._0;
-    { const char* _tmp_old = err; err = _tup5._1; aether_heap_str_free(_tmp_old); }
+    _tuple_ptr_string _ae_tup5 = hmac_new(algo, key);
+    void* ctx = _ae_tup5._0;
+    { const char* _ae_tmp_old = err; err = _ae_tup5._1; aether_heap_str_free(_ae_tmp_old); }
 #line 244 "std/cryptography/hmac/module.ae"
 if (!string_equals(err, ((const char*)&_ae_slit_cbf29ce484222325))) {
         {
 #line 245 "std/cryptography/hmac/module.ae"
             {
-                void* _builder_ret = NULL;
+                void* _ae_builder_ret = NULL;
 #line 245 "std/cryptography/hmac/module.ae"
                 /* deferred */ aether_unwind_forget((const void*)&err); aether_heap_str_free(err); err = NULL;
 #line 245 "std/cryptography/hmac/module.ae"
-                return _builder_ret;
+                return _ae_builder_ret;
             }
         }
     }
@@ -2972,11 +2972,11 @@ if (!string_equals(err, ((const char*)&_ae_slit_cbf29ce484222325))) {
 hmac_update(ctx, msg);
 #line 248 "std/cryptography/hmac/module.ae"
     {
-        void* _builder_ret = hmac_final_bytes(ctx);
+        void* _ae_builder_ret = hmac_final_bytes(ctx);
 #line 248 "std/cryptography/hmac/module.ae"
         /* deferred */ aether_unwind_forget((const void*)&err); aether_heap_str_free(err); err = NULL;
 #line 248 "std/cryptography/hmac/module.ae"
-        return _builder_ret;
+        return _ae_builder_ret;
     }
     /* deferred */ aether_unwind_forget((const void*)&err); aether_heap_str_free(err); err = NULL;
 }
@@ -2985,10 +2985,10 @@ hmac_update(ctx, msg);
 static inline AETHER_MAYBE_UNUSED void* hmac_hmac_sha256(AetherSlice key, AetherSlice msg) {
 #line 261 "std/cryptography/hmac/module.ae"
     {
-        void* _builder_ret = hmac_hmac_bytes(((const char*)&_ae_slit_31c5f470214e1c5a), key, msg);
+        void* _ae_builder_ret = hmac_hmac_bytes(((const char*)&_ae_slit_31c5f470214e1c5a), key, msg);
 #line 261 "std/cryptography/hmac/module.ae"
 #line 261 "std/cryptography/hmac/module.ae"
-        return _builder_ret;
+        return _ae_builder_ret;
     }
 }
 
@@ -2996,58 +2996,58 @@ static inline AETHER_MAYBE_UNUSED void* hmac_hmac_sha256(AetherSlice key, Aether
 static inline AETHER_MAYBE_UNUSED int64_t sha2_m32(int64_t x) {
 #line 118 "std/cryptography/sha2/module.ae"
     {
-        int64_t _builder_ret = (x & 0xFFFFFFFF);
+        int64_t _ae_builder_ret = (x & 0xFFFFFFFF);
 #line 118 "std/cryptography/sha2/module.ae"
 #line 118 "std/cryptography/sha2/module.ae"
-        return _builder_ret;
+        return _ae_builder_ret;
     }
 }
 
 #line 127 "std/cryptography/sha2/module.ae"
 static inline AETHER_MAYBE_UNUSED int64_t sha2_theta0_256(int64_t x) {
-_AE_C11_ONLY(int _eo2;) _AE_C11_ONLY(int64_t _eo3;) 
+_AE_C11_ONLY(int _ae_eo2;) _AE_C11_ONLY(int64_t _ae_eo3;) 
 #line 128 "std/cryptography/sha2/module.ae"
     {
-        int64_t _builder_ret = (_AE_SEQ_OPEN _AE_SEQ_LET(_eo2) (bits_rotr32(x, 7)) _AE_SEQ_NEXT _AE_SEQ_LET(_eo3) (((int64_t)_eo2 ^ (int64_t)bits_rotr32(x, 18))) _AE_SEQ_NEXT (_eo3 ^ (int64_t)bits_lsr32(x, 3)) _AE_SEQ_CLOSE & 0xFFFFFFFF);
+        int64_t _ae_builder_ret = (_AE_SEQ_OPEN _AE_SEQ_LET(_ae_eo2) (bits_rotr32(x, 7)) _AE_SEQ_NEXT _AE_SEQ_LET(_ae_eo3) (((int64_t)_ae_eo2 ^ (int64_t)bits_rotr32(x, 18))) _AE_SEQ_NEXT (_ae_eo3 ^ (int64_t)bits_lsr32(x, 3)) _AE_SEQ_CLOSE & 0xFFFFFFFF);
 #line 128 "std/cryptography/sha2/module.ae"
 #line 128 "std/cryptography/sha2/module.ae"
-        return _builder_ret;
+        return _ae_builder_ret;
     }
 }
 
 #line 130 "std/cryptography/sha2/module.ae"
 static inline AETHER_MAYBE_UNUSED int64_t sha2_theta1_256(int64_t x) {
-_AE_C11_ONLY(int _eo4;) _AE_C11_ONLY(int64_t _eo5;) 
+_AE_C11_ONLY(int _ae_eo4;) _AE_C11_ONLY(int64_t _ae_eo5;) 
 #line 131 "std/cryptography/sha2/module.ae"
     {
-        int64_t _builder_ret = (_AE_SEQ_OPEN _AE_SEQ_LET(_eo4) (bits_rotr32(x, 17)) _AE_SEQ_NEXT _AE_SEQ_LET(_eo5) (((int64_t)_eo4 ^ (int64_t)bits_rotr32(x, 19))) _AE_SEQ_NEXT (_eo5 ^ (int64_t)bits_lsr32(x, 10)) _AE_SEQ_CLOSE & 0xFFFFFFFF);
+        int64_t _ae_builder_ret = (_AE_SEQ_OPEN _AE_SEQ_LET(_ae_eo4) (bits_rotr32(x, 17)) _AE_SEQ_NEXT _AE_SEQ_LET(_ae_eo5) (((int64_t)_ae_eo4 ^ (int64_t)bits_rotr32(x, 19))) _AE_SEQ_NEXT (_ae_eo5 ^ (int64_t)bits_lsr32(x, 10)) _AE_SEQ_CLOSE & 0xFFFFFFFF);
 #line 131 "std/cryptography/sha2/module.ae"
 #line 131 "std/cryptography/sha2/module.ae"
-        return _builder_ret;
+        return _ae_builder_ret;
     }
 }
 
 #line 133 "std/cryptography/sha2/module.ae"
 static inline AETHER_MAYBE_UNUSED int64_t sha2_sum0_256(int64_t x) {
-_AE_C11_ONLY(int _eo6;) _AE_C11_ONLY(int64_t _eo7;) 
+_AE_C11_ONLY(int _ae_eo6;) _AE_C11_ONLY(int64_t _ae_eo7;) 
 #line 134 "std/cryptography/sha2/module.ae"
     {
-        int64_t _builder_ret = (_AE_SEQ_OPEN _AE_SEQ_LET(_eo6) (bits_rotr32(x, 2)) _AE_SEQ_NEXT _AE_SEQ_LET(_eo7) (((int64_t)_eo6 ^ (int64_t)bits_rotr32(x, 13))) _AE_SEQ_NEXT (_eo7 ^ (int64_t)bits_rotr32(x, 22)) _AE_SEQ_CLOSE & 0xFFFFFFFF);
+        int64_t _ae_builder_ret = (_AE_SEQ_OPEN _AE_SEQ_LET(_ae_eo6) (bits_rotr32(x, 2)) _AE_SEQ_NEXT _AE_SEQ_LET(_ae_eo7) (((int64_t)_ae_eo6 ^ (int64_t)bits_rotr32(x, 13))) _AE_SEQ_NEXT (_ae_eo7 ^ (int64_t)bits_rotr32(x, 22)) _AE_SEQ_CLOSE & 0xFFFFFFFF);
 #line 134 "std/cryptography/sha2/module.ae"
 #line 134 "std/cryptography/sha2/module.ae"
-        return _builder_ret;
+        return _ae_builder_ret;
     }
 }
 
 #line 136 "std/cryptography/sha2/module.ae"
 static inline AETHER_MAYBE_UNUSED int64_t sha2_sum1_256(int64_t x) {
-_AE_C11_ONLY(int _eo8;) _AE_C11_ONLY(int64_t _eo9;) 
+_AE_C11_ONLY(int _ae_eo8;) _AE_C11_ONLY(int64_t _ae_eo9;) 
 #line 137 "std/cryptography/sha2/module.ae"
     {
-        int64_t _builder_ret = (_AE_SEQ_OPEN _AE_SEQ_LET(_eo8) (bits_rotr32(x, 6)) _AE_SEQ_NEXT _AE_SEQ_LET(_eo9) (((int64_t)_eo8 ^ (int64_t)bits_rotr32(x, 11))) _AE_SEQ_NEXT (_eo9 ^ (int64_t)bits_rotr32(x, 25)) _AE_SEQ_CLOSE & 0xFFFFFFFF);
+        int64_t _ae_builder_ret = (_AE_SEQ_OPEN _AE_SEQ_LET(_ae_eo8) (bits_rotr32(x, 6)) _AE_SEQ_NEXT _AE_SEQ_LET(_ae_eo9) (((int64_t)_ae_eo8 ^ (int64_t)bits_rotr32(x, 11))) _AE_SEQ_NEXT (_ae_eo9 ^ (int64_t)bits_rotr32(x, 25)) _AE_SEQ_CLOSE & 0xFFFFFFFF);
 #line 137 "std/cryptography/sha2/module.ae"
 #line 137 "std/cryptography/sha2/module.ae"
-        return _builder_ret;
+        return _ae_builder_ret;
     }
 }
 
@@ -3055,10 +3055,10 @@ _AE_C11_ONLY(int _eo8;) _AE_C11_ONLY(int64_t _eo9;)
 static inline AETHER_MAYBE_UNUSED int64_t sha2_ch32(int64_t x, int64_t y, int64_t z) {
 #line 140 "std/cryptography/sha2/module.ae"
     {
-        int64_t _builder_ret = (((x & y) ^ ((~(x)) & z)) & 0xFFFFFFFF);
+        int64_t _ae_builder_ret = (((x & y) ^ ((~(x)) & z)) & 0xFFFFFFFF);
 #line 140 "std/cryptography/sha2/module.ae"
 #line 140 "std/cryptography/sha2/module.ae"
-        return _builder_ret;
+        return _ae_builder_ret;
     }
 }
 
@@ -3066,58 +3066,58 @@ static inline AETHER_MAYBE_UNUSED int64_t sha2_ch32(int64_t x, int64_t y, int64_
 static inline AETHER_MAYBE_UNUSED int64_t sha2_maj32(int64_t x, int64_t y, int64_t z) {
 #line 143 "std/cryptography/sha2/module.ae"
     {
-        int64_t _builder_ret = (((x & y) ^ (x & z) ^ (y & z)) & 0xFFFFFFFF);
+        int64_t _ae_builder_ret = (((x & y) ^ (x & z) ^ (y & z)) & 0xFFFFFFFF);
 #line 143 "std/cryptography/sha2/module.ae"
 #line 143 "std/cryptography/sha2/module.ae"
-        return _builder_ret;
+        return _ae_builder_ret;
     }
 }
 
 #line 147 "std/cryptography/sha2/module.ae"
 static inline AETHER_MAYBE_UNUSED int64_t sha2_sigma0_512(int64_t x) {
-_AE_C11_ONLY(int64_t _eo10;) _AE_C11_ONLY(int64_t _eo11;) 
+_AE_C11_ONLY(int64_t _ae_eo10;) _AE_C11_ONLY(int64_t _ae_eo11;) 
 #line 148 "std/cryptography/sha2/module.ae"
     {
-        int64_t _builder_ret = _AE_SEQ_OPEN _AE_SEQ_LET(_eo10) (bits_rotr64(x, 1)) _AE_SEQ_NEXT _AE_SEQ_LET(_eo11) ((_eo10 ^ bits_rotr64(x, 8))) _AE_SEQ_NEXT (_eo11 ^ bits_lsr64(x, 7)) _AE_SEQ_CLOSE;
+        int64_t _ae_builder_ret = _AE_SEQ_OPEN _AE_SEQ_LET(_ae_eo10) (bits_rotr64(x, 1)) _AE_SEQ_NEXT _AE_SEQ_LET(_ae_eo11) ((_ae_eo10 ^ bits_rotr64(x, 8))) _AE_SEQ_NEXT (_ae_eo11 ^ bits_lsr64(x, 7)) _AE_SEQ_CLOSE;
 #line 148 "std/cryptography/sha2/module.ae"
 #line 148 "std/cryptography/sha2/module.ae"
-        return _builder_ret;
+        return _ae_builder_ret;
     }
 }
 
 #line 150 "std/cryptography/sha2/module.ae"
 static inline AETHER_MAYBE_UNUSED int64_t sha2_sigma1_512(int64_t x) {
-_AE_C11_ONLY(int64_t _eo12;) _AE_C11_ONLY(int64_t _eo13;) 
+_AE_C11_ONLY(int64_t _ae_eo12;) _AE_C11_ONLY(int64_t _ae_eo13;) 
 #line 151 "std/cryptography/sha2/module.ae"
     {
-        int64_t _builder_ret = _AE_SEQ_OPEN _AE_SEQ_LET(_eo12) (bits_rotr64(x, 19)) _AE_SEQ_NEXT _AE_SEQ_LET(_eo13) ((_eo12 ^ bits_rotr64(x, 61))) _AE_SEQ_NEXT (_eo13 ^ bits_lsr64(x, 6)) _AE_SEQ_CLOSE;
+        int64_t _ae_builder_ret = _AE_SEQ_OPEN _AE_SEQ_LET(_ae_eo12) (bits_rotr64(x, 19)) _AE_SEQ_NEXT _AE_SEQ_LET(_ae_eo13) ((_ae_eo12 ^ bits_rotr64(x, 61))) _AE_SEQ_NEXT (_ae_eo13 ^ bits_lsr64(x, 6)) _AE_SEQ_CLOSE;
 #line 151 "std/cryptography/sha2/module.ae"
 #line 151 "std/cryptography/sha2/module.ae"
-        return _builder_ret;
+        return _ae_builder_ret;
     }
 }
 
 #line 153 "std/cryptography/sha2/module.ae"
 static inline AETHER_MAYBE_UNUSED int64_t sha2_sum0_512(int64_t x) {
-_AE_C11_ONLY(int64_t _eo14;) _AE_C11_ONLY(int64_t _eo15;) 
+_AE_C11_ONLY(int64_t _ae_eo14;) _AE_C11_ONLY(int64_t _ae_eo15;) 
 #line 154 "std/cryptography/sha2/module.ae"
     {
-        int64_t _builder_ret = _AE_SEQ_OPEN _AE_SEQ_LET(_eo14) (bits_rotr64(x, 28)) _AE_SEQ_NEXT _AE_SEQ_LET(_eo15) ((_eo14 ^ bits_rotr64(x, 34))) _AE_SEQ_NEXT (_eo15 ^ bits_rotr64(x, 39)) _AE_SEQ_CLOSE;
+        int64_t _ae_builder_ret = _AE_SEQ_OPEN _AE_SEQ_LET(_ae_eo14) (bits_rotr64(x, 28)) _AE_SEQ_NEXT _AE_SEQ_LET(_ae_eo15) ((_ae_eo14 ^ bits_rotr64(x, 34))) _AE_SEQ_NEXT (_ae_eo15 ^ bits_rotr64(x, 39)) _AE_SEQ_CLOSE;
 #line 154 "std/cryptography/sha2/module.ae"
 #line 154 "std/cryptography/sha2/module.ae"
-        return _builder_ret;
+        return _ae_builder_ret;
     }
 }
 
 #line 156 "std/cryptography/sha2/module.ae"
 static inline AETHER_MAYBE_UNUSED int64_t sha2_sum1_512(int64_t x) {
-_AE_C11_ONLY(int64_t _eo16;) _AE_C11_ONLY(int64_t _eo17;) 
+_AE_C11_ONLY(int64_t _ae_eo16;) _AE_C11_ONLY(int64_t _ae_eo17;) 
 #line 157 "std/cryptography/sha2/module.ae"
     {
-        int64_t _builder_ret = _AE_SEQ_OPEN _AE_SEQ_LET(_eo16) (bits_rotr64(x, 14)) _AE_SEQ_NEXT _AE_SEQ_LET(_eo17) ((_eo16 ^ bits_rotr64(x, 18))) _AE_SEQ_NEXT (_eo17 ^ bits_rotr64(x, 41)) _AE_SEQ_CLOSE;
+        int64_t _ae_builder_ret = _AE_SEQ_OPEN _AE_SEQ_LET(_ae_eo16) (bits_rotr64(x, 14)) _AE_SEQ_NEXT _AE_SEQ_LET(_ae_eo17) ((_ae_eo16 ^ bits_rotr64(x, 18))) _AE_SEQ_NEXT (_ae_eo17 ^ bits_rotr64(x, 41)) _AE_SEQ_CLOSE;
 #line 157 "std/cryptography/sha2/module.ae"
 #line 157 "std/cryptography/sha2/module.ae"
-        return _builder_ret;
+        return _ae_builder_ret;
     }
 }
 
@@ -3125,10 +3125,10 @@ _AE_C11_ONLY(int64_t _eo16;) _AE_C11_ONLY(int64_t _eo17;)
 static inline AETHER_MAYBE_UNUSED int64_t sha2_ch64(int64_t x, int64_t y, int64_t z) {
 #line 160 "std/cryptography/sha2/module.ae"
     {
-        int64_t _builder_ret = ((x & y) ^ ((~(x)) & z));
+        int64_t _ae_builder_ret = ((x & y) ^ ((~(x)) & z));
 #line 160 "std/cryptography/sha2/module.ae"
 #line 160 "std/cryptography/sha2/module.ae"
-        return _builder_ret;
+        return _ae_builder_ret;
     }
 }
 
@@ -3136,10 +3136,10 @@ static inline AETHER_MAYBE_UNUSED int64_t sha2_ch64(int64_t x, int64_t y, int64_
 static inline AETHER_MAYBE_UNUSED int64_t sha2_maj64(int64_t x, int64_t y, int64_t z) {
 #line 163 "std/cryptography/sha2/module.ae"
     {
-        int64_t _builder_ret = ((x & y) ^ (x & z) ^ (y & z));
+        int64_t _ae_builder_ret = ((x & y) ^ (x & z) ^ (y & z));
 #line 163 "std/cryptography/sha2/module.ae"
 #line 163 "std/cryptography/sha2/module.ae"
-        return _builder_ret;
+        return _ae_builder_ret;
     }
 }
 
@@ -3287,7 +3287,7 @@ i = (i + 1);
     }
 #line 246 "std/cryptography/sha2/module.ae"
 i = 16;
-_AE_C11_ONLY(int64_t _eo18;)     int64_t w2 = 0;
+_AE_C11_ONLY(int64_t _ae_eo18;)     int64_t w2 = 0;
     int64_t w7 = 0;
     int64_t w15 = 0;
     int64_t w16 = 0;
@@ -3303,7 +3303,7 @@ w15 = ctx->w[(i - 15)];
 #line 251 "std/cryptography/sha2/module.ae"
 w16 = ctx->w[(i - 16)];
 #line 252 "std/cryptography/sha2/module.ae"
-v = (_AE_SEQ_OPEN _AE_SEQ_LET(_eo18) (sha2_sigma1_512(w2) + w7) _AE_SEQ_NEXT (_eo18 + sha2_sigma0_512(w15)) _AE_SEQ_CLOSE + w16);
+v = (_AE_SEQ_OPEN _AE_SEQ_LET(_ae_eo18) (sha2_sigma1_512(w2) + w7) _AE_SEQ_NEXT (_ae_eo18 + sha2_sigma0_512(w15)) _AE_SEQ_CLOSE + w16);
 #line 253 "std/cryptography/sha2/module.ae"
 (ctx->w[i] = v);
 #line 254 "std/cryptography/sha2/module.ae"
@@ -3328,7 +3328,7 @@ int64_t g = ctx->h6;
 int64_t h = ctx->h7;
 #line 266 "std/cryptography/sha2/module.ae"
 i = 0;
-_AE_C11_ONLY(int64_t _eo19;) _AE_C11_ONLY(int64_t _eo20;)     int64_t kv = 0;
+_AE_C11_ONLY(int64_t _ae_eo19;) _AE_C11_ONLY(int64_t _ae_eo20;)     int64_t kv = 0;
     int64_t wv = 0;
     int64_t t1 = 0;
     int64_t t2 = 0;
@@ -3339,9 +3339,9 @@ kv = ae_const_sha2_K512[i];
 #line 269 "std/cryptography/sha2/module.ae"
 wv = ctx->w[i];
 #line 270 "std/cryptography/sha2/module.ae"
-t1 = (_AE_SEQ_OPEN _AE_SEQ_LET(_eo19) (h + sha2_sum1_512(e)) _AE_SEQ_NEXT (_eo19 + sha2_ch64(e, f, g)) _AE_SEQ_CLOSE + kv + wv);
+t1 = (_AE_SEQ_OPEN _AE_SEQ_LET(_ae_eo19) (h + sha2_sum1_512(e)) _AE_SEQ_NEXT (_ae_eo19 + sha2_ch64(e, f, g)) _AE_SEQ_CLOSE + kv + wv);
 #line 271 "std/cryptography/sha2/module.ae"
-t2 = _AE_SEQ_OPEN _AE_SEQ_LET(_eo20) (sha2_sum0_512(a)) _AE_SEQ_NEXT (_eo20 + sha2_maj64(a, b, c)) _AE_SEQ_CLOSE;
+t2 = _AE_SEQ_OPEN _AE_SEQ_LET(_ae_eo20) (sha2_sum0_512(a)) _AE_SEQ_NEXT (_ae_eo20 + sha2_maj64(a, b, c)) _AE_SEQ_CLOSE;
 #line 272 "std/cryptography/sha2/module.ae"
 h = g;
 #line 273 "std/cryptography/sha2/module.ae"
@@ -3406,10 +3406,10 @@ if (ctx == NULL) {
         {
 #line 310 "std/cryptography/sha2/module.ae"
             {
-                _tuple_ptr_string _builder_ret = (_tuple_ptr_string){NULL, ((const char*)&_ae_slit_b9e086e32551d9d4)};
+                _tuple_ptr_string _ae_builder_ret = (_tuple_ptr_string){NULL, ((const char*)&_ae_slit_b9e086e32551d9d4)};
 #line 310 "std/cryptography/sha2/module.ae"
 #line 310 "std/cryptography/sha2/module.ae"
-                return _builder_ret;
+                return _ae_builder_ret;
             }
         }
     }
@@ -3575,10 +3575,10 @@ mem_wipe(ctx, ((int)sizeof(struct sha2_Sha2Ctx)));
 free((void*)ctx);
 #line 384 "std/cryptography/sha2/module.ae"
                                 {
-                                    _tuple_ptr_string _builder_ret = (_tuple_ptr_string){NULL, ((const char*)&_ae_slit_049a4de10bff2ed8)};
+                                    _tuple_ptr_string _ae_builder_ret = (_tuple_ptr_string){NULL, ((const char*)&_ae_slit_049a4de10bff2ed8)};
 #line 384 "std/cryptography/sha2/module.ae"
 #line 384 "std/cryptography/sha2/module.ae"
-                                    return _builder_ret;
+                                    return _ae_builder_ret;
                                 }
                             }
                         }
@@ -3616,10 +3616,10 @@ j = (j + 1);
     }
 #line 400 "std/cryptography/sha2/module.ae"
     {
-        _tuple_ptr_string _builder_ret = (_tuple_ptr_string){ctx, ((const char*)&_ae_slit_cbf29ce484222325)};
+        _tuple_ptr_string _ae_builder_ret = (_tuple_ptr_string){ctx, ((const char*)&_ae_slit_cbf29ce484222325)};
 #line 400 "std/cryptography/sha2/module.ae"
 #line 400 "std/cryptography/sha2/module.ae"
-        return _builder_ret;
+        return _ae_builder_ret;
     }
 }
 
@@ -3763,9 +3763,9 @@ sha2_process_block(c);
 static AETHER_MAYBE_UNUSED void* sha2_finalize_to_bytes(sha2_Sha2Ctx* c) {
 #line 456 "std/cryptography/sha2/module.ae"
 int64_t bit_lo = ((int64_t)(((uint64_t)(c->count_lo)) << 3));
-_AE_C11_ONLY(int64_t _eo21;) 
+_AE_C11_ONLY(int64_t _ae_eo21;) 
 #line 457 "std/cryptography/sha2/module.ae"
-int64_t bit_hi = _AE_SEQ_OPEN _AE_SEQ_LET(_eo21) (((int64_t)(((uint64_t)(c->count_hi)) << 3))) _AE_SEQ_NEXT (_eo21 | bits_lsr64(c->count_lo, 61)) _AE_SEQ_CLOSE;
+int64_t bit_hi = _AE_SEQ_OPEN _AE_SEQ_LET(_ae_eo21) (((int64_t)(((uint64_t)(c->count_hi)) << 3))) _AE_SEQ_NEXT (_ae_eo21 | bits_lsr64(c->count_lo, 61)) _AE_SEQ_CLOSE;
 #line 460 "std/cryptography/sha2/module.ae"
 sha2_push_pad_byte(c, 0x80);
 #line 464 "std/cryptography/sha2/module.ae"
@@ -3823,10 +3823,10 @@ sha2_emit_be32_words(c, out);
     }
 #line 493 "std/cryptography/sha2/module.ae"
     {
-        void* _builder_ret = out;
+        void* _ae_builder_ret = out;
 #line 493 "std/cryptography/sha2/module.ae"
 #line 493 "std/cryptography/sha2/module.ae"
-        return _builder_ret;
+        return _ae_builder_ret;
     }
 }
 
@@ -3924,10 +3924,10 @@ bytes_set_length(out, c->digest_len);
 sha2_wipe_ctx_free(ctx);
 #line 554 "std/cryptography/sha2/module.ae"
     {
-        void* _builder_ret = out;
+        void* _ae_builder_ret = out;
 #line 554 "std/cryptography/sha2/module.ae"
 #line 554 "std/cryptography/sha2/module.ae"
-        return _builder_ret;
+        return _ae_builder_ret;
     }
 }
 
@@ -3987,17 +3987,17 @@ i = (i + 1);
 #line 580 "std/cryptography/sha2/module.ae"
 bytes_wipe_free(out);
 #line 581 "std/cryptography/sha2/module.ae"
-{ const char* _ae_new = (const char*)(bytes_finish(hexbuf, (dl * 2))); const char* _tmp_old = s; s = _ae_new; aether_heap_str_free(_tmp_old); }
+{ const char* _ae_new = (const char*)(bytes_finish(hexbuf, (dl * 2))); const char* _ae_tmp_old = s; s = _ae_new; aether_heap_str_free(_ae_tmp_old); }
 #line 582 "std/cryptography/sha2/module.ae"
 sha2_wipe_ctx_free(ctx);
 const char* _ae_mv7; 
 #line 583 "std/cryptography/sha2/module.ae"
     {
-        const char* _builder_ret = (_ae_mv7 = s, s = NULL, _ae_mv7);
+        const char* _ae_builder_ret = (_ae_mv7 = s, s = NULL, _ae_mv7);
 #line 583 "std/cryptography/sha2/module.ae"
         /* deferred */ aether_unwind_forget((const void*)&s); aether_heap_str_free(s); s = NULL;
 #line 583 "std/cryptography/sha2/module.ae"
-        return _builder_ret;
+        return _ae_builder_ret;
     }
     /* deferred */ aether_unwind_forget((const void*)&s); aether_heap_str_free(s); s = NULL;
 }
@@ -4039,19 +4039,19 @@ if ((aether_slice_len_int(data)) < 0) {
         }
     }
 #line 621 "std/cryptography/sha2/module.ae"
-    _tuple_ptr_string _tup6 = sha2_new(((const char*)&_ae_slit_31c5f470214e1c5a));
-    void* ctx = _tup6._0;
-    { const char* _tmp_old = err; err = _tup6._1; aether_heap_str_free(_tmp_old); }
+    _tuple_ptr_string _ae_tup6 = sha2_new(((const char*)&_ae_slit_31c5f470214e1c5a));
+    void* ctx = _ae_tup6._0;
+    { const char* _ae_tmp_old = err; err = _ae_tup6._1; aether_heap_str_free(_ae_tmp_old); }
 #line 622 "std/cryptography/sha2/module.ae"
 if (!string_equals(err, ((const char*)&_ae_slit_cbf29ce484222325))) {
         {
 #line 623 "std/cryptography/sha2/module.ae"
             {
-                const char* _builder_ret = ((const char*)&_ae_slit_cbf29ce484222325);
+                const char* _ae_builder_ret = ((const char*)&_ae_slit_cbf29ce484222325);
 #line 623 "std/cryptography/sha2/module.ae"
                 /* deferred */ aether_unwind_forget((const void*)&err); aether_heap_str_free(err); err = NULL;
 #line 623 "std/cryptography/sha2/module.ae"
-                return _builder_ret;
+                return _ae_builder_ret;
             }
         }
     }
@@ -4059,11 +4059,11 @@ if (!string_equals(err, ((const char*)&_ae_slit_cbf29ce484222325))) {
 sha2_update(ctx, data);
 #line 626 "std/cryptography/sha2/module.ae"
     {
-        const char* _builder_ret = (const char*)(sha2_final_hex(ctx));
+        const char* _ae_builder_ret = (const char*)(sha2_final_hex(ctx));
 #line 626 "std/cryptography/sha2/module.ae"
         /* deferred */ aether_unwind_forget((const void*)&err); aether_heap_str_free(err); err = NULL;
 #line 626 "std/cryptography/sha2/module.ae"
-        return _builder_ret;
+        return _ae_builder_ret;
     }
     /* deferred */ aether_unwind_forget((const void*)&err); aether_heap_str_free(err); err = NULL;
 }
@@ -4080,19 +4080,19 @@ if ((aether_slice_len_int(data)) < 0) {
         }
     }
 #line 630 "std/cryptography/sha2/module.ae"
-    _tuple_ptr_string _tup7 = sha2_new(((const char*)&_ae_slit_31c5f470214e1c5a));
-    void* ctx = _tup7._0;
-    { const char* _tmp_old = err; err = _tup7._1; aether_heap_str_free(_tmp_old); }
+    _tuple_ptr_string _ae_tup7 = sha2_new(((const char*)&_ae_slit_31c5f470214e1c5a));
+    void* ctx = _ae_tup7._0;
+    { const char* _ae_tmp_old = err; err = _ae_tup7._1; aether_heap_str_free(_ae_tmp_old); }
 #line 631 "std/cryptography/sha2/module.ae"
 if (!string_equals(err, ((const char*)&_ae_slit_cbf29ce484222325))) {
         {
 #line 632 "std/cryptography/sha2/module.ae"
             {
-                void* _builder_ret = NULL;
+                void* _ae_builder_ret = NULL;
 #line 632 "std/cryptography/sha2/module.ae"
                 /* deferred */ aether_unwind_forget((const void*)&err); aether_heap_str_free(err); err = NULL;
 #line 632 "std/cryptography/sha2/module.ae"
-                return _builder_ret;
+                return _ae_builder_ret;
             }
         }
     }
@@ -4100,11 +4100,11 @@ if (!string_equals(err, ((const char*)&_ae_slit_cbf29ce484222325))) {
 sha2_update(ctx, data);
 #line 635 "std/cryptography/sha2/module.ae"
     {
-        void* _builder_ret = sha2_final_bytes(ctx);
+        void* _ae_builder_ret = sha2_final_bytes(ctx);
 #line 635 "std/cryptography/sha2/module.ae"
         /* deferred */ aether_unwind_forget((const void*)&err); aether_heap_str_free(err); err = NULL;
 #line 635 "std/cryptography/sha2/module.ae"
-        return _builder_ret;
+        return _ae_builder_ret;
     }
     /* deferred */ aether_unwind_forget((const void*)&err); aether_heap_str_free(err); err = NULL;
 }
@@ -4143,10 +4143,10 @@ static inline AETHER_MAYBE_UNUSED int ecc_hexv(int c) {
 if ((c >= 48) && (c <= 57)) {
         {
             {
-                int _builder_ret = (c - 48);
+                int _ae_builder_ret = (c - 48);
 #line 132 "std/cryptography/ecc/module.ae"
 #line 132 "std/cryptography/ecc/module.ae"
-                return _builder_ret;
+                return _ae_builder_ret;
             }
         }
     }
@@ -4154,10 +4154,10 @@ if ((c >= 48) && (c <= 57)) {
 if ((c >= 97) && (c <= 102)) {
         {
             {
-                int _builder_ret = (c - 87);
+                int _ae_builder_ret = (c - 87);
 #line 133 "std/cryptography/ecc/module.ae"
 #line 133 "std/cryptography/ecc/module.ae"
-                return _builder_ret;
+                return _ae_builder_ret;
             }
         }
     }
@@ -4165,19 +4165,19 @@ if ((c >= 97) && (c <= 102)) {
 if ((c >= 65) && (c <= 70)) {
         {
             {
-                int _builder_ret = (c - 55);
+                int _ae_builder_ret = (c - 55);
 #line 134 "std/cryptography/ecc/module.ae"
 #line 134 "std/cryptography/ecc/module.ae"
-                return _builder_ret;
+                return _ae_builder_ret;
             }
         }
     }
 #line 135 "std/cryptography/ecc/module.ae"
     {
-        int _builder_ret = 0;
+        int _ae_builder_ret = 0;
 #line 135 "std/cryptography/ecc/module.ae"
 #line 135 "std/cryptography/ecc/module.ae"
-        return _builder_ret;
+        return _ae_builder_ret;
     }
 }
 
@@ -4710,10 +4710,10 @@ i = (i + 1);
     }
 #line 476 "std/cryptography/ecc/module.ae"
     {
-        int _builder_ret = ((int)(((((acc | (0 - acc)) >> 31) ^ 1) & 1)));
+        int _ae_builder_ret = ((int)(((((acc | (0 - acc)) >> 31) ^ 1) & 1)));
 #line 476 "std/cryptography/ecc/module.ae"
 #line 476 "std/cryptography/ecc/module.ae"
-        return _builder_ret;
+        return _ae_builder_ret;
     }
 }
 
@@ -4733,10 +4733,10 @@ i = (i + 1);
     }
 #line 487 "std/cryptography/ecc/module.ae"
     {
-        int _builder_ret = ((int)(((((acc | (0 - acc)) >> 31) ^ 1) & 1)));
+        int _ae_builder_ret = ((int)(((((acc | (0 - acc)) >> 31) ^ 1) & 1)));
 #line 487 "std/cryptography/ecc/module.ae"
 #line 487 "std/cryptography/ecc/module.ae"
-        return _builder_ret;
+        return _ae_builder_ret;
     }
 }
 
@@ -4759,10 +4759,10 @@ i = (i + 1);
     }
 #line 499 "std/cryptography/ecc/module.ae"
     {
-        int _builder_ret = ((int)(bw));
+        int _ae_builder_ret = ((int)(bw));
 #line 499 "std/cryptography/ecc/module.ae"
 #line 499 "std/cryptography/ecc/module.ae"
-        return _builder_ret;
+        return _ae_builder_ret;
     }
 }
 
@@ -4964,20 +4964,20 @@ ecc_fe_zero((&(c->sqrt_m1)));
             {
 #line 1481 "std/cryptography/ecc/module.ae"
                 {
-                    int _builder_ret = 0;
+                    int _ae_builder_ret = 0;
 #line 1481 "std/cryptography/ecc/module.ae"
 #line 1481 "std/cryptography/ecc/module.ae"
-                    return _builder_ret;
+                    return _ae_builder_ret;
                 }
             }
         }
     }
 #line 1483 "std/cryptography/ecc/module.ae"
     {
-        int _builder_ret = 1;
+        int _ae_builder_ret = 1;
 #line 1483 "std/cryptography/ecc/module.ae"
 #line 1483 "std/cryptography/ecc/module.ae"
-        return _builder_ret;
+        return _ae_builder_ret;
     }
 }
 
@@ -5379,17 +5379,17 @@ int nb = c->nb;
 void* out = bytes_new(nb);
 #line 1674 "std/cryptography/ecc/module.ae"
 ecc_fe_to_le((&(y)), out, 0, nb);
-_AE_C11_ONLY(int _eo22;) 
+_AE_C11_ONLY(int _ae_eo22;) 
 #line 1675 "std/cryptography/ecc/module.ae"
-int top = _AE_SEQ_OPEN _AE_SEQ_LET(_eo22) (bytes_get(out, (nb - 1))) _AE_SEQ_NEXT (_eo22 | ((int)(((unsigned int)(((int)((x.v[0] & 1))))) << 7))) _AE_SEQ_CLOSE;
+int top = _AE_SEQ_OPEN _AE_SEQ_LET(_ae_eo22) (bytes_get(out, (nb - 1))) _AE_SEQ_NEXT (_ae_eo22 | ((int)(((unsigned int)(((int)((x.v[0] & 1))))) << 7))) _AE_SEQ_CLOSE;
 #line 1676 "std/cryptography/ecc/module.ae"
 bytes_set(out, (nb - 1), top);
 #line 1677 "std/cryptography/ecc/module.ae"
     {
-        void* _builder_ret = out;
+        void* _ae_builder_ret = out;
 #line 1677 "std/cryptography/ecc/module.ae"
 #line 1677 "std/cryptography/ecc/module.ae"
-        return _builder_ret;
+        return _ae_builder_ret;
     }
 }
 
@@ -5400,10 +5400,10 @@ if (enc == NULL) {
         {
 #line 1685 "std/cryptography/ecc/module.ae"
             {
-                int _builder_ret = 0;
+                int _ae_builder_ret = 0;
 #line 1685 "std/cryptography/ecc/module.ae"
 #line 1685 "std/cryptography/ecc/module.ae"
-                return _builder_ret;
+                return _ae_builder_ret;
             }
         }
     }
@@ -5414,10 +5414,10 @@ if (bytes_length(enc) != nb) {
         {
 #line 1689 "std/cryptography/ecc/module.ae"
             {
-                int _builder_ret = 0;
+                int _ae_builder_ret = 0;
 #line 1689 "std/cryptography/ecc/module.ae"
 #line 1689 "std/cryptography/ecc/module.ae"
-                return _builder_ret;
+                return _ae_builder_ret;
             }
         }
     }
@@ -5442,10 +5442,10 @@ if (y.v[aether_array_index((int64_t)(i), 18, "std/cryptography/ecc/module.ae", 1
                 {
 #line 1700 "std/cryptography/ecc/module.ae"
                     {
-                        int _builder_ret = 0;
+                        int _ae_builder_ret = 0;
 #line 1700 "std/cryptography/ecc/module.ae"
 #line 1700 "std/cryptography/ecc/module.ae"
-                        return _builder_ret;
+                        return _ae_builder_ret;
                     }
                 }
             }
@@ -5458,10 +5458,10 @@ if (ecc_fe_lt(F, (&(y)), (&(F->m))) == 0) {
         {
 #line 1705 "std/cryptography/ecc/module.ae"
             {
-                int _builder_ret = 0;
+                int _ae_builder_ret = 0;
 #line 1705 "std/cryptography/ecc/module.ae"
 #line 1705 "std/cryptography/ecc/module.ae"
-                return _builder_ret;
+                return _ae_builder_ret;
             }
         }
     }
@@ -5514,10 +5514,10 @@ if (c->a_neg == 0) {
                 {
 #line 1729 "std/cryptography/ecc/module.ae"
                     {
-                        int _builder_ret = 0;
+                        int _ae_builder_ret = 0;
 #line 1729 "std/cryptography/ecc/module.ae"
 #line 1729 "std/cryptography/ecc/module.ae"
-                        return _builder_ret;
+                        return _ae_builder_ret;
                     }
                 }
             }
@@ -5530,10 +5530,10 @@ if (ecc_fe_eq(F, (&(x2)), (&(nw))) == 0) {
                 {
 #line 1734 "std/cryptography/ecc/module.ae"
                     {
-                        int _builder_ret = 0;
+                        int _ae_builder_ret = 0;
 #line 1734 "std/cryptography/ecc/module.ae"
 #line 1734 "std/cryptography/ecc/module.ae"
-                        return _builder_ret;
+                        return _ae_builder_ret;
                     }
                 }
             }
@@ -5550,10 +5550,10 @@ if ((ecc_fe_is_zero(F, (&(xn))) == 1) && (sign == 1)) {
         {
 #line 1741 "std/cryptography/ecc/module.ae"
             {
-                int _builder_ret = 0;
+                int _ae_builder_ret = 0;
 #line 1741 "std/cryptography/ecc/module.ae"
 #line 1741 "std/cryptography/ecc/module.ae"
-                return _builder_ret;
+                return _ae_builder_ret;
             }
         }
     }
@@ -5572,10 +5572,10 @@ ecc_fe_copy((&(r->y)), (&(ym)));
 ecc_fe_copy((&(r->z)), (&(F->one)));
 #line 1749 "std/cryptography/ecc/module.ae"
     {
-        int _builder_ret = 1;
+        int _ae_builder_ret = 1;
 #line 1749 "std/cryptography/ecc/module.ae"
 #line 1749 "std/cryptography/ecc/module.ae"
-        return _builder_ret;
+        return _ae_builder_ret;
     }
 }
 
@@ -5583,16 +5583,16 @@ ecc_fe_copy((&(r->z)), (&(F->one)));
 static inline AETHER_MAYBE_UNUSED void* ecc_ed_scalar_mult_base(int curve, void* k) {
 #line 1753 "std/cryptography/ecc/module.ae"
 ecc_EdCurve c = (ecc_EdCurve){_AE_ZERO_INIT};
-_AE_C11_ONLY(int _eo23;) 
+_AE_C11_ONLY(int _ae_eo23;) 
 #line 1754 "std/cryptography/ecc/module.ae"
-if ((ecc_ed_init((&(c)), curve) == 0) || (k == NULL) || _AE_SEQ_OPEN _AE_SEQ_LET(_eo23) (bytes_length(k)) _AE_SEQ_NEXT (_eo23 > c.nb) _AE_SEQ_CLOSE) {
+if ((ecc_ed_init((&(c)), curve) == 0) || (k == NULL) || _AE_SEQ_OPEN _AE_SEQ_LET(_ae_eo23) (bytes_length(k)) _AE_SEQ_NEXT (_ae_eo23 > c.nb) _AE_SEQ_CLOSE) {
         {
 #line 1755 "std/cryptography/ecc/module.ae"
             {
-                void* _builder_ret = NULL;
+                void* _ae_builder_ret = NULL;
 #line 1755 "std/cryptography/ecc/module.ae"
 #line 1755 "std/cryptography/ecc/module.ae"
-                return _builder_ret;
+                return _ae_builder_ret;
             }
         }
     }
@@ -5610,10 +5610,10 @@ ecc_Pt q = (ecc_Pt){_AE_ZERO_INIT};
 ecc_ed_mul_ct((&(c)), (&(q)), (&(g)), k, bytes_length(k));
 #line 1763 "std/cryptography/ecc/module.ae"
     {
-        void* _builder_ret = ecc_ed_encode((&(c)), (&(q)));
+        void* _ae_builder_ret = ecc_ed_encode((&(c)), (&(q)));
 #line 1763 "std/cryptography/ecc/module.ae"
 #line 1763 "std/cryptography/ecc/module.ae"
-        return _builder_ret;
+        return _ae_builder_ret;
     }
 }
 
@@ -5626,28 +5626,28 @@ if ((ecc_ed_init((&(c)), curve) == 0) || (h == NULL)) {
         {
 #line 1770 "std/cryptography/ecc/module.ae"
             {
-                void* _builder_ret = NULL;
+                void* _ae_builder_ret = NULL;
 #line 1770 "std/cryptography/ecc/module.ae"
 #line 1770 "std/cryptography/ecc/module.ae"
-                return _builder_ret;
+                return _ae_builder_ret;
             }
         }
     }
 #line 1772 "std/cryptography/ecc/module.ae"
 ecc_Fe s = (ecc_Fe){_AE_ZERO_INIT};
-_AE_C11_ONLY(ecc_Field* _eo24;) 
+_AE_C11_ONLY(ecc_Field* _ae_eo24;) 
 #line 1773 "std/cryptography/ecc/module.ae"
-_AE_SEQ_OPEN _AE_SEQ_LET(_eo24) ((&(c.q))) _AE_SEQ_NEXT ecc_fe_reduce_le(_eo24, (&(s)), h, 0, bytes_length(h)) _AE_SEQ_CLOSE;
+_AE_SEQ_OPEN _AE_SEQ_LET(_ae_eo24) ((&(c.q))) _AE_SEQ_NEXT ecc_fe_reduce_le(_ae_eo24, (&(s)), h, 0, bytes_length(h)) _AE_SEQ_CLOSE;
 #line 1774 "std/cryptography/ecc/module.ae"
 void* out = bytes_new(c.nb);
 #line 1775 "std/cryptography/ecc/module.ae"
 ecc_fe_to_le((&(s)), out, 0, c.nb);
 #line 1776 "std/cryptography/ecc/module.ae"
     {
-        void* _builder_ret = out;
+        void* _ae_builder_ret = out;
 #line 1776 "std/cryptography/ecc/module.ae"
 #line 1776 "std/cryptography/ecc/module.ae"
-        return _builder_ret;
+        return _ae_builder_ret;
     }
 }
 
@@ -5660,10 +5660,10 @@ if ((ecc_ed_init((&(c)), curve) == 0) || (r == NULL) || (k == NULL) || (a == NUL
         {
 #line 1784 "std/cryptography/ecc/module.ae"
             {
-                void* _builder_ret = NULL;
+                void* _ae_builder_ret = NULL;
 #line 1784 "std/cryptography/ecc/module.ae"
 #line 1784 "std/cryptography/ecc/module.ae"
-                return _builder_ret;
+                return _ae_builder_ret;
             }
         }
     }
@@ -5705,10 +5705,10 @@ ecc_fe_zero((&(aa)));
 ecc_fe_zero((&(rr)));
 #line 1804 "std/cryptography/ecc/module.ae"
     {
-        void* _builder_ret = out;
+        void* _ae_builder_ret = out;
 #line 1804 "std/cryptography/ecc/module.ae"
 #line 1804 "std/cryptography/ecc/module.ae"
-        return _builder_ret;
+        return _ae_builder_ret;
     }
 }
 
@@ -5721,10 +5721,10 @@ if ((ecc_ed_init((&(c)), curve) == 0) || (r_enc == NULL) || (s == NULL) || (k ==
         {
 #line 1812 "std/cryptography/ecc/module.ae"
             {
-                int _builder_ret = 0;
+                int _ae_builder_ret = 0;
 #line 1812 "std/cryptography/ecc/module.ae"
 #line 1812 "std/cryptography/ecc/module.ae"
-                return _builder_ret;
+                return _ae_builder_ret;
             }
         }
     }
@@ -5735,10 +5735,10 @@ if ((bytes_length(r_enc) != nb) || (bytes_length(s) != nb) || (bytes_length(k) !
         {
 #line 1816 "std/cryptography/ecc/module.ae"
             {
-                int _builder_ret = 0;
+                int _ae_builder_ret = 0;
 #line 1816 "std/cryptography/ecc/module.ae"
 #line 1816 "std/cryptography/ecc/module.ae"
-                return _builder_ret;
+                return _ae_builder_ret;
             }
         }
     }
@@ -5755,10 +5755,10 @@ if (sv.v[aether_array_index((int64_t)(i), 18, "std/cryptography/ecc/module.ae", 
                 {
 #line 1823 "std/cryptography/ecc/module.ae"
                     {
-                        int _builder_ret = 0;
+                        int _ae_builder_ret = 0;
 #line 1823 "std/cryptography/ecc/module.ae"
 #line 1823 "std/cryptography/ecc/module.ae"
-                        return _builder_ret;
+                        return _ae_builder_ret;
                     }
                 }
             }
@@ -5771,10 +5771,10 @@ if (ecc_fe_lt((&(c.q)), (&(sv)), (&(c.q.m))) == 0) {
         {
 #line 1828 "std/cryptography/ecc/module.ae"
             {
-                int _builder_ret = 0;
+                int _ae_builder_ret = 0;
 #line 1828 "std/cryptography/ecc/module.ae"
 #line 1828 "std/cryptography/ecc/module.ae"
-                return _builder_ret;
+                return _ae_builder_ret;
             }
         }
     }
@@ -5785,10 +5785,10 @@ if (ecc_ed_decode((&(c)), (&(a)), pub) == 0) {
         {
 #line 1832 "std/cryptography/ecc/module.ae"
             {
-                int _builder_ret = 0;
+                int _ae_builder_ret = 0;
 #line 1832 "std/cryptography/ecc/module.ae"
 #line 1832 "std/cryptography/ecc/module.ae"
-                return _builder_ret;
+                return _ae_builder_ret;
             }
         }
     }
@@ -5812,10 +5812,10 @@ void* enc = ecc_ed_encode((&(c)), (&(q)));
 int ok = 1;
 #line 1843 "std/cryptography/ecc/module.ae"
 i = 0;
-_AE_C11_ONLY(int _eo25;) while (i < nb) {
+_AE_C11_ONLY(int _ae_eo25;) while (i < nb) {
         {
 #line 1845 "std/cryptography/ecc/module.ae"
-if (_AE_SEQ_OPEN _AE_SEQ_LET(_eo25) (bytes_get(enc, i)) _AE_SEQ_NEXT _eo25 != bytes_get(r_enc, i) _AE_SEQ_CLOSE) {
+if (_AE_SEQ_OPEN _AE_SEQ_LET(_ae_eo25) (bytes_get(enc, i)) _AE_SEQ_NEXT _ae_eo25 != bytes_get(r_enc, i) _AE_SEQ_CLOSE) {
                 {
 #line 1846 "std/cryptography/ecc/module.ae"
 ok = 0;
@@ -5829,10 +5829,10 @@ i = (i + 1);
 bytes_wipe_free(enc);
 #line 1851 "std/cryptography/ecc/module.ae"
     {
-        int _builder_ret = ok;
+        int _ae_builder_ret = ok;
 #line 1851 "std/cryptography/ecc/module.ae"
 #line 1851 "std/cryptography/ecc/module.ae"
-        return _builder_ret;
+        return _ae_builder_ret;
     }
 }
 
@@ -5840,10 +5840,10 @@ bytes_wipe_free(enc);
 static inline AETHER_MAYBE_UNUSED int bits_lsr32(int x, int n) {
 #line 54 "std/bits/module.ae"
     {
-        int _builder_ret = aether_bits_lsr32(x, n);
+        int _ae_builder_ret = aether_bits_lsr32(x, n);
 #line 54 "std/bits/module.ae"
 #line 54 "std/bits/module.ae"
-        return _builder_ret;
+        return _ae_builder_ret;
     }
 }
 
@@ -5851,10 +5851,10 @@ static inline AETHER_MAYBE_UNUSED int bits_lsr32(int x, int n) {
 static inline AETHER_MAYBE_UNUSED int64_t bits_lsr64(int64_t x, int n) {
 #line 57 "std/bits/module.ae"
     {
-        int64_t _builder_ret = aether_bits_lsr64(x, n);
+        int64_t _ae_builder_ret = aether_bits_lsr64(x, n);
 #line 57 "std/bits/module.ae"
 #line 57 "std/bits/module.ae"
-        return _builder_ret;
+        return _ae_builder_ret;
     }
 }
 
@@ -5862,10 +5862,10 @@ static inline AETHER_MAYBE_UNUSED int64_t bits_lsr64(int64_t x, int n) {
 static inline AETHER_MAYBE_UNUSED int bits_rotr32(int x, int n) {
 #line 62 "std/bits/module.ae"
     {
-        int _builder_ret = aether_bits_rotr32(x, n);
+        int _ae_builder_ret = aether_bits_rotr32(x, n);
 #line 62 "std/bits/module.ae"
 #line 62 "std/bits/module.ae"
-        return _builder_ret;
+        return _ae_builder_ret;
     }
 }
 
@@ -5873,10 +5873,10 @@ static inline AETHER_MAYBE_UNUSED int bits_rotr32(int x, int n) {
 static inline AETHER_MAYBE_UNUSED int64_t bits_rotr64(int64_t x, int n) {
 #line 68 "std/bits/module.ae"
     {
-        int64_t _builder_ret = aether_bits_rotr64(x, n);
+        int64_t _ae_builder_ret = aether_bits_rotr64(x, n);
 #line 68 "std/bits/module.ae"
 #line 68 "std/bits/module.ae"
-        return _builder_ret;
+        return _ae_builder_ret;
     }
 }
 
@@ -5884,10 +5884,10 @@ static inline AETHER_MAYBE_UNUSED int64_t bits_rotr64(int64_t x, int n) {
 static inline AETHER_MAYBE_UNUSED int bits_ucmp64(int64_t a, int64_t b) {
 #line 107 "std/bits/module.ae"
     {
-        int _builder_ret = aether_bits_ucmp64(a, b);
+        int _ae_builder_ret = aether_bits_ucmp64(a, b);
 #line 107 "std/bits/module.ae"
 #line 107 "std/bits/module.ae"
-        return _builder_ret;
+        return _ae_builder_ret;
     }
 }
 
@@ -5911,31 +5911,31 @@ int main(int argc, char** argv) {
     const char* forged = NULL;
     aether_unwind_track_str_place((const void*)&msg, NULL);
     aether_unwind_track_str_place((const void*)&forged, NULL);
-AetherSlice _ad_13; int _ad_13_j; const char* _ad_r8; _AE_C11_ONLY(AetherSlice _eo26;) AetherSlice _ad_14; int _ad_14_j; AetherSlice _ad_15; int _ad_15_j; void* _ad_r9; AetherSlice _ad_18; int _ad_18_j; void* _ad_r10; AetherSlice _ad_19; int _ad_19_j; void* _ad_r11; AetherSlice _ad_21; int _ad_21_j; const char* _ad_r12; _AE_C11_ONLY(AetherSlice _eo27;) AetherSlice _ad_22; int _ad_22_j; AetherSlice _ad_23; int _ad_23_j; int _ad_r13; _AE_C11_ONLY(AetherSlice _eo28;) AetherSlice _ad_24; int _ad_24_j; AetherSlice _ad_25; int _ad_25_j; int _ad_r14;     {
+AetherSlice _ae_ad_13; int _ae_ad_13_j; const char* _ae_ad_r8; _AE_C11_ONLY(AetherSlice _ae_eo26;) AetherSlice _ae_ad_14; int _ae_ad_14_j; AetherSlice _ae_ad_15; int _ae_ad_15_j; void* _ae_ad_r9; AetherSlice _ae_ad_18; int _ae_ad_18_j; void* _ae_ad_r10; AetherSlice _ae_ad_19; int _ae_ad_19_j; void* _ae_ad_r11; AetherSlice _ae_ad_21; int _ae_ad_21_j; const char* _ae_ad_r12; _AE_C11_ONLY(AetherSlice _ae_eo27;) AetherSlice _ae_ad_22; int _ae_ad_22_j; AetherSlice _ae_ad_23; int _ae_ad_23_j; int _ae_ad_r13; _AE_C11_ONLY(AetherSlice _ae_eo28;) AetherSlice _ae_ad_24; int _ae_ad_24_j; AetherSlice _ae_ad_25; int _ae_ad_25_j; int _ae_ad_r14;     {
 #line 37 "examples/03-std/11-cryptography.ae"
-{ const char* _ad_12 = (const char*)((_ad_13 = string_bytes(((const char*)&_ae_slit_e71fa2190541574b)), _ad_13_j = aether_slice_journal((const void*)&_ad_13, _ad_13, aether_slice_release_at), _ad_r8 = sha2_sha256_hex(_ad_13), aether_unwind_forget_tok(_ad_13_j, (const void*)&_ad_13), aether_slice_release_at((const void*)&_ad_13), _ad_r8)); _aether_interp_print("sha256(abc) = %s\n", (const void*)(_ad_12)); aether_heap_str_free(_ad_12); };
+{ const char* _ae_ad_12 = (const char*)((_ae_ad_13 = string_bytes(((const char*)&_ae_slit_e71fa2190541574b)), _ae_ad_13_j = aether_slice_journal((const void*)&_ae_ad_13, _ae_ad_13, aether_slice_release_at), _ae_ad_r8 = sha2_sha256_hex(_ae_ad_13), aether_unwind_forget_tok(_ae_ad_13_j, (const void*)&_ae_ad_13), aether_slice_release_at((const void*)&_ae_ad_13), _ae_ad_r8)); _aether_interp_print("sha256(abc) = %s\n", (const void*)(_ae_ad_12)); aether_heap_str_free(_ae_ad_12); };
 #line 40 "examples/03-std/11-cryptography.ae"
-{ const char* _ae_new = ((const char*)&_ae_slit_1344c053f5ffd653); const char* _tmp_old = msg; msg = _ae_new; aether_heap_str_free(_tmp_old); }
+{ const char* _ae_new = ((const char*)&_ae_slit_1344c053f5ffd653); const char* _ae_tmp_old = msg; msg = _ae_new; aether_heap_str_free(_ae_tmp_old); }
 #line 41 "examples/03-std/11-cryptography.ae"
-void* tag = _AE_SEQ_OPEN _AE_SEQ_LET(_eo26) (string_bytes(((const char*)&_ae_slit_d4067fcc16f8936b))) _AE_SEQ_NEXT (_ad_14 = _eo26, _ad_14_j = aether_slice_journal((const void*)&_ad_14, _ad_14, aether_slice_release_at), _ad_15 = string_bytes(msg), _ad_15_j = aether_slice_journal((const void*)&_ad_15, _ad_15, aether_slice_release_at), _ad_r9 = hmac_hmac_sha256(_eo26, _ad_15), aether_unwind_forget_tok(_ad_14_j, (const void*)&_ad_14), aether_slice_release_at((const void*)&_ad_14), aether_unwind_forget_tok(_ad_15_j, (const void*)&_ad_15), aether_slice_release_at((const void*)&_ad_15), _ad_r9) _AE_SEQ_CLOSE;
+void* tag = _AE_SEQ_OPEN _AE_SEQ_LET(_ae_eo26) (string_bytes(((const char*)&_ae_slit_d4067fcc16f8936b))) _AE_SEQ_NEXT (_ae_ad_14 = _ae_eo26, _ae_ad_14_j = aether_slice_journal((const void*)&_ae_ad_14, _ae_ad_14, aether_slice_release_at), _ae_ad_15 = string_bytes(msg), _ae_ad_15_j = aether_slice_journal((const void*)&_ae_ad_15, _ae_ad_15, aether_slice_release_at), _ae_ad_r9 = hmac_hmac_sha256(_ae_eo26, _ae_ad_15), aether_unwind_forget_tok(_ae_ad_14_j, (const void*)&_ae_ad_14), aether_slice_release_at((const void*)&_ae_ad_14), aether_unwind_forget_tok(_ae_ad_15_j, (const void*)&_ae_ad_15), aether_slice_release_at((const void*)&_ae_ad_15), _ae_ad_r9) _AE_SEQ_CLOSE;
 #line 42 "examples/03-std/11-cryptography.ae"
-{ int _ad_16 = (int)(tag_ok(((const char*)&_ae_slit_d4067fcc16f8936b), msg, tag)); int _ad_17 = (int)(tag_ok(((const char*)&_ae_slit_70c86e2eb7bbdee9), msg, tag)); _aether_interp_print("hmac checks with the key: %s, with another key: %s\n", _ad_16 ? "true" : "false", _ad_17 ? "true" : "false"); };
+{ int _ae_ad_16 = (int)(tag_ok(((const char*)&_ae_slit_d4067fcc16f8936b), msg, tag)); int _ae_ad_17 = (int)(tag_ok(((const char*)&_ae_slit_70c86e2eb7bbdee9), msg, tag)); _aether_interp_print("hmac checks with the key: %s, with another key: %s\n", _ae_ad_16 ? "true" : "false", _ae_ad_17 ? "true" : "false"); };
 #line 43 "examples/03-std/11-cryptography.ae"
 bytes_free(tag);
 #line 48 "examples/03-std/11-cryptography.ae"
-void* seed = (_ad_18 = string_bytes(((const char*)&_ae_slit_2dcdea4028408f26)), _ad_18_j = aether_slice_journal((const void*)&_ad_18, _ad_18, aether_slice_release_at), _ad_r10 = sha2_sha256_bytes(_ad_18), aether_unwind_forget_tok(_ad_18_j, (const void*)&_ad_18), aether_slice_release_at((const void*)&_ad_18), _ad_r10);
+void* seed = (_ae_ad_18 = string_bytes(((const char*)&_ae_slit_2dcdea4028408f26)), _ae_ad_18_j = aether_slice_journal((const void*)&_ae_ad_18, _ae_ad_18, aether_slice_release_at), _ae_ad_r10 = sha2_sha256_bytes(_ae_ad_18), aether_unwind_forget_tok(_ae_ad_18_j, (const void*)&_ae_ad_18), aether_slice_release_at((const void*)&_ae_ad_18), _ae_ad_r10);
 #line 49 "examples/03-std/11-cryptography.ae"
 void* public = ed25519_publickey(seed);
 #line 50 "examples/03-std/11-cryptography.ae"
-void* sig = (_ad_19 = string_bytes(msg), _ad_19_j = aether_slice_journal((const void*)&_ad_19, _ad_19, aether_slice_release_at), _ad_r11 = ed25519_sign(seed, _ad_19), aether_unwind_forget_tok(_ad_19_j, (const void*)&_ad_19), aether_slice_release_at((const void*)&_ad_19), _ad_r11);
+void* sig = (_ae_ad_19 = string_bytes(msg), _ae_ad_19_j = aether_slice_journal((const void*)&_ae_ad_19, _ae_ad_19, aether_slice_release_at), _ae_ad_r11 = ed25519_sign(seed, _ae_ad_19), aether_unwind_forget_tok(_ae_ad_19_j, (const void*)&_ae_ad_19), aether_slice_release_at((const void*)&_ae_ad_19), _ae_ad_r11);
 #line 51 "examples/03-std/11-cryptography.ae"
-{ const char* _ad_20 = (const char*)((_ad_21 = bytes_view(public), _ad_21_j = aether_slice_journal((const void*)&_ad_21, _ad_21, aether_slice_release_at), _ad_r12 = encoding_hex_encode(_ad_21), aether_unwind_forget_tok(_ad_21_j, (const void*)&_ad_21), aether_slice_release_at((const void*)&_ad_21), _ad_r12)); _aether_interp_print("public key: %s\n", (const void*)(_ad_20)); aether_heap_str_free(_ad_20); };
+{ const char* _ae_ad_20 = (const char*)((_ae_ad_21 = bytes_view(public), _ae_ad_21_j = aether_slice_journal((const void*)&_ae_ad_21, _ae_ad_21, aether_slice_release_at), _ae_ad_r12 = encoding_hex_encode(_ae_ad_21), aether_unwind_forget_tok(_ae_ad_21_j, (const void*)&_ae_ad_21), aether_slice_release_at((const void*)&_ae_ad_21), _ae_ad_r12)); _aether_interp_print("public key: %s\n", (const void*)(_ae_ad_20)); aether_heap_str_free(_ae_ad_20); };
 #line 52 "examples/03-std/11-cryptography.ae"
-_aether_interp_print("signature verifies: %s\n", (_AE_SEQ_OPEN _AE_SEQ_LET(_eo27) (string_bytes(msg)) _AE_SEQ_NEXT (_ad_22 = _eo27, _ad_22_j = aether_slice_journal((const void*)&_ad_22, _ad_22, aether_slice_release_at), _ad_23 = bytes_view(sig), _ad_23_j = aether_slice_journal((const void*)&_ad_23, _ad_23, aether_slice_release_at), _ad_r13 = ed25519_verify(public, _eo27, _ad_23), aether_unwind_forget_tok(_ad_22_j, (const void*)&_ad_22), aether_slice_release_at((const void*)&_ad_22), aether_unwind_forget_tok(_ad_23_j, (const void*)&_ad_23), aether_slice_release_at((const void*)&_ad_23), _ad_r13) _AE_SEQ_CLOSE == 1) ? "true" : "false");
+_aether_interp_print("signature verifies: %s\n", (_AE_SEQ_OPEN _AE_SEQ_LET(_ae_eo27) (string_bytes(msg)) _AE_SEQ_NEXT (_ae_ad_22 = _ae_eo27, _ae_ad_22_j = aether_slice_journal((const void*)&_ae_ad_22, _ae_ad_22, aether_slice_release_at), _ae_ad_23 = bytes_view(sig), _ae_ad_23_j = aether_slice_journal((const void*)&_ae_ad_23, _ae_ad_23, aether_slice_release_at), _ae_ad_r13 = ed25519_verify(public, _ae_eo27, _ae_ad_23), aether_unwind_forget_tok(_ae_ad_22_j, (const void*)&_ae_ad_22), aether_slice_release_at((const void*)&_ae_ad_22), aether_unwind_forget_tok(_ae_ad_23_j, (const void*)&_ae_ad_23), aether_slice_release_at((const void*)&_ae_ad_23), _ae_ad_r13) _AE_SEQ_CLOSE == 1) ? "true" : "false");
 #line 53 "examples/03-std/11-cryptography.ae"
-{ const char* _ae_new = ((const char*)&_ae_slit_e8bd8c6122eee41e); const char* _tmp_old = forged; forged = _ae_new; aether_heap_str_free(_tmp_old); }
+{ const char* _ae_new = ((const char*)&_ae_slit_e8bd8c6122eee41e); const char* _ae_tmp_old = forged; forged = _ae_new; aether_heap_str_free(_ae_tmp_old); }
 #line 54 "examples/03-std/11-cryptography.ae"
-_aether_interp_print("on a changed message: %s\n", (_AE_SEQ_OPEN _AE_SEQ_LET(_eo28) (string_bytes(forged)) _AE_SEQ_NEXT (_ad_24 = _eo28, _ad_24_j = aether_slice_journal((const void*)&_ad_24, _ad_24, aether_slice_release_at), _ad_25 = bytes_view(sig), _ad_25_j = aether_slice_journal((const void*)&_ad_25, _ad_25, aether_slice_release_at), _ad_r14 = ed25519_verify(public, _eo28, _ad_25), aether_unwind_forget_tok(_ad_24_j, (const void*)&_ad_24), aether_slice_release_at((const void*)&_ad_24), aether_unwind_forget_tok(_ad_25_j, (const void*)&_ad_25), aether_slice_release_at((const void*)&_ad_25), _ad_r14) _AE_SEQ_CLOSE == 1) ? "true" : "false");
+_aether_interp_print("on a changed message: %s\n", (_AE_SEQ_OPEN _AE_SEQ_LET(_ae_eo28) (string_bytes(forged)) _AE_SEQ_NEXT (_ae_ad_24 = _ae_eo28, _ae_ad_24_j = aether_slice_journal((const void*)&_ae_ad_24, _ae_ad_24, aether_slice_release_at), _ae_ad_25 = bytes_view(sig), _ae_ad_25_j = aether_slice_journal((const void*)&_ae_ad_25, _ae_ad_25, aether_slice_release_at), _ae_ad_r14 = ed25519_verify(public, _ae_eo28, _ae_ad_25), aether_unwind_forget_tok(_ae_ad_24_j, (const void*)&_ae_ad_24), aether_slice_release_at((const void*)&_ae_ad_24), aether_unwind_forget_tok(_ae_ad_25_j, (const void*)&_ae_ad_25), aether_slice_release_at((const void*)&_ae_ad_25), _ae_ad_r14) _AE_SEQ_CLOSE == 1) ? "true" : "false");
 #line 56 "examples/03-std/11-cryptography.ae"
 bytes_wipe_free(seed);
 #line 57 "examples/03-std/11-cryptography.ae"

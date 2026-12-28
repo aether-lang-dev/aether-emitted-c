@@ -379,18 +379,18 @@ extern void aether_string_release_captured(const char*);
 static inline const char* aether_str_capture(const char* s) {
     return aether_string_capture_owned(s);
 }
-typedef union { atomic_long _refs; long double _ld; void* _p; long long _ll; } _AeCellHeader;
+typedef union { atomic_long _ae_refs; long double _ld; void* _p; long long _ll; } _AeCellHeader;
 static inline void* _aether_cell_new(size_t size) {
     _AeCellHeader* h = (_AeCellHeader*)_aether_alloc(sizeof(_AeCellHeader) + size, 1, "out of memory allocating a captured variable");
-    atomic_init(&h->_refs, 1);
+    atomic_init(&h->_ae_refs, 1);
     return (void*)(h + 1);
 }
 static inline void* _aether_cell_retain(void* cell) {
-    if (cell) atomic_fetch_add_explicit(&((_AeCellHeader*)cell - 1)->_refs, 1, memory_order_relaxed);
+    if (cell) atomic_fetch_add_explicit(&((_AeCellHeader*)cell - 1)->_ae_refs, 1, memory_order_relaxed);
     return cell;
 }
 static inline int _aether_cell_last(_AeCellHeader* h) {
-    return atomic_fetch_sub_explicit(&h->_refs, 1, memory_order_acq_rel) == 1;
+    return atomic_fetch_sub_explicit(&h->_ae_refs, 1, memory_order_acq_rel) == 1;
 }
 static inline void _aether_cell_release(const void* cell) {
     if (!cell) return;
@@ -568,11 +568,11 @@ static inline _AeFnPtr _aether_callee_fn(_AeFnPtr fn, const char* where) {
     if (!fn) aether_panic(where);
     return fn;
 }
-static inline void _aether_closure_env_retain(void* e) { if (e) atomic_fetch_add_explicit(&((_AeEnvHead*)e)->_refs, 1, memory_order_relaxed); }
+static inline void _aether_closure_env_retain(void* e) { if (e) atomic_fetch_add_explicit(&((_AeEnvHead*)e)->_ae_refs, 1, memory_order_relaxed); }
 static inline AETHER_MAYBE_UNUSED void _aether_closure_elems_take(_AeClosure* into, const volatile _AeClosure* src, int n) {
     for (int _k = 0; _k < n; _k++) { into[_k] = src[_k]; _aether_closure_env_retain(into[_k].env); }
 }
-static inline void _aether_closure_env_release(void* e) { if (e) ((_AeEnvHead*)e)->_dtor(e); }
+static inline void _aether_closure_env_release(void* e) { if (e) ((_AeEnvHead*)e)->_ae_dtor(e); }
 static inline _AeClosure _aether_closure_retain(_AeClosure c) { _aether_closure_env_retain(c.env); return c; }
 static inline AETHER_MAYBE_UNUSED int _aether_closure_holds_take(_AeClosure c) { int h = c.fn != 0; _aether_closure_env_release(c.env); return h; }
 static AETHER_MAYBE_UNUSED void _aether_closure_drop_unwind(const void* p) { _AeClosure* c = (_AeClosure*)p; _aether_closure_env_release(c->env); c->env = (void*)0; }
@@ -1036,7 +1036,7 @@ int64_t os_now_unix_ms_raw(void);
 
 // Extern C function: aether_string_length_inline (@c_import, header owns the prototype)
 
-static void _ae_defer_0(const void* _p);
+static void _ae_defer_0(const void* _ae_p);
 // Import: std.list
 // Import: std.os
 #line 28 "examples/07-applications/03-build-supervisor.ae"
@@ -1069,9 +1069,9 @@ int supervise(const char* label, const char* prog, void* args, int timeout) {
     aether_unwind_track_str_place((const void*)&outcome, NULL);
     aether_unwind_track_str_place((const void*)&verdict, NULL);
 #line 41 "examples/07-applications/03-build-supervisor.ae"
-    _tuple_int_string _tup0 = os_run_supervised(prog, args, NULL, 1, 1, timeout, 1);
-    int code = _tup0._0;
-    { const char* _tmp_old = outcome; outcome = _tup0._1; aether_heap_str_free(_tmp_old); }
+    _tuple_int_string _ae_tup0 = os_run_supervised(prog, args, NULL, 1, 1, timeout, 1);
+    int code = _ae_tup0._0;
+    { const char* _ae_tmp_old = outcome; outcome = _ae_tup0._1; aether_heap_str_free(_ae_tmp_old); }
 #line 42 "examples/07-applications/03-build-supervisor.ae"
 if (string_equals(outcome, ((const char*)&_ae_slit_60827e549de65488))) {
         {
@@ -1083,7 +1083,7 @@ _aether_interp_print("%s: stopped at its %d s deadline (code %d)\n", (const void
 if (string_equals(outcome, ((const char*)&_ae_slit_acee83d3afdf0aec))) {
             {
 #line 45 "examples/07-applications/03-build-supervisor.ae"
-{ const char* _ae_new = (((code == 0)) ? ((const char*)&_ae_slit_54f7706c80e7aa12) : ((const char*)&_ae_slit_d7338946b42394f4)); const char* _tmp_old = verdict; verdict = _ae_new; aether_heap_str_free(_tmp_old); }
+{ const char* _ae_new = (((code == 0)) ? ((const char*)&_ae_slit_54f7706c80e7aa12) : ((const char*)&_ae_slit_d7338946b42394f4)); const char* _ae_tmp_old = verdict; verdict = _ae_new; aether_heap_str_free(_ae_tmp_old); }
 #line 46 "examples/07-applications/03-build-supervisor.ae"
 _aether_interp_print("%s: %s (code %d)\n", (const void*)(label), (const void*)(verdict), (int)code);
             }
@@ -1097,12 +1097,12 @@ _aether_interp_print("%s: %s (code %d)\n", (const void*)(label), (const void*)(o
     }
 #line 50 "examples/07-applications/03-build-supervisor.ae"
     {
-        int _builder_ret = code;
+        int _ae_builder_ret = code;
 #line 50 "examples/07-applications/03-build-supervisor.ae"
         /* deferred */ aether_unwind_forget((const void*)&verdict); aether_heap_str_free(verdict); verdict = NULL;
         /* deferred */ aether_unwind_forget((const void*)&outcome); aether_heap_str_free(outcome); outcome = NULL;
 #line 50 "examples/07-applications/03-build-supervisor.ae"
-        return _builder_ret;
+        return _ae_builder_ret;
     }
     /* deferred */ aether_unwind_forget((const void*)&verdict); aether_heap_str_free(verdict); verdict = NULL;
     /* deferred */ aether_unwind_forget((const void*)&outcome); aether_heap_str_free(outcome); outcome = NULL;
@@ -1112,10 +1112,10 @@ _aether_interp_print("%s: %s (code %d)\n", (const void*)(label), (const void*)(o
 static inline AETHER_MAYBE_UNUSED int os_args_count(void) {
 #line 318 "std/os/module.ae"
     {
-        int _builder_ret = aether_args_count();
+        int _ae_builder_ret = aether_args_count();
 #line 318 "std/os/module.ae"
 #line 318 "std/os/module.ae"
-        return _builder_ret;
+        return _ae_builder_ret;
     }
 }
 
@@ -1124,27 +1124,27 @@ static inline AETHER_MAYBE_UNUSED const char* os_args_get(int index) {
     const char* raw = NULL;
     aether_unwind_track_str_place((const void*)&raw, NULL);
 #line 325 "std/os/module.ae"
-{ const char* _ae_new = aether_uniform_heap_str((const char*)(aether_args_get(index)), 0); const char* _tmp_old = raw; raw = _ae_new; aether_heap_str_free(_tmp_old); }
+{ const char* _ae_new = aether_uniform_heap_str((const char*)(aether_args_get(index)), 0); const char* _ae_tmp_old = raw; raw = _ae_new; aether_heap_str_free(_ae_tmp_old); }
 #line 326 "std/os/module.ae"
 if (raw == NULL) {
         {
 #line 327 "std/os/module.ae"
             {
-                const char* _builder_ret = ((const char*)&_ae_slit_cbf29ce484222325);
+                const char* _ae_builder_ret = ((const char*)&_ae_slit_cbf29ce484222325);
 #line 327 "std/os/module.ae"
                 /* deferred */ aether_unwind_forget((const void*)&raw); aether_heap_str_free(raw); raw = NULL;
 #line 327 "std/os/module.ae"
-                return _builder_ret;
+                return _ae_builder_ret;
             }
         }
     }
 #line 329 "std/os/module.ae"
     {
-        const char* _builder_ret = (const char*)(aether_string_adopt(string_concat(raw, ((const char*)&_ae_slit_cbf29ce484222325))));
+        const char* _ae_builder_ret = (const char*)(aether_string_adopt(string_concat(raw, ((const char*)&_ae_slit_cbf29ce484222325))));
 #line 329 "std/os/module.ae"
         /* deferred */ aether_unwind_forget((const void*)&raw); aether_heap_str_free(raw); raw = NULL;
 #line 329 "std/os/module.ae"
-        return _builder_ret;
+        return _ae_builder_ret;
     }
     /* deferred */ aether_unwind_forget((const void*)&raw); aether_heap_str_free(raw); raw = NULL;
 }
@@ -1154,10 +1154,10 @@ static inline AETHER_MAYBE_UNUSED _tuple_int_string os_run_supervised(const char
 _tuple_int_string _ae_ct0; 
 #line 723 "std/os/module.ae"
     {
-        _tuple_int_string _builder_ret = (_ae_ct0 = os_run_supervised_raw(aether_string_data(prog), argv, env, new_process_group, forward_signals, timeout_secs, reap_group), _ae_ct0._1 = aether_uniform_heap_str(_ae_ct0._1, 0), _ae_ct0);
+        _tuple_int_string _ae_builder_ret = (_ae_ct0 = os_run_supervised_raw(aether_string_data(prog), argv, env, new_process_group, forward_signals, timeout_secs, reap_group), _ae_ct0._1 = aether_uniform_heap_str(_ae_ct0._1, 0), _ae_ct0);
 #line 723 "std/os/module.ae"
 #line 723 "std/os/module.ae"
-        return _builder_ret;
+        return _ae_builder_ret;
     }
 }
 
@@ -1166,27 +1166,27 @@ static inline AETHER_MAYBE_UNUSED const char* os_argv0(void) {
     const char* raw = NULL;
     aether_unwind_track_str_place((const void*)&raw, NULL);
 #line 853 "std/os/module.ae"
-{ const char* _ae_new = aether_uniform_heap_str((const char*)(aether_argv0()), 0); const char* _tmp_old = raw; raw = _ae_new; aether_heap_str_free(_tmp_old); }
+{ const char* _ae_new = aether_uniform_heap_str((const char*)(aether_argv0()), 0); const char* _ae_tmp_old = raw; raw = _ae_new; aether_heap_str_free(_ae_tmp_old); }
 #line 854 "std/os/module.ae"
 if (raw == NULL) {
         {
 #line 855 "std/os/module.ae"
             {
-                const char* _builder_ret = ((const char*)&_ae_slit_cbf29ce484222325);
+                const char* _ae_builder_ret = ((const char*)&_ae_slit_cbf29ce484222325);
 #line 855 "std/os/module.ae"
                 /* deferred */ aether_unwind_forget((const void*)&raw); aether_heap_str_free(raw); raw = NULL;
 #line 855 "std/os/module.ae"
-                return _builder_ret;
+                return _ae_builder_ret;
             }
         }
     }
 #line 857 "std/os/module.ae"
     {
-        const char* _builder_ret = (const char*)(aether_string_adopt(string_concat(raw, ((const char*)&_ae_slit_cbf29ce484222325))));
+        const char* _ae_builder_ret = (const char*)(aether_string_adopt(string_concat(raw, ((const char*)&_ae_slit_cbf29ce484222325))));
 #line 857 "std/os/module.ae"
         /* deferred */ aether_unwind_forget((const void*)&raw); aether_heap_str_free(raw); raw = NULL;
 #line 857 "std/os/module.ae"
-        return _builder_ret;
+        return _ae_builder_ret;
     }
     /* deferred */ aether_unwind_forget((const void*)&raw); aether_heap_str_free(raw); raw = NULL;
 }
@@ -1206,14 +1206,14 @@ int main(int argc, char** argv) {
     void* args = NULL;
     const char* me = NULL;
     aether_unwind_track_str_place((const void*)&me, NULL);
-char* _ad_0; int _ad_0_j; int _ad_r1; char* _ad_1; int _ad_1_j; void* _ae_cc2; void* _ae_cv3; _AE_C11_ONLY(const char* _eo0;) char* _ad_2; int _ad_2_j; char* _ad_3; int _ad_3_j; int _ad_r4; void* _ae_cc5; void* _ae_cv6; char* _ad_4; int _ad_4_j; int _ad_r7;     {
+char* _ae_ad_0; int _ae_ad_0_j; int _ae_ad_r1; char* _ae_ad_1; int _ae_ad_1_j; void* _ae_cc2; void* _ae_cv3; _AE_C11_ONLY(const char* _ae_eo0;) char* _ae_ad_2; int _ae_ad_2_j; char* _ae_ad_3; int _ae_ad_3_j; int _ae_ad_r4; void* _ae_cc5; void* _ae_cv6; char* _ae_ad_4; int _ae_ad_4_j; int _ae_ad_r7;     {
 #line 54 "examples/07-applications/03-build-supervisor.ae"
 int n = os_args_count();
 #line 55 "examples/07-applications/03-build-supervisor.ae"
-if ((n > 2) && (_ad_0 = (char*)(os_args_get(1)), _ad_0_j = aether_unwind_track_str_place((const void*)&_ad_0, NULL), _ad_r1 = (string_equals(_ad_0, ((const char*)&_ae_slit_45627c193a5b605c))), aether_unwind_forget_tok(_ad_0_j, (const void*)&_ad_0), aether_heap_str_free(_ad_0), _ad_r1)) {
+if ((n > 2) && (_ae_ad_0 = (char*)(os_args_get(1)), _ae_ad_0_j = aether_unwind_track_str_place((const void*)&_ae_ad_0, NULL), _ae_ad_r1 = (string_equals(_ae_ad_0, ((const char*)&_ae_slit_45627c193a5b605c))), aether_unwind_forget_tok(_ae_ad_0_j, (const void*)&_ae_ad_0), aether_heap_str_free(_ae_ad_0), _ae_ad_r1)) {
             {
 #line 56 "examples/07-applications/03-build-supervisor.ae"
-(_ad_1 = (char*)(os_args_get(2)), _ad_1_j = aether_unwind_track_str_place((const void*)&_ad_1, NULL), job(_ad_1), aether_unwind_forget_tok(_ad_1_j, (const void*)&_ad_1), aether_heap_str_free(_ad_1));
+(_ae_ad_1 = (char*)(os_args_get(2)), _ae_ad_1_j = aether_unwind_track_str_place((const void*)&_ae_ad_1, NULL), job(_ae_ad_1), aether_unwind_forget_tok(_ae_ad_1_j, (const void*)&_ae_ad_1), aether_heap_str_free(_ae_ad_1));
 #line 57 "examples/07-applications/03-build-supervisor.ae"
                 /* deferred */ aether_unwind_forget((const void*)&me); aether_heap_str_free(me); me = NULL;
                                 goto main_exit;
@@ -1240,7 +1240,7 @@ int i = 2;
                     }
                 }
 #line 66 "examples/07-applications/03-build-supervisor.ae"
-{ int _ae_exit_code = (int)(_AE_SEQ_OPEN _AE_SEQ_LET(_eo0) (os_args_get(1)) _AE_SEQ_NEXT (_ad_2 = (char*)(_eo0), _ad_2_j = aether_unwind_track_str_place((const void*)&_ad_2, NULL), _ad_3 = (char*)(os_args_get(1)), _ad_3_j = aether_unwind_track_str_place((const void*)&_ad_3, NULL), _ad_r4 = supervise(_eo0, _ad_3, args, ae_const_TIMEOUT_SECS), aether_unwind_forget_tok(_ad_2_j, (const void*)&_ad_2), aether_heap_str_free(_ad_2), aether_unwind_forget_tok(_ad_3_j, (const void*)&_ad_3), aether_heap_str_free(_ad_3), _ad_r4) _AE_SEQ_CLOSE);
+{ int _ae_exit_code = (int)(_AE_SEQ_OPEN _AE_SEQ_LET(_ae_eo0) (os_args_get(1)) _AE_SEQ_NEXT (_ae_ad_2 = (char*)(_ae_eo0), _ae_ad_2_j = aether_unwind_track_str_place((const void*)&_ae_ad_2, NULL), _ae_ad_3 = (char*)(os_args_get(1)), _ae_ad_3_j = aether_unwind_track_str_place((const void*)&_ae_ad_3, NULL), _ae_ad_r4 = supervise(_ae_eo0, _ae_ad_3, args, ae_const_TIMEOUT_SECS), aether_unwind_forget_tok(_ae_ad_2_j, (const void*)&_ae_ad_2), aether_heap_str_free(_ae_ad_2), aether_unwind_forget_tok(_ae_ad_3_j, (const void*)&_ae_ad_3), aether_heap_str_free(_ae_ad_3), _ae_ad_r4) _AE_SEQ_CLOSE);
                 /* deferred */ {
                     aether_unwind_forget_tok(_ae_dt0, (const void*)_ae_dfc0);
 #line 62 "examples/07-applications/03-build-supervisor.ae"
@@ -1255,7 +1255,7 @@ list_free(args);
             }
         }
 #line 69 "examples/07-applications/03-build-supervisor.ae"
-{ const char* _ae_new = (const char*)(os_argv0()); const char* _tmp_old = me; me = _ae_new; aether_heap_str_free(_tmp_old); }
+{ const char* _ae_new = (const char*)(os_argv0()); const char* _ae_tmp_old = me; me = _ae_new; aether_heap_str_free(_ae_tmp_old); }
 #line 70 "examples/07-applications/03-build-supervisor.ae"
 const char* kinds[3] = {((const char*)&_ae_slit_08b05d07b5566bef), ((const char*)&_ae_slit_ef0166791679f92d), ((const char*)&_ae_slit_2e2c97cc740bf8f9)};
         (void)kinds;
@@ -1273,7 +1273,7 @@ list_add((void*)(args), (void*)((const char*)&_ae_slit_45627c193a5b605c));
 #line 74 "examples/07-applications/03-build-supervisor.ae"
 (_ae_cc5 = (void*)(args), _ae_cv6 = (void*)aether_uniform_heap_str((const char*)(kinds[aether_array_index((int64_t)(i), 3, "examples/07-applications/03-build-supervisor.ae", 74)]), 0), _aether_list_add_adopted(_ae_cc5, _ae_cv6));
 #line 75 "examples/07-applications/03-build-supervisor.ae"
-(_ad_4 = (char*)(_aether_interp("job %s", (const void*)(kinds[aether_array_index((int64_t)(i), 3, "examples/07-applications/03-build-supervisor.ae", 75)]))), _ad_4_j = aether_unwind_track_str_place((const void*)&_ad_4, NULL), _ad_r7 = supervise(_ad_4, me, args, 2), aether_unwind_forget_tok(_ad_4_j, (const void*)&_ad_4), aether_heap_str_free(_ad_4), (void)_ad_r7);
+(_ae_ad_4 = (char*)(_aether_interp("job %s", (const void*)(kinds[aether_array_index((int64_t)(i), 3, "examples/07-applications/03-build-supervisor.ae", 75)]))), _ae_ad_4_j = aether_unwind_track_str_place((const void*)&_ae_ad_4, NULL), _ae_ad_r7 = supervise(_ae_ad_4, me, args, 2), aether_unwind_forget_tok(_ae_ad_4_j, (const void*)&_ae_ad_4), aether_heap_str_free(_ae_ad_4), (void)_ae_ad_r7);
 #line 76 "examples/07-applications/03-build-supervisor.ae"
 list_free(args);
                 }
@@ -1286,10 +1286,10 @@ list_free(args);
 }
 
 // Deferred statements a panic runs (#2923)
-static void _ae_defer_0(const void* _p) {
-    void* const* _c = (void* const*)_p; (void)_c;
-    void* args; memcpy(&args, _c[0], sizeof(args));
+static void _ae_defer_0(const void* _ae_p) {
+    void* const* _ae_c = (void* const*)_ae_p; (void)_ae_c;
+    void* args; memcpy(&args, _ae_c[0], sizeof(args));
 #line 62 "examples/07-applications/03-build-supervisor.ae"
 list_free(args);
-    memcpy(_c[0], &args, sizeof(args));
+    memcpy(_ae_c[0], &args, sizeof(args));
 }

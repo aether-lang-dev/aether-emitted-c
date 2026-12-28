@@ -376,18 +376,18 @@ extern void aether_string_release_captured(const char*);
 static inline const char* aether_str_capture(const char* s) {
     return aether_string_capture_owned(s);
 }
-typedef union { atomic_long _refs; long double _ld; void* _p; long long _ll; } _AeCellHeader;
+typedef union { atomic_long _ae_refs; long double _ld; void* _p; long long _ll; } _AeCellHeader;
 static inline void* _aether_cell_new(size_t size) {
     _AeCellHeader* h = (_AeCellHeader*)_aether_alloc(sizeof(_AeCellHeader) + size, 1, "out of memory allocating a captured variable");
-    atomic_init(&h->_refs, 1);
+    atomic_init(&h->_ae_refs, 1);
     return (void*)(h + 1);
 }
 static inline void* _aether_cell_retain(void* cell) {
-    if (cell) atomic_fetch_add_explicit(&((_AeCellHeader*)cell - 1)->_refs, 1, memory_order_relaxed);
+    if (cell) atomic_fetch_add_explicit(&((_AeCellHeader*)cell - 1)->_ae_refs, 1, memory_order_relaxed);
     return cell;
 }
 static inline int _aether_cell_last(_AeCellHeader* h) {
-    return atomic_fetch_sub_explicit(&h->_refs, 1, memory_order_acq_rel) == 1;
+    return atomic_fetch_sub_explicit(&h->_ae_refs, 1, memory_order_acq_rel) == 1;
 }
 static inline void _aether_cell_release(const void* cell) {
     if (!cell) return;
@@ -565,11 +565,11 @@ static inline _AeFnPtr _aether_callee_fn(_AeFnPtr fn, const char* where) {
     if (!fn) aether_panic(where);
     return fn;
 }
-static inline void _aether_closure_env_retain(void* e) { if (e) atomic_fetch_add_explicit(&((_AeEnvHead*)e)->_refs, 1, memory_order_relaxed); }
+static inline void _aether_closure_env_retain(void* e) { if (e) atomic_fetch_add_explicit(&((_AeEnvHead*)e)->_ae_refs, 1, memory_order_relaxed); }
 static inline AETHER_MAYBE_UNUSED void _aether_closure_elems_take(_AeClosure* into, const volatile _AeClosure* src, int n) {
     for (int _k = 0; _k < n; _k++) { into[_k] = src[_k]; _aether_closure_env_retain(into[_k].env); }
 }
-static inline void _aether_closure_env_release(void* e) { if (e) ((_AeEnvHead*)e)->_dtor(e); }
+static inline void _aether_closure_env_release(void* e) { if (e) ((_AeEnvHead*)e)->_ae_dtor(e); }
 static inline _AeClosure _aether_closure_retain(_AeClosure c) { _aether_closure_env_retain(c.env); return c; }
 static inline AETHER_MAYBE_UNUSED int _aether_closure_holds_take(_AeClosure c) { int h = c.fn != 0; _aether_closure_env_release(c.env); return h; }
 static AETHER_MAYBE_UNUSED void _aether_closure_drop_unwind(const void* p) { _AeClosure* c = (_AeClosure*)p; _aether_closure_env_release(c->env); c->env = (void*)0; }
@@ -744,10 +744,10 @@ int ae_hypot2(int, int);
 int area(Rect r) {
 #line 27 "examples/01-language/14-modules/lib/geometry/module.ae"
     {
-        int _builder_ret = (r.w * r.h);
+        int _ae_builder_ret = (r.w * r.h);
 #line 27 "examples/01-language/14-modules/lib/geometry/module.ae"
 #line 27 "examples/01-language/14-modules/lib/geometry/module.ae"
-        return _builder_ret;
+        return _ae_builder_ret;
     }
 }
 
@@ -755,10 +755,10 @@ int area(Rect r) {
 int diagonal_squared(Rect r) {
 #line 31 "examples/01-language/14-modules/lib/geometry/module.ae"
     {
-        int _builder_ret = ae_hypot2(r.w, r.h);
+        int _ae_builder_ret = ae_hypot2(r.w, r.h);
 #line 31 "examples/01-language/14-modules/lib/geometry/module.ae"
 #line 31 "examples/01-language/14-modules/lib/geometry/module.ae"
-        return _builder_ret;
+        return _ae_builder_ret;
     }
 }
 
@@ -766,10 +766,10 @@ int diagonal_squared(Rect r) {
 Rect unit_square(void) {
 #line 35 "examples/01-language/14-modules/lib/geometry/module.ae"
     {
-        Rect _builder_ret = (Rect){.corner = (Point){.x = 0, .y = 0}, .w = ae_const_UNIT, .h = ae_const_UNIT};
+        Rect _ae_builder_ret = (Rect){.corner = (Point){.x = 0, .y = 0}, .w = ae_const_UNIT, .h = ae_const_UNIT};
 #line 35 "examples/01-language/14-modules/lib/geometry/module.ae"
 #line 35 "examples/01-language/14-modules/lib/geometry/module.ae"
-        return _builder_ret;
+        return _ae_builder_ret;
     }
 }
 
@@ -777,10 +777,10 @@ Rect unit_square(void) {
 int ae_hypot2(int a, int b) {
 #line 39 "examples/01-language/14-modules/lib/geometry/module.ae"
     {
-        int _builder_ret = ((a * a) + (b * b));
+        int _ae_builder_ret = ((a * a) + (b * b));
 #line 39 "examples/01-language/14-modules/lib/geometry/module.ae"
 #line 39 "examples/01-language/14-modules/lib/geometry/module.ae"
-        return _builder_ret;
+        return _ae_builder_ret;
     }
 }
 

@@ -379,18 +379,18 @@ extern void aether_string_release_captured(const char*);
 static inline const char* aether_str_capture(const char* s) {
     return aether_string_capture_owned(s);
 }
-typedef union { atomic_long _refs; long double _ld; void* _p; long long _ll; } _AeCellHeader;
+typedef union { atomic_long _ae_refs; long double _ld; void* _p; long long _ll; } _AeCellHeader;
 static inline void* _aether_cell_new(size_t size) {
     _AeCellHeader* h = (_AeCellHeader*)_aether_alloc(sizeof(_AeCellHeader) + size, 1, "out of memory allocating a captured variable");
-    atomic_init(&h->_refs, 1);
+    atomic_init(&h->_ae_refs, 1);
     return (void*)(h + 1);
 }
 static inline void* _aether_cell_retain(void* cell) {
-    if (cell) atomic_fetch_add_explicit(&((_AeCellHeader*)cell - 1)->_refs, 1, memory_order_relaxed);
+    if (cell) atomic_fetch_add_explicit(&((_AeCellHeader*)cell - 1)->_ae_refs, 1, memory_order_relaxed);
     return cell;
 }
 static inline int _aether_cell_last(_AeCellHeader* h) {
-    return atomic_fetch_sub_explicit(&h->_refs, 1, memory_order_acq_rel) == 1;
+    return atomic_fetch_sub_explicit(&h->_ae_refs, 1, memory_order_acq_rel) == 1;
 }
 static inline void _aether_cell_release(const void* cell) {
     if (!cell) return;
@@ -568,11 +568,11 @@ static inline _AeFnPtr _aether_callee_fn(_AeFnPtr fn, const char* where) {
     if (!fn) aether_panic(where);
     return fn;
 }
-static inline void _aether_closure_env_retain(void* e) { if (e) atomic_fetch_add_explicit(&((_AeEnvHead*)e)->_refs, 1, memory_order_relaxed); }
+static inline void _aether_closure_env_retain(void* e) { if (e) atomic_fetch_add_explicit(&((_AeEnvHead*)e)->_ae_refs, 1, memory_order_relaxed); }
 static inline AETHER_MAYBE_UNUSED void _aether_closure_elems_take(_AeClosure* into, const volatile _AeClosure* src, int n) {
     for (int _k = 0; _k < n; _k++) { into[_k] = src[_k]; _aether_closure_env_retain(into[_k].env); }
 }
-static inline void _aether_closure_env_release(void* e) { if (e) ((_AeEnvHead*)e)->_dtor(e); }
+static inline void _aether_closure_env_release(void* e) { if (e) ((_AeEnvHead*)e)->_ae_dtor(e); }
 static inline _AeClosure _aether_closure_retain(_AeClosure c) { _aether_closure_env_retain(c.env); return c; }
 static inline AETHER_MAYBE_UNUSED int _aether_closure_holds_take(_AeClosure c) { int h = c.fn != 0; _aether_closure_env_release(c.env); return h; }
 static AETHER_MAYBE_UNUSED void _aether_closure_drop_unwind(const void* p) { _AeClosure* c = (_AeClosure*)p; _aether_closure_env_release(c->env); c->env = (void*)0; }
@@ -1031,37 +1031,37 @@ StringSeq* string_seq_cons_adopt(const char*, StringSeq*);
 #line 15 "examples/08-rosetta/12-roman-decode.ae"
 int worth(const char* roman, int i) {
 #line 16 "examples/08-rosetta/12-roman-decode.ae"
-    int _ret_match0;
+    int _ae_ret_match0;
     {
-        int _match_val = _aether_str_at(roman, (int64_t)(i), "examples/08-rosetta/12-roman-decode.ae", 16);
-        if (_match_val == 77) {
-            _ret_match0 = 1000;
+        int _ae_match_val = _aether_str_at(roman, (int64_t)(i), "examples/08-rosetta/12-roman-decode.ae", 16);
+        if (_ae_match_val == 77) {
+            _ae_ret_match0 = 1000;
         }
-        else if (_match_val == 68) {
-            _ret_match0 = 500;
+        else if (_ae_match_val == 68) {
+            _ae_ret_match0 = 500;
         }
-        else if (_match_val == 67) {
-            _ret_match0 = 100;
+        else if (_ae_match_val == 67) {
+            _ae_ret_match0 = 100;
         }
-        else if (_match_val == 76) {
-            _ret_match0 = 50;
+        else if (_ae_match_val == 76) {
+            _ae_ret_match0 = 50;
         }
-        else if (_match_val == 88) {
-            _ret_match0 = 10;
+        else if (_ae_match_val == 88) {
+            _ae_ret_match0 = 10;
         }
-        else if (_match_val == 86) {
-            _ret_match0 = 5;
+        else if (_ae_match_val == 86) {
+            _ae_ret_match0 = 5;
         }
-        else if (_match_val == 73) {
-            _ret_match0 = 1;
+        else if (_ae_match_val == 73) {
+            _ae_ret_match0 = 1;
         }
         else {
-            _ret_match0 = 0;
+            _ae_ret_match0 = 0;
         }
     }
     {
-        int _builder_ret = _ret_match0;
-        return _builder_ret;
+        int _ae_builder_ret = _ae_ret_match0;
+        return _ae_builder_ret;
     }
 }
 
@@ -1087,10 +1087,10 @@ total += (((((i + 1) < n) && (v < worth(roman, (i + 1))))) ? ((-(v))) : (v));
     }
 #line 35 "examples/08-rosetta/12-roman-decode.ae"
     {
-        int _builder_ret = total;
+        int _ae_builder_ret = total;
 #line 35 "examples/08-rosetta/12-roman-decode.ae"
 #line 35 "examples/08-rosetta/12-roman-decode.ae"
-        return _builder_ret;
+        return _ae_builder_ret;
     }
 }
 
@@ -1122,9 +1122,9 @@ int64_t _fi_i_0 = 0;
 #line 39 "examples/08-rosetta/12-roman-decode.ae"
                 for (; (_fi_i_0 < _fi_n_0); (++(_fi_i_0))) {
                     {
-{ const char* _ae_new = aether_uniform_heap_str((const char*)(_fi_xs_0[_fi_i_0]), 0); const char* _tmp_old = r; r = _ae_new; aether_heap_str_free(_tmp_old); }
+{ const char* _ae_new = aether_uniform_heap_str((const char*)(_fi_xs_0[_fi_i_0]), 0); const char* _ae_tmp_old = r; r = _ae_new; aether_heap_str_free(_ae_tmp_old); }
 #line 40 "examples/08-rosetta/12-roman-decode.ae"
-{ const char* _ad_0 = (const char*)(r); int _ad_1 = (int)(decode(r)); _aether_interp_print("%s = %d\n", (const void*)(_ad_0), (int)_ad_1); };
+{ const char* _ae_ad_0 = (const char*)(r); int _ae_ad_1 = (int)(decode(r)); _aether_interp_print("%s = %d\n", (const void*)(_ae_ad_0), (int)_ae_ad_1); };
                     }
                 }
             }

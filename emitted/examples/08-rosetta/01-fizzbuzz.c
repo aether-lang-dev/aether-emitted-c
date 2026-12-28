@@ -377,18 +377,18 @@ extern void aether_string_release_captured(const char*);
 static inline const char* aether_str_capture(const char* s) {
     return aether_string_capture_owned(s);
 }
-typedef union { atomic_long _refs; long double _ld; void* _p; long long _ll; } _AeCellHeader;
+typedef union { atomic_long _ae_refs; long double _ld; void* _p; long long _ll; } _AeCellHeader;
 static inline void* _aether_cell_new(size_t size) {
     _AeCellHeader* h = (_AeCellHeader*)_aether_alloc(sizeof(_AeCellHeader) + size, 1, "out of memory allocating a captured variable");
-    atomic_init(&h->_refs, 1);
+    atomic_init(&h->_ae_refs, 1);
     return (void*)(h + 1);
 }
 static inline void* _aether_cell_retain(void* cell) {
-    if (cell) atomic_fetch_add_explicit(&((_AeCellHeader*)cell - 1)->_refs, 1, memory_order_relaxed);
+    if (cell) atomic_fetch_add_explicit(&((_AeCellHeader*)cell - 1)->_ae_refs, 1, memory_order_relaxed);
     return cell;
 }
 static inline int _aether_cell_last(_AeCellHeader* h) {
-    return atomic_fetch_sub_explicit(&h->_refs, 1, memory_order_acq_rel) == 1;
+    return atomic_fetch_sub_explicit(&h->_ae_refs, 1, memory_order_acq_rel) == 1;
 }
 static inline void _aether_cell_release(const void* cell) {
     if (!cell) return;
@@ -566,11 +566,11 @@ static inline _AeFnPtr _aether_callee_fn(_AeFnPtr fn, const char* where) {
     if (!fn) aether_panic(where);
     return fn;
 }
-static inline void _aether_closure_env_retain(void* e) { if (e) atomic_fetch_add_explicit(&((_AeEnvHead*)e)->_refs, 1, memory_order_relaxed); }
+static inline void _aether_closure_env_retain(void* e) { if (e) atomic_fetch_add_explicit(&((_AeEnvHead*)e)->_ae_refs, 1, memory_order_relaxed); }
 static inline AETHER_MAYBE_UNUSED void _aether_closure_elems_take(_AeClosure* into, const volatile _AeClosure* src, int n) {
     for (int _k = 0; _k < n; _k++) { into[_k] = src[_k]; _aether_closure_env_retain(into[_k].env); }
 }
-static inline void _aether_closure_env_release(void* e) { if (e) ((_AeEnvHead*)e)->_dtor(e); }
+static inline void _aether_closure_env_release(void* e) { if (e) ((_AeEnvHead*)e)->_ae_dtor(e); }
 static inline _AeClosure _aether_closure_retain(_AeClosure c) { _aether_closure_env_retain(c.env); return c; }
 static inline AETHER_MAYBE_UNUSED int _aether_closure_holds_take(_AeClosure c) { int h = c.fn != 0; _aether_closure_env_release(c.env); return h; }
 static AETHER_MAYBE_UNUSED void _aether_closure_drop_unwind(const void* p) { _AeClosure* c = (_AeClosure*)p; _aether_closure_env_release(c->env); c->env = (void*)0; }
@@ -730,58 +730,58 @@ const char* fizzbuzz(int);
 #line 11 "examples/08-rosetta/01-fizzbuzz.ae"
 static inline AETHER_MAYBE_UNUSED const char* _aether_clause0_fizzbuzz(int n) {
     {
-        const char* _builder_ret = ((const char*)&_ae_slit_d8137a408c1f103d);
+        const char* _ae_builder_ret = ((const char*)&_ae_slit_d8137a408c1f103d);
 #line 11 "examples/08-rosetta/01-fizzbuzz.ae"
 #line 11 "examples/08-rosetta/01-fizzbuzz.ae"
-        return _builder_ret;
+        return _ae_builder_ret;
     }
 }
 
 #line 12 "examples/08-rosetta/01-fizzbuzz.ae"
 static inline AETHER_MAYBE_UNUSED const char* _aether_clause1_fizzbuzz(int n) {
     {
-        const char* _builder_ret = ((const char*)&_ae_slit_d1ba0f84ee824ecc);
+        const char* _ae_builder_ret = ((const char*)&_ae_slit_d1ba0f84ee824ecc);
 #line 12 "examples/08-rosetta/01-fizzbuzz.ae"
 #line 12 "examples/08-rosetta/01-fizzbuzz.ae"
-        return _builder_ret;
+        return _ae_builder_ret;
     }
 }
 
 #line 13 "examples/08-rosetta/01-fizzbuzz.ae"
 static inline AETHER_MAYBE_UNUSED const char* _aether_clause2_fizzbuzz(int n) {
     {
-        const char* _builder_ret = ((const char*)&_ae_slit_2a1adba7e432082c);
+        const char* _ae_builder_ret = ((const char*)&_ae_slit_2a1adba7e432082c);
 #line 13 "examples/08-rosetta/01-fizzbuzz.ae"
 #line 13 "examples/08-rosetta/01-fizzbuzz.ae"
-        return _builder_ret;
+        return _ae_builder_ret;
     }
 }
 
 #line 14 "examples/08-rosetta/01-fizzbuzz.ae"
 static inline AETHER_MAYBE_UNUSED const char* _aether_clause3_fizzbuzz(int n) {
     {
-        const char* _builder_ret = (const char*)(_aether_interp("%d", (int)n));
+        const char* _ae_builder_ret = (const char*)(_aether_interp("%d", (int)n));
 #line 14 "examples/08-rosetta/01-fizzbuzz.ae"
 #line 14 "examples/08-rosetta/01-fizzbuzz.ae"
-        return _builder_ret;
+        return _ae_builder_ret;
     }
 }
 
 #line 11 "examples/08-rosetta/01-fizzbuzz.ae"
-const char* fizzbuzz(int _arg0) {
+const char* fizzbuzz(int _ae_arg0) {
     {
-        int n = _arg0; (void)n;
-        if (((n % 15) == 0)) return _aether_clause0_fizzbuzz(_arg0);
+        int n = _ae_arg0; (void)n;
+        if (((n % 15) == 0)) return _aether_clause0_fizzbuzz(_ae_arg0);
     }
     {
-        int n = _arg0; (void)n;
-        if (((n % 3) == 0)) return _aether_clause1_fizzbuzz(_arg0);
+        int n = _ae_arg0; (void)n;
+        if (((n % 3) == 0)) return _aether_clause1_fizzbuzz(_ae_arg0);
     }
     {
-        int n = _arg0; (void)n;
-        if (((n % 5) == 0)) return _aether_clause2_fizzbuzz(_arg0);
+        int n = _ae_arg0; (void)n;
+        if (((n % 5) == 0)) return _aether_clause2_fizzbuzz(_ae_arg0);
     }
-    return _aether_clause3_fizzbuzz(_arg0);
+    return _aether_clause3_fizzbuzz(_ae_arg0);
 }
 
 #ifdef ESP_PLATFORM
@@ -797,7 +797,7 @@ int main(int argc, char** argv) {
     
     const char* line = NULL;
     aether_unwind_track_str_place((const void*)&line, NULL);
-const char* _ad_0; const char* _ad_1; const char* _it_r0;     {
+const char* _ae_ad_0; const char* _ae_ad_1; const char* _ae_it_r0;     {
 #line 17 "examples/08-rosetta/01-fizzbuzz.ae"
         {
 #line 17 "examples/08-rosetta/01-fizzbuzz.ae"
@@ -806,7 +806,7 @@ int row = 0;
             for (; (row < 10); (++(row))) {
                 {
 #line 18 "examples/08-rosetta/01-fizzbuzz.ae"
-{ const char* _ae_new = (const char*)(fizzbuzz(((row * 10) + 1))); const char* _tmp_old = line; line = _ae_new; aether_heap_str_free(_tmp_old); }
+{ const char* _ae_new = (const char*)(fizzbuzz(((row * 10) + 1))); const char* _ae_tmp_old = line; line = _ae_new; aether_heap_str_free(_ae_tmp_old); }
 #line 19 "examples/08-rosetta/01-fizzbuzz.ae"
                     {
 #line 19 "examples/08-rosetta/01-fizzbuzz.ae"
@@ -815,7 +815,7 @@ int col = 2;
                         for (; (col < 11); (++(col))) {
                             {
 #line 20 "examples/08-rosetta/01-fizzbuzz.ae"
-{ const char* _ae_new = (const char*)((_ad_0 = (const char*)(line), _ad_1 = (const char*)(fizzbuzz(((row * 10) + col))), _it_r0 = _aether_interp("%s %s", (const void*)(_ad_0), (const void*)(_ad_1)), aether_heap_str_free(_ad_1), _it_r0)); const char* _tmp_old = line; line = _ae_new; aether_heap_str_free(_tmp_old); }
+{ const char* _ae_new = (const char*)((_ae_ad_0 = (const char*)(line), _ae_ad_1 = (const char*)(fizzbuzz(((row * 10) + col))), _ae_it_r0 = _aether_interp("%s %s", (const void*)(_ae_ad_0), (const void*)(_ae_ad_1)), aether_heap_str_free(_ae_ad_1), _ae_it_r0)); const char* _ae_tmp_old = line; line = _ae_new; aether_heap_str_free(_ae_tmp_old); }
                             }
                         }
                     }

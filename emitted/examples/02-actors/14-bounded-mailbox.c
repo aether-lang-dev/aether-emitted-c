@@ -377,18 +377,18 @@ extern void aether_string_release_captured(const char*);
 static inline const char* aether_str_capture(const char* s) {
     return aether_string_capture_owned(s);
 }
-typedef union { atomic_long _refs; long double _ld; void* _p; long long _ll; } _AeCellHeader;
+typedef union { atomic_long _ae_refs; long double _ld; void* _p; long long _ll; } _AeCellHeader;
 static inline void* _aether_cell_new(size_t size) {
     _AeCellHeader* h = (_AeCellHeader*)_aether_alloc(sizeof(_AeCellHeader) + size, 1, "out of memory allocating a captured variable");
-    atomic_init(&h->_refs, 1);
+    atomic_init(&h->_ae_refs, 1);
     return (void*)(h + 1);
 }
 static inline void* _aether_cell_retain(void* cell) {
-    if (cell) atomic_fetch_add_explicit(&((_AeCellHeader*)cell - 1)->_refs, 1, memory_order_relaxed);
+    if (cell) atomic_fetch_add_explicit(&((_AeCellHeader*)cell - 1)->_ae_refs, 1, memory_order_relaxed);
     return cell;
 }
 static inline int _aether_cell_last(_AeCellHeader* h) {
-    return atomic_fetch_sub_explicit(&h->_refs, 1, memory_order_acq_rel) == 1;
+    return atomic_fetch_sub_explicit(&h->_ae_refs, 1, memory_order_acq_rel) == 1;
 }
 static inline void _aether_cell_release(const void* cell) {
     if (!cell) return;
@@ -566,11 +566,11 @@ static inline _AeFnPtr _aether_callee_fn(_AeFnPtr fn, const char* where) {
     if (!fn) aether_panic(where);
     return fn;
 }
-static inline void _aether_closure_env_retain(void* e) { if (e) atomic_fetch_add_explicit(&((_AeEnvHead*)e)->_refs, 1, memory_order_relaxed); }
+static inline void _aether_closure_env_retain(void* e) { if (e) atomic_fetch_add_explicit(&((_AeEnvHead*)e)->_ae_refs, 1, memory_order_relaxed); }
 static inline AETHER_MAYBE_UNUSED void _aether_closure_elems_take(_AeClosure* into, const volatile _AeClosure* src, int n) {
     for (int _k = 0; _k < n; _k++) { into[_k] = src[_k]; _aether_closure_env_retain(into[_k].env); }
 }
-static inline void _aether_closure_env_release(void* e) { if (e) ((_AeEnvHead*)e)->_dtor(e); }
+static inline void _aether_closure_env_release(void* e) { if (e) ((_AeEnvHead*)e)->_ae_dtor(e); }
 static inline _AeClosure _aether_closure_retain(_AeClosure c) { _aether_closure_env_retain(c.env); return c; }
 static inline AETHER_MAYBE_UNUSED int _aether_closure_holds_take(_AeClosure c) { int h = c.fn != 0; _aether_closure_env_release(c.env); return h; }
 static AETHER_MAYBE_UNUSED void _aether_closure_drop_unwind(const void* p) { _AeClosure* c = (_AeClosure*)p; _aether_closure_env_release(c->env); c->env = (void*)0; }
@@ -901,8 +901,8 @@ Ingest {
     atomic_int handled;
     AetherMsgInline _aether_step_inline;
 } Ingest;
-static void _aether_state_drop_Ingest(void* _p) {
-    Ingest* self = (Ingest*)_p;
+static void _aether_state_drop_Ingest(void* _ae_p) {
+    Ingest* self = (Ingest*)_ae_p;
     (void)self;
 }
 
@@ -911,12 +911,12 @@ _Static_assert(offsetof(Ingest, _aether_base) == 0,
                "Ingest's ActorBase must be its first member");
 #endif
 
-static AETHER_HOT void Ingest_handle_Burst(Ingest* self, void* _msg_data) {
-    Burst* _pattern = (Burst*)_msg_data;
-    intptr_t n = _pattern->n;
+static AETHER_HOT void Ingest_handle_Burst(Ingest* self, void* _ae_msg_data) {
+    Burst* _ae_pattern = (Burst*)_ae_msg_data;
+    intptr_t n = _ae_pattern->n;
     const char* err = NULL;
     aether_unwind_track_str_place((const void*)&err, NULL);
-const char* _ts0; 
+const char* _ae_ts0; 
 #line 31 "examples/02-actors/14-bounded-mailbox.ae"
     {
 #line 31 "examples/02-actors/14-bounded-mailbox.ae"
@@ -926,8 +926,8 @@ int i = 1;
         for (; (i < (n + 1)); (++(i))) {
             {
 #line 32 "examples/02-actors/14-bounded-mailbox.ae"
-                { void* _ae_to = (void*)((ActorBase*)self); Message _imsg = {2, 0, i, NULL, {NULL, 0, 0}}; _ts0 = scheduler_try_send((ActorBase*)_aether_send_target(_ae_to, "null_actor_send: send to a null actor reference at " "examples/02-actors/14-bounded-mailbox.ae" ":32:32"), _imsg); }
-{ const char* _ae_new = aether_uniform_heap_str((const char*)(_ts0), 0); const char* _tmp_old = err; err = _ae_new; aether_heap_str_free(_tmp_old); }
+                { void* _ae_to = (void*)((ActorBase*)self); Message _ae_imsg = {2, 0, i, NULL, {NULL, 0, 0}}; _ae_ts0 = scheduler_try_send((ActorBase*)_aether_send_target(_ae_to, "null_actor_send: send to a null actor reference at " "examples/02-actors/14-bounded-mailbox.ae" ":32:32"), _ae_imsg); }
+{ const char* _ae_new = aether_uniform_heap_str((const char*)(_ae_ts0), 0); const char* _ae_tmp_old = err; err = _ae_new; aether_heap_str_free(_ae_tmp_old); }
 #line 33 "examples/02-actors/14-bounded-mailbox.ae"
 if (string_equals(err, ((const char*)&_ae_slit_cbf29ce484222325))) {
                     {
@@ -947,9 +947,9 @@ _aether_interp_print("line %d: %s\n", (int)i, (const void*)(err));
     /* deferred */ aether_unwind_forget((const void*)&err); aether_heap_str_free(err); err = NULL;
 }
 
-static AETHER_HOT void Ingest_handle_Flood(Ingest* self, void* _msg_data) {
-    Flood* _pattern = (Flood*)_msg_data;
-    intptr_t n = _pattern->n;
+static AETHER_HOT void Ingest_handle_Flood(Ingest* self, void* _ae_msg_data) {
+    Flood* _ae_pattern = (Flood*)_ae_msg_data;
+    intptr_t n = _ae_pattern->n;
 #line 41 "examples/02-actors/14-bounded-mailbox.ae"
     {
 #line 41 "examples/02-actors/14-bounded-mailbox.ae"
@@ -959,23 +959,23 @@ int i = 1;
         for (; (i < (n + 1)); (++(i))) {
             {
 #line 42 "examples/02-actors/14-bounded-mailbox.ae"
-{ void* _ae_to = (void*)((ActorBase*)self); Message _imsg = {2, 0, i, NULL, {NULL, 0, 0}}; ActorBase* _send_target = (ActorBase*)_aether_send_target(_ae_to, "null_actor_send: send to a null actor reference at " "examples/02-actors/14-bounded-mailbox.ae" ":42:17"); { int _cid = aether_core_id_get(); if (_cid >= 0 && _cid == _send_target->assigned_core) { scheduler_send_local(_send_target, _imsg); } else { scheduler_send_remote(_send_target, _imsg, _cid); } } };
+{ void* _ae_to = (void*)((ActorBase*)self); Message _ae_imsg = {2, 0, i, NULL, {NULL, 0, 0}}; ActorBase* _ae_send_target = (ActorBase*)_aether_send_target(_ae_to, "null_actor_send: send to a null actor reference at " "examples/02-actors/14-bounded-mailbox.ae" ":42:17"); { int _ae_cid = aether_core_id_get(); if (_ae_cid >= 0 && _ae_cid == _ae_send_target->assigned_core) { scheduler_send_local(_ae_send_target, _ae_imsg); } else { scheduler_send_remote(_ae_send_target, _ae_imsg, _ae_cid); } } };
             }
         }
     }
 }
 
-static AETHER_HOT void Ingest_handle_Line(Ingest* self, void* _msg_data) {
-    Line* _pattern = (Line*)_msg_data;
-    intptr_t n = _pattern->n; (void)n;
+static AETHER_HOT void Ingest_handle_Line(Ingest* self, void* _ae_msg_data) {
+    Line* _ae_pattern = (Line*)_ae_msg_data;
+    intptr_t n = _ae_pattern->n; (void)n;
 #line 45 "examples/02-actors/14-bounded-mailbox.ae"
 aether_state_store32(&self->handled, (AETHER_STATE_LOAD(self->handled) + 1));
 }
 
-static AETHER_HOT void Ingest_handle_Count(Ingest* self, void* _msg_data) {
-    Count* _pattern = (Count*)_msg_data; (void)_pattern;
+static AETHER_HOT void Ingest_handle_Count(Ingest* self, void* _ae_msg_data) {
+    Count* _ae_pattern = (Count*)_ae_msg_data; (void)_ae_pattern;
 #line 46 "examples/02-actors/14-bounded-mailbox.ae"
-    { int _reply_val = (int)(AETHER_STATE_LOAD(self->handled)); scheduler_reply((ActorBase*)self, &_reply_val, sizeof(_reply_val)); }
+    { int _ae_reply_val = (int)(AETHER_STATE_LOAD(self->handled)); scheduler_reply((ActorBase*)self, &_ae_reply_val, sizeof(_ae_reply_val)); }
 }
 
 typedef void (*Ingest_MessageHandler)(Ingest*, void*);
@@ -1002,8 +1002,8 @@ void _aether_step_Ingest(Ingest* self) {
     aether_mailbox_took(&self->_aether_base, msg.type);   /* @mailbox (#2974) */
     if (msg._reply_slot) aether_reply_slot_set(msg._reply_slot);
     
-    void* _msg_data = aether_message_take_payload(&self->_aether_base, &msg, &self->_aether_step_inline);
-    int _msg_id = msg.type;
+    void* _ae_msg_data = aether_message_take_payload(&self->_aether_base, &msg, &self->_aether_step_inline);
+    int _ae_msg_id = msg.type;
     
     #if AETHER_GCC_COMPAT && !defined(__EMSCRIPTEN__) && \
         !defined(__wasi__) && !defined(__wasm__)
@@ -1014,12 +1014,12 @@ void _aether_step_Ingest(Ingest* self) {
         [2] = &&handle_Line,
         [3] = &&handle_Count,
     };
-    if (likely(_msg_id >= 0 && _msg_id < 256 && dispatch_table[_msg_id])) {
-        goto *dispatch_table[_msg_id];
+    if (likely(_ae_msg_id >= 0 && _ae_msg_id < 256 && dispatch_table[_ae_msg_id])) {
+        goto *dispatch_table[_ae_msg_id];
     }
     #else
     // MSVC: switch-case dispatch fallback
-    switch (_msg_id) {
+    switch (_ae_msg_id) {
     case 0: goto handle_Burst;
     case 1: goto handle_Flood;
     case 2: goto handle_Line;
@@ -1031,67 +1031,67 @@ void _aether_step_Ingest(Ingest* self) {
     return;  // Unknown message type
     
     handle_Burst:
-        if (_msg_data) {
-            self->_aether_base.step_payload = _msg_data;
-            self->_aether_base.step_type = _msg_id;
-            Ingest_handle_Burst(self, _msg_data);
+        if (_ae_msg_data) {
+            self->_aether_base.step_payload = _ae_msg_data;
+            self->_aether_base.step_type = _ae_msg_id;
+            Ingest_handle_Burst(self, _ae_msg_data);
             self->_aether_base.step_payload = NULL;
-            aether_message_payload_done(_msg_data, &self->_aether_step_inline);
+            aether_message_payload_done(_ae_msg_data, &self->_aether_step_inline);
         } else {
-            Burst _msg_val = { ._message_id = msg.type, .n = msg.payload_int };
-            Ingest_handle_Burst(self, &_msg_val);
+            Burst _ae_msg_val = { ._message_id = msg.type, .n = msg.payload_int };
+            Ingest_handle_Burst(self, &_ae_msg_val);
         }
         return;
     
     handle_Flood:
-        if (_msg_data) {
-            self->_aether_base.step_payload = _msg_data;
-            self->_aether_base.step_type = _msg_id;
-            Ingest_handle_Flood(self, _msg_data);
+        if (_ae_msg_data) {
+            self->_aether_base.step_payload = _ae_msg_data;
+            self->_aether_base.step_type = _ae_msg_id;
+            Ingest_handle_Flood(self, _ae_msg_data);
             self->_aether_base.step_payload = NULL;
-            aether_message_payload_done(_msg_data, &self->_aether_step_inline);
+            aether_message_payload_done(_ae_msg_data, &self->_aether_step_inline);
         } else {
-            Flood _msg_val = { ._message_id = msg.type, .n = msg.payload_int };
-            Ingest_handle_Flood(self, &_msg_val);
+            Flood _ae_msg_val = { ._message_id = msg.type, .n = msg.payload_int };
+            Ingest_handle_Flood(self, &_ae_msg_val);
         }
         return;
     
     handle_Line:
-        if (_msg_data) {
-            self->_aether_base.step_payload = _msg_data;
-            self->_aether_base.step_type = _msg_id;
-            Ingest_handle_Line(self, _msg_data);
+        if (_ae_msg_data) {
+            self->_aether_base.step_payload = _ae_msg_data;
+            self->_aether_base.step_type = _ae_msg_id;
+            Ingest_handle_Line(self, _ae_msg_data);
             self->_aether_base.step_payload = NULL;
-            aether_message_payload_done(_msg_data, &self->_aether_step_inline);
+            aether_message_payload_done(_ae_msg_data, &self->_aether_step_inline);
         } else {
-            Line _msg_val = { ._message_id = msg.type, .n = msg.payload_int };
-            Ingest_handle_Line(self, &_msg_val);
+            Line _ae_msg_val = { ._message_id = msg.type, .n = msg.payload_int };
+            Ingest_handle_Line(self, &_ae_msg_val);
         }
         return;
     
     handle_Count:
-        if (unlikely(_msg_data != NULL)) {
-            self->_aether_base.step_payload = _msg_data;
-            self->_aether_base.step_type = _msg_id;
-            Ingest_handle_Count(self, _msg_data);
+        if (unlikely(_ae_msg_data != NULL)) {
+            self->_aether_base.step_payload = _ae_msg_data;
+            self->_aether_base.step_type = _ae_msg_id;
+            Ingest_handle_Count(self, _ae_msg_data);
             self->_aether_base.step_payload = NULL;
         } else {
-            Ingest_handle_Count(self, _msg_data);
+            Ingest_handle_Count(self, _ae_msg_data);
         }
-        aether_message_payload_done(_msg_data, &self->_aether_step_inline);
+        aether_message_payload_done(_ae_msg_data, &self->_aether_step_inline);
         return;
     
 }
 
 Ingest* spawn_Ingest(int preferred_core) {
     // AETHER_SINGLE_CORE=1 forces all actors to core 0 (eliminates cross-core overhead)
-    static _Atomic int _single_core_cached = -1;
-    int _single_core = atomic_load_explicit(&_single_core_cached, memory_order_relaxed);
-    if (_single_core < 0) {
-        _single_core = (getenv("AETHER_SINGLE_CORE") != NULL);
-        atomic_store_explicit(&_single_core_cached, _single_core, memory_order_relaxed);
+    static _Atomic int _ae_single_core_cached = -1;
+    int _ae_single_core = atomic_load_explicit(&_ae_single_core_cached, memory_order_relaxed);
+    if (_ae_single_core < 0) {
+        _ae_single_core = (getenv("AETHER_SINGLE_CORE") != NULL);
+        atomic_store_explicit(&_ae_single_core_cached, _ae_single_core, memory_order_relaxed);
     }
-    int core = (preferred_core >= 0) ? preferred_core : (_single_core ? 0 : -1);
+    int core = (preferred_core >= 0) ? preferred_core : (_ae_single_core ? 0 : -1);
     Ingest* actor = (Ingest*)scheduler_spawn_actor(core, (void (*)(void*))_aether_step_Ingest, sizeof(Ingest));
     if (!actor) return NULL;
     atomic_store_explicit(&actor->_aether_base.mailbox_bound, 3, memory_order_relaxed);   /* @mailbox (#2974) */
@@ -1132,10 +1132,10 @@ aether_actor_kill(ref);
 static inline AETHER_MAYBE_UNUSED int64_t actors_full_drops(void* ref) {
 #line 177 "std/actors/module.ae"
     {
-        int64_t _builder_ret = aether_actor_full_drops(ref);
+        int64_t _ae_builder_ret = aether_actor_full_drops(ref);
 #line 177 "std/actors/module.ae"
 #line 177 "std/actors/module.ae"
-        return _builder_ret;
+        return _ae_builder_ret;
     }
 }
 
@@ -1175,17 +1175,17 @@ static const char* const _aether_trace_msg_names[4] = {
     scheduler_start();
     aether_core_id_set(-1);  // Main thread is not a scheduler thread
     
-_AE_C11_ONLY(void* _ae_at0;) _AE_C11_ONLY(void* _ae_at1;) const char* _ts1;     {
+_AE_C11_ONLY(void* _ae_at0;) _AE_C11_ONLY(void* _ae_at1;) const char* _ae_ts1;     {
 #line 51 "examples/02-actors/14-bounded-mailbox.ae"
 Ingest* ingest = spawn_Ingest(-1);
 #line 53 "examples/02-actors/14-bounded-mailbox.ae"
-{ void* _ae_to = (void*)(ingest); Message _imsg = {0, 0, 5, NULL, {NULL, 0, 0}}; scheduler_send_remote((ActorBase*)_aether_send_target(_ae_to, "null_actor_send: send to a null actor reference at " "examples/02-actors/14-bounded-mailbox.ae" ":53:5"), _imsg, aether_core_id_get()); };
+{ void* _ae_to = (void*)(ingest); Message _ae_imsg = {0, 0, 5, NULL, {NULL, 0, 0}}; scheduler_send_remote((ActorBase*)_aether_send_target(_ae_to, "null_actor_send: send to a null actor reference at " "examples/02-actors/14-bounded-mailbox.ae" ":53:5"), _ae_imsg, aether_core_id_get()); };
 #line 54 "examples/02-actors/14-bounded-mailbox.ae"
 scheduler_wait();
 #line 55 "examples/02-actors/14-bounded-mailbox.ae"
 int after_burst = 
 #if AETHER_GCC_COMPAT
-({ void* _ask_to = (void*)(ingest); Count _msg = { ._message_id = 3 }; void* _ask_r = scheduler_ask_message_status((ActorBase*)_aether_send_target(_ask_to, "null_actor_ask: ask to a null actor reference at " "examples/02-actors/14-bounded-mailbox.ae" ":55:23"), &_msg, sizeof(Count), 5000, NULL); int _ask_val = _ask_r ? *(int*)_ask_r : (int){0}; free(_ask_r); _ask_val; })
+({ void* _ae_ask_to = (void*)(ingest); Count _ae_msg = { ._message_id = 3 }; void* _ae_ask_r = scheduler_ask_message_status((ActorBase*)_aether_send_target(_ae_ask_to, "null_actor_ask: ask to a null actor reference at " "examples/02-actors/14-bounded-mailbox.ae" ":55:23"), &_ae_msg, sizeof(Count), 5000, NULL); int _ae_ask_val = _ae_ask_r ? *(int*)_ae_ask_r : (int){0}; free(_ae_ask_r); _ae_ask_val; })
 #else
 _AE_SEQ_OPEN _AE_SEQ_LET(_ae_at0) (void*)(ingest) _AE_SEQ_NEXT (*(int*)_aether_ask_helper((ActorBase*)_aether_send_target(_ae_at0, "null_actor_ask: ask to a null actor reference at " "examples/02-actors/14-bounded-mailbox.ae" ":55:23"), &(Count){ ._message_id = 3 }, sizeof(Count), 5000, 0, sizeof(int), NULL, (void*)&(int){0}, NULL)) _AE_SEQ_CLOSE
 #endif
@@ -1193,26 +1193,26 @@ _AE_SEQ_OPEN _AE_SEQ_LET(_ae_at0) (void*)(ingest) _AE_SEQ_NEXT (*(int*)_aether_a
 _aether_interp_print("handled: %d\n", (int)after_burst);
 fflush(stdout);
 #line 60 "examples/02-actors/14-bounded-mailbox.ae"
-{ void* _ae_to = (void*)(ingest); Message _imsg = {1, 0, 5, NULL, {NULL, 0, 0}}; scheduler_send_remote((ActorBase*)_aether_send_target(_ae_to, "null_actor_send: send to a null actor reference at " "examples/02-actors/14-bounded-mailbox.ae" ":60:5"), _imsg, aether_core_id_get()); };
+{ void* _ae_to = (void*)(ingest); Message _ae_imsg = {1, 0, 5, NULL, {NULL, 0, 0}}; scheduler_send_remote((ActorBase*)_aether_send_target(_ae_to, "null_actor_send: send to a null actor reference at " "examples/02-actors/14-bounded-mailbox.ae" ":60:5"), _ae_imsg, aether_core_id_get()); };
 #line 61 "examples/02-actors/14-bounded-mailbox.ae"
 scheduler_wait();
 #line 62 "examples/02-actors/14-bounded-mailbox.ae"
 int after_flood = 
 #if AETHER_GCC_COMPAT
-({ void* _ask_to = (void*)(ingest); Count _msg = { ._message_id = 3 }; void* _ask_r = scheduler_ask_message_status((ActorBase*)_aether_send_target(_ask_to, "null_actor_ask: ask to a null actor reference at " "examples/02-actors/14-bounded-mailbox.ae" ":62:23"), &_msg, sizeof(Count), 5000, NULL); int _ask_val = _ask_r ? *(int*)_ask_r : (int){0}; free(_ask_r); _ask_val; })
+({ void* _ae_ask_to = (void*)(ingest); Count _ae_msg = { ._message_id = 3 }; void* _ae_ask_r = scheduler_ask_message_status((ActorBase*)_aether_send_target(_ae_ask_to, "null_actor_ask: ask to a null actor reference at " "examples/02-actors/14-bounded-mailbox.ae" ":62:23"), &_ae_msg, sizeof(Count), 5000, NULL); int _ae_ask_val = _ae_ask_r ? *(int*)_ae_ask_r : (int){0}; free(_ae_ask_r); _ae_ask_val; })
 #else
 _AE_SEQ_OPEN _AE_SEQ_LET(_ae_at1) (void*)(ingest) _AE_SEQ_NEXT (*(int*)_aether_ask_helper((ActorBase*)_aether_send_target(_ae_at1, "null_actor_ask: ask to a null actor reference at " "examples/02-actors/14-bounded-mailbox.ae" ":62:23"), &(Count){ ._message_id = 3 }, sizeof(Count), 5000, 0, sizeof(int), NULL, (void*)&(int){0}, NULL)) _AE_SEQ_CLOSE
 #endif
 ;
 #line 63 "examples/02-actors/14-bounded-mailbox.ae"
-{ int _ad_0 = (int)(after_flood); long long _ad_1 = (long long)(actors_full_drops(ingest)); _aether_interp_print("handled: %d, dropped by a full mailbox: %lld\n", (int)_ad_0, (long long)_ad_1); };
+{ int _ae_ad_0 = (int)(after_flood); long long _ae_ad_1 = (long long)(actors_full_drops(ingest)); _aether_interp_print("handled: %d, dropped by a full mailbox: %lld\n", (int)_ae_ad_0, (long long)_ae_ad_1); };
 #line 65 "examples/02-actors/14-bounded-mailbox.ae"
 actors_kill(ingest);
 #line 66 "examples/02-actors/14-bounded-mailbox.ae"
 scheduler_wait();
 #line 67 "examples/02-actors/14-bounded-mailbox.ae"
-        { void* _ae_to = (void*)(ingest); Message _imsg = {2, 0, 0, NULL, {NULL, 0, 0}}; _ts1 = scheduler_try_send((ActorBase*)_aether_send_target(_ae_to, "null_actor_send: send to a null actor reference at " "examples/02-actors/14-bounded-mailbox.ae" ":67:39"), _imsg); }
-_aether_interp_print("after a kill: %s\n", (const void*)(_ts1));
+        { void* _ae_to = (void*)(ingest); Message _ae_imsg = {2, 0, 0, NULL, {NULL, 0, 0}}; _ae_ts1 = scheduler_try_send((ActorBase*)_aether_send_target(_ae_to, "null_actor_send: send to a null actor reference at " "examples/02-actors/14-bounded-mailbox.ae" ":67:39"), _ae_imsg); }
+_aether_interp_print("after a kill: %s\n", (const void*)(_ae_ts1));
     }
     
     // Wait for quiescence, stop scheduler threads, and join them

@@ -379,18 +379,18 @@ extern void aether_string_release_captured(const char*);
 static inline const char* aether_str_capture(const char* s) {
     return aether_string_capture_owned(s);
 }
-typedef union { atomic_long _refs; long double _ld; void* _p; long long _ll; } _AeCellHeader;
+typedef union { atomic_long _ae_refs; long double _ld; void* _p; long long _ll; } _AeCellHeader;
 static inline void* _aether_cell_new(size_t size) {
     _AeCellHeader* h = (_AeCellHeader*)_aether_alloc(sizeof(_AeCellHeader) + size, 1, "out of memory allocating a captured variable");
-    atomic_init(&h->_refs, 1);
+    atomic_init(&h->_ae_refs, 1);
     return (void*)(h + 1);
 }
 static inline void* _aether_cell_retain(void* cell) {
-    if (cell) atomic_fetch_add_explicit(&((_AeCellHeader*)cell - 1)->_refs, 1, memory_order_relaxed);
+    if (cell) atomic_fetch_add_explicit(&((_AeCellHeader*)cell - 1)->_ae_refs, 1, memory_order_relaxed);
     return cell;
 }
 static inline int _aether_cell_last(_AeCellHeader* h) {
-    return atomic_fetch_sub_explicit(&h->_refs, 1, memory_order_acq_rel) == 1;
+    return atomic_fetch_sub_explicit(&h->_ae_refs, 1, memory_order_acq_rel) == 1;
 }
 static inline void _aether_cell_release(const void* cell) {
     if (!cell) return;
@@ -568,11 +568,11 @@ static inline _AeFnPtr _aether_callee_fn(_AeFnPtr fn, const char* where) {
     if (!fn) aether_panic(where);
     return fn;
 }
-static inline void _aether_closure_env_retain(void* e) { if (e) atomic_fetch_add_explicit(&((_AeEnvHead*)e)->_refs, 1, memory_order_relaxed); }
+static inline void _aether_closure_env_retain(void* e) { if (e) atomic_fetch_add_explicit(&((_AeEnvHead*)e)->_ae_refs, 1, memory_order_relaxed); }
 static inline AETHER_MAYBE_UNUSED void _aether_closure_elems_take(_AeClosure* into, const volatile _AeClosure* src, int n) {
     for (int _k = 0; _k < n; _k++) { into[_k] = src[_k]; _aether_closure_env_retain(into[_k].env); }
 }
-static inline void _aether_closure_env_release(void* e) { if (e) ((_AeEnvHead*)e)->_dtor(e); }
+static inline void _aether_closure_env_release(void* e) { if (e) ((_AeEnvHead*)e)->_ae_dtor(e); }
 static inline _AeClosure _aether_closure_retain(_AeClosure c) { _aether_closure_env_retain(c.env); return c; }
 static inline AETHER_MAYBE_UNUSED int _aether_closure_holds_take(_AeClosure c) { int h = c.fn != 0; _aether_closure_env_release(c.env); return h; }
 static AETHER_MAYBE_UNUSED void _aether_closure_drop_unwind(const void* p) { _AeClosure* c = (_AeClosure*)p; _aether_closure_env_release(c->env); c->env = (void*)0; }
@@ -1488,10 +1488,10 @@ int aether_mem_set_float64_unchecked(void*, int, double);
 StringSeq* string_seq_cons_adopt(const char*, StringSeq*);
 
 
-static void _ae_defer_0(const void* _p);
-static void _ae_defer_1(const void* _p);
-static void _ae_defer_2(const void* _p);
-static void _ae_defer_3(const void* _p);
+static void _ae_defer_0(const void* _ae_p);
+static void _ae_defer_1(const void* _ae_p);
+static void _ae_defer_2(const void* _ae_p);
+static void _ae_defer_3(const void* _ae_p);
 // Import: std.list
 // Import: std.map
 // Import: std.set
@@ -1503,10 +1503,10 @@ if (list == NULL) {
         {
 #line 82 "std/list/module.ae"
             {
-                _tuple_string_string _builder_ret = (_tuple_string_string){aether_uniform_heap_str((const char*)(NULL), 0), ((const char*)&_ae_slit_987b3535d2076c14)};
+                _tuple_string_string _ae_builder_ret = (_tuple_string_string){aether_uniform_heap_str((const char*)(NULL), 0), ((const char*)&_ae_slit_987b3535d2076c14)};
 #line 82 "std/list/module.ae"
 #line 82 "std/list/module.ae"
-                return _builder_ret;
+                return _ae_builder_ret;
             }
         }
     }
@@ -1515,10 +1515,10 @@ if ((index < 0) || (index >= list_size(list))) {
         {
 #line 85 "std/list/module.ae"
             {
-                _tuple_string_string _builder_ret = (_tuple_string_string){aether_uniform_heap_str((const char*)(NULL), 0), ((const char*)&_ae_slit_a8e0aadbc74149a1)};
+                _tuple_string_string _ae_builder_ret = (_tuple_string_string){aether_uniform_heap_str((const char*)(NULL), 0), ((const char*)&_ae_slit_a8e0aadbc74149a1)};
 #line 85 "std/list/module.ae"
 #line 85 "std/list/module.ae"
-                return _builder_ret;
+                return _ae_builder_ret;
             }
         }
     }
@@ -1529,10 +1529,10 @@ if (v == NULL) {
         {
 #line 89 "std/list/module.ae"
             {
-                _tuple_string_string _builder_ret = (_tuple_string_string){aether_uniform_heap_str((const char*)(NULL), 0), ((const char*)&_ae_slit_cbf29ce484222325)};
+                _tuple_string_string _ae_builder_ret = (_tuple_string_string){aether_uniform_heap_str((const char*)(NULL), 0), ((const char*)&_ae_slit_cbf29ce484222325)};
 #line 89 "std/list/module.ae"
 #line 89 "std/list/module.ae"
-                return _builder_ret;
+                return _ae_builder_ret;
             }
         }
     }
@@ -1541,19 +1541,19 @@ if (aether_string_is_string(v) == 0) {
         {
 #line 92 "std/list/module.ae"
             {
-                _tuple_string_string _builder_ret = (_tuple_string_string){aether_uniform_heap_str((const char*)(NULL), 0), ((const char*)&_ae_slit_07605f1c8d2c9d62)};
+                _tuple_string_string _ae_builder_ret = (_tuple_string_string){aether_uniform_heap_str((const char*)(NULL), 0), ((const char*)&_ae_slit_07605f1c8d2c9d62)};
 #line 92 "std/list/module.ae"
 #line 92 "std/list/module.ae"
-                return _builder_ret;
+                return _ae_builder_ret;
             }
         }
     }
 #line 94 "std/list/module.ae"
     {
-        _tuple_string_string _builder_ret = (_tuple_string_string){aether_uniform_heap_str((const char*)(v), 0), ((const char*)&_ae_slit_cbf29ce484222325)};
+        _tuple_string_string _ae_builder_ret = (_tuple_string_string){aether_uniform_heap_str((const char*)(v), 0), ((const char*)&_ae_slit_cbf29ce484222325)};
 #line 94 "std/list/module.ae"
 #line 94 "std/list/module.ae"
-        return _builder_ret;
+        return _ae_builder_ret;
     }
 }
 
@@ -1564,10 +1564,10 @@ if (map == NULL) {
         {
 #line 79 "std/map/module.ae"
             {
-                _tuple_string_string _builder_ret = (_tuple_string_string){aether_uniform_heap_str((const char*)(NULL), 0), ((const char*)&_ae_slit_0b26e6e9c6c16f32)};
+                _tuple_string_string _ae_builder_ret = (_tuple_string_string){aether_uniform_heap_str((const char*)(NULL), 0), ((const char*)&_ae_slit_0b26e6e9c6c16f32)};
 #line 79 "std/map/module.ae"
 #line 79 "std/map/module.ae"
-                return _builder_ret;
+                return _ae_builder_ret;
             }
         }
     }
@@ -1578,10 +1578,10 @@ if (v == NULL) {
         {
 #line 83 "std/map/module.ae"
             {
-                _tuple_string_string _builder_ret = (_tuple_string_string){aether_uniform_heap_str((const char*)(NULL), 0), ((const char*)&_ae_slit_cbf29ce484222325)};
+                _tuple_string_string _ae_builder_ret = (_tuple_string_string){aether_uniform_heap_str((const char*)(NULL), 0), ((const char*)&_ae_slit_cbf29ce484222325)};
 #line 83 "std/map/module.ae"
 #line 83 "std/map/module.ae"
-                return _builder_ret;
+                return _ae_builder_ret;
             }
         }
     }
@@ -1590,19 +1590,19 @@ if (aether_string_is_string(v) == 0) {
         {
 #line 86 "std/map/module.ae"
             {
-                _tuple_string_string _builder_ret = (_tuple_string_string){aether_uniform_heap_str((const char*)(NULL), 0), ((const char*)&_ae_slit_07605f1c8d2c9d62)};
+                _tuple_string_string _ae_builder_ret = (_tuple_string_string){aether_uniform_heap_str((const char*)(NULL), 0), ((const char*)&_ae_slit_07605f1c8d2c9d62)};
 #line 86 "std/map/module.ae"
 #line 86 "std/map/module.ae"
-                return _builder_ret;
+                return _ae_builder_ret;
             }
         }
     }
 #line 88 "std/map/module.ae"
     {
-        _tuple_string_string _builder_ret = (_tuple_string_string){aether_uniform_heap_str((const char*)(v), 0), ((const char*)&_ae_slit_cbf29ce484222325)};
+        _tuple_string_string _ae_builder_ret = (_tuple_string_string){aether_uniform_heap_str((const char*)(v), 0), ((const char*)&_ae_slit_cbf29ce484222325)};
 #line 88 "std/map/module.ae"
 #line 88 "std/map/module.ae"
-        return _builder_ret;
+        return _ae_builder_ret;
     }
 }
 
@@ -1613,10 +1613,10 @@ if (map == NULL) {
         {
 #line 95 "std/map/module.ae"
             {
-                _tuple_ptr_string _builder_ret = (_tuple_ptr_string){NULL, ((const char*)&_ae_slit_0b26e6e9c6c16f32)};
+                _tuple_ptr_string _ae_builder_ret = (_tuple_ptr_string){NULL, ((const char*)&_ae_slit_0b26e6e9c6c16f32)};
 #line 95 "std/map/module.ae"
 #line 95 "std/map/module.ae"
-                return _builder_ret;
+                return _ae_builder_ret;
             }
         }
     }
@@ -1627,19 +1627,19 @@ if (k == NULL) {
         {
 #line 99 "std/map/module.ae"
             {
-                _tuple_ptr_string _builder_ret = (_tuple_ptr_string){NULL, ((const char*)&_ae_slit_b9e086e32551d9d4)};
+                _tuple_ptr_string _ae_builder_ret = (_tuple_ptr_string){NULL, ((const char*)&_ae_slit_b9e086e32551d9d4)};
 #line 99 "std/map/module.ae"
 #line 99 "std/map/module.ae"
-                return _builder_ret;
+                return _ae_builder_ret;
             }
         }
     }
 #line 101 "std/map/module.ae"
     {
-        _tuple_ptr_string _builder_ret = (_tuple_ptr_string){k, ((const char*)&_ae_slit_cbf29ce484222325)};
+        _tuple_ptr_string _ae_builder_ret = (_tuple_ptr_string){k, ((const char*)&_ae_slit_cbf29ce484222325)};
 #line 101 "std/map/module.ae"
 #line 101 "std/map/module.ae"
-        return _builder_ret;
+        return _ae_builder_ret;
     }
 }
 
@@ -1650,19 +1650,19 @@ if (keys == NULL) {
         {
 #line 121 "std/map/module.ae"
             {
-                int _builder_ret = 0;
+                int _ae_builder_ret = 0;
 #line 121 "std/map/module.ae"
 #line 121 "std/map/module.ae"
-                return _builder_ret;
+                return _ae_builder_ret;
             }
         }
     }
 #line 123 "std/map/module.ae"
     {
-        int _builder_ret = map_keys_size_raw(keys);
+        int _ae_builder_ret = map_keys_size_raw(keys);
 #line 123 "std/map/module.ae"
 #line 123 "std/map/module.ae"
-        return _builder_ret;
+        return _ae_builder_ret;
     }
 }
 
@@ -1673,10 +1673,10 @@ if (keys == NULL) {
         {
 #line 131 "std/map/module.ae"
             {
-                const char* _builder_ret = ((const char*)&_ae_slit_cbf29ce484222325);
+                const char* _ae_builder_ret = ((const char*)&_ae_slit_cbf29ce484222325);
 #line 131 "std/map/module.ae"
 #line 131 "std/map/module.ae"
-                return _builder_ret;
+                return _ae_builder_ret;
             }
         }
     }
@@ -1685,19 +1685,19 @@ if ((index < 0) || (index >= map_keys_size_raw(keys))) {
         {
 #line 134 "std/map/module.ae"
             {
-                const char* _builder_ret = ((const char*)&_ae_slit_cbf29ce484222325);
+                const char* _ae_builder_ret = ((const char*)&_ae_slit_cbf29ce484222325);
 #line 134 "std/map/module.ae"
 #line 134 "std/map/module.ae"
-                return _builder_ret;
+                return _ae_builder_ret;
             }
         }
     }
 #line 136 "std/map/module.ae"
     {
-        const char* _builder_ret = aether_uniform_heap_str((const char*)(map_keys_get_raw(keys, index)), 0);
+        const char* _ae_builder_ret = aether_uniform_heap_str((const char*)(map_keys_get_raw(keys, index)), 0);
 #line 136 "std/map/module.ae"
 #line 136 "std/map/module.ae"
-        return _builder_ret;
+        return _ae_builder_ret;
     }
 }
 
@@ -1705,10 +1705,10 @@ if ((index < 0) || (index >= map_keys_size_raw(keys))) {
 static inline AETHER_MAYBE_UNUSED void* set_new(void) {
 #line 53 "std/set/module.ae"
     {
-        void* _builder_ret = aether_set_new();
+        void* _ae_builder_ret = aether_set_new();
 #line 53 "std/set/module.ae"
 #line 53 "std/set/module.ae"
-        return _builder_ret;
+        return _ae_builder_ret;
     }
 }
 
@@ -1716,10 +1716,10 @@ static inline AETHER_MAYBE_UNUSED void* set_new(void) {
 static inline AETHER_MAYBE_UNUSED int set_add(void* set, const char* item) {
 #line 61 "std/set/module.ae"
     {
-        int _builder_ret = (aether_set_add(set, item) == 1);
+        int _ae_builder_ret = (aether_set_add(set, item) == 1);
 #line 61 "std/set/module.ae"
 #line 61 "std/set/module.ae"
-        return _builder_ret;
+        return _ae_builder_ret;
     }
 }
 
@@ -1727,10 +1727,10 @@ static inline AETHER_MAYBE_UNUSED int set_add(void* set, const char* item) {
 static inline AETHER_MAYBE_UNUSED int set_size(void* set) {
 #line 98 "std/set/module.ae"
     {
-        int _builder_ret = aether_set_size(set);
+        int _ae_builder_ret = aether_set_size(set);
 #line 98 "std/set/module.ae"
 #line 98 "std/set/module.ae"
-        return _builder_ret;
+        return _ae_builder_ret;
     }
 }
 
@@ -1764,10 +1764,10 @@ gap = (gap * 9 / 4);
     }
 #line 56 "std/sort/module.ae"
     {
-        int _builder_ret = gap;
+        int _ae_builder_ret = gap;
 #line 56 "std/sort/module.ae"
 #line 56 "std/sort/module.ae"
-        return _builder_ret;
+        return _ae_builder_ret;
     }
 }
 
@@ -1778,10 +1778,10 @@ if (gap == 1) {
         {
 #line 62 "std/sort/module.ae"
             {
-                int _builder_ret = 0;
+                int _ae_builder_ret = 0;
 #line 62 "std/sort/module.ae"
 #line 62 "std/sort/module.ae"
-                return _builder_ret;
+                return _ae_builder_ret;
             }
         }
     }
@@ -1792,19 +1792,19 @@ if (next < 1) {
         {
 #line 66 "std/sort/module.ae"
             {
-                int _builder_ret = 1;
+                int _ae_builder_ret = 1;
 #line 66 "std/sort/module.ae"
 #line 66 "std/sort/module.ae"
-                return _builder_ret;
+                return _ae_builder_ret;
             }
         }
     }
 #line 68 "std/sort/module.ae"
     {
-        int _builder_ret = next;
+        int _ae_builder_ret = next;
 #line 68 "std/sort/module.ae"
 #line 68 "std/sort/module.ae"
-        return _builder_ret;
+        return _ae_builder_ret;
     }
 }
 
@@ -1938,7 +1938,7 @@ int main(int argc, char** argv) {
     aether_unwind_track_str_place((const void*)&t, NULL);
     aether_unwind_track_str_place((const void*)&city, NULL);
     aether_unwind_track_str_place((const void*)&c, NULL);
-void* _ae_cc0; const char* _ae_ck1; void* _ae_cv2; void* _ae_cc3; const char* _ae_ck4; void* _ae_cv5; void* _ae_cc6; const char* _ae_ck7; void* _ae_cv8; char* _ad_3; int _ad_3_j; _tuple_string_string _ad_r9; char* _ad_4; int _ad_4_j; int _ad_r10;     {
+void* _ae_cc0; const char* _ae_ck1; void* _ae_cv2; void* _ae_cc3; const char* _ae_ck4; void* _ae_cv5; void* _ae_cc6; const char* _ae_ck7; void* _ae_cv8; char* _ae_ad_3; int _ae_ad_3_j; _tuple_string_string _ae_ad_r9; char* _ae_ad_4; int _ae_ad_4_j; int _ae_ad_r10;     {
 #line 23 "examples/01-language/12-collections.ae"
 void* tasks = list_new();
 #line 24 "examples/01-language/12-collections.ae"
@@ -1960,9 +1960,9 @@ int i = 0;
             for (; (i < list_size(tasks)); (++(i))) {
                 {
 #line 30 "examples/01-language/12-collections.ae"
-                    _tuple_string_string _tup0 = list_get_string(tasks, i);
-                    { const char* _tmp_old = t; t = _tup0._0; aether_heap_str_free(_tmp_old); }
-                    if (_tup0._1) aether_heap_str_free(_tup0._1);
+                    _tuple_string_string _ae_tup0 = list_get_string(tasks, i);
+                    { const char* _ae_tmp_old = t; t = _ae_tup0._0; aether_heap_str_free(_ae_tmp_old); }
+                    if (_ae_tup0._1) aether_heap_str_free(_ae_tup0._1);
 #line 31 "examples/01-language/12-collections.ae"
 _aether_interp_print("task %d: %s\n", (int)i, (const void*)(t));
                 }
@@ -1980,15 +1980,15 @@ void* capitals = map_new();
 #line 39 "examples/01-language/12-collections.ae"
 (_ae_cc6 = (void*)(capitals), _ae_ck7 = (const char*)(((const char*)&_ae_slit_0a527319d880b443)), _ae_cv8 = (void*)((const char*)&_ae_slit_3d0292b47fe62b70), _aether_map_put_adopted(_ae_cc6, _ae_ck7, _ae_cv8));
 #line 40 "examples/01-language/12-collections.ae"
-        _tuple_string_string _tup1 = map_get_string(capitals, ((const char*)&_ae_slit_79314939aba9dabb));
-        { const char* _tmp_old = city; city = _tup1._0; aether_heap_str_free(_tmp_old); }
-        if (_tup1._1) aether_heap_str_free(_tup1._1);
+        _tuple_string_string _ae_tup1 = map_get_string(capitals, ((const char*)&_ae_slit_79314939aba9dabb));
+        { const char* _ae_tmp_old = city; city = _ae_tup1._0; aether_heap_str_free(_ae_tmp_old); }
+        if (_ae_tup1._1) aether_heap_str_free(_ae_tup1._1);
 #line 41 "examples/01-language/12-collections.ae"
-{ const char* _ad_0 = (const char*)(city); int _ad_1 = (int)(map_has(capitals, ((const char*)&_ae_slit_21e31adc9713e64a))); int _ad_2 = (int)(map_size(capitals)); _aether_interp_print("Japan: %s, has Chile: %d, size %d\n", (const void*)(_ad_0), (int)_ad_1, (int)_ad_2); };
+{ const char* _ae_ad_0 = (const char*)(city); int _ae_ad_1 = (int)(map_has(capitals, ((const char*)&_ae_slit_21e31adc9713e64a))); int _ae_ad_2 = (int)(map_size(capitals)); _aether_interp_print("Japan: %s, has Chile: %d, size %d\n", (const void*)(_ae_ad_0), (int)_ae_ad_1, (int)_ae_ad_2); };
 #line 43 "examples/01-language/12-collections.ae"
-        _tuple_ptr_string _tup2 = map_keys(capitals);
-        void* keys = _tup2._0;
-        if (_tup2._1) aether_heap_str_free(_tup2._1);
+        _tuple_ptr_string _ae_tup2 = map_keys(capitals);
+        void* keys = _ae_tup2._0;
+        if (_ae_tup2._1) aether_heap_str_free(_ae_tup2._1);
 #line 44 "examples/01-language/12-collections.ae"
 AetherSlice countries = aether_slice_alloc((int64_t)(map_keys_size(keys)), sizeof(const char*), &_ae_sops_str);
         (void)countries;
@@ -2023,9 +2023,9 @@ int i = 0;
             for (; (i < (aether_slice_len_int(countries))); (++(i))) {
                 {
 #line 51 "examples/01-language/12-collections.ae"
-                    _tuple_string_string _tup3 = (_ad_3 = (char*)aether_uniform_heap_str((const char*)((*(const char**)aether_slice_at(countries, (int64_t)(i), sizeof(const char*), "examples/01-language/12-collections.ae", 51))), 0), _ad_3_j = aether_unwind_track_str_place((const void*)&_ad_3, NULL), _ad_r9 = map_get_string(capitals, _ad_3), aether_unwind_forget_tok(_ad_3_j, (const void*)&_ad_3), aether_heap_str_free(_ad_3), _ad_r9);
-                    { const char* _tmp_old = c; c = _tup3._0; aether_heap_str_free(_tmp_old); }
-                    if (_tup3._1) aether_heap_str_free(_tup3._1);
+                    _tuple_string_string _ae_tup3 = (_ae_ad_3 = (char*)aether_uniform_heap_str((const char*)((*(const char**)aether_slice_at(countries, (int64_t)(i), sizeof(const char*), "examples/01-language/12-collections.ae", 51))), 0), _ae_ad_3_j = aether_unwind_track_str_place((const void*)&_ae_ad_3, NULL), _ae_ad_r9 = map_get_string(capitals, _ae_ad_3), aether_unwind_forget_tok(_ae_ad_3_j, (const void*)&_ae_ad_3), aether_heap_str_free(_ae_ad_3), _ae_ad_r9);
+                    { const char* _ae_tmp_old = c; c = _ae_tup3._0; aether_heap_str_free(_ae_tmp_old); }
+                    if (_ae_tup3._1) aether_heap_str_free(_ae_tup3._1);
 #line 52 "examples/01-language/12-collections.ae"
 _aether_interp_print("%s -> %s\n", (const void*)((*(const char**)aether_slice_at(countries, (int64_t)(i), sizeof(const char*), "examples/01-language/12-collections.ae", 52))), (const void*)(c));
                 }
@@ -2047,7 +2047,7 @@ int i = 0;
             for (; (i < (5)); (++(i))) {
                 {
 #line 60 "examples/01-language/12-collections.ae"
-if ((_ad_4 = (char*)aether_uniform_heap_str((const char*)(visits[aether_array_index((int64_t)(i), 5, "examples/01-language/12-collections.ae", 60)]), 0), _ad_4_j = aether_unwind_track_str_place((const void*)&_ad_4, NULL), _ad_r10 = set_add(seen, _ad_4), aether_unwind_forget_tok(_ad_4_j, (const void*)&_ad_4), aether_heap_str_free(_ad_4), _ad_r10)) {
+if ((_ae_ad_4 = (char*)aether_uniform_heap_str((const char*)(visits[aether_array_index((int64_t)(i), 5, "examples/01-language/12-collections.ae", 60)]), 0), _ae_ad_4_j = aether_unwind_track_str_place((const void*)&_ae_ad_4, NULL), _ae_ad_r10 = set_add(seen, _ae_ad_4), aether_unwind_forget_tok(_ae_ad_4_j, (const void*)&_ae_ad_4), aether_heap_str_free(_ae_ad_4), _ae_ad_r10)) {
                         {
 #line 61 "examples/01-language/12-collections.ae"
 _aether_interp_print("first visit to %s\n", (const void*)(visits[aether_array_index((int64_t)(i), 5, "examples/01-language/12-collections.ae", 61)]));
@@ -2086,31 +2086,31 @@ list_free(tasks);
 }
 
 // Deferred statements a panic runs (#2923)
-static void _ae_defer_0(const void* _p) {
-    void* const* _c = (void* const*)_p; (void)_c;
-    void* tasks; memcpy(&tasks, _c[0], sizeof(tasks));
+static void _ae_defer_0(const void* _ae_p) {
+    void* const* _ae_c = (void* const*)_ae_p; (void)_ae_c;
+    void* tasks; memcpy(&tasks, _ae_c[0], sizeof(tasks));
 #line 24 "examples/01-language/12-collections.ae"
 list_free(tasks);
-    memcpy(_c[0], &tasks, sizeof(tasks));
+    memcpy(_ae_c[0], &tasks, sizeof(tasks));
 }
-static void _ae_defer_1(const void* _p) {
-    void* const* _c = (void* const*)_p; (void)_c;
-    void* capitals; memcpy(&capitals, _c[0], sizeof(capitals));
+static void _ae_defer_1(const void* _ae_p) {
+    void* const* _ae_c = (void* const*)_ae_p; (void)_ae_c;
+    void* capitals; memcpy(&capitals, _ae_c[0], sizeof(capitals));
 #line 36 "examples/01-language/12-collections.ae"
 map_free(capitals);
-    memcpy(_c[0], &capitals, sizeof(capitals));
+    memcpy(_ae_c[0], &capitals, sizeof(capitals));
 }
-static void _ae_defer_2(const void* _p) {
-    void* const* _c = (void* const*)_p; (void)_c;
-    AetherSlice countries; memcpy(&countries, _c[0], sizeof(countries));
+static void _ae_defer_2(const void* _ae_p) {
+    void* const* _ae_c = (void* const*)_ae_p; (void)_ae_c;
+    AetherSlice countries; memcpy(&countries, _ae_c[0], sizeof(countries));
 #line 44 "examples/01-language/12-collections.ae"
 aether_slice_release((AetherSlice*)&(countries));
-    memcpy(_c[0], &countries, sizeof(countries));
+    memcpy(_ae_c[0], &countries, sizeof(countries));
 }
-static void _ae_defer_3(const void* _p) {
-    void* const* _c = (void* const*)_p; (void)_c;
-    void* seen; memcpy(&seen, _c[0], sizeof(seen));
+static void _ae_defer_3(const void* _ae_p) {
+    void* const* _ae_c = (void* const*)_ae_p; (void)_ae_c;
+    void* seen; memcpy(&seen, _ae_c[0], sizeof(seen));
 #line 57 "examples/01-language/12-collections.ae"
 set_free(seen);
-    memcpy(_c[0], &seen, sizeof(seen));
+    memcpy(_ae_c[0], &seen, sizeof(seen));
 }

@@ -377,18 +377,18 @@ extern void aether_string_release_captured(const char*);
 static inline const char* aether_str_capture(const char* s) {
     return aether_string_capture_owned(s);
 }
-typedef union { atomic_long _refs; long double _ld; void* _p; long long _ll; } _AeCellHeader;
+typedef union { atomic_long _ae_refs; long double _ld; void* _p; long long _ll; } _AeCellHeader;
 static inline void* _aether_cell_new(size_t size) {
     _AeCellHeader* h = (_AeCellHeader*)_aether_alloc(sizeof(_AeCellHeader) + size, 1, "out of memory allocating a captured variable");
-    atomic_init(&h->_refs, 1);
+    atomic_init(&h->_ae_refs, 1);
     return (void*)(h + 1);
 }
 static inline void* _aether_cell_retain(void* cell) {
-    if (cell) atomic_fetch_add_explicit(&((_AeCellHeader*)cell - 1)->_refs, 1, memory_order_relaxed);
+    if (cell) atomic_fetch_add_explicit(&((_AeCellHeader*)cell - 1)->_ae_refs, 1, memory_order_relaxed);
     return cell;
 }
 static inline int _aether_cell_last(_AeCellHeader* h) {
-    return atomic_fetch_sub_explicit(&h->_refs, 1, memory_order_acq_rel) == 1;
+    return atomic_fetch_sub_explicit(&h->_ae_refs, 1, memory_order_acq_rel) == 1;
 }
 static inline void _aether_cell_release(const void* cell) {
     if (!cell) return;
@@ -566,11 +566,11 @@ static inline _AeFnPtr _aether_callee_fn(_AeFnPtr fn, const char* where) {
     if (!fn) aether_panic(where);
     return fn;
 }
-static inline void _aether_closure_env_retain(void* e) { if (e) atomic_fetch_add_explicit(&((_AeEnvHead*)e)->_refs, 1, memory_order_relaxed); }
+static inline void _aether_closure_env_retain(void* e) { if (e) atomic_fetch_add_explicit(&((_AeEnvHead*)e)->_ae_refs, 1, memory_order_relaxed); }
 static inline AETHER_MAYBE_UNUSED void _aether_closure_elems_take(_AeClosure* into, const volatile _AeClosure* src, int n) {
     for (int _k = 0; _k < n; _k++) { into[_k] = src[_k]; _aether_closure_env_retain(into[_k].env); }
 }
-static inline void _aether_closure_env_release(void* e) { if (e) ((_AeEnvHead*)e)->_dtor(e); }
+static inline void _aether_closure_env_release(void* e) { if (e) ((_AeEnvHead*)e)->_ae_dtor(e); }
 static inline _AeClosure _aether_closure_retain(_AeClosure c) { _aether_closure_env_retain(c.env); return c; }
 static inline AETHER_MAYBE_UNUSED int _aether_closure_holds_take(_AeClosure c) { int h = c.fn != 0; _aether_closure_env_release(c.env); return h; }
 static AETHER_MAYBE_UNUSED void _aether_closure_drop_unwind(const void* p) { _AeClosure* c = (_AeClosure*)p; _aether_closure_env_release(c->env); c->env = (void*)0; }
@@ -771,25 +771,25 @@ const char* ae_describe(Shape);
 #line 16 "examples/01-language/07-enums-and-sums.ae"
 Direction turn_right(Direction d) {
 #line 17 "examples/01-language/07-enums-and-sums.ae"
-    Direction _ret_match0;
+    Direction _ae_ret_match0;
     {
-        int _match_val = d;
-        if (_match_val == Direction_North) {
-            _ret_match0 = Direction_East;
+        int _ae_match_val = d;
+        if (_ae_match_val == Direction_North) {
+            _ae_ret_match0 = Direction_East;
         }
-        else if (_match_val == Direction_East) {
-            _ret_match0 = Direction_South;
+        else if (_ae_match_val == Direction_East) {
+            _ae_ret_match0 = Direction_South;
         }
-        else if (_match_val == Direction_South) {
-            _ret_match0 = Direction_West;
+        else if (_ae_match_val == Direction_South) {
+            _ae_ret_match0 = Direction_West;
         }
-        else if (_match_val == Direction_West) {
-            _ret_match0 = Direction_North;
+        else if (_ae_match_val == Direction_West) {
+            _ae_ret_match0 = Direction_North;
         }
     }
     {
-        Direction _builder_ret = _ret_match0;
-        return _builder_ret;
+        Direction _ae_builder_ret = _ae_ret_match0;
+        return _ae_builder_ret;
     }
 }
 
@@ -797,55 +797,55 @@ Direction turn_right(Direction d) {
 const char* name(Direction d) {
 const char* _ae_mv0; 
 #line 26 "examples/01-language/07-enums-and-sums.ae"
-    const char* _ret_match1 = NULL;
+    const char* _ae_ret_match1 = NULL;
     {
-        int _match_val = d;
-        if (_match_val == Direction_North) {
-            { const char* _ae_new = ((const char*)&_ae_slit_0e115b719d2d6304); const char* _tmp_old = _ret_match1; _ret_match1 = _ae_new; aether_heap_str_free(_tmp_old); }
+        int _ae_match_val = d;
+        if (_ae_match_val == Direction_North) {
+            { const char* _ae_new = ((const char*)&_ae_slit_0e115b719d2d6304); const char* _ae_tmp_old = _ae_ret_match1; _ae_ret_match1 = _ae_new; aether_heap_str_free(_ae_tmp_old); }
         }
-        else if (_match_val == Direction_East) {
-            { const char* _ae_new = ((const char*)&_ae_slit_211598601e3fcc3c); const char* _tmp_old = _ret_match1; _ret_match1 = _ae_new; aether_heap_str_free(_tmp_old); }
+        else if (_ae_match_val == Direction_East) {
+            { const char* _ae_new = ((const char*)&_ae_slit_211598601e3fcc3c); const char* _ae_tmp_old = _ae_ret_match1; _ae_ret_match1 = _ae_new; aether_heap_str_free(_ae_tmp_old); }
         }
-        else if (_match_val == Direction_South) {
-            { const char* _ae_new = ((const char*)&_ae_slit_65f5e9609823e47a); const char* _tmp_old = _ret_match1; _ret_match1 = _ae_new; aether_heap_str_free(_tmp_old); }
+        else if (_ae_match_val == Direction_South) {
+            { const char* _ae_new = ((const char*)&_ae_slit_65f5e9609823e47a); const char* _ae_tmp_old = _ae_ret_match1; _ae_ret_match1 = _ae_new; aether_heap_str_free(_ae_tmp_old); }
         }
-        else if (_match_val == Direction_West) {
-            { const char* _ae_new = ((const char*)&_ae_slit_3db014f61a15542e); const char* _tmp_old = _ret_match1; _ret_match1 = _ae_new; aether_heap_str_free(_tmp_old); }
+        else if (_ae_match_val == Direction_West) {
+            { const char* _ae_new = ((const char*)&_ae_slit_3db014f61a15542e); const char* _ae_tmp_old = _ae_ret_match1; _ae_ret_match1 = _ae_new; aether_heap_str_free(_ae_tmp_old); }
         }
     }
     {
-        const char* _builder_ret = (_ae_mv0 = _ret_match1, _ret_match1 = NULL, _ae_mv0);
-        return _builder_ret;
+        const char* _ae_builder_ret = (_ae_mv0 = _ae_ret_match1, _ae_ret_match1 = NULL, _ae_mv0);
+        return _ae_builder_ret;
     }
 }
 
 #line 40 "examples/01-language/07-enums-and-sums.ae"
 double area(Shape s) {
 #line 41 "examples/01-language/07-enums-and-sums.ae"
-    double _ret_match2;
+    double _ae_ret_match2;
     {
-        Shape _sm0 = s;
-        switch (_sm0.tag) {
+        Shape _ae_sm0 = s;
+        switch (_ae_sm0.tag) {
             case Shape__Circle: {
-                Circle s = _sm0.data.Circle_; (void)s;
-                _ret_match2 = (3.14159 * s.r * s.r);
+                Circle s = _ae_sm0.data.Circle_; (void)s;
+                _ae_ret_match2 = (3.14159 * s.r * s.r);
                 break;
             }
             case Shape__Rect: {
-                Rect s = _sm0.data.Rect_; (void)s;
-                _ret_match2 = (s.w * s.h);
+                Rect s = _ae_sm0.data.Rect_; (void)s;
+                _ae_ret_match2 = (s.w * s.h);
                 break;
             }
             case Shape__Empty: {
-                Empty s = _sm0.data.Empty_; (void)s;
-                _ret_match2 = 0.0;
+                Empty s = _ae_sm0.data.Empty_; (void)s;
+                _ae_ret_match2 = 0.0;
                 break;
             }
         }
     }
     {
-        double _builder_ret = _ret_match2;
-        return _builder_ret;
+        double _ae_builder_ret = _ae_ret_match2;
+        return _ae_builder_ret;
     }
 }
 
@@ -855,33 +855,33 @@ const char* ae_describe(Shape s) {
     aether_unwind_track_str_place((const void*)&kind, NULL);
 #line 49 "examples/01-language/07-enums-and-sums.ae"
     {
-        Shape _sm1 = s;
-        switch (_sm1.tag) {
+        Shape _ae_sm1 = s;
+        switch (_ae_sm1.tag) {
             case Shape__Circle: {
-                Circle s = _sm1.data.Circle_; (void)s;
-{ const char* _ae_new = ((const char*)&_ae_slit_2c5c798f62d3d8c9); const char* _tmp_old = kind; kind = _ae_new; aether_heap_str_free(_tmp_old); }
+                Circle s = _ae_sm1.data.Circle_; (void)s;
+{ const char* _ae_new = ((const char*)&_ae_slit_2c5c798f62d3d8c9); const char* _ae_tmp_old = kind; kind = _ae_new; aether_heap_str_free(_ae_tmp_old); }
                 break;
             }
             case Shape__Rect: {
-                Rect s = _sm1.data.Rect_; (void)s;
-{ const char* _ae_new = ((const char*)&_ae_slit_4cec6f1fbfe27147); const char* _tmp_old = kind; kind = _ae_new; aether_heap_str_free(_tmp_old); }
+                Rect s = _ae_sm1.data.Rect_; (void)s;
+{ const char* _ae_new = ((const char*)&_ae_slit_4cec6f1fbfe27147); const char* _ae_tmp_old = kind; kind = _ae_new; aether_heap_str_free(_ae_tmp_old); }
                 break;
             }
             case Shape__Empty: {
-                Empty s = _sm1.data.Empty_; (void)s;
-{ const char* _ae_new = ((const char*)&_ae_slit_904fefb3d01cb2ae); const char* _tmp_old = kind; kind = _ae_new; aether_heap_str_free(_tmp_old); }
+                Empty s = _ae_sm1.data.Empty_; (void)s;
+{ const char* _ae_new = ((const char*)&_ae_slit_904fefb3d01cb2ae); const char* _ae_tmp_old = kind; kind = _ae_new; aether_heap_str_free(_ae_tmp_old); }
                 break;
             }
         }
     }
-const char* _ad_0; double _ad_1; const char* _it_r1; 
+const char* _ae_ad_0; double _ae_ad_1; const char* _ae_it_r1; 
 #line 54 "examples/01-language/07-enums-and-sums.ae"
     {
-        const char* _builder_ret = (const char*)((_ad_0 = (const char*)(kind), _ad_1 = (double)(area(s)), _it_r1 = _aether_interp("%s, area %g", (const void*)(_ad_0), _ad_1), _it_r1));
+        const char* _ae_builder_ret = (const char*)((_ae_ad_0 = (const char*)(kind), _ae_ad_1 = (double)(area(s)), _ae_it_r1 = _aether_interp("%s, area %g", (const void*)(_ae_ad_0), _ae_ad_1), _ae_it_r1));
 #line 54 "examples/01-language/07-enums-and-sums.ae"
         /* deferred */ aether_unwind_forget((const void*)&kind); aether_heap_str_free(kind); kind = NULL;
 #line 54 "examples/01-language/07-enums-and-sums.ae"
-        return _builder_ret;
+        return _ae_builder_ret;
     }
     /* deferred */ aether_unwind_forget((const void*)&kind); aether_heap_str_free(kind); kind = NULL;
 }
@@ -899,11 +899,11 @@ int main(int argc, char** argv) {
     
     const char* route = NULL;
     aether_unwind_track_str_place((const void*)&route, NULL);
-const char* _ad_2; const char* _ad_3; const char* _it_r2; char* _ad_4; int _ad_4_j; char* _ad_5; int _ad_5_j;     {
+const char* _ae_ad_2; const char* _ae_ad_3; const char* _ae_it_r2; char* _ae_ad_4; int _ae_ad_4_j; char* _ae_ad_5; int _ae_ad_5_j;     {
 #line 58 "examples/01-language/07-enums-and-sums.ae"
 Direction d = Direction_North;
 #line 59 "examples/01-language/07-enums-and-sums.ae"
-{ const char* _ae_new = ((const char*)&_ae_slit_cbf29ce484222325); const char* _tmp_old = route; route = _ae_new; aether_heap_str_free(_tmp_old); }
+{ const char* _ae_new = ((const char*)&_ae_slit_cbf29ce484222325); const char* _ae_tmp_old = route; route = _ae_new; aether_heap_str_free(_ae_tmp_old); }
 #line 60 "examples/01-language/07-enums-and-sums.ae"
         {
 #line 60 "examples/01-language/07-enums-and-sums.ae"
@@ -912,7 +912,7 @@ int i = 0;
             for (; (i < 5); (++(i))) {
                 {
 #line 61 "examples/01-language/07-enums-and-sums.ae"
-{ const char* _ae_new = (const char*)((_ad_2 = (const char*)(route), _ad_3 = (const char*)(name(d)), _it_r2 = _aether_interp("%s%s ", (const void*)(_ad_2), (const void*)(_ad_3)), aether_heap_str_free(_ad_3), _it_r2)); const char* _tmp_old = route; route = _ae_new; aether_heap_str_free(_tmp_old); }
+{ const char* _ae_new = (const char*)((_ae_ad_2 = (const char*)(route), _ae_ad_3 = (const char*)(name(d)), _ae_it_r2 = _aether_interp("%s%s ", (const void*)(_ae_ad_2), (const void*)(_ae_ad_3)), aether_heap_str_free(_ae_ad_3), _ae_it_r2)); const char* _ae_tmp_old = route; route = _ae_new; aether_heap_str_free(_ae_tmp_old); }
 #line 62 "examples/01-language/07-enums-and-sums.ae"
 d = turn_right(d);
                 }
@@ -935,12 +935,12 @@ int i = 0;
             for (; (i < (3)); (++(i))) {
                 {
 #line 70 "examples/01-language/07-enums-and-sums.ae"
-(_ad_4 = (char*)(ae_describe(shapes[i])), _ad_4_j = aether_unwind_track_str_place((const void*)&_ad_4, NULL), _aether_println_str(_ad_4), aether_unwind_forget_tok(_ad_4_j, (const void*)&_ad_4), aether_heap_str_free(_ad_4));
+(_ae_ad_4 = (char*)(ae_describe(shapes[i])), _ae_ad_4_j = aether_unwind_track_str_place((const void*)&_ae_ad_4, NULL), _aether_println_str(_ae_ad_4), aether_unwind_forget_tok(_ae_ad_4_j, (const void*)&_ae_ad_4), aether_heap_str_free(_ae_ad_4));
                 }
             }
         }
 #line 72 "examples/01-language/07-enums-and-sums.ae"
-(_ad_5 = (char*)(ae_describe((Shape){ .tag = Shape__Circle, .data.Circle_ = (Circle){.r = 2.0} })), _ad_5_j = aether_unwind_track_str_place((const void*)&_ad_5, NULL), _aether_println_str(_ad_5), aether_unwind_forget_tok(_ad_5_j, (const void*)&_ad_5), aether_heap_str_free(_ad_5));
+(_ae_ad_5 = (char*)(ae_describe((Shape){ .tag = Shape__Circle, .data.Circle_ = (Circle){.r = 2.0} })), _ae_ad_5_j = aether_unwind_track_str_place((const void*)&_ae_ad_5, NULL), _aether_println_str(_ae_ad_5), aether_unwind_forget_tok(_ae_ad_5_j, (const void*)&_ae_ad_5), aether_heap_str_free(_ae_ad_5));
     }
     /* deferred */ aether_unwind_forget((const void*)&route); aether_heap_str_free(route); route = NULL;
     return aether_main_status(0);

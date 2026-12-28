@@ -377,18 +377,18 @@ extern void aether_string_release_captured(const char*);
 static inline const char* aether_str_capture(const char* s) {
     return aether_string_capture_owned(s);
 }
-typedef union { atomic_long _refs; long double _ld; void* _p; long long _ll; } _AeCellHeader;
+typedef union { atomic_long _ae_refs; long double _ld; void* _p; long long _ll; } _AeCellHeader;
 static inline void* _aether_cell_new(size_t size) {
     _AeCellHeader* h = (_AeCellHeader*)_aether_alloc(sizeof(_AeCellHeader) + size, 1, "out of memory allocating a captured variable");
-    atomic_init(&h->_refs, 1);
+    atomic_init(&h->_ae_refs, 1);
     return (void*)(h + 1);
 }
 static inline void* _aether_cell_retain(void* cell) {
-    if (cell) atomic_fetch_add_explicit(&((_AeCellHeader*)cell - 1)->_refs, 1, memory_order_relaxed);
+    if (cell) atomic_fetch_add_explicit(&((_AeCellHeader*)cell - 1)->_ae_refs, 1, memory_order_relaxed);
     return cell;
 }
 static inline int _aether_cell_last(_AeCellHeader* h) {
-    return atomic_fetch_sub_explicit(&h->_refs, 1, memory_order_acq_rel) == 1;
+    return atomic_fetch_sub_explicit(&h->_ae_refs, 1, memory_order_acq_rel) == 1;
 }
 static inline void _aether_cell_release(const void* cell) {
     if (!cell) return;
@@ -566,11 +566,11 @@ static inline _AeFnPtr _aether_callee_fn(_AeFnPtr fn, const char* where) {
     if (!fn) aether_panic(where);
     return fn;
 }
-static inline void _aether_closure_env_retain(void* e) { if (e) atomic_fetch_add_explicit(&((_AeEnvHead*)e)->_refs, 1, memory_order_relaxed); }
+static inline void _aether_closure_env_retain(void* e) { if (e) atomic_fetch_add_explicit(&((_AeEnvHead*)e)->_ae_refs, 1, memory_order_relaxed); }
 static inline AETHER_MAYBE_UNUSED void _aether_closure_elems_take(_AeClosure* into, const volatile _AeClosure* src, int n) {
     for (int _k = 0; _k < n; _k++) { into[_k] = src[_k]; _aether_closure_env_retain(into[_k].env); }
 }
-static inline void _aether_closure_env_release(void* e) { if (e) ((_AeEnvHead*)e)->_dtor(e); }
+static inline void _aether_closure_env_release(void* e) { if (e) ((_AeEnvHead*)e)->_ae_dtor(e); }
 static inline _AeClosure _aether_closure_retain(_AeClosure c) { _aether_closure_env_retain(c.env); return c; }
 static inline AETHER_MAYBE_UNUSED int _aether_closure_holds_take(_AeClosure c) { int h = c.fn != 0; _aether_closure_env_release(c.env); return h; }
 static AETHER_MAYBE_UNUSED void _aether_closure_drop_unwind(const void* p) { _AeClosure* c = (_AeClosure*)p; _aether_closure_env_release(c->env); c->env = (void*)0; }
@@ -955,8 +955,8 @@ Member {
     const char* heard;
     AetherMsgInline _aether_step_inline;
 } Member;
-static void _aether_state_drop_Member(void* _p) {
-    Member* self = (Member*)_p;
+static void _aether_state_drop_Member(void* _ae_p) {
+    Member* self = (Member*)_ae_p;
     (void)self;
     aether_heap_str_free(self->heard); self->heard = (const char*)0;
 }
@@ -966,17 +966,17 @@ _Static_assert(offsetof(Member, _aether_base) == 0,
                "Member's ActorBase must be its first member");
 #endif
 
-static AETHER_HOT void Member_handle_Line(Member* self, void* _msg_data) {
-    Line* _pattern = (Line*)_msg_data;
-    const char* text = _pattern->text;
+static AETHER_HOT void Member_handle_Line(Member* self, void* _ae_msg_data) {
+    Line* _ae_pattern = (Line*)_ae_msg_data;
+    const char* text = _ae_pattern->text;
 #line 44 "examples/07-applications/02-chat-room.ae"
-{ const char* _ae_new = (const char*)(_aether_interp("%s    %s\n", (const void*)(self->heard), (const void*)(text))); const char* _tmp_old = self->heard; self->heard = _ae_new; aether_heap_str_free(_tmp_old); }
+{ const char* _ae_new = (const char*)(_aether_interp("%s    %s\n", (const void*)(self->heard), (const void*)(text))); const char* _ae_tmp_old = self->heard; self->heard = _ae_new; aether_heap_str_free(_ae_tmp_old); }
 }
 
-static AETHER_HOT void Member_handle_Transcript(Member* self, void* _msg_data) {
-    Transcript* _pattern = (Transcript*)_msg_data; (void)_pattern;
+static AETHER_HOT void Member_handle_Transcript(Member* self, void* _ae_msg_data) {
+    Transcript* _ae_pattern = (Transcript*)_ae_msg_data; (void)_ae_pattern;
 #line 47 "examples/07-applications/02-chat-room.ae"
-    { const char* _reply_val = self->heard; _reply_val = _aether_msg_str(_reply_val, 0); scheduler_reply_owned((ActorBase*)self, &_reply_val, sizeof(const char*), _aether_release_string_buf); }
+    { const char* _ae_reply_val = self->heard; _ae_reply_val = _aether_msg_str(_ae_reply_val, 0); scheduler_reply_owned((ActorBase*)self, &_ae_reply_val, sizeof(const char*), _aether_release_string_buf); }
 }
 
 typedef void (*Member_MessageHandler)(Member*, void*);
@@ -1000,8 +1000,8 @@ void _aether_step_Member(Member* self) {
     }
     if (msg._reply_slot) aether_reply_slot_set(msg._reply_slot);
     
-    void* _msg_data = aether_message_take_payload(&self->_aether_base, &msg, &self->_aether_step_inline);
-    int _msg_id = msg.type;
+    void* _ae_msg_data = aether_message_take_payload(&self->_aether_base, &msg, &self->_aether_step_inline);
+    int _ae_msg_id = msg.type;
     
     #if AETHER_GCC_COMPAT && !defined(__EMSCRIPTEN__) && \
         !defined(__wasi__) && !defined(__wasm__)
@@ -1010,12 +1010,12 @@ void _aether_step_Member(Member* self) {
         [3] = &&handle_Line,
         [4] = &&handle_Transcript,
     };
-    if (likely(_msg_id >= 0 && _msg_id < 256 && dispatch_table[_msg_id])) {
-        goto *dispatch_table[_msg_id];
+    if (likely(_ae_msg_id >= 0 && _ae_msg_id < 256 && dispatch_table[_ae_msg_id])) {
+        goto *dispatch_table[_ae_msg_id];
     }
     #else
     // MSVC: switch-case dispatch fallback
-    switch (_msg_id) {
+    switch (_ae_msg_id) {
     case 3: goto handle_Line;
     case 4: goto handle_Transcript;
     default: break;
@@ -1025,37 +1025,37 @@ void _aether_step_Member(Member* self) {
     return;  // Unknown message type
     
     handle_Line:
-        self->_aether_base.step_payload = _msg_data;
-        self->_aether_base.step_type = _msg_id;
-        Member_handle_Line(self, _msg_data);
+        self->_aether_base.step_payload = _ae_msg_data;
+        self->_aether_base.step_type = _ae_msg_id;
+        Member_handle_Line(self, _ae_msg_data);
         self->_aether_base.step_payload = NULL;
-        _aether_msg_release_Line((Line*)_msg_data);
-        aether_message_payload_done(_msg_data, &self->_aether_step_inline);
+        _aether_msg_release_Line((Line*)_ae_msg_data);
+        aether_message_payload_done(_ae_msg_data, &self->_aether_step_inline);
         return;
     
     handle_Transcript:
-        if (unlikely(_msg_data != NULL)) {
-            self->_aether_base.step_payload = _msg_data;
-            self->_aether_base.step_type = _msg_id;
-            Member_handle_Transcript(self, _msg_data);
+        if (unlikely(_ae_msg_data != NULL)) {
+            self->_aether_base.step_payload = _ae_msg_data;
+            self->_aether_base.step_type = _ae_msg_id;
+            Member_handle_Transcript(self, _ae_msg_data);
             self->_aether_base.step_payload = NULL;
         } else {
-            Member_handle_Transcript(self, _msg_data);
+            Member_handle_Transcript(self, _ae_msg_data);
         }
-        aether_message_payload_done(_msg_data, &self->_aether_step_inline);
+        aether_message_payload_done(_ae_msg_data, &self->_aether_step_inline);
         return;
     
 }
 
 Member* spawn_Member(int preferred_core) {
     // AETHER_SINGLE_CORE=1 forces all actors to core 0 (eliminates cross-core overhead)
-    static _Atomic int _single_core_cached = -1;
-    int _single_core = atomic_load_explicit(&_single_core_cached, memory_order_relaxed);
-    if (_single_core < 0) {
-        _single_core = (getenv("AETHER_SINGLE_CORE") != NULL);
-        atomic_store_explicit(&_single_core_cached, _single_core, memory_order_relaxed);
+    static _Atomic int _ae_single_core_cached = -1;
+    int _ae_single_core = atomic_load_explicit(&_ae_single_core_cached, memory_order_relaxed);
+    if (_ae_single_core < 0) {
+        _ae_single_core = (getenv("AETHER_SINGLE_CORE") != NULL);
+        atomic_store_explicit(&_ae_single_core_cached, _ae_single_core, memory_order_relaxed);
     }
-    int core = (preferred_core >= 0) ? preferred_core : (_single_core ? 0 : -1);
+    int core = (preferred_core >= 0) ? preferred_core : (_ae_single_core ? 0 : -1);
     Member* actor = (Member*)scheduler_spawn_actor(core, (void (*)(void*))_aether_step_Member, sizeof(Member));
     if (!actor) return NULL;
     
@@ -1103,8 +1103,8 @@ Room {
     atomic_int count;
     AetherMsgInline _aether_step_inline;
 } Room;
-static void _aether_state_drop_Room(void* _p) {
-    Room* self = (Room*)_p;
+static void _aether_state_drop_Room(void* _ae_p) {
+    Room* self = (Room*)_ae_p;
     (void)self;
     _ae_drop_arr8_str(self->names);
 }
@@ -1114,15 +1114,15 @@ _Static_assert(offsetof(Room, _aether_base) == 0,
                "Room's ActorBase must be its first member");
 #endif
 
-static AETHER_HOT void Room_handle_Join(Room* self, void* _msg_data) {
-    Join* _pattern = (Join*)_msg_data;
-    void* who = _pattern->who;
-    const char* name = _pattern->name;
+static AETHER_HOT void Room_handle_Join(Room* self, void* _ae_msg_data) {
+    Join* _ae_pattern = (Join*)_ae_msg_data;
+    void* who = _ae_pattern->who;
+    const char* name = _ae_pattern->name;
 #line 59 "examples/07-applications/02-chat-room.ae"
 if (AETHER_STATE_LOAD(self->count) == ae_const_ROOM_SIZE) {
         {
 #line 60 "examples/07-applications/02-chat-room.ae"
-{ void* _ae_to = (void*)(who); Line _msg = { ._message_id = 3, .text = ((const char*)&_ae_slit_2fcb65c44d2d3ba2) }; _msg.text = _aether_msg_str(_msg.text, 0); if (!_ae_to) (void)(_aether_msg_release_Line(&_msg)); aether_send_message((ActorBase*)_aether_send_target(_ae_to, "null_actor_send: send to a null actor reference at " "examples/07-applications/02-chat-room.ae" ":60:17"), &_msg, sizeof(Line)); };
+{ void* _ae_to = (void*)(who); Line _ae_msg = { ._message_id = 3, .text = ((const char*)&_ae_slit_2fcb65c44d2d3ba2) }; _ae_msg.text = _aether_msg_str(_ae_msg.text, 0); if (!_ae_to) (void)(_aether_msg_release_Line(&_ae_msg)); aether_send_message((ActorBase*)_aether_send_target(_ae_to, "null_actor_send: send to a null actor reference at " "examples/07-applications/02-chat-room.ae" ":60:17"), &_ae_msg, sizeof(Line)); };
         }
 #line 61 "examples/07-applications/02-chat-room.ae"
     } else {
@@ -1136,7 +1136,7 @@ int i = 0;
                 for (; (i < AETHER_STATE_LOAD(self->count)); (++(i))) {
                     {
 #line 63 "examples/07-applications/02-chat-room.ae"
-{ void* _ae_to = (void*)(self->members[aether_array_index((int64_t)(i), 8, "examples/07-applications/02-chat-room.ae", 63)]); Line _msg = { ._message_id = 3, .text = _aether_interp("%s joined", (const void*)(name)) }; _msg.text = _aether_msg_str(_msg.text, 1); if (!_ae_to) (void)(_aether_msg_release_Line(&_msg)); aether_send_message((ActorBase*)_aether_send_target(_ae_to, "null_actor_send: send to a null actor reference at " "examples/07-applications/02-chat-room.ae" ":63:28"), &_msg, sizeof(Line)); };
+{ void* _ae_to = (void*)(self->members[aether_array_index((int64_t)(i), 8, "examples/07-applications/02-chat-room.ae", 63)]); Line _ae_msg = { ._message_id = 3, .text = _aether_interp("%s joined", (const void*)(name)) }; _ae_msg.text = _aether_msg_str(_ae_msg.text, 1); if (!_ae_to) (void)(_aether_msg_release_Line(&_ae_msg)); aether_send_message((ActorBase*)_aether_send_target(_ae_to, "null_actor_send: send to a null actor reference at " "examples/07-applications/02-chat-room.ae" ":63:28"), &_ae_msg, sizeof(Line)); };
                     }
                 }
             }
@@ -1147,15 +1147,15 @@ int i = 0;
 #line 67 "examples/07-applications/02-chat-room.ae"
 aether_state_store32(&self->count, (AETHER_STATE_LOAD(self->count) + 1));
 #line 68 "examples/07-applications/02-chat-room.ae"
-{ void* _ae_to = (void*)(who); Line _msg = { ._message_id = 3, .text = _aether_interp("welcome, %s: %d here", (const void*)(name), (int)AETHER_STATE_LOAD(self->count)) }; _msg.text = _aether_msg_str(_msg.text, 1); if (!_ae_to) (void)(_aether_msg_release_Line(&_msg)); aether_send_message((ActorBase*)_aether_send_target(_ae_to, "null_actor_send: send to a null actor reference at " "examples/07-applications/02-chat-room.ae" ":68:17"), &_msg, sizeof(Line)); };
+{ void* _ae_to = (void*)(who); Line _ae_msg = { ._message_id = 3, .text = _aether_interp("welcome, %s: %d here", (const void*)(name), (int)AETHER_STATE_LOAD(self->count)) }; _ae_msg.text = _aether_msg_str(_ae_msg.text, 1); if (!_ae_to) (void)(_aether_msg_release_Line(&_ae_msg)); aether_send_message((ActorBase*)_aether_send_target(_ae_to, "null_actor_send: send to a null actor reference at " "examples/07-applications/02-chat-room.ae" ":68:17"), &_ae_msg, sizeof(Line)); };
         }
     }
 }
 
-static AETHER_HOT void Room_handle_Say(Room* self, void* _msg_data) {
-    Say* _pattern = (Say*)_msg_data;
-    const char* name = _pattern->name;
-    const char* text = _pattern->text;
+static AETHER_HOT void Room_handle_Say(Room* self, void* _ae_msg_data) {
+    Say* _ae_pattern = (Say*)_ae_msg_data;
+    const char* name = _ae_pattern->name;
+    const char* text = _ae_pattern->text;
 #line 72 "examples/07-applications/02-chat-room.ae"
     {
 #line 72 "examples/07-applications/02-chat-room.ae"
@@ -1168,7 +1168,7 @@ int i = 0;
 if (!string_equals(self->names[aether_array_index((int64_t)(i), 8, "examples/07-applications/02-chat-room.ae", 73)], name)) {
                     {
 #line 74 "examples/07-applications/02-chat-room.ae"
-{ void* _ae_to = (void*)(self->members[aether_array_index((int64_t)(i), 8, "examples/07-applications/02-chat-room.ae", 74)]); Line _msg = { ._message_id = 3, .text = _aether_interp("%s: %s", (const void*)(name), (const void*)(text)) }; _msg.text = _aether_msg_str(_msg.text, 1); if (!_ae_to) (void)(_aether_msg_release_Line(&_msg)); aether_send_message((ActorBase*)_aether_send_target(_ae_to, "null_actor_send: send to a null actor reference at " "examples/07-applications/02-chat-room.ae" ":74:28"), &_msg, sizeof(Line)); };
+{ void* _ae_to = (void*)(self->members[aether_array_index((int64_t)(i), 8, "examples/07-applications/02-chat-room.ae", 74)]); Line _ae_msg = { ._message_id = 3, .text = _aether_interp("%s: %s", (const void*)(name), (const void*)(text)) }; _ae_msg.text = _aether_msg_str(_ae_msg.text, 1); if (!_ae_to) (void)(_aether_msg_release_Line(&_ae_msg)); aether_send_message((ActorBase*)_aether_send_target(_ae_to, "null_actor_send: send to a null actor reference at " "examples/07-applications/02-chat-room.ae" ":74:28"), &_ae_msg, sizeof(Line)); };
                     }
                 }
             }
@@ -1176,9 +1176,9 @@ if (!string_equals(self->names[aether_array_index((int64_t)(i), 8, "examples/07-
     }
 }
 
-static AETHER_HOT void Room_handle_Leave(Room* self, void* _msg_data) {
-    Leave* _pattern = (Leave*)_msg_data;
-    const char* name = _pattern->name;
+static AETHER_HOT void Room_handle_Leave(Room* self, void* _ae_msg_data) {
+    Leave* _ae_pattern = (Leave*)_ae_msg_data;
+    const char* name = _ae_pattern->name;
 #line 79 "examples/07-applications/02-chat-room.ae"
 int gone = (-(1));
     (void)gone;
@@ -1229,7 +1229,7 @@ int i = 0;
                 for (; (i < AETHER_STATE_LOAD(self->count)); (++(i))) {
                     {
 #line 92 "examples/07-applications/02-chat-room.ae"
-{ void* _ae_to = (void*)(self->members[aether_array_index((int64_t)(i), 8, "examples/07-applications/02-chat-room.ae", 92)]); Line _msg = { ._message_id = 3, .text = _aether_interp("%s left", (const void*)(name)) }; _msg.text = _aether_msg_str(_msg.text, 1); if (!_ae_to) (void)(_aether_msg_release_Line(&_msg)); aether_send_message((ActorBase*)_aether_send_target(_ae_to, "null_actor_send: send to a null actor reference at " "examples/07-applications/02-chat-room.ae" ":92:28"), &_msg, sizeof(Line)); };
+{ void* _ae_to = (void*)(self->members[aether_array_index((int64_t)(i), 8, "examples/07-applications/02-chat-room.ae", 92)]); Line _ae_msg = { ._message_id = 3, .text = _aether_interp("%s left", (const void*)(name)) }; _ae_msg.text = _aether_msg_str(_ae_msg.text, 1); if (!_ae_to) (void)(_aether_msg_release_Line(&_ae_msg)); aether_send_message((ActorBase*)_aether_send_target(_ae_to, "null_actor_send: send to a null actor reference at " "examples/07-applications/02-chat-room.ae" ":92:28"), &_ae_msg, sizeof(Line)); };
                     }
                 }
             }
@@ -1259,8 +1259,8 @@ void _aether_step_Room(Room* self) {
     }
     if (msg._reply_slot) aether_reply_slot_set(msg._reply_slot);
     
-    void* _msg_data = aether_message_take_payload(&self->_aether_base, &msg, &self->_aether_step_inline);
-    int _msg_id = msg.type;
+    void* _ae_msg_data = aether_message_take_payload(&self->_aether_base, &msg, &self->_aether_step_inline);
+    int _ae_msg_id = msg.type;
     
     #if AETHER_GCC_COMPAT && !defined(__EMSCRIPTEN__) && \
         !defined(__wasi__) && !defined(__wasm__)
@@ -1270,12 +1270,12 @@ void _aether_step_Room(Room* self) {
         [1] = &&handle_Say,
         [2] = &&handle_Leave,
     };
-    if (likely(_msg_id >= 0 && _msg_id < 256 && dispatch_table[_msg_id])) {
-        goto *dispatch_table[_msg_id];
+    if (likely(_ae_msg_id >= 0 && _ae_msg_id < 256 && dispatch_table[_ae_msg_id])) {
+        goto *dispatch_table[_ae_msg_id];
     }
     #else
     // MSVC: switch-case dispatch fallback
-    switch (_msg_id) {
+    switch (_ae_msg_id) {
     case 0: goto handle_Join;
     case 1: goto handle_Say;
     case 2: goto handle_Leave;
@@ -1286,43 +1286,43 @@ void _aether_step_Room(Room* self) {
     return;  // Unknown message type
     
     handle_Join:
-        self->_aether_base.step_payload = _msg_data;
-        self->_aether_base.step_type = _msg_id;
-        Room_handle_Join(self, _msg_data);
+        self->_aether_base.step_payload = _ae_msg_data;
+        self->_aether_base.step_type = _ae_msg_id;
+        Room_handle_Join(self, _ae_msg_data);
         self->_aether_base.step_payload = NULL;
-        _aether_msg_release_Join((Join*)_msg_data);
-        aether_message_payload_done(_msg_data, &self->_aether_step_inline);
+        _aether_msg_release_Join((Join*)_ae_msg_data);
+        aether_message_payload_done(_ae_msg_data, &self->_aether_step_inline);
         return;
     
     handle_Say:
-        self->_aether_base.step_payload = _msg_data;
-        self->_aether_base.step_type = _msg_id;
-        Room_handle_Say(self, _msg_data);
+        self->_aether_base.step_payload = _ae_msg_data;
+        self->_aether_base.step_type = _ae_msg_id;
+        Room_handle_Say(self, _ae_msg_data);
         self->_aether_base.step_payload = NULL;
-        _aether_msg_release_Say((Say*)_msg_data);
-        aether_message_payload_done(_msg_data, &self->_aether_step_inline);
+        _aether_msg_release_Say((Say*)_ae_msg_data);
+        aether_message_payload_done(_ae_msg_data, &self->_aether_step_inline);
         return;
     
     handle_Leave:
-        self->_aether_base.step_payload = _msg_data;
-        self->_aether_base.step_type = _msg_id;
-        Room_handle_Leave(self, _msg_data);
+        self->_aether_base.step_payload = _ae_msg_data;
+        self->_aether_base.step_type = _ae_msg_id;
+        Room_handle_Leave(self, _ae_msg_data);
         self->_aether_base.step_payload = NULL;
-        _aether_msg_release_Leave((Leave*)_msg_data);
-        aether_message_payload_done(_msg_data, &self->_aether_step_inline);
+        _aether_msg_release_Leave((Leave*)_ae_msg_data);
+        aether_message_payload_done(_ae_msg_data, &self->_aether_step_inline);
         return;
     
 }
 
 Room* spawn_Room(int preferred_core) {
     // AETHER_SINGLE_CORE=1 forces all actors to core 0 (eliminates cross-core overhead)
-    static _Atomic int _single_core_cached = -1;
-    int _single_core = atomic_load_explicit(&_single_core_cached, memory_order_relaxed);
-    if (_single_core < 0) {
-        _single_core = (getenv("AETHER_SINGLE_CORE") != NULL);
-        atomic_store_explicit(&_single_core_cached, _single_core, memory_order_relaxed);
+    static _Atomic int _ae_single_core_cached = -1;
+    int _ae_single_core = atomic_load_explicit(&_ae_single_core_cached, memory_order_relaxed);
+    if (_ae_single_core < 0) {
+        _ae_single_core = (getenv("AETHER_SINGLE_CORE") != NULL);
+        atomic_store_explicit(&_ae_single_core_cached, _ae_single_core, memory_order_relaxed);
     }
-    int core = (preferred_core >= 0) ? preferred_core : (_single_core ? 0 : -1);
+    int core = (preferred_core >= 0) ? preferred_core : (_ae_single_core ? 0 : -1);
     Room* actor = (Room*)scheduler_spawn_actor(core, (void (*)(void*))_aether_step_Room, sizeof(Room));
     if (!actor) return NULL;
     
@@ -1405,21 +1405,21 @@ Member* bo = spawn_Member(-1);
 #line 103 "examples/07-applications/02-chat-room.ae"
 Member* cy = spawn_Member(-1);
 #line 105 "examples/07-applications/02-chat-room.ae"
-{ void* _ae_to = (void*)(room); Join _msg = { ._message_id = 0, .who = ada, .name = ((const char*)&_ae_slit_e70bc0190530e13b) }; _msg.name = _aether_msg_str(_msg.name, 0); if (!_ae_to) (void)(_aether_msg_release_Join(&_msg)); aether_send_message((ActorBase*)_aether_send_target(_ae_to, "null_actor_send: send to a null actor reference at " "examples/07-applications/02-chat-room.ae" ":105:5"), &_msg, sizeof(Join)); };
+{ void* _ae_to = (void*)(room); Join _ae_msg = { ._message_id = 0, .who = ada, .name = ((const char*)&_ae_slit_e70bc0190530e13b) }; _ae_msg.name = _aether_msg_str(_ae_msg.name, 0); if (!_ae_to) (void)(_aether_msg_release_Join(&_ae_msg)); aether_send_message((ActorBase*)_aether_send_target(_ae_to, "null_actor_send: send to a null actor reference at " "examples/07-applications/02-chat-room.ae" ":105:5"), &_ae_msg, sizeof(Join)); };
 #line 106 "examples/07-applications/02-chat-room.ae"
-{ void* _ae_to = (void*)(room); Join _msg = { ._message_id = 0, .who = bo, .name = ((const char*)&_ae_slit_08a63907b54dda3e) }; _msg.name = _aether_msg_str(_msg.name, 0); if (!_ae_to) (void)(_aether_msg_release_Join(&_msg)); aether_send_message((ActorBase*)_aether_send_target(_ae_to, "null_actor_send: send to a null actor reference at " "examples/07-applications/02-chat-room.ae" ":106:5"), &_msg, sizeof(Join)); };
+{ void* _ae_to = (void*)(room); Join _ae_msg = { ._message_id = 0, .who = bo, .name = ((const char*)&_ae_slit_08a63907b54dda3e) }; _ae_msg.name = _aether_msg_str(_ae_msg.name, 0); if (!_ae_to) (void)(_aether_msg_release_Join(&_ae_msg)); aether_send_message((ActorBase*)_aether_send_target(_ae_to, "null_actor_send: send to a null actor reference at " "examples/07-applications/02-chat-room.ae" ":106:5"), &_ae_msg, sizeof(Join)); };
 #line 107 "examples/07-applications/02-chat-room.ae"
-{ void* _ae_to = (void*)(room); Say _msg = { ._message_id = 1, .name = ((const char*)&_ae_slit_e70bc0190530e13b), .text = ((const char*)&_ae_slit_1840d78924bf6418) }; _msg.name = _aether_msg_str(_msg.name, 0); _msg.text = _aether_msg_str(_msg.text, 0); if (!_ae_to) (void)(_aether_msg_release_Say(&_msg)); aether_send_message((ActorBase*)_aether_send_target(_ae_to, "null_actor_send: send to a null actor reference at " "examples/07-applications/02-chat-room.ae" ":107:5"), &_msg, sizeof(Say)); };
+{ void* _ae_to = (void*)(room); Say _ae_msg = { ._message_id = 1, .name = ((const char*)&_ae_slit_e70bc0190530e13b), .text = ((const char*)&_ae_slit_1840d78924bf6418) }; _ae_msg.name = _aether_msg_str(_ae_msg.name, 0); _ae_msg.text = _aether_msg_str(_ae_msg.text, 0); if (!_ae_to) (void)(_aether_msg_release_Say(&_ae_msg)); aether_send_message((ActorBase*)_aether_send_target(_ae_to, "null_actor_send: send to a null actor reference at " "examples/07-applications/02-chat-room.ae" ":107:5"), &_ae_msg, sizeof(Say)); };
 #line 108 "examples/07-applications/02-chat-room.ae"
-{ void* _ae_to = (void*)(room); Say _msg = { ._message_id = 1, .name = ((const char*)&_ae_slit_08a63907b54dda3e), .text = ((const char*)&_ae_slit_04a598d348da980e) }; _msg.name = _aether_msg_str(_msg.name, 0); _msg.text = _aether_msg_str(_msg.text, 0); if (!_ae_to) (void)(_aether_msg_release_Say(&_msg)); aether_send_message((ActorBase*)_aether_send_target(_ae_to, "null_actor_send: send to a null actor reference at " "examples/07-applications/02-chat-room.ae" ":108:5"), &_msg, sizeof(Say)); };
+{ void* _ae_to = (void*)(room); Say _ae_msg = { ._message_id = 1, .name = ((const char*)&_ae_slit_08a63907b54dda3e), .text = ((const char*)&_ae_slit_04a598d348da980e) }; _ae_msg.name = _aether_msg_str(_ae_msg.name, 0); _ae_msg.text = _aether_msg_str(_ae_msg.text, 0); if (!_ae_to) (void)(_aether_msg_release_Say(&_ae_msg)); aether_send_message((ActorBase*)_aether_send_target(_ae_to, "null_actor_send: send to a null actor reference at " "examples/07-applications/02-chat-room.ae" ":108:5"), &_ae_msg, sizeof(Say)); };
 #line 109 "examples/07-applications/02-chat-room.ae"
-{ void* _ae_to = (void*)(room); Join _msg = { ._message_id = 0, .who = cy, .name = ((const char*)&_ae_slit_08a24707b54a0931) }; _msg.name = _aether_msg_str(_msg.name, 0); if (!_ae_to) (void)(_aether_msg_release_Join(&_msg)); aether_send_message((ActorBase*)_aether_send_target(_ae_to, "null_actor_send: send to a null actor reference at " "examples/07-applications/02-chat-room.ae" ":109:5"), &_msg, sizeof(Join)); };
+{ void* _ae_to = (void*)(room); Join _ae_msg = { ._message_id = 0, .who = cy, .name = ((const char*)&_ae_slit_08a24707b54a0931) }; _ae_msg.name = _aether_msg_str(_ae_msg.name, 0); if (!_ae_to) (void)(_aether_msg_release_Join(&_ae_msg)); aether_send_message((ActorBase*)_aether_send_target(_ae_to, "null_actor_send: send to a null actor reference at " "examples/07-applications/02-chat-room.ae" ":109:5"), &_ae_msg, sizeof(Join)); };
 #line 110 "examples/07-applications/02-chat-room.ae"
-{ void* _ae_to = (void*)(room); Say _msg = { ._message_id = 1, .name = ((const char*)&_ae_slit_08a24707b54a0931), .text = ((const char*)&_ae_slit_2736977337c4e378) }; _msg.name = _aether_msg_str(_msg.name, 0); _msg.text = _aether_msg_str(_msg.text, 0); if (!_ae_to) (void)(_aether_msg_release_Say(&_msg)); aether_send_message((ActorBase*)_aether_send_target(_ae_to, "null_actor_send: send to a null actor reference at " "examples/07-applications/02-chat-room.ae" ":110:5"), &_msg, sizeof(Say)); };
+{ void* _ae_to = (void*)(room); Say _ae_msg = { ._message_id = 1, .name = ((const char*)&_ae_slit_08a24707b54a0931), .text = ((const char*)&_ae_slit_2736977337c4e378) }; _ae_msg.name = _aether_msg_str(_ae_msg.name, 0); _ae_msg.text = _aether_msg_str(_ae_msg.text, 0); if (!_ae_to) (void)(_aether_msg_release_Say(&_ae_msg)); aether_send_message((ActorBase*)_aether_send_target(_ae_to, "null_actor_send: send to a null actor reference at " "examples/07-applications/02-chat-room.ae" ":110:5"), &_ae_msg, sizeof(Say)); };
 #line 111 "examples/07-applications/02-chat-room.ae"
-{ void* _ae_to = (void*)(room); Leave _msg = { ._message_id = 2, .name = ((const char*)&_ae_slit_08a63907b54dda3e) }; _msg.name = _aether_msg_str(_msg.name, 0); if (!_ae_to) (void)(_aether_msg_release_Leave(&_msg)); aether_send_message((ActorBase*)_aether_send_target(_ae_to, "null_actor_send: send to a null actor reference at " "examples/07-applications/02-chat-room.ae" ":111:5"), &_msg, sizeof(Leave)); };
+{ void* _ae_to = (void*)(room); Leave _ae_msg = { ._message_id = 2, .name = ((const char*)&_ae_slit_08a63907b54dda3e) }; _ae_msg.name = _aether_msg_str(_ae_msg.name, 0); if (!_ae_to) (void)(_aether_msg_release_Leave(&_ae_msg)); aether_send_message((ActorBase*)_aether_send_target(_ae_to, "null_actor_send: send to a null actor reference at " "examples/07-applications/02-chat-room.ae" ":111:5"), &_ae_msg, sizeof(Leave)); };
 #line 112 "examples/07-applications/02-chat-room.ae"
-{ void* _ae_to = (void*)(room); Say _msg = { ._message_id = 1, .name = ((const char*)&_ae_slit_e70bc0190530e13b), .text = ((const char*)&_ae_slit_bb6ab6399eb23941) }; _msg.name = _aether_msg_str(_msg.name, 0); _msg.text = _aether_msg_str(_msg.text, 0); if (!_ae_to) (void)(_aether_msg_release_Say(&_msg)); aether_send_message((ActorBase*)_aether_send_target(_ae_to, "null_actor_send: send to a null actor reference at " "examples/07-applications/02-chat-room.ae" ":112:5"), &_msg, sizeof(Say)); };
+{ void* _ae_to = (void*)(room); Say _ae_msg = { ._message_id = 1, .name = ((const char*)&_ae_slit_e70bc0190530e13b), .text = ((const char*)&_ae_slit_bb6ab6399eb23941) }; _ae_msg.name = _aether_msg_str(_ae_msg.name, 0); _ae_msg.text = _aether_msg_str(_ae_msg.text, 0); if (!_ae_to) (void)(_aether_msg_release_Say(&_ae_msg)); aether_send_message((ActorBase*)_aether_send_target(_ae_to, "null_actor_send: send to a null actor reference at " "examples/07-applications/02-chat-room.ae" ":112:5"), &_ae_msg, sizeof(Say)); };
 #line 113 "examples/07-applications/02-chat-room.ae"
 scheduler_wait();
 #line 115 "examples/07-applications/02-chat-room.ae"
@@ -1438,11 +1438,11 @@ int i = 0;
 #line 118 "examples/07-applications/02-chat-room.ae"
 { const char* _ae_new = (const char*)(
 #if AETHER_GCC_COMPAT
-({ void* _ask_to = (void*)(people[i]); Transcript _msg = { ._message_id = 4 }; void* _ask_r = scheduler_ask_message_status((ActorBase*)_aether_send_target(_ask_to, "null_actor_ask: ask to a null actor reference at " "examples/07-applications/02-chat-room.ae" ":118:22"), &_msg, sizeof(Transcript), 5000, NULL); const char* _ask_val = _ask_r ? *(const char**)_ask_r : (const char*){0}; free(_ask_r); _ask_val; })
+({ void* _ae_ask_to = (void*)(people[i]); Transcript _ae_msg = { ._message_id = 4 }; void* _ae_ask_r = scheduler_ask_message_status((ActorBase*)_aether_send_target(_ae_ask_to, "null_actor_ask: ask to a null actor reference at " "examples/07-applications/02-chat-room.ae" ":118:22"), &_ae_msg, sizeof(Transcript), 5000, NULL); const char* _ae_ask_val = _ae_ask_r ? *(const char**)_ae_ask_r : (const char*){0}; free(_ae_ask_r); _ae_ask_val; })
 #else
 _AE_SEQ_OPEN _AE_SEQ_LET(_ae_at0) (void*)(people[i]) _AE_SEQ_NEXT (*(const char**)_aether_ask_helper((ActorBase*)_aether_send_target(_ae_at0, "null_actor_ask: ask to a null actor reference at " "examples/07-applications/02-chat-room.ae" ":118:22"), &(Transcript){ ._message_id = 4 }, sizeof(Transcript), 5000, 0, sizeof(const char*), NULL, (void*)&(const char*){0}, NULL)) _AE_SEQ_CLOSE
 #endif
-); const char* _tmp_old = text; text = _ae_new; aether_heap_str_free(_tmp_old); }
+); const char* _ae_tmp_old = text; text = _ae_new; aether_heap_str_free(_ae_tmp_old); }
 #line 119 "examples/07-applications/02-chat-room.ae"
 _aether_interp_print("%s heard:\n", (const void*)(names[i]));
 _aether_print_str(text);

@@ -377,18 +377,18 @@ extern void aether_string_release_captured(const char*);
 static inline const char* aether_str_capture(const char* s) {
     return aether_string_capture_owned(s);
 }
-typedef union { atomic_long _refs; long double _ld; void* _p; long long _ll; } _AeCellHeader;
+typedef union { atomic_long _ae_refs; long double _ld; void* _p; long long _ll; } _AeCellHeader;
 static inline void* _aether_cell_new(size_t size) {
     _AeCellHeader* h = (_AeCellHeader*)_aether_alloc(sizeof(_AeCellHeader) + size, 1, "out of memory allocating a captured variable");
-    atomic_init(&h->_refs, 1);
+    atomic_init(&h->_ae_refs, 1);
     return (void*)(h + 1);
 }
 static inline void* _aether_cell_retain(void* cell) {
-    if (cell) atomic_fetch_add_explicit(&((_AeCellHeader*)cell - 1)->_refs, 1, memory_order_relaxed);
+    if (cell) atomic_fetch_add_explicit(&((_AeCellHeader*)cell - 1)->_ae_refs, 1, memory_order_relaxed);
     return cell;
 }
 static inline int _aether_cell_last(_AeCellHeader* h) {
-    return atomic_fetch_sub_explicit(&h->_refs, 1, memory_order_acq_rel) == 1;
+    return atomic_fetch_sub_explicit(&h->_ae_refs, 1, memory_order_acq_rel) == 1;
 }
 static inline void _aether_cell_release(const void* cell) {
     if (!cell) return;
@@ -566,11 +566,11 @@ static inline _AeFnPtr _aether_callee_fn(_AeFnPtr fn, const char* where) {
     if (!fn) aether_panic(where);
     return fn;
 }
-static inline void _aether_closure_env_retain(void* e) { if (e) atomic_fetch_add_explicit(&((_AeEnvHead*)e)->_refs, 1, memory_order_relaxed); }
+static inline void _aether_closure_env_retain(void* e) { if (e) atomic_fetch_add_explicit(&((_AeEnvHead*)e)->_ae_refs, 1, memory_order_relaxed); }
 static inline AETHER_MAYBE_UNUSED void _aether_closure_elems_take(_AeClosure* into, const volatile _AeClosure* src, int n) {
     for (int _k = 0; _k < n; _k++) { into[_k] = src[_k]; _aether_closure_env_retain(into[_k].env); }
 }
-static inline void _aether_closure_env_release(void* e) { if (e) ((_AeEnvHead*)e)->_dtor(e); }
+static inline void _aether_closure_env_release(void* e) { if (e) ((_AeEnvHead*)e)->_ae_dtor(e); }
 static inline _AeClosure _aether_closure_retain(_AeClosure c) { _aether_closure_env_retain(c.env); return c; }
 static inline AETHER_MAYBE_UNUSED int _aether_closure_holds_take(_AeClosure c) { int h = c.fn != 0; _aether_closure_env_release(c.env); return h; }
 static AETHER_MAYBE_UNUSED void _aether_closure_drop_unwind(const void* p) { _AeClosure* c = (_AeClosure*)p; _aether_closure_env_release(c->env); c->env = (void*)0; }
@@ -825,8 +825,8 @@ Watchdog {
     atomic_int alarms;
     AetherMsgInline _aether_step_inline;
 } Watchdog;
-static void _aether_state_drop_Watchdog(void* _p) {
-    Watchdog* self = (Watchdog*)_p;
+static void _aether_state_drop_Watchdog(void* _ae_p) {
+    Watchdog* self = (Watchdog*)_ae_p;
     (void)self;
 }
 
@@ -835,9 +835,9 @@ _Static_assert(offsetof(Watchdog, _aether_base) == 0,
                "Watchdog's ActorBase must be its first member");
 #endif
 
-static AETHER_HOT void Watchdog_handle_Beat(Watchdog* self, void* _msg_data) {
-    Beat* _pattern = (Beat*)_msg_data;
-    const char* from = _pattern->from;
+static AETHER_HOT void Watchdog_handle_Beat(Watchdog* self, void* _ae_msg_data) {
+    Beat* _ae_pattern = (Beat*)_ae_msg_data;
+    const char* from = _ae_pattern->from;
 #line 24 "examples/02-actors/09-timeouts.ae"
 aether_state_store32(&self->beats, (AETHER_STATE_LOAD(self->beats) + 1));
 #line 25 "examples/02-actors/09-timeouts.ae"
@@ -859,8 +859,8 @@ void _aether_step_Watchdog(Watchdog* self) {
     // Timeout check: armed, the interval passed, and no message waiting
     if (self->_aether_base.timeout_ns > 0 && self->_aether_base.last_activity_ns > 0 &&
         atomic_load_explicit(&self->_aether_base.mailbox.count, memory_order_relaxed) == 0) {
-        uint64_t _now = (uint64_t)_aether_clock_ns();
-        if ((_now - self->_aether_base.last_activity_ns) >= self->_aether_base.timeout_ns) {
+        uint64_t _ae_now = (uint64_t)_aether_clock_ns();
+        if ((_ae_now - self->_aether_base.last_activity_ns) >= self->_aether_base.timeout_ns) {
             self->_aether_base.last_activity_ns = 0;  // fired: only a message arms it again
 #line 28 "examples/02-actors/09-timeouts.ae"
 aether_state_store32(&self->alarms, (AETHER_STATE_LOAD(self->alarms) + 1));
@@ -879,8 +879,8 @@ _aether_interp_print("alarm %d: no beat for 100 ms\n", (int)AETHER_STATE_LOAD(se
     self->_aether_base.last_activity_ns = 0;
     if (msg._reply_slot) aether_reply_slot_set(msg._reply_slot);
     
-    void* _msg_data = aether_message_take_payload(&self->_aether_base, &msg, &self->_aether_step_inline);
-    int _msg_id = msg.type;
+    void* _ae_msg_data = aether_message_take_payload(&self->_aether_base, &msg, &self->_aether_step_inline);
+    int _ae_msg_id = msg.type;
     
     #if AETHER_GCC_COMPAT && !defined(__EMSCRIPTEN__) && \
         !defined(__wasi__) && !defined(__wasm__)
@@ -888,12 +888,12 @@ _aether_interp_print("alarm %d: no beat for 100 ms\n", (int)AETHER_STATE_LOAD(se
     static void* dispatch_table[256] = {
         [0] = &&handle_Beat,
     };
-    if (likely(_msg_id >= 0 && _msg_id < 256 && dispatch_table[_msg_id])) {
-        goto *dispatch_table[_msg_id];
+    if (likely(_ae_msg_id >= 0 && _ae_msg_id < 256 && dispatch_table[_ae_msg_id])) {
+        goto *dispatch_table[_ae_msg_id];
     }
     #else
     // MSVC: switch-case dispatch fallback
-    switch (_msg_id) {
+    switch (_ae_msg_id) {
     case 0: goto handle_Beat;
     default: break;
     }
@@ -903,12 +903,12 @@ _aether_interp_print("alarm %d: no beat for 100 ms\n", (int)AETHER_STATE_LOAD(se
     return;  // Unknown message type
     
     handle_Beat:
-        self->_aether_base.step_payload = _msg_data;
-        self->_aether_base.step_type = _msg_id;
-        Watchdog_handle_Beat(self, _msg_data);
+        self->_aether_base.step_payload = _ae_msg_data;
+        self->_aether_base.step_type = _ae_msg_id;
+        Watchdog_handle_Beat(self, _ae_msg_data);
         self->_aether_base.step_payload = NULL;
-        _aether_msg_release_Beat((Beat*)_msg_data);
-        aether_message_payload_done(_msg_data, &self->_aether_step_inline);
+        _aether_msg_release_Beat((Beat*)_ae_msg_data);
+        aether_message_payload_done(_ae_msg_data, &self->_aether_step_inline);
         if (self->_aether_base.timeout_ns > 0) self->_aether_base.last_activity_ns = (uint64_t)_aether_clock_ns();
         return;
     
@@ -916,13 +916,13 @@ _aether_interp_print("alarm %d: no beat for 100 ms\n", (int)AETHER_STATE_LOAD(se
 
 Watchdog* spawn_Watchdog(int preferred_core) {
     // AETHER_SINGLE_CORE=1 forces all actors to core 0 (eliminates cross-core overhead)
-    static _Atomic int _single_core_cached = -1;
-    int _single_core = atomic_load_explicit(&_single_core_cached, memory_order_relaxed);
-    if (_single_core < 0) {
-        _single_core = (getenv("AETHER_SINGLE_CORE") != NULL);
-        atomic_store_explicit(&_single_core_cached, _single_core, memory_order_relaxed);
+    static _Atomic int _ae_single_core_cached = -1;
+    int _ae_single_core = atomic_load_explicit(&_ae_single_core_cached, memory_order_relaxed);
+    if (_ae_single_core < 0) {
+        _ae_single_core = (getenv("AETHER_SINGLE_CORE") != NULL);
+        atomic_store_explicit(&_ae_single_core_cached, _ae_single_core, memory_order_relaxed);
     }
-    int core = (preferred_core >= 0) ? preferred_core : (_single_core ? 0 : -1);
+    int core = (preferred_core >= 0) ? preferred_core : (_ae_single_core ? 0 : -1);
     Watchdog* actor = (Watchdog*)scheduler_spawn_actor(core, (void (*)(void*))_aether_step_Watchdog, sizeof(Watchdog));
     if (!actor) return NULL;
     
@@ -996,11 +996,11 @@ static const char* const _aether_trace_msg_names[1] = {
 #line 34 "examples/02-actors/09-timeouts.ae"
 Watchdog* w = spawn_Watchdog(-1);
 #line 35 "examples/02-actors/09-timeouts.ae"
-{ void* _ae_to = (void*)(w); Beat _msg = { ._message_id = 0, .from = ((const char*)&_ae_slit_24913ec59027ebed) }; _msg.from = _aether_msg_str(_msg.from, 0); if (!_ae_to) (void)(_aether_msg_release_Beat(&_msg)); aether_send_message((ActorBase*)_aether_send_target(_ae_to, "null_actor_send: send to a null actor reference at " "examples/02-actors/09-timeouts.ae" ":35:5"), &_msg, sizeof(Beat)); };
+{ void* _ae_to = (void*)(w); Beat _ae_msg = { ._message_id = 0, .from = ((const char*)&_ae_slit_24913ec59027ebed) }; _ae_msg.from = _aether_msg_str(_ae_msg.from, 0); if (!_ae_to) (void)(_aether_msg_release_Beat(&_ae_msg)); aether_send_message((ActorBase*)_aether_send_target(_ae_to, "null_actor_send: send to a null actor reference at " "examples/02-actors/09-timeouts.ae" ":35:5"), &_ae_msg, sizeof(Beat)); };
 #line 36 "examples/02-actors/09-timeouts.ae"
 scheduler_wait();
 #line 37 "examples/02-actors/09-timeouts.ae"
-{ void* _ae_to = (void*)(w); Beat _msg = { ._message_id = 0, .from = ((const char*)&_ae_slit_24913bc59027e6d4) }; _msg.from = _aether_msg_str(_msg.from, 0); if (!_ae_to) (void)(_aether_msg_release_Beat(&_msg)); aether_send_message((ActorBase*)_aether_send_target(_ae_to, "null_actor_send: send to a null actor reference at " "examples/02-actors/09-timeouts.ae" ":37:5"), &_msg, sizeof(Beat)); };
+{ void* _ae_to = (void*)(w); Beat _ae_msg = { ._message_id = 0, .from = ((const char*)&_ae_slit_24913bc59027e6d4) }; _ae_msg.from = _aether_msg_str(_ae_msg.from, 0); if (!_ae_to) (void)(_aether_msg_release_Beat(&_ae_msg)); aether_send_message((ActorBase*)_aether_send_target(_ae_to, "null_actor_send: send to a null actor reference at " "examples/02-actors/09-timeouts.ae" ":37:5"), &_ae_msg, sizeof(Beat)); };
 #line 38 "examples/02-actors/09-timeouts.ae"
 scheduler_wait();
 #line 39 "examples/02-actors/09-timeouts.ae"

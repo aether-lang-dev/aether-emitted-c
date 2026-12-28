@@ -377,18 +377,18 @@ extern void aether_string_release_captured(const char*);
 static inline const char* aether_str_capture(const char* s) {
     return aether_string_capture_owned(s);
 }
-typedef union { atomic_long _refs; long double _ld; void* _p; long long _ll; } _AeCellHeader;
+typedef union { atomic_long _ae_refs; long double _ld; void* _p; long long _ll; } _AeCellHeader;
 static inline void* _aether_cell_new(size_t size) {
     _AeCellHeader* h = (_AeCellHeader*)_aether_alloc(sizeof(_AeCellHeader) + size, 1, "out of memory allocating a captured variable");
-    atomic_init(&h->_refs, 1);
+    atomic_init(&h->_ae_refs, 1);
     return (void*)(h + 1);
 }
 static inline void* _aether_cell_retain(void* cell) {
-    if (cell) atomic_fetch_add_explicit(&((_AeCellHeader*)cell - 1)->_refs, 1, memory_order_relaxed);
+    if (cell) atomic_fetch_add_explicit(&((_AeCellHeader*)cell - 1)->_ae_refs, 1, memory_order_relaxed);
     return cell;
 }
 static inline int _aether_cell_last(_AeCellHeader* h) {
-    return atomic_fetch_sub_explicit(&h->_refs, 1, memory_order_acq_rel) == 1;
+    return atomic_fetch_sub_explicit(&h->_ae_refs, 1, memory_order_acq_rel) == 1;
 }
 static inline void _aether_cell_release(const void* cell) {
     if (!cell) return;
@@ -566,11 +566,11 @@ static inline _AeFnPtr _aether_callee_fn(_AeFnPtr fn, const char* where) {
     if (!fn) aether_panic(where);
     return fn;
 }
-static inline void _aether_closure_env_retain(void* e) { if (e) atomic_fetch_add_explicit(&((_AeEnvHead*)e)->_refs, 1, memory_order_relaxed); }
+static inline void _aether_closure_env_retain(void* e) { if (e) atomic_fetch_add_explicit(&((_AeEnvHead*)e)->_ae_refs, 1, memory_order_relaxed); }
 static inline AETHER_MAYBE_UNUSED void _aether_closure_elems_take(_AeClosure* into, const volatile _AeClosure* src, int n) {
     for (int _k = 0; _k < n; _k++) { into[_k] = src[_k]; _aether_closure_env_retain(into[_k].env); }
 }
-static inline void _aether_closure_env_release(void* e) { if (e) ((_AeEnvHead*)e)->_dtor(e); }
+static inline void _aether_closure_env_release(void* e) { if (e) ((_AeEnvHead*)e)->_ae_dtor(e); }
 static inline _AeClosure _aether_closure_retain(_AeClosure c) { _aether_closure_env_retain(c.env); return c; }
 static inline AETHER_MAYBE_UNUSED int _aether_closure_holds_take(_AeClosure c) { int h = c.fn != 0; _aether_closure_env_release(c.env); return h; }
 static AETHER_MAYBE_UNUSED void _aether_closure_drop_unwind(const void* p) { _AeClosure* c = (_AeClosure*)p; _aether_closure_env_release(c->env); c->env = (void*)0; }
@@ -848,7 +848,7 @@ static inline AETHER_MAYBE_UNUSED supervise_SuperviseChild _aether_copy_supervis
     return src;
 }
 static inline AETHER_MAYBE_UNUSED void _aether_dup_each_supervise_SuperviseChild(supervise_SuperviseChild* into, supervise_SuperviseChild const volatile* src, int n) {
-    for (int _k = 0; _k < n; _k++) into[_k] = _aether_copy_supervise_SuperviseChild(src[_k]);
+    for (int _ae_g_k = 0; _ae_g_k < n; _ae_g_k++) into[_ae_g_k] = _aether_copy_supervise_SuperviseChild(src[_ae_g_k]);
 }
 static inline AETHER_MAYBE_UNUSED supervise_SuperviseChild _aether_move_supervise_SuperviseChild(supervise_SuperviseChild* s) {
     supervise_SuperviseChild v = *s;
@@ -903,7 +903,7 @@ static inline AETHER_MAYBE_UNUSED supervise_SuperviseSpec _aether_copy_supervise
     return src;
 }
 static inline AETHER_MAYBE_UNUSED void _aether_dup_each_supervise_SuperviseSpec(supervise_SuperviseSpec* into, supervise_SuperviseSpec const volatile* src, int n) {
-    for (int _k = 0; _k < n; _k++) into[_k] = _aether_copy_supervise_SuperviseSpec(src[_k]);
+    for (int _ae_g_k = 0; _ae_g_k < n; _ae_g_k++) into[_ae_g_k] = _aether_copy_supervise_SuperviseSpec(src[_ae_g_k]);
 }
 static inline AETHER_MAYBE_UNUSED supervise_SuperviseSpec _aether_move_supervise_SuperviseSpec(supervise_SuperviseSpec* s) {
     supervise_SuperviseSpec v = *s;
@@ -1035,19 +1035,19 @@ typedef struct {
     int _dummy;
 } _closure_env_0;
 
-static void _closure_env_0_teardown(void* _p);
-static AETHER_MAYBE_UNUSED void _closure_env_0_free(void* _p) {
-    if (!_p) return;
-    _closure_env_0* _ae_ce = (_closure_env_0*)_p;
-    if (atomic_fetch_sub_explicit(&_ae_ce->_refs, 1, memory_order_acq_rel) != 1) return;
-    _ae_ce->_dtor = _closure_env_0_teardown;
-    aether_teardown(_p);
+static void _closure_env_0_teardown(void* _ae_p);
+static AETHER_MAYBE_UNUSED void _closure_env_0_free(void* _ae_p) {
+    if (!_ae_p) return;
+    _closure_env_0* _ae_ce = (_closure_env_0*)_ae_p;
+    if (atomic_fetch_sub_explicit(&_ae_ce->_ae_refs, 1, memory_order_acq_rel) != 1) return;
+    _ae_ce->_ae_dtor = _closure_env_0_teardown;
+    aether_teardown(_ae_p);
 }
 
-static void _closure_env_0_teardown(void* _p) {
-    _closure_env_0* _ae_ce = (_closure_env_0*)_p;
+static void _closure_env_0_teardown(void* _ae_p) {
+    _closure_env_0* _ae_ce = (_closure_env_0*)_ae_p;
     (void)_ae_ce;
-    free(_p);
+    free(_ae_p);
 }
 
 static Calculator* _closure_fn_0(_closure_env_0* _ae_env);
@@ -1164,10 +1164,10 @@ if (b == 0) {
     }
 #line 27 "examples/02-actors/13-supervisor.ae"
     {
-        int _builder_ret = _ae_div_i32(a, b, "division_by_zero: division by zero at " "examples/02-actors/13-supervisor.ae" ":27:14");
+        int _ae_builder_ret = _ae_div_i32(a, b, "division_by_zero: division by zero at " "examples/02-actors/13-supervisor.ae" ":27:14");
 #line 27 "examples/02-actors/13-supervisor.ae"
 #line 27 "examples/02-actors/13-supervisor.ae"
-        return _builder_ret;
+        return _ae_builder_ret;
     }
 }
 
@@ -1184,8 +1184,8 @@ Calculator {
     atomic_int handled;
     AetherMsgInline _aether_step_inline;
 } Calculator;
-static void _aether_state_drop_Calculator(void* _p) {
-    Calculator* self = (Calculator*)_p;
+static void _aether_state_drop_Calculator(void* _ae_p) {
+    Calculator* self = (Calculator*)_ae_p;
     (void)self;
 }
 
@@ -1194,20 +1194,20 @@ _Static_assert(offsetof(Calculator, _aether_base) == 0,
                "Calculator's ActorBase must be its first member");
 #endif
 
-static AETHER_HOT void Calculator_handle_Divide(Calculator* self, void* _msg_data) {
-    Divide* _pattern = (Divide*)_msg_data;
-    int a = _pattern->a;
-    int b = _pattern->b;
+static AETHER_HOT void Calculator_handle_Divide(Calculator* self, void* _ae_msg_data) {
+    Divide* _ae_pattern = (Divide*)_ae_msg_data;
+    int a = _ae_pattern->a;
+    int b = _ae_pattern->b;
 #line 34 "examples/02-actors/13-supervisor.ae"
-{ int _ad_0 = (int)(a); int _ad_1 = (int)(b); int _ad_2 = (int)(divide(a, b)); _aether_interp_print("calculator: %d / %d = %d\n", (int)_ad_0, (int)_ad_1, (int)_ad_2); };
+{ int _ae_ad_0 = (int)(a); int _ae_ad_1 = (int)(b); int _ae_ad_2 = (int)(divide(a, b)); _aether_interp_print("calculator: %d / %d = %d\n", (int)_ae_ad_0, (int)_ae_ad_1, (int)_ae_ad_2); };
 #line 35 "examples/02-actors/13-supervisor.ae"
 aether_state_store32(&self->handled, (AETHER_STATE_LOAD(self->handled) + 1));
 }
 
-static AETHER_HOT void Calculator_handle_Handled(Calculator* self, void* _msg_data) {
-    Handled* _pattern = (Handled*)_msg_data; (void)_pattern;
+static AETHER_HOT void Calculator_handle_Handled(Calculator* self, void* _ae_msg_data) {
+    Handled* _ae_pattern = (Handled*)_ae_msg_data; (void)_ae_pattern;
 #line 37 "examples/02-actors/13-supervisor.ae"
-    { int _reply_val = (int)(AETHER_STATE_LOAD(self->handled)); scheduler_reply((ActorBase*)self, &_reply_val, sizeof(_reply_val)); }
+    { int _ae_reply_val = (int)(AETHER_STATE_LOAD(self->handled)); scheduler_reply((ActorBase*)self, &_ae_reply_val, sizeof(_ae_reply_val)); }
 }
 
 typedef void (*Calculator_MessageHandler)(Calculator*, void*);
@@ -1231,8 +1231,8 @@ void _aether_step_Calculator(Calculator* self) {
     }
     if (msg._reply_slot) aether_reply_slot_set(msg._reply_slot);
     
-    void* _msg_data = aether_message_take_payload(&self->_aether_base, &msg, &self->_aether_step_inline);
-    int _msg_id = msg.type;
+    void* _ae_msg_data = aether_message_take_payload(&self->_aether_base, &msg, &self->_aether_step_inline);
+    int _ae_msg_id = msg.type;
     
     #if AETHER_GCC_COMPAT && !defined(__EMSCRIPTEN__) && \
         !defined(__wasi__) && !defined(__wasm__)
@@ -1241,12 +1241,12 @@ void _aether_step_Calculator(Calculator* self) {
         [0] = &&handle_Divide,
         [1] = &&handle_Handled,
     };
-    if (likely(_msg_id >= 0 && _msg_id < 256 && dispatch_table[_msg_id])) {
-        goto *dispatch_table[_msg_id];
+    if (likely(_ae_msg_id >= 0 && _ae_msg_id < 256 && dispatch_table[_ae_msg_id])) {
+        goto *dispatch_table[_ae_msg_id];
     }
     #else
     // MSVC: switch-case dispatch fallback
-    switch (_msg_id) {
+    switch (_ae_msg_id) {
     case 0: goto handle_Divide;
     case 1: goto handle_Handled;
     default: break;
@@ -1256,36 +1256,36 @@ void _aether_step_Calculator(Calculator* self) {
     return;  // Unknown message type
     
     handle_Divide:
-        self->_aether_base.step_payload = _msg_data;
-        self->_aether_base.step_type = _msg_id;
-        Calculator_handle_Divide(self, _msg_data);
+        self->_aether_base.step_payload = _ae_msg_data;
+        self->_aether_base.step_type = _ae_msg_id;
+        Calculator_handle_Divide(self, _ae_msg_data);
         self->_aether_base.step_payload = NULL;
-        aether_message_payload_done(_msg_data, &self->_aether_step_inline);
+        aether_message_payload_done(_ae_msg_data, &self->_aether_step_inline);
         return;
     
     handle_Handled:
-        if (unlikely(_msg_data != NULL)) {
-            self->_aether_base.step_payload = _msg_data;
-            self->_aether_base.step_type = _msg_id;
-            Calculator_handle_Handled(self, _msg_data);
+        if (unlikely(_ae_msg_data != NULL)) {
+            self->_aether_base.step_payload = _ae_msg_data;
+            self->_aether_base.step_type = _ae_msg_id;
+            Calculator_handle_Handled(self, _ae_msg_data);
             self->_aether_base.step_payload = NULL;
         } else {
-            Calculator_handle_Handled(self, _msg_data);
+            Calculator_handle_Handled(self, _ae_msg_data);
         }
-        aether_message_payload_done(_msg_data, &self->_aether_step_inline);
+        aether_message_payload_done(_ae_msg_data, &self->_aether_step_inline);
         return;
     
 }
 
 Calculator* spawn_Calculator(int preferred_core) {
     // AETHER_SINGLE_CORE=1 forces all actors to core 0 (eliminates cross-core overhead)
-    static _Atomic int _single_core_cached = -1;
-    int _single_core = atomic_load_explicit(&_single_core_cached, memory_order_relaxed);
-    if (_single_core < 0) {
-        _single_core = (getenv("AETHER_SINGLE_CORE") != NULL);
-        atomic_store_explicit(&_single_core_cached, _single_core, memory_order_relaxed);
+    static _Atomic int _ae_single_core_cached = -1;
+    int _ae_single_core = atomic_load_explicit(&_ae_single_core_cached, memory_order_relaxed);
+    if (_ae_single_core < 0) {
+        _ae_single_core = (getenv("AETHER_SINGLE_CORE") != NULL);
+        atomic_store_explicit(&_ae_single_core_cached, _ae_single_core, memory_order_relaxed);
     }
-    int core = (preferred_core >= 0) ? preferred_core : (_single_core ? 0 : -1);
+    int core = (preferred_core >= 0) ? preferred_core : (_ae_single_core ? 0 : -1);
     Calculator* actor = (Calculator*)scheduler_spawn_actor(core, (void (*)(void*))_aether_step_Calculator, sizeof(Calculator));
     if (!actor) return NULL;
     
@@ -1329,8 +1329,8 @@ Watcher {
     
     AetherMsgInline _aether_step_inline;
 } Watcher;
-static void _aether_state_drop_Watcher(void* _p) {
-    Watcher* self = (Watcher*)_p;
+static void _aether_state_drop_Watcher(void* _ae_p) {
+    Watcher* self = (Watcher*)_ae_p;
     (void)self;
 }
 
@@ -1339,18 +1339,18 @@ _Static_assert(offsetof(Watcher, _aether_base) == 0,
                "Watcher's ActorBase must be its first member");
 #endif
 
-static AETHER_HOT void Watcher_handle_Watch(Watcher* self, void* _msg_data) {
-    Watch* _pattern = (Watch*)_msg_data;
-    void* who = _pattern->who;
+static AETHER_HOT void Watcher_handle_Watch(Watcher* self, void* _ae_msg_data) {
+    Watch* _ae_pattern = (Watch*)_ae_msg_data;
+    void* who = _ae_pattern->who;
 #line 43 "examples/02-actors/13-supervisor.ae"
 int _id = actors_monitor(who);
     (void)_id;
 }
 
-static AETHER_HOT void Watcher_handle_Down(Watcher* self, void* _msg_data) {
-    Down* _pattern = (Down*)_msg_data;
-    void* ref = _pattern->ref; (void)ref;
-    const char* reason = _pattern->reason;
+static AETHER_HOT void Watcher_handle_Down(Watcher* self, void* _ae_msg_data) {
+    Down* _ae_pattern = (Down*)_ae_msg_data;
+    void* ref = _ae_pattern->ref; (void)ref;
+    const char* reason = _ae_pattern->reason;
 #line 44 "examples/02-actors/13-supervisor.ae"
 _aether_interp_print("watcher: the supervisor ended: %s\n", (const void*)(reason));
 }
@@ -1376,8 +1376,8 @@ void _aether_step_Watcher(Watcher* self) {
     }
     if (msg._reply_slot) aether_reply_slot_set(msg._reply_slot);
     
-    void* _msg_data = aether_message_take_payload(&self->_aether_base, &msg, &self->_aether_step_inline);
-    int _msg_id = msg.type;
+    void* _ae_msg_data = aether_message_take_payload(&self->_aether_base, &msg, &self->_aether_step_inline);
+    int _ae_msg_id = msg.type;
     
     #if AETHER_GCC_COMPAT && !defined(__EMSCRIPTEN__) && \
         !defined(__wasi__) && !defined(__wasm__)
@@ -1386,12 +1386,12 @@ void _aether_step_Watcher(Watcher* self) {
         [2] = &&handle_Watch,
         [254] = &&handle_Down,
     };
-    if (likely(_msg_id >= 0 && _msg_id < 256 && dispatch_table[_msg_id])) {
-        goto *dispatch_table[_msg_id];
+    if (likely(_ae_msg_id >= 0 && _ae_msg_id < 256 && dispatch_table[_ae_msg_id])) {
+        goto *dispatch_table[_ae_msg_id];
     }
     #else
     // MSVC: switch-case dispatch fallback
-    switch (_msg_id) {
+    switch (_ae_msg_id) {
     case 2: goto handle_Watch;
     case 254: goto handle_Down;
     default: break;
@@ -1401,11 +1401,11 @@ void _aether_step_Watcher(Watcher* self) {
     return;  // Unknown message type
     
     handle_Watch:
-        self->_aether_base.step_payload = _msg_data;
-        self->_aether_base.step_type = _msg_id;
-        Watcher_handle_Watch(self, _msg_data);
+        self->_aether_base.step_payload = _ae_msg_data;
+        self->_aether_base.step_type = _ae_msg_id;
+        Watcher_handle_Watch(self, _ae_msg_data);
         self->_aether_base.step_payload = NULL;
-        aether_message_payload_done(_msg_data, &self->_aether_step_inline);
+        aether_message_payload_done(_ae_msg_data, &self->_aether_step_inline);
         return;
     
     handle_Down:
@@ -1413,25 +1413,25 @@ void _aether_step_Watcher(Watcher* self) {
             aether_message_drop(&self->_aether_base, &msg);
             return;
         }
-        self->_aether_base.step_payload = _msg_data;
-        self->_aether_base.step_type = _msg_id;
-        Watcher_handle_Down(self, _msg_data);
+        self->_aether_base.step_payload = _ae_msg_data;
+        self->_aether_base.step_type = _ae_msg_id;
+        Watcher_handle_Down(self, _ae_msg_data);
         self->_aether_base.step_payload = NULL;
-        _aether_msg_release_Down((Down*)_msg_data);
-        aether_message_payload_done(_msg_data, &self->_aether_step_inline);
+        _aether_msg_release_Down((Down*)_ae_msg_data);
+        aether_message_payload_done(_ae_msg_data, &self->_aether_step_inline);
         return;
     
 }
 
 Watcher* spawn_Watcher(int preferred_core) {
     // AETHER_SINGLE_CORE=1 forces all actors to core 0 (eliminates cross-core overhead)
-    static _Atomic int _single_core_cached = -1;
-    int _single_core = atomic_load_explicit(&_single_core_cached, memory_order_relaxed);
-    if (_single_core < 0) {
-        _single_core = (getenv("AETHER_SINGLE_CORE") != NULL);
-        atomic_store_explicit(&_single_core_cached, _single_core, memory_order_relaxed);
+    static _Atomic int _ae_single_core_cached = -1;
+    int _ae_single_core = atomic_load_explicit(&_ae_single_core_cached, memory_order_relaxed);
+    if (_ae_single_core < 0) {
+        _ae_single_core = (getenv("AETHER_SINGLE_CORE") != NULL);
+        atomic_store_explicit(&_ae_single_core_cached, _ae_single_core, memory_order_relaxed);
     }
-    int core = (preferred_core >= 0) ? preferred_core : (_single_core ? 0 : -1);
+    int core = (preferred_core >= 0) ? preferred_core : (_ae_single_core ? 0 : -1);
     Watcher* actor = (Watcher*)scheduler_spawn_actor(core, (void (*)(void*))_aether_step_Watcher, sizeof(Watcher));
     if (!actor) return NULL;
     
@@ -1466,10 +1466,10 @@ void _aether_send_Watcher(Watcher* actor, int type, int payload) {
 static inline AETHER_MAYBE_UNUSED int actors_monitor(void* ref) {
 #line 144 "std/actors/module.ae"
     {
-        int _builder_ret = aether_actor_monitor(ref);
+        int _ae_builder_ret = aether_actor_monitor(ref);
 #line 144 "std/actors/module.ae"
 #line 144 "std/actors/module.ae"
-        return _builder_ret;
+        return _ae_builder_ret;
     }
 }
 
@@ -1512,10 +1512,10 @@ aether_actor_trap_exits(0);
 static inline AETHER_MAYBE_UNUSED int actors_rebirth_begin(void* ref) {
 #line 220 "std/actors/module.ae"
     {
-        int _builder_ret = aether_actor_rebirth_begin(ref);
+        int _ae_builder_ret = aether_actor_rebirth_begin(ref);
 #line 220 "std/actors/module.ae"
 #line 220 "std/actors/module.ae"
-        return _builder_ret;
+        return _ae_builder_ret;
     }
 }
 
@@ -1523,10 +1523,10 @@ static inline AETHER_MAYBE_UNUSED int actors_rebirth_begin(void* ref) {
 static inline AETHER_MAYBE_UNUSED int actors_rebirth_end(void* ref) {
 #line 227 "std/actors/module.ae"
     {
-        int _builder_ret = aether_actor_rebirth_end(ref);
+        int _ae_builder_ret = aether_actor_rebirth_end(ref);
 #line 227 "std/actors/module.ae"
 #line 227 "std/actors/module.ae"
-        return _builder_ret;
+        return _ae_builder_ret;
     }
 }
 
@@ -1554,8 +1554,8 @@ Supervisor {
     atomic_int stopping;
     AetherMsgInline _aether_step_inline;
 } Supervisor;
-static void _aether_state_drop_Supervisor(void* _p) {
-    Supervisor* self = (Supervisor*)_p;
+static void _aether_state_drop_Supervisor(void* _ae_p) {
+    Supervisor* self = (Supervisor*)_ae_p;
     (void)self;
     _ae_drop_arr32_supervise_SuperviseChild(self->kids);
 }
@@ -1565,8 +1565,8 @@ _Static_assert(offsetof(Supervisor, _aether_base) == 0,
                "Supervisor's ActorBase must be its first member");
 #endif
 
-static AETHER_HOT void Supervisor_handle_SuperviseStart(Supervisor* self, void* _msg_data) {
-    SuperviseStart* _pattern = (SuperviseStart*)_msg_data; (void)_pattern;
+static AETHER_HOT void Supervisor_handle_SuperviseStart(Supervisor* self, void* _ae_msg_data) {
+    SuperviseStart* _ae_pattern = (SuperviseStart*)_ae_msg_data; (void)_ae_pattern;
 #line 82 "std/supervise/module.ae"
 actors_trap_exits(true);
 #line 83 "std/supervise/module.ae"
@@ -1587,10 +1587,10 @@ i = (i + 1);
     }
 }
 
-static AETHER_HOT void Supervisor_handle_Down(Supervisor* self, void* _msg_data) {
-    Down* _pattern = (Down*)_msg_data;
-    void* ref = _pattern->ref;
-    const char* reason = _pattern->reason;
+static AETHER_HOT void Supervisor_handle_Down(Supervisor* self, void* _ae_msg_data) {
+    Down* _ae_pattern = (Down*)_ae_msg_data;
+    void* ref = _ae_pattern->ref;
+    const char* reason = _ae_pattern->reason;
 #line 93 "std/supervise/module.ae"
 if (AETHER_STATE_LOAD(self->stopping) == 0) {
         {
@@ -1622,7 +1622,7 @@ if (self->kids[aether_array_index((int64_t)(found), 32, "std/supervise/module.ae
 #line 105 "std/supervise/module.ae"
 (self->kids[aether_array_index((int64_t)(found), 32, "std/supervise/module.ae", 105)].phase = 2);
 #line 106 "std/supervise/module.ae"
-{ void* _ae_to = (void*)((ActorBase*)self); Message _imsg = {4, 0, 0, NULL, {NULL, 0, 0}}; ActorBase* _send_target = (ActorBase*)_aether_send_target(_ae_to, "null_actor_send: send to a null actor reference at " "std/supervise/module.ae" ":106:25"); { int _cid = aether_core_id_get(); if (_cid >= 0 && _cid == _send_target->assigned_core) { scheduler_send_local(_send_target, _imsg); } else { scheduler_send_remote(_send_target, _imsg, _cid); } } };
+{ void* _ae_to = (void*)((ActorBase*)self); Message _ae_imsg = {4, 0, 0, NULL, {NULL, 0, 0}}; ActorBase* _ae_send_target = (ActorBase*)_aether_send_target(_ae_to, "null_actor_send: send to a null actor reference at " "std/supervise/module.ae" ":106:25"); { int _ae_cid = aether_core_id_get(); if (_ae_cid >= 0 && _ae_cid == _ae_send_target->assigned_core) { scheduler_send_local(_ae_send_target, _ae_imsg); } else { scheduler_send_remote(_ae_send_target, _ae_imsg, _ae_cid); } } };
                         }
 #line 107 "std/supervise/module.ae"
                     } else {
@@ -1664,7 +1664,7 @@ if (recent >= AETHER_STATE_LOAD(self->max_restarts)) {
 #line 123 "std/supervise/module.ae"
 aether_state_store32(&self->stopping, 1);
 #line 124 "std/supervise/module.ae"
-{ void* _ae_to = (void*)((ActorBase*)self); SuperviseGiveUp _msg = { ._message_id = 5, .why = _aether_interp("supervisor gave up: more than %d restarts within %d s (%s: %s)", (int)AETHER_STATE_LOAD(self->max_restarts), (int)AETHER_STATE_LOAD(self->within_secs), (const void*)(self->kids[aether_array_index((int64_t)(found), 32, "std/supervise/module.ae", 125)].name), (const void*)(reason)) }; _msg.why = _aether_msg_str(_msg.why, 1); if (!_ae_to) (void)(_aether_msg_release_SuperviseGiveUp(&_msg)); aether_send_message((ActorBase*)_aether_send_target(_ae_to, "null_actor_send: send to a null actor reference at " "std/supervise/module.ae" ":124:33"), &_msg, sizeof(SuperviseGiveUp)); };
+{ void* _ae_to = (void*)((ActorBase*)self); SuperviseGiveUp _ae_msg = { ._message_id = 5, .why = _aether_interp("supervisor gave up: more than %d restarts within %d s (%s: %s)", (int)AETHER_STATE_LOAD(self->max_restarts), (int)AETHER_STATE_LOAD(self->within_secs), (const void*)(self->kids[aether_array_index((int64_t)(found), 32, "std/supervise/module.ae", 125)].name), (const void*)(reason)) }; _ae_msg.why = _aether_msg_str(_ae_msg.why, 1); if (!_ae_to) (void)(_aether_msg_release_SuperviseGiveUp(&_ae_msg)); aether_send_message((ActorBase*)_aether_send_target(_ae_to, "null_actor_send: send to a null actor reference at " "std/supervise/module.ae" ":124:33"), &_ae_msg, sizeof(SuperviseGiveUp)); };
                                             }
 #line 127 "std/supervise/module.ae"
                                         } else {
@@ -1735,7 +1735,7 @@ j = (j + 1);
                                                     }
                                                 }
 #line 161 "std/supervise/module.ae"
-{ void* _ae_to = (void*)((ActorBase*)self); Message _imsg = {4, 0, 0, NULL, {NULL, 0, 0}}; ActorBase* _send_target = (ActorBase*)_aether_send_target(_ae_to, "null_actor_send: send to a null actor reference at " "std/supervise/module.ae" ":161:33"); { int _cid = aether_core_id_get(); if (_cid >= 0 && _cid == _send_target->assigned_core) { scheduler_send_local(_send_target, _imsg); } else { scheduler_send_remote(_send_target, _imsg, _cid); } } };
+{ void* _ae_to = (void*)((ActorBase*)self); Message _ae_imsg = {4, 0, 0, NULL, {NULL, 0, 0}}; ActorBase* _ae_send_target = (ActorBase*)_aether_send_target(_ae_to, "null_actor_send: send to a null actor reference at " "std/supervise/module.ae" ":161:33"); { int _ae_cid = aether_core_id_get(); if (_ae_cid >= 0 && _ae_cid == _ae_send_target->assigned_core) { scheduler_send_local(_ae_send_target, _ae_imsg); } else { scheduler_send_remote(_ae_send_target, _ae_imsg, _ae_cid); } } };
                                             }
                                         }
                                     }
@@ -1749,8 +1749,8 @@ j = (j + 1);
     }
 }
 
-static AETHER_HOT void Supervisor_handle_SuperviseRestart(Supervisor* self, void* _msg_data) {
-    SuperviseRestart* _pattern = (SuperviseRestart*)_msg_data; (void)_pattern;
+static AETHER_HOT void Supervisor_handle_SuperviseRestart(Supervisor* self, void* _ae_msg_data) {
+    SuperviseRestart* _ae_pattern = (SuperviseRestart*)_ae_msg_data; (void)_ae_pattern;
 #line 170 "std/supervise/module.ae"
 int busy = 1;
     (void)busy;
@@ -1788,7 +1788,7 @@ int rc = actors_rebirth_begin(self->kids[aether_array_index((int64_t)(i), 32, "s
 if (rc == 0) {
                             {
 #line 186 "std/supervise/module.ae"
-{ void* _ae_to = (void*)((ActorBase*)self); Message _imsg = {4, 0, 0, NULL, {NULL, 0, 0}}; ActorBase* _send_target = (ActorBase*)_aether_send_target(_ae_to, "null_actor_send: send to a null actor reference at " "std/supervise/module.ae" ":186:25"); { int _cid = aether_core_id_get(); if (_cid >= 0 && _cid == _send_target->assigned_core) { scheduler_send_local(_send_target, _imsg); } else { scheduler_send_remote(_send_target, _imsg, _cid); } } };
+{ void* _ae_to = (void*)((ActorBase*)self); Message _ae_imsg = {4, 0, 0, NULL, {NULL, 0, 0}}; ActorBase* _ae_send_target = (ActorBase*)_aether_send_target(_ae_to, "null_actor_send: send to a null actor reference at " "std/supervise/module.ae" ":186:25"); { int _ae_cid = aether_core_id_get(); if (_ae_cid >= 0 && _ae_cid == _ae_send_target->assigned_core) { scheduler_send_local(_ae_send_target, _ae_imsg); } else { scheduler_send_remote(_ae_send_target, _ae_imsg, _ae_cid); } } };
 #line 187 "std/supervise/module.ae"
 busy = 0;
                             }
@@ -1799,7 +1799,7 @@ if (rc < 0) {
 #line 189 "std/supervise/module.ae"
 aether_state_store32(&self->stopping, 1);
 #line 190 "std/supervise/module.ae"
-{ void* _ae_to = (void*)((ActorBase*)self); SuperviseGiveUp _msg = { ._message_id = 5, .why = _aether_interp("supervisor gave up: child %s cannot be restarted", (const void*)(self->kids[aether_array_index((int64_t)(i), 32, "std/supervise/module.ae", 190)].name)) }; _msg.why = _aether_msg_str(_msg.why, 1); if (!_ae_to) (void)(_aether_msg_release_SuperviseGiveUp(&_msg)); aether_send_message((ActorBase*)_aether_send_target(_ae_to, "null_actor_send: send to a null actor reference at " "std/supervise/module.ae" ":190:25"), &_msg, sizeof(SuperviseGiveUp)); };
+{ void* _ae_to = (void*)((ActorBase*)self); SuperviseGiveUp _ae_msg = { ._message_id = 5, .why = _aether_interp("supervisor gave up: child %s cannot be restarted", (const void*)(self->kids[aether_array_index((int64_t)(i), 32, "std/supervise/module.ae", 190)].name)) }; _ae_msg.why = _aether_msg_str(_ae_msg.why, 1); if (!_ae_to) (void)(_aether_msg_release_SuperviseGiveUp(&_ae_msg)); aether_send_message((ActorBase*)_aether_send_target(_ae_to, "null_actor_send: send to a null actor reference at " "std/supervise/module.ae" ":190:25"), &_ae_msg, sizeof(SuperviseGiveUp)); };
 #line 191 "std/supervise/module.ae"
 busy = 0;
                                 }
@@ -1854,7 +1854,7 @@ if ((failed == 1) || (ok != 1)) {
 #line 204 "std/supervise/module.ae"
 aether_state_store32(&self->stopping, 1);
 #line 205 "std/supervise/module.ae"
-{ void* _ae_to = (void*)((ActorBase*)self); SuperviseGiveUp _msg = { ._message_id = 5, .why = _aether_interp("supervisor gave up: the restart of %s failed", (const void*)(self->kids[aether_array_index((int64_t)(i), 32, "std/supervise/module.ae", 205)].name)) }; _msg.why = _aether_msg_str(_msg.why, 1); if (!_ae_to) (void)(_aether_msg_release_SuperviseGiveUp(&_msg)); aether_send_message((ActorBase*)_aether_send_target(_ae_to, "null_actor_send: send to a null actor reference at " "std/supervise/module.ae" ":205:29"), &_msg, sizeof(SuperviseGiveUp)); };
+{ void* _ae_to = (void*)((ActorBase*)self); SuperviseGiveUp _ae_msg = { ._message_id = 5, .why = _aether_interp("supervisor gave up: the restart of %s failed", (const void*)(self->kids[aether_array_index((int64_t)(i), 32, "std/supervise/module.ae", 205)].name)) }; _ae_msg.why = _aether_msg_str(_ae_msg.why, 1); if (!_ae_to) (void)(_aether_msg_release_SuperviseGiveUp(&_ae_msg)); aether_send_message((ActorBase*)_aether_send_target(_ae_to, "null_actor_send: send to a null actor reference at " "std/supervise/module.ae" ":205:29"), &_ae_msg, sizeof(SuperviseGiveUp)); };
 #line 206 "std/supervise/module.ae"
 busy = 0;
                                         }
@@ -1884,9 +1884,9 @@ aether_state_store32(&self->total, (AETHER_STATE_LOAD(self->total) + 1));
     }
 }
 
-static AETHER_HOT void Supervisor_handle_SuperviseGiveUp(Supervisor* self, void* _msg_data) {
-    SuperviseGiveUp* _pattern = (SuperviseGiveUp*)_msg_data;
-    const char* why = _pattern->why;
+static AETHER_HOT void Supervisor_handle_SuperviseGiveUp(Supervisor* self, void* _ae_msg_data) {
+    SuperviseGiveUp* _ae_pattern = (SuperviseGiveUp*)_ae_msg_data;
+    const char* why = _ae_pattern->why;
 #line 219 "std/supervise/module.ae"
 aether_state_store32(&self->stopping, 1);
 #line 220 "std/supervise/module.ae"
@@ -1910,8 +1910,8 @@ j = (j - 1);
     aether_panic(why);
 }
 
-static AETHER_HOT void Supervisor_handle_SuperviseStop(Supervisor* self, void* _msg_data) {
-    SuperviseStop* _pattern = (SuperviseStop*)_msg_data; (void)_pattern;
+static AETHER_HOT void Supervisor_handle_SuperviseStop(Supervisor* self, void* _ae_msg_data) {
+    SuperviseStop* _ae_pattern = (SuperviseStop*)_ae_msg_data; (void)_ae_pattern;
 #line 231 "std/supervise/module.ae"
 aether_state_store32(&self->stopping, 1);
 #line 232 "std/supervise/module.ae"
@@ -1958,8 +1958,8 @@ void _aether_step_Supervisor(Supervisor* self) {
     }
     if (msg._reply_slot) aether_reply_slot_set(msg._reply_slot);
     
-    void* _msg_data = aether_message_take_payload(&self->_aether_base, &msg, &self->_aether_step_inline);
-    int _msg_id = msg.type;
+    void* _ae_msg_data = aether_message_take_payload(&self->_aether_base, &msg, &self->_aether_step_inline);
+    int _ae_msg_id = msg.type;
     
     #if AETHER_GCC_COMPAT && !defined(__EMSCRIPTEN__) && \
         !defined(__wasi__) && !defined(__wasm__)
@@ -1971,12 +1971,12 @@ void _aether_step_Supervisor(Supervisor* self) {
         [5] = &&handle_SuperviseGiveUp,
         [6] = &&handle_SuperviseStop,
     };
-    if (likely(_msg_id >= 0 && _msg_id < 256 && dispatch_table[_msg_id])) {
-        goto *dispatch_table[_msg_id];
+    if (likely(_ae_msg_id >= 0 && _ae_msg_id < 256 && dispatch_table[_ae_msg_id])) {
+        goto *dispatch_table[_ae_msg_id];
     }
     #else
     // MSVC: switch-case dispatch fallback
-    switch (_msg_id) {
+    switch (_ae_msg_id) {
     case 3: goto handle_SuperviseStart;
     case 254: goto handle_Down;
     case 4: goto handle_SuperviseRestart;
@@ -1989,15 +1989,15 @@ void _aether_step_Supervisor(Supervisor* self) {
     return;  // Unknown message type
     
     handle_SuperviseStart:
-        if (unlikely(_msg_data != NULL)) {
-            self->_aether_base.step_payload = _msg_data;
-            self->_aether_base.step_type = _msg_id;
-            Supervisor_handle_SuperviseStart(self, _msg_data);
+        if (unlikely(_ae_msg_data != NULL)) {
+            self->_aether_base.step_payload = _ae_msg_data;
+            self->_aether_base.step_type = _ae_msg_id;
+            Supervisor_handle_SuperviseStart(self, _ae_msg_data);
             self->_aether_base.step_payload = NULL;
         } else {
-            Supervisor_handle_SuperviseStart(self, _msg_data);
+            Supervisor_handle_SuperviseStart(self, _ae_msg_data);
         }
-        aether_message_payload_done(_msg_data, &self->_aether_step_inline);
+        aether_message_payload_done(_ae_msg_data, &self->_aether_step_inline);
         return;
     
     handle_Down:
@@ -2005,58 +2005,58 @@ void _aether_step_Supervisor(Supervisor* self) {
             aether_message_drop(&self->_aether_base, &msg);
             return;
         }
-        self->_aether_base.step_payload = _msg_data;
-        self->_aether_base.step_type = _msg_id;
-        Supervisor_handle_Down(self, _msg_data);
+        self->_aether_base.step_payload = _ae_msg_data;
+        self->_aether_base.step_type = _ae_msg_id;
+        Supervisor_handle_Down(self, _ae_msg_data);
         self->_aether_base.step_payload = NULL;
-        _aether_msg_release_Down((Down*)_msg_data);
-        aether_message_payload_done(_msg_data, &self->_aether_step_inline);
+        _aether_msg_release_Down((Down*)_ae_msg_data);
+        aether_message_payload_done(_ae_msg_data, &self->_aether_step_inline);
         return;
     
     handle_SuperviseRestart:
-        if (unlikely(_msg_data != NULL)) {
-            self->_aether_base.step_payload = _msg_data;
-            self->_aether_base.step_type = _msg_id;
-            Supervisor_handle_SuperviseRestart(self, _msg_data);
+        if (unlikely(_ae_msg_data != NULL)) {
+            self->_aether_base.step_payload = _ae_msg_data;
+            self->_aether_base.step_type = _ae_msg_id;
+            Supervisor_handle_SuperviseRestart(self, _ae_msg_data);
             self->_aether_base.step_payload = NULL;
         } else {
-            Supervisor_handle_SuperviseRestart(self, _msg_data);
+            Supervisor_handle_SuperviseRestart(self, _ae_msg_data);
         }
-        aether_message_payload_done(_msg_data, &self->_aether_step_inline);
+        aether_message_payload_done(_ae_msg_data, &self->_aether_step_inline);
         return;
     
     handle_SuperviseGiveUp:
-        self->_aether_base.step_payload = _msg_data;
-        self->_aether_base.step_type = _msg_id;
-        Supervisor_handle_SuperviseGiveUp(self, _msg_data);
+        self->_aether_base.step_payload = _ae_msg_data;
+        self->_aether_base.step_type = _ae_msg_id;
+        Supervisor_handle_SuperviseGiveUp(self, _ae_msg_data);
         self->_aether_base.step_payload = NULL;
-        _aether_msg_release_SuperviseGiveUp((SuperviseGiveUp*)_msg_data);
-        aether_message_payload_done(_msg_data, &self->_aether_step_inline);
+        _aether_msg_release_SuperviseGiveUp((SuperviseGiveUp*)_ae_msg_data);
+        aether_message_payload_done(_ae_msg_data, &self->_aether_step_inline);
         return;
     
     handle_SuperviseStop:
-        if (unlikely(_msg_data != NULL)) {
-            self->_aether_base.step_payload = _msg_data;
-            self->_aether_base.step_type = _msg_id;
-            Supervisor_handle_SuperviseStop(self, _msg_data);
+        if (unlikely(_ae_msg_data != NULL)) {
+            self->_aether_base.step_payload = _ae_msg_data;
+            self->_aether_base.step_type = _ae_msg_id;
+            Supervisor_handle_SuperviseStop(self, _ae_msg_data);
             self->_aether_base.step_payload = NULL;
         } else {
-            Supervisor_handle_SuperviseStop(self, _msg_data);
+            Supervisor_handle_SuperviseStop(self, _ae_msg_data);
         }
-        aether_message_payload_done(_msg_data, &self->_aether_step_inline);
+        aether_message_payload_done(_ae_msg_data, &self->_aether_step_inline);
         return;
     
 }
 
 Supervisor* spawn_Supervisor(int preferred_core) {
     // AETHER_SINGLE_CORE=1 forces all actors to core 0 (eliminates cross-core overhead)
-    static _Atomic int _single_core_cached = -1;
-    int _single_core = atomic_load_explicit(&_single_core_cached, memory_order_relaxed);
-    if (_single_core < 0) {
-        _single_core = (getenv("AETHER_SINGLE_CORE") != NULL);
-        atomic_store_explicit(&_single_core_cached, _single_core, memory_order_relaxed);
+    static _Atomic int _ae_single_core_cached = -1;
+    int _ae_single_core = atomic_load_explicit(&_ae_single_core_cached, memory_order_relaxed);
+    if (_ae_single_core < 0) {
+        _ae_single_core = (getenv("AETHER_SINGLE_CORE") != NULL);
+        atomic_store_explicit(&_ae_single_core_cached, _ae_single_core, memory_order_relaxed);
     }
-    int core = (preferred_core >= 0) ? preferred_core : (_single_core ? 0 : -1);
+    int core = (preferred_core >= 0) ? preferred_core : (_ae_single_core ? 0 : -1);
     Supervisor* actor = (Supervisor*)scheduler_spawn_actor(core, (void (*)(void*))_aether_step_Supervisor, sizeof(Supervisor));
     if (!actor) return NULL;
     
@@ -2107,10 +2107,10 @@ supervise_SuperviseSpec* s = ((supervise_SuperviseSpec*)_aether_alloc(sizeof(sup
 (s->count = 0);
 #line 247 "std/supervise/module.ae"
     {
-        supervise_SuperviseSpec* _builder_ret = s;
+        supervise_SuperviseSpec* _ae_builder_ret = s;
 #line 247 "std/supervise/module.ae"
 #line 247 "std/supervise/module.ae"
-        return _builder_ret;
+        return _ae_builder_ret;
     }
 }
 
@@ -2246,16 +2246,16 @@ i = (i + 1);
         }
     }
 #line 303 "std/supervise/module.ae"
-{ void* _ae_to = (void*)(sup); Message _imsg = {3, 0, 0, NULL, {NULL, 0, 0}}; scheduler_send_remote((ActorBase*)_aether_send_target(_ae_to, "null_actor_send: send to a null actor reference at " "std/supervise/module.ae" ":303:5"), _imsg, aether_core_id_get()); };
+{ void* _ae_to = (void*)(sup); Message _ae_imsg = {3, 0, 0, NULL, {NULL, 0, 0}}; scheduler_send_remote((ActorBase*)_aether_send_target(_ae_to, "null_actor_send: send to a null actor reference at " "std/supervise/module.ae" ":303:5"), _ae_imsg, aether_core_id_get()); };
 #line 304 "std/supervise/module.ae"
     {
-        Supervisor* _builder_ret = sup;
+        Supervisor* _ae_builder_ret = sup;
 #line 304 "std/supervise/module.ae"
         aether_unwind_forget((const void*)&f);
         /* deferred */
     _aether_closure_env_release((*(_AeClosure*)&f).env); (*(_AeClosure*)&f).env = (void*)0;
 #line 304 "std/supervise/module.ae"
-        return _builder_ret;
+        return _ae_builder_ret;
     }
     aether_unwind_forget((const void*)&f);
     /* deferred */
@@ -2340,10 +2340,10 @@ i = (i + 1);
     }
 #line 349 "std/supervise/module.ae"
     {
-        void* _builder_ret = sup->kids[aether_array_index((int64_t)(at), 32, "std/supervise/module.ae", 349)].ref;
+        void* _ae_builder_ret = sup->kids[aether_array_index((int64_t)(at), 32, "std/supervise/module.ae", 349)].ref;
 #line 349 "std/supervise/module.ae"
 #line 349 "std/supervise/module.ae"
-        return _builder_ret;
+        return _ae_builder_ret;
     }
 }
 
@@ -2351,10 +2351,10 @@ i = (i + 1);
 static inline AETHER_MAYBE_UNUSED int supervise_restarts(Supervisor* sup) {
 #line 354 "std/supervise/module.ae"
     {
-        int _builder_ret = atomic_load(&sup->total);
+        int _ae_builder_ret = atomic_load(&sup->total);
 #line 354 "std/supervise/module.ae"
 #line 354 "std/supervise/module.ae"
-        return _builder_ret;
+        return _ae_builder_ret;
     }
 }
 
@@ -2398,54 +2398,54 @@ static const char* const _aether_trace_msg_names[255] = {
     scheduler_start();
     aether_core_id_set(-1);  // Main thread is not a scheduler thread
     
-void* _bcfg0; _AeClosure _ad_3; int _ad_3_j; _AE_C11_ONLY(void* _ae_at0;)     {
+void* _ae_bcfg0; _AeClosure _ae_ad_3; int _ae_ad_3_j; _AE_C11_ONLY(void* _ae_at0;)     {
 #line 49 "examples/02-actors/13-supervisor.ae"
-        _bcfg0 = (void*)(intptr_t)supervise_spec_new();
-        _aether_ctx_push(_bcfg0);
+        _ae_bcfg0 = (void*)(intptr_t)supervise_spec_new();
+        _aether_ctx_push(_ae_bcfg0);
         {
             int _ae_ctxd0 = _aether_ctx_depth - 1; aether_unwind_track((const void*)&_ae_ctxd0, _aether_ctx_unwind_at);
-            void* _ae_cfg_own0 = _bcfg0;
-            _aether_ctx_own(_bcfg0, supervise_spec_free);
+            void* _ae_cfg_own0 = _ae_bcfg0;
+            _aether_ctx_own(_ae_bcfg0, supervise_spec_free);
 #line 50 "examples/02-actors/13-supervisor.ae"
-(_ad_3 = (_AeClosure){ .fn = (void(*)(void))_closure_fn_0, .env = NULL }, _ad_3_j = aether_unwind_track((const void*)&_ad_3, _aether_closure_drop_unwind), supervise_child(_aether_ctx_get(), ((const char*)&_ae_slit_2ea3a3998f4333ad), _ad_3), aether_unwind_forget_tok(_ad_3_j, (const void*)&_ad_3), _aether_closure_env_release(_ad_3.env));
+(_ae_ad_3 = (_AeClosure){ .fn = (void(*)(void))_closure_fn_0, .env = NULL }, _ae_ad_3_j = aether_unwind_track((const void*)&_ae_ad_3, _aether_closure_drop_unwind), supervise_child(_aether_ctx_get(), ((const char*)&_ae_slit_2ea3a3998f4333ad), _ae_ad_3), aether_unwind_forget_tok(_ae_ad_3_j, (const void*)&_ae_ad_3), _aether_closure_env_release(_ae_ad_3.env));
             _ae_cfg_own0 = NULL;
             if (_ae_cfg_own0) supervise_spec_free(_ae_cfg_own0);
             aether_unwind_forget((const void*)&_ae_ctxd0); _aether_ctx_pop();
         }
 #line 49 "examples/02-actors/13-supervisor.ae"
-Supervisor* sup = supervise_start(((const char*)&_ae_slit_202770c0cfc27fc4), 2, 60, _bcfg0);
+Supervisor* sup = supervise_start(((const char*)&_ae_slit_202770c0cfc27fc4), 2, 60, _ae_bcfg0);
 #line 52 "examples/02-actors/13-supervisor.ae"
 Watcher* watcher = spawn_Watcher(-1);
 #line 53 "examples/02-actors/13-supervisor.ae"
-{ void* _ae_to = (void*)(watcher); Watch _msg = { ._message_id = 2, .who = sup }; aether_send_message((ActorBase*)_aether_send_target(_ae_to, "null_actor_send: send to a null actor reference at " "examples/02-actors/13-supervisor.ae" ":53:5"), &_msg, sizeof(Watch)); };
+{ void* _ae_to = (void*)(watcher); Watch _ae_msg = { ._message_id = 2, .who = sup }; aether_send_message((ActorBase*)_aether_send_target(_ae_to, "null_actor_send: send to a null actor reference at " "examples/02-actors/13-supervisor.ae" ":53:5"), &_ae_msg, sizeof(Watch)); };
 #line 54 "examples/02-actors/13-supervisor.ae"
 void* calc = supervise_which(sup, ((const char*)&_ae_slit_2ea3a3998f4333ad));
 #line 56 "examples/02-actors/13-supervisor.ae"
-{ void* _ae_to = (void*)(calc); Divide _msg = { ._message_id = 0, .a = 10, .b = 2 }; aether_send_message((ActorBase*)_aether_send_target(_ae_to, "null_actor_send: send to a null actor reference at " "examples/02-actors/13-supervisor.ae" ":56:5"), &_msg, sizeof(Divide)); };
+{ void* _ae_to = (void*)(calc); Divide _ae_msg = { ._message_id = 0, .a = 10, .b = 2 }; aether_send_message((ActorBase*)_aether_send_target(_ae_to, "null_actor_send: send to a null actor reference at " "examples/02-actors/13-supervisor.ae" ":56:5"), &_ae_msg, sizeof(Divide)); };
 #line 57 "examples/02-actors/13-supervisor.ae"
-{ void* _ae_to = (void*)(calc); Divide _msg = { ._message_id = 0, .a = 1, .b = 0 }; aether_send_message((ActorBase*)_aether_send_target(_ae_to, "null_actor_send: send to a null actor reference at " "examples/02-actors/13-supervisor.ae" ":57:5"), &_msg, sizeof(Divide)); };
+{ void* _ae_to = (void*)(calc); Divide _ae_msg = { ._message_id = 0, .a = 1, .b = 0 }; aether_send_message((ActorBase*)_aether_send_target(_ae_to, "null_actor_send: send to a null actor reference at " "examples/02-actors/13-supervisor.ae" ":57:5"), &_ae_msg, sizeof(Divide)); };
 #line 58 "examples/02-actors/13-supervisor.ae"
 scheduler_wait();
 #line 59 "examples/02-actors/13-supervisor.ae"
-{ void* _ae_to = (void*)(calc); Divide _msg = { ._message_id = 0, .a = 9, .b = 3 }; aether_send_message((ActorBase*)_aether_send_target(_ae_to, "null_actor_send: send to a null actor reference at " "examples/02-actors/13-supervisor.ae" ":59:5"), &_msg, sizeof(Divide)); };
+{ void* _ae_to = (void*)(calc); Divide _ae_msg = { ._message_id = 0, .a = 9, .b = 3 }; aether_send_message((ActorBase*)_aether_send_target(_ae_to, "null_actor_send: send to a null actor reference at " "examples/02-actors/13-supervisor.ae" ":59:5"), &_ae_msg, sizeof(Divide)); };
 #line 60 "examples/02-actors/13-supervisor.ae"
 scheduler_wait();
 #line 61 "examples/02-actors/13-supervisor.ae"
 int n = 
 #if AETHER_GCC_COMPAT
-({ void* _ask_to = (void*)(calc); Handled _msg = { ._message_id = 1 }; void* _ask_r = scheduler_ask_message_status((ActorBase*)_aether_send_target(_ask_to, "null_actor_ask: ask to a null actor reference at " "examples/02-actors/13-supervisor.ae" ":61:13"), &_msg, sizeof(Handled), 5000, NULL); int _ask_val = _ask_r ? *(int*)_ask_r : (int){0}; free(_ask_r); _ask_val; })
+({ void* _ae_ask_to = (void*)(calc); Handled _ae_msg = { ._message_id = 1 }; void* _ae_ask_r = scheduler_ask_message_status((ActorBase*)_aether_send_target(_ae_ask_to, "null_actor_ask: ask to a null actor reference at " "examples/02-actors/13-supervisor.ae" ":61:13"), &_ae_msg, sizeof(Handled), 5000, NULL); int _ae_ask_val = _ae_ask_r ? *(int*)_ae_ask_r : (int){0}; free(_ae_ask_r); _ae_ask_val; })
 #else
 _AE_SEQ_OPEN _AE_SEQ_LET(_ae_at0) (void*)(calc) _AE_SEQ_NEXT (*(int*)_aether_ask_helper((ActorBase*)_aether_send_target(_ae_at0, "null_actor_ask: ask to a null actor reference at " "examples/02-actors/13-supervisor.ae" ":61:13"), &(Handled){ ._message_id = 1 }, sizeof(Handled), 5000, 0, sizeof(int), NULL, (void*)&(int){0}, NULL)) _AE_SEQ_CLOSE
 #endif
 ;
 #line 62 "examples/02-actors/13-supervisor.ae"
-{ int _ad_4 = (int)(supervise_restarts(sup)); int _ad_5 = (int)(n); _aether_interp_print("restarts: %d, handled since: %d\n", (int)_ad_4, (int)_ad_5); };
+{ int _ae_ad_4 = (int)(supervise_restarts(sup)); int _ae_ad_5 = (int)(n); _aether_interp_print("restarts: %d, handled since: %d\n", (int)_ae_ad_4, (int)_ae_ad_5); };
 #line 64 "examples/02-actors/13-supervisor.ae"
-{ void* _ae_to = (void*)(calc); Divide _msg = { ._message_id = 0, .a = 1, .b = 0 }; aether_send_message((ActorBase*)_aether_send_target(_ae_to, "null_actor_send: send to a null actor reference at " "examples/02-actors/13-supervisor.ae" ":64:5"), &_msg, sizeof(Divide)); };
+{ void* _ae_to = (void*)(calc); Divide _ae_msg = { ._message_id = 0, .a = 1, .b = 0 }; aether_send_message((ActorBase*)_aether_send_target(_ae_to, "null_actor_send: send to a null actor reference at " "examples/02-actors/13-supervisor.ae" ":64:5"), &_ae_msg, sizeof(Divide)); };
 #line 65 "examples/02-actors/13-supervisor.ae"
 scheduler_wait();
 #line 66 "examples/02-actors/13-supervisor.ae"
-{ void* _ae_to = (void*)(calc); Divide _msg = { ._message_id = 0, .a = 1, .b = 0 }; aether_send_message((ActorBase*)_aether_send_target(_ae_to, "null_actor_send: send to a null actor reference at " "examples/02-actors/13-supervisor.ae" ":66:5"), &_msg, sizeof(Divide)); };
+{ void* _ae_to = (void*)(calc); Divide _ae_msg = { ._message_id = 0, .a = 1, .b = 0 }; aether_send_message((ActorBase*)_aether_send_target(_ae_to, "null_actor_send: send to a null actor reference at " "examples/02-actors/13-supervisor.ae" ":66:5"), &_ae_msg, sizeof(Divide)); };
 #line 67 "examples/02-actors/13-supervisor.ae"
 scheduler_wait();
     }
@@ -2459,10 +2459,10 @@ scheduler_wait();
 static Calculator* _closure_fn_0(_closure_env_0* _ae_env) {
 #line 50 "examples/02-actors/13-supervisor.ae"
     {
-        Calculator* _builder_ret = spawn_Calculator(-1);
+        Calculator* _ae_builder_ret = spawn_Calculator(-1);
 #line 50 "examples/02-actors/13-supervisor.ae"
 #line 50 "examples/02-actors/13-supervisor.ae"
-        return _builder_ret;
+        return _ae_builder_ret;
     }
 }
 

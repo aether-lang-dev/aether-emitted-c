@@ -377,18 +377,18 @@ extern void aether_string_release_captured(const char*);
 static inline const char* aether_str_capture(const char* s) {
     return aether_string_capture_owned(s);
 }
-typedef union { atomic_long _refs; long double _ld; void* _p; long long _ll; } _AeCellHeader;
+typedef union { atomic_long _ae_refs; long double _ld; void* _p; long long _ll; } _AeCellHeader;
 static inline void* _aether_cell_new(size_t size) {
     _AeCellHeader* h = (_AeCellHeader*)_aether_alloc(sizeof(_AeCellHeader) + size, 1, "out of memory allocating a captured variable");
-    atomic_init(&h->_refs, 1);
+    atomic_init(&h->_ae_refs, 1);
     return (void*)(h + 1);
 }
 static inline void* _aether_cell_retain(void* cell) {
-    if (cell) atomic_fetch_add_explicit(&((_AeCellHeader*)cell - 1)->_refs, 1, memory_order_relaxed);
+    if (cell) atomic_fetch_add_explicit(&((_AeCellHeader*)cell - 1)->_ae_refs, 1, memory_order_relaxed);
     return cell;
 }
 static inline int _aether_cell_last(_AeCellHeader* h) {
-    return atomic_fetch_sub_explicit(&h->_refs, 1, memory_order_acq_rel) == 1;
+    return atomic_fetch_sub_explicit(&h->_ae_refs, 1, memory_order_acq_rel) == 1;
 }
 static inline void _aether_cell_release(const void* cell) {
     if (!cell) return;
@@ -566,11 +566,11 @@ static inline _AeFnPtr _aether_callee_fn(_AeFnPtr fn, const char* where) {
     if (!fn) aether_panic(where);
     return fn;
 }
-static inline void _aether_closure_env_retain(void* e) { if (e) atomic_fetch_add_explicit(&((_AeEnvHead*)e)->_refs, 1, memory_order_relaxed); }
+static inline void _aether_closure_env_retain(void* e) { if (e) atomic_fetch_add_explicit(&((_AeEnvHead*)e)->_ae_refs, 1, memory_order_relaxed); }
 static inline AETHER_MAYBE_UNUSED void _aether_closure_elems_take(_AeClosure* into, const volatile _AeClosure* src, int n) {
     for (int _k = 0; _k < n; _k++) { into[_k] = src[_k]; _aether_closure_env_retain(into[_k].env); }
 }
-static inline void _aether_closure_env_release(void* e) { if (e) ((_AeEnvHead*)e)->_dtor(e); }
+static inline void _aether_closure_env_release(void* e) { if (e) ((_AeEnvHead*)e)->_ae_dtor(e); }
 static inline _AeClosure _aether_closure_retain(_AeClosure c) { _aether_closure_env_retain(c.env); return c; }
 static inline AETHER_MAYBE_UNUSED int _aether_closure_holds_take(_AeClosure c) { int h = c.fn != 0; _aether_closure_env_release(c.env); return h; }
 static AETHER_MAYBE_UNUSED void _aether_closure_drop_unwind(const void* p) { _AeClosure* c = (_AeClosure*)p; _aether_closure_env_release(c->env); c->env = (void*)0; }
@@ -732,19 +732,19 @@ typedef struct {
     int step;
 } _closure_env_0;
 
-static void _closure_env_0_teardown(void* _p);
-static AETHER_MAYBE_UNUSED void _closure_env_0_free(void* _p) {
-    if (!_p) return;
-    _closure_env_0* _ae_ce = (_closure_env_0*)_p;
-    if (atomic_fetch_sub_explicit(&_ae_ce->_refs, 1, memory_order_acq_rel) != 1) return;
-    _ae_ce->_dtor = _closure_env_0_teardown;
-    aether_teardown(_p);
+static void _closure_env_0_teardown(void* _ae_p);
+static AETHER_MAYBE_UNUSED void _closure_env_0_free(void* _ae_p) {
+    if (!_ae_p) return;
+    _closure_env_0* _ae_ce = (_closure_env_0*)_ae_p;
+    if (atomic_fetch_sub_explicit(&_ae_ce->_ae_refs, 1, memory_order_acq_rel) != 1) return;
+    _ae_ce->_ae_dtor = _closure_env_0_teardown;
+    aether_teardown(_ae_p);
 }
 
-static void _closure_env_0_teardown(void* _p) {
-    _closure_env_0* _ae_ce = (_closure_env_0*)_p;
+static void _closure_env_0_teardown(void* _ae_p) {
+    _closure_env_0* _ae_ce = (_closure_env_0*)_ae_p;
     _aether_cell_release(_ae_ce->count);
-    free(_p);
+    free(_ae_p);
 }
 
 static int _closure_fn_0(_closure_env_0* _ae_env);
@@ -756,19 +756,19 @@ typedef struct {
     int _dummy;
 } _closure_env_1;
 
-static void _closure_env_1_teardown(void* _p);
-static AETHER_MAYBE_UNUSED void _closure_env_1_free(void* _p) {
-    if (!_p) return;
-    _closure_env_1* _ae_ce = (_closure_env_1*)_p;
-    if (atomic_fetch_sub_explicit(&_ae_ce->_refs, 1, memory_order_acq_rel) != 1) return;
-    _ae_ce->_dtor = _closure_env_1_teardown;
-    aether_teardown(_p);
+static void _closure_env_1_teardown(void* _ae_p);
+static AETHER_MAYBE_UNUSED void _closure_env_1_free(void* _ae_p) {
+    if (!_ae_p) return;
+    _closure_env_1* _ae_ce = (_closure_env_1*)_ae_p;
+    if (atomic_fetch_sub_explicit(&_ae_ce->_ae_refs, 1, memory_order_acq_rel) != 1) return;
+    _ae_ce->_ae_dtor = _closure_env_1_teardown;
+    aether_teardown(_ae_p);
 }
 
-static void _closure_env_1_teardown(void* _p) {
-    _closure_env_1* _ae_ce = (_closure_env_1*)_p;
+static void _closure_env_1_teardown(void* _ae_p) {
+    _closure_env_1* _ae_ce = (_closure_env_1*)_ae_p;
     (void)_ae_ce;
-    free(_p);
+    free(_ae_p);
 }
 
 static int _closure_fn_1(_closure_env_1* _ae_env, int x);
@@ -777,19 +777,19 @@ typedef struct {
     int _dummy;
 } _closure_env_2;
 
-static void _closure_env_2_teardown(void* _p);
-static AETHER_MAYBE_UNUSED void _closure_env_2_free(void* _p) {
-    if (!_p) return;
-    _closure_env_2* _ae_ce = (_closure_env_2*)_p;
-    if (atomic_fetch_sub_explicit(&_ae_ce->_refs, 1, memory_order_acq_rel) != 1) return;
-    _ae_ce->_dtor = _closure_env_2_teardown;
-    aether_teardown(_p);
+static void _closure_env_2_teardown(void* _ae_p);
+static AETHER_MAYBE_UNUSED void _closure_env_2_free(void* _ae_p) {
+    if (!_ae_p) return;
+    _closure_env_2* _ae_ce = (_closure_env_2*)_ae_p;
+    if (atomic_fetch_sub_explicit(&_ae_ce->_ae_refs, 1, memory_order_acq_rel) != 1) return;
+    _ae_ce->_ae_dtor = _closure_env_2_teardown;
+    aether_teardown(_ae_p);
 }
 
-static void _closure_env_2_teardown(void* _p) {
-    _closure_env_2* _ae_ce = (_closure_env_2*)_p;
+static void _closure_env_2_teardown(void* _ae_p) {
+    _closure_env_2* _ae_ce = (_closure_env_2*)_ae_p;
     (void)_ae_ce;
-    free(_p);
+    free(_ae_p);
 }
 
 static int _closure_fn_2(_closure_env_2* _ae_env, int n);
@@ -798,19 +798,19 @@ typedef struct {
     int* total;
 } _closure_env_3;
 
-static void _closure_env_3_teardown(void* _p);
-static AETHER_MAYBE_UNUSED void _closure_env_3_free(void* _p) {
-    if (!_p) return;
-    _closure_env_3* _ae_ce = (_closure_env_3*)_p;
-    if (atomic_fetch_sub_explicit(&_ae_ce->_refs, 1, memory_order_acq_rel) != 1) return;
-    _ae_ce->_dtor = _closure_env_3_teardown;
-    aether_teardown(_p);
+static void _closure_env_3_teardown(void* _ae_p);
+static AETHER_MAYBE_UNUSED void _closure_env_3_free(void* _ae_p) {
+    if (!_ae_p) return;
+    _closure_env_3* _ae_ce = (_closure_env_3*)_ae_p;
+    if (atomic_fetch_sub_explicit(&_ae_ce->_ae_refs, 1, memory_order_acq_rel) != 1) return;
+    _ae_ce->_ae_dtor = _closure_env_3_teardown;
+    aether_teardown(_ae_p);
 }
 
-static void _closure_env_3_teardown(void* _p) {
-    _closure_env_3* _ae_ce = (_closure_env_3*)_p;
+static void _closure_env_3_teardown(void* _ae_p) {
+    _closure_env_3* _ae_ce = (_closure_env_3*)_ae_p;
     _aether_cell_release(_ae_ce->total);
-    free(_p);
+    free(_ae_p);
 }
 
 static void _closure_fn_3(_closure_env_3* _ae_env, int n);
@@ -822,19 +822,19 @@ typedef struct {
     const char** line;
 } _closure_env_4;
 
-static void _closure_env_4_teardown(void* _p);
-static AETHER_MAYBE_UNUSED void _closure_env_4_free(void* _p) {
-    if (!_p) return;
-    _closure_env_4* _ae_ce = (_closure_env_4*)_p;
-    if (atomic_fetch_sub_explicit(&_ae_ce->_refs, 1, memory_order_acq_rel) != 1) return;
-    _ae_ce->_dtor = _closure_env_4_teardown;
-    aether_teardown(_p);
+static void _closure_env_4_teardown(void* _ae_p);
+static AETHER_MAYBE_UNUSED void _closure_env_4_free(void* _ae_p) {
+    if (!_ae_p) return;
+    _closure_env_4* _ae_ce = (_closure_env_4*)_ae_p;
+    if (atomic_fetch_sub_explicit(&_ae_ce->_ae_refs, 1, memory_order_acq_rel) != 1) return;
+    _ae_ce->_ae_dtor = _closure_env_4_teardown;
+    aether_teardown(_ae_p);
 }
 
-static void _closure_env_4_teardown(void* _p) {
-    _closure_env_4* _ae_ce = (_closure_env_4*)_p;
+static void _closure_env_4_teardown(void* _ae_p) {
+    _closure_env_4* _ae_ce = (_closure_env_4*)_ae_p;
     _aether_cell_release_str(_ae_ce->line);
-    free(_p);
+    free(_ae_p);
 }
 
 static void _closure_fn_4(_closure_env_4* _ae_env, int i);
@@ -846,10 +846,10 @@ static void* _aether_make_env_4(const char** line);
 int apply_twice(_AeClosure f, int x) {
 #line 16 "examples/01-language/13-closures.ae"
     {
-        int _builder_ret = ((int(*)(void*, int))_aether_callee_fn(f.fn, "empty_closure_call: call through an empty closure at " "examples/01-language/13-closures.ae" ":16:12"))(f.env, ((int(*)(void*, int))_aether_callee_fn(f.fn, "empty_closure_call: call through an empty closure at " "examples/01-language/13-closures.ae" ":16:14"))(f.env, x));
+        int _ae_builder_ret = ((int(*)(void*, int))_aether_callee_fn(f.fn, "empty_closure_call: call through an empty closure at " "examples/01-language/13-closures.ae" ":16:12"))(f.env, ((int(*)(void*, int))_aether_callee_fn(f.fn, "empty_closure_call: call through an empty closure at " "examples/01-language/13-closures.ae" ":16:14"))(f.env, x));
 #line 16 "examples/01-language/13-closures.ae"
 #line 16 "examples/01-language/13-closures.ae"
-        return _builder_ret;
+        return _ae_builder_ret;
     }
 }
 
@@ -860,10 +860,10 @@ int* count = (int*)_aether_cell_new(sizeof(int)); *count = 0;
     aether_unwind_track_place((const void*)&count, NULL, _aether_cell_release);
 #line 22 "examples/01-language/13-closures.ae"
     {
-        _AeClosure _builder_ret = 
+        _AeClosure _ae_builder_ret = 
 #if AETHER_GCC_COMPAT
 #line 22 "examples/01-language/13-closures.ae"
-({ _closure_env_0* _ae_ce = (_closure_env_0*)_aether_alloc(sizeof(_closure_env_0), 0, "out of memory allocating a closure environment"); _ae_ce->_dtor = _closure_env_0_free; atomic_init(&_ae_ce->_refs, 1); _ae_ce->count = (int*)_aether_cell_retain(count); _ae_ce->step = step; (_AeClosure){ .fn = (void(*)(void))_closure_fn_0, .env = _ae_ce }; })
+({ _closure_env_0* _ae_ce = (_closure_env_0*)_aether_alloc(sizeof(_closure_env_0), 0, "out of memory allocating a closure environment"); _ae_ce->_ae_dtor = _closure_env_0_free; atomic_init(&_ae_ce->_ae_refs, 1); _ae_ce->count = (int*)_aether_cell_retain(count); _ae_ce->step = step; (_AeClosure){ .fn = (void(*)(void))_closure_fn_0, .env = _ae_ce }; })
 #else
 #line 22 "examples/01-language/13-closures.ae"
 (_AeClosure){ .fn = (void(*)(void))_closure_fn_0, .env = _aether_make_env_0(count, step) }
@@ -873,7 +873,7 @@ int* count = (int*)_aether_cell_new(sizeof(int)); *count = 0;
 #line 22 "examples/01-language/13-closures.ae"
         aether_unwind_forget((const void*)&count); _aether_cell_release(count);
 #line 22 "examples/01-language/13-closures.ae"
-        return _builder_ret;
+        return _ae_builder_ret;
     }
     aether_unwind_forget((const void*)&count); _aether_cell_release(count);
 }
@@ -906,15 +906,15 @@ int main(int argc, char** argv) {
     aether_capsicum_autosandbox();
     int main_exit_ret = 0;
     
-_AeClosure _ad_2; int _ad_2_j; int _ad_r0; _AeClosure _ad_3; int _ad_3_j;     {
+_AeClosure _ae_ad_2; int _ae_ad_2_j; int _ae_ad_r0; _AeClosure _ae_ad_3; int _ae_ad_3_j;     {
 #line 36 "examples/01-language/13-closures.ae"
         _AeClosure ae_double = (_AeClosure){ .fn = (void(*)(void))_closure_fn_1, .env = NULL };
 #line 36 "examples/01-language/13-closures.ae"
         aether_unwind_track((const void*)&ae_double, _aether_closure_drop_unwind);
 #line 37 "examples/01-language/13-closures.ae"
-{ int _ad_0 = (int)(_closure_fn_1((_closure_env_1*)ae_double.env, 21)); int _ad_1 = (int)(apply_twice(ae_double, 5)); _aether_interp_print("%d %d\n", (int)_ad_0, (int)_ad_1); };
+{ int _ae_ad_0 = (int)(_closure_fn_1((_closure_env_1*)ae_double.env, 21)); int _ae_ad_1 = (int)(apply_twice(ae_double, 5)); _aether_interp_print("%d %d\n", (int)_ae_ad_0, (int)_ae_ad_1); };
 #line 38 "examples/01-language/13-closures.ae"
-printf("%d\n", (int)((_ad_2 = (_AeClosure){ .fn = (void(*)(void))_closure_fn_2, .env = NULL }, _ad_2_j = aether_unwind_track((const void*)&_ad_2, _aether_closure_drop_unwind), _ad_r0 = apply_twice(_ad_2, 1), aether_unwind_forget_tok(_ad_2_j, (const void*)&_ad_2), _aether_closure_env_release(_ad_2.env), _ad_r0)));
+printf("%d\n", (int)((_ae_ad_2 = (_AeClosure){ .fn = (void(*)(void))_closure_fn_2, .env = NULL }, _ae_ad_2_j = aether_unwind_track((const void*)&_ae_ad_2, _aether_closure_drop_unwind), _ae_ad_r0 = apply_twice(_ae_ad_2, 1), aether_unwind_forget_tok(_ae_ad_2_j, (const void*)&_ae_ad_2), _aether_closure_env_release(_ae_ad_2.env), _ae_ad_r0)));
 #line 41 "examples/01-language/13-closures.ae"
 int* total = (int*)_aether_cell_new(sizeof(int)); *total = 0;
         aether_unwind_track_place((const void*)&total, NULL, _aether_cell_release);
@@ -922,7 +922,7 @@ int* total = (int*)_aether_cell_new(sizeof(int)); *total = 0;
         _AeClosure add = 
 #if AETHER_GCC_COMPAT
 #line 42 "examples/01-language/13-closures.ae"
-({ _closure_env_3* _ae_ce = (_closure_env_3*)_aether_alloc(sizeof(_closure_env_3), 0, "out of memory allocating a closure environment"); _ae_ce->_dtor = _closure_env_3_free; atomic_init(&_ae_ce->_refs, 1); _ae_ce->total = (int*)_aether_cell_retain(total); (_AeClosure){ .fn = (void(*)(void))_closure_fn_3, .env = _ae_ce }; })
+({ _closure_env_3* _ae_ce = (_closure_env_3*)_aether_alloc(sizeof(_closure_env_3), 0, "out of memory allocating a closure environment"); _ae_ce->_ae_dtor = _closure_env_3_free; atomic_init(&_ae_ce->_ae_refs, 1); _ae_ce->total = (int*)_aether_cell_retain(total); (_AeClosure){ .fn = (void(*)(void))_closure_fn_3, .env = _ae_ce }; })
 #else
 #line 42 "examples/01-language/13-closures.ae"
 (_AeClosure){ .fn = (void(*)(void))_closure_fn_3, .env = _aether_make_env_3(total) }
@@ -950,16 +950,16 @@ _aether_interp_print("counter at %d\n", (int)_closure_fn_0((_closure_env_0*)by_t
 const char** line = (const char**)_aether_cell_new(sizeof(const char*)); *line = ((const char*)&_ae_slit_cbf29ce484222325);
         aether_unwind_track_place((const void*)&line, NULL, _aether_cell_release_str);
 #line 53 "examples/01-language/13-closures.ae"
-(_ad_3 = 
+(_ae_ad_3 = 
 #if AETHER_GCC_COMPAT
 #line 53 "examples/01-language/13-closures.ae"
-({ _closure_env_4* _ae_ce = (_closure_env_4*)_aether_alloc(sizeof(_closure_env_4), 0, "out of memory allocating a closure environment"); _ae_ce->_dtor = _closure_env_4_free; atomic_init(&_ae_ce->_refs, 1); _ae_ce->line = (const char**)_aether_cell_retain(line); (_AeClosure){ .fn = (void(*)(void))_closure_fn_4, .env = _ae_ce }; })
+({ _closure_env_4* _ae_ce = (_closure_env_4*)_aether_alloc(sizeof(_closure_env_4), 0, "out of memory allocating a closure environment"); _ae_ce->_ae_dtor = _closure_env_4_free; atomic_init(&_ae_ce->_ae_refs, 1); _ae_ce->line = (const char**)_aether_cell_retain(line); (_AeClosure){ .fn = (void(*)(void))_closure_fn_4, .env = _ae_ce }; })
 #else
 #line 53 "examples/01-language/13-closures.ae"
 (_AeClosure){ .fn = (void(*)(void))_closure_fn_4, .env = _aether_make_env_4(line) }
 #endif
 #line 53 "examples/01-language/13-closures.ae"
-, _ad_3_j = aether_unwind_track((const void*)&_ad_3, _aether_closure_drop_unwind), repeat(4, _ad_3), aether_unwind_forget_tok(_ad_3_j, (const void*)&_ad_3), _aether_closure_env_release(_ad_3.env));
+, _ae_ad_3_j = aether_unwind_track((const void*)&_ae_ad_3, _aether_closure_drop_unwind), repeat(4, _ae_ad_3), aether_unwind_forget_tok(_ae_ad_3_j, (const void*)&_ae_ad_3), _aether_closure_env_release(_ae_ad_3.env));
 #line 56 "examples/01-language/13-closures.ae"
 _aether_println_str((*line));
         aether_unwind_forget((const void*)&line); _aether_cell_release_str(line);
@@ -984,18 +984,18 @@ static int _closure_fn_0(_closure_env_0* _ae_env) {
 *count = ((*count) + step);
 #line 24 "examples/01-language/13-closures.ae"
     {
-        int _builder_ret = (*count);
+        int _ae_builder_ret = (*count);
 #line 24 "examples/01-language/13-closures.ae"
 #line 24 "examples/01-language/13-closures.ae"
-        return _builder_ret;
+        return _ae_builder_ret;
     }
 }
 
 #if !AETHER_GCC_COMPAT
 static void* _aether_make_env_0(int* count, int step) {
     _closure_env_0* _ae_ce = (_closure_env_0*)_aether_alloc(sizeof(_closure_env_0), 0, "out of memory allocating a closure environment");
-    _ae_ce->_dtor = _closure_env_0_free;
-    atomic_init(&_ae_ce->_refs, 1);
+    _ae_ce->_ae_dtor = _closure_env_0_free;
+    atomic_init(&_ae_ce->_ae_refs, 1);
     _ae_ce->count = (int*)_aether_cell_retain(count);
     _ae_ce->step = step;
     return _ae_ce;
@@ -1005,20 +1005,20 @@ static void* _aether_make_env_0(int* count, int step) {
 static int _closure_fn_1(_closure_env_1* _ae_env, int x) {
 #line 36 "examples/01-language/13-closures.ae"
     {
-        int _builder_ret = (x * 2);
+        int _ae_builder_ret = (x * 2);
 #line 36 "examples/01-language/13-closures.ae"
 #line 36 "examples/01-language/13-closures.ae"
-        return _builder_ret;
+        return _ae_builder_ret;
     }
 }
 
 static int _closure_fn_2(_closure_env_2* _ae_env, int n) {
 #line 38 "examples/01-language/13-closures.ae"
     {
-        int _builder_ret = (n + 10);
+        int _ae_builder_ret = (n + 10);
 #line 38 "examples/01-language/13-closures.ae"
 #line 38 "examples/01-language/13-closures.ae"
-        return _builder_ret;
+        return _ae_builder_ret;
     }
 }
 
@@ -1031,8 +1031,8 @@ static void _closure_fn_3(_closure_env_3* _ae_env, int n) {
 #if !AETHER_GCC_COMPAT
 static void* _aether_make_env_3(int* total) {
     _closure_env_3* _ae_ce = (_closure_env_3*)_aether_alloc(sizeof(_closure_env_3), 0, "out of memory allocating a closure environment");
-    _ae_ce->_dtor = _closure_env_3_free;
-    atomic_init(&_ae_ce->_refs, 1);
+    _ae_ce->_ae_dtor = _closure_env_3_free;
+    atomic_init(&_ae_ce->_ae_refs, 1);
     _ae_ce->total = (int*)_aether_cell_retain(total);
     return _ae_ce;
 }
@@ -1047,8 +1047,8 @@ _aether_str_cell_set_shared(line, _aether_str_cell_own((const char*)(_aether_int
 #if !AETHER_GCC_COMPAT
 static void* _aether_make_env_4(const char** line) {
     _closure_env_4* _ae_ce = (_closure_env_4*)_aether_alloc(sizeof(_closure_env_4), 0, "out of memory allocating a closure environment");
-    _ae_ce->_dtor = _closure_env_4_free;
-    atomic_init(&_ae_ce->_refs, 1);
+    _ae_ce->_ae_dtor = _closure_env_4_free;
+    atomic_init(&_ae_ce->_ae_refs, 1);
     _ae_ce->line = (const char**)_aether_cell_retain(line);
     return _ae_ce;
 }

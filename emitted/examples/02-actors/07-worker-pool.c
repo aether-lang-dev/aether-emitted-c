@@ -377,18 +377,18 @@ extern void aether_string_release_captured(const char*);
 static inline const char* aether_str_capture(const char* s) {
     return aether_string_capture_owned(s);
 }
-typedef union { atomic_long _refs; long double _ld; void* _p; long long _ll; } _AeCellHeader;
+typedef union { atomic_long _ae_refs; long double _ld; void* _p; long long _ll; } _AeCellHeader;
 static inline void* _aether_cell_new(size_t size) {
     _AeCellHeader* h = (_AeCellHeader*)_aether_alloc(sizeof(_AeCellHeader) + size, 1, "out of memory allocating a captured variable");
-    atomic_init(&h->_refs, 1);
+    atomic_init(&h->_ae_refs, 1);
     return (void*)(h + 1);
 }
 static inline void* _aether_cell_retain(void* cell) {
-    if (cell) atomic_fetch_add_explicit(&((_AeCellHeader*)cell - 1)->_refs, 1, memory_order_relaxed);
+    if (cell) atomic_fetch_add_explicit(&((_AeCellHeader*)cell - 1)->_ae_refs, 1, memory_order_relaxed);
     return cell;
 }
 static inline int _aether_cell_last(_AeCellHeader* h) {
-    return atomic_fetch_sub_explicit(&h->_refs, 1, memory_order_acq_rel) == 1;
+    return atomic_fetch_sub_explicit(&h->_ae_refs, 1, memory_order_acq_rel) == 1;
 }
 static inline void _aether_cell_release(const void* cell) {
     if (!cell) return;
@@ -566,11 +566,11 @@ static inline _AeFnPtr _aether_callee_fn(_AeFnPtr fn, const char* where) {
     if (!fn) aether_panic(where);
     return fn;
 }
-static inline void _aether_closure_env_retain(void* e) { if (e) atomic_fetch_add_explicit(&((_AeEnvHead*)e)->_refs, 1, memory_order_relaxed); }
+static inline void _aether_closure_env_retain(void* e) { if (e) atomic_fetch_add_explicit(&((_AeEnvHead*)e)->_ae_refs, 1, memory_order_relaxed); }
 static inline AETHER_MAYBE_UNUSED void _aether_closure_elems_take(_AeClosure* into, const volatile _AeClosure* src, int n) {
     for (int _k = 0; _k < n; _k++) { into[_k] = src[_k]; _aether_closure_env_retain(into[_k].env); }
 }
-static inline void _aether_closure_env_release(void* e) { if (e) ((_AeEnvHead*)e)->_dtor(e); }
+static inline void _aether_closure_env_release(void* e) { if (e) ((_AeEnvHead*)e)->_ae_dtor(e); }
 static inline _AeClosure _aether_closure_retain(_AeClosure c) { _aether_closure_env_retain(c.env); return c; }
 static inline AETHER_MAYBE_UNUSED int _aether_closure_holds_take(_AeClosure c) { int h = c.fn != 0; _aether_closure_env_release(c.env); return h; }
 static AETHER_MAYBE_UNUSED void _aether_closure_drop_unwind(const void* p) { _AeClosure* c = (_AeClosure*)p; _aether_closure_env_release(c->env); c->env = (void*)0; }
@@ -868,10 +868,10 @@ count = (count + 1);
     }
 #line 46 "examples/02-actors/07-worker-pool.ae"
     {
-        int _builder_ret = count;
+        int _ae_builder_ret = count;
 #line 46 "examples/02-actors/07-worker-pool.ae"
 #line 46 "examples/02-actors/07-worker-pool.ae"
-        return _builder_ret;
+        return _ae_builder_ret;
     }
 }
 
@@ -887,8 +887,8 @@ Worker {
     
     AetherMsgInline _aether_step_inline;
 } Worker;
-static void _aether_state_drop_Worker(void* _p) {
-    Worker* self = (Worker*)_p;
+static void _aether_state_drop_Worker(void* _ae_p) {
+    Worker* self = (Worker*)_ae_p;
     (void)self;
 }
 
@@ -897,13 +897,13 @@ _Static_assert(offsetof(Worker, _aether_base) == 0,
                "Worker's ActorBase must be its first member");
 #endif
 
-static AETHER_HOT void Worker_handle_Job(Worker* self, void* _msg_data) {
-    Job* _pattern = (Job*)_msg_data;
-    int id = _pattern->id;
-    int bound = _pattern->bound;
-    void* report_to = _pattern->report_to;
+static AETHER_HOT void Worker_handle_Job(Worker* self, void* _ae_msg_data) {
+    Job* _ae_pattern = (Job*)_ae_msg_data;
+    int id = _ae_pattern->id;
+    int bound = _ae_pattern->bound;
+    void* report_to = _ae_pattern->report_to;
 #line 52 "examples/02-actors/07-worker-pool.ae"
-{ void* _ae_to = (void*)(report_to); Result _msg = { ._message_id = 1, .id = id, .bound = bound, .primes = count_primes(bound) }; aether_send_message((ActorBase*)_aether_send_target(_ae_to, "null_actor_send: send to a null actor reference at " "examples/02-actors/07-worker-pool.ae" ":52:13"), &_msg, sizeof(Result)); };
+{ void* _ae_to = (void*)(report_to); Result _ae_msg = { ._message_id = 1, .id = id, .bound = bound, .primes = count_primes(bound) }; aether_send_message((ActorBase*)_aether_send_target(_ae_to, "null_actor_send: send to a null actor reference at " "examples/02-actors/07-worker-pool.ae" ":52:13"), &_ae_msg, sizeof(Result)); };
 }
 
 typedef void (*Worker_MessageHandler)(Worker*, void*);
@@ -926,8 +926,8 @@ void _aether_step_Worker(Worker* self) {
     }
     if (msg._reply_slot) aether_reply_slot_set(msg._reply_slot);
     
-    void* _msg_data = aether_message_take_payload(&self->_aether_base, &msg, &self->_aether_step_inline);
-    int _msg_id = msg.type;
+    void* _ae_msg_data = aether_message_take_payload(&self->_aether_base, &msg, &self->_aether_step_inline);
+    int _ae_msg_id = msg.type;
     
     #if AETHER_GCC_COMPAT && !defined(__EMSCRIPTEN__) && \
         !defined(__wasi__) && !defined(__wasm__)
@@ -935,12 +935,12 @@ void _aether_step_Worker(Worker* self) {
     static void* dispatch_table[256] = {
         [0] = &&handle_Job,
     };
-    if (likely(_msg_id >= 0 && _msg_id < 256 && dispatch_table[_msg_id])) {
-        goto *dispatch_table[_msg_id];
+    if (likely(_ae_msg_id >= 0 && _ae_msg_id < 256 && dispatch_table[_ae_msg_id])) {
+        goto *dispatch_table[_ae_msg_id];
     }
     #else
     // MSVC: switch-case dispatch fallback
-    switch (_msg_id) {
+    switch (_ae_msg_id) {
     case 0: goto handle_Job;
     default: break;
     }
@@ -949,24 +949,24 @@ void _aether_step_Worker(Worker* self) {
     return;  // Unknown message type
     
     handle_Job:
-        self->_aether_base.step_payload = _msg_data;
-        self->_aether_base.step_type = _msg_id;
-        Worker_handle_Job(self, _msg_data);
+        self->_aether_base.step_payload = _ae_msg_data;
+        self->_aether_base.step_type = _ae_msg_id;
+        Worker_handle_Job(self, _ae_msg_data);
         self->_aether_base.step_payload = NULL;
-        aether_message_payload_done(_msg_data, &self->_aether_step_inline);
+        aether_message_payload_done(_ae_msg_data, &self->_aether_step_inline);
         return;
     
 }
 
 Worker* spawn_Worker(int preferred_core) {
     // AETHER_SINGLE_CORE=1 forces all actors to core 0 (eliminates cross-core overhead)
-    static _Atomic int _single_core_cached = -1;
-    int _single_core = atomic_load_explicit(&_single_core_cached, memory_order_relaxed);
-    if (_single_core < 0) {
-        _single_core = (getenv("AETHER_SINGLE_CORE") != NULL);
-        atomic_store_explicit(&_single_core_cached, _single_core, memory_order_relaxed);
+    static _Atomic int _ae_single_core_cached = -1;
+    int _ae_single_core = atomic_load_explicit(&_ae_single_core_cached, memory_order_relaxed);
+    if (_ae_single_core < 0) {
+        _ae_single_core = (getenv("AETHER_SINGLE_CORE") != NULL);
+        atomic_store_explicit(&_ae_single_core_cached, _ae_single_core, memory_order_relaxed);
     }
-    int core = (preferred_core >= 0) ? preferred_core : (_single_core ? 0 : -1);
+    int core = (preferred_core >= 0) ? preferred_core : (_ae_single_core ? 0 : -1);
     Worker* actor = (Worker*)scheduler_spawn_actor(core, (void (*)(void*))_aether_step_Worker, sizeof(Worker));
     if (!actor) return NULL;
     
@@ -1010,8 +1010,8 @@ Collector {
     atomic_int received;
     AetherMsgInline _aether_step_inline;
 } Collector;
-static void _aether_state_drop_Collector(void* _p) {
-    Collector* self = (Collector*)_p;
+static void _aether_state_drop_Collector(void* _ae_p) {
+    Collector* self = (Collector*)_ae_p;
     (void)self;
 }
 
@@ -1020,11 +1020,11 @@ _Static_assert(offsetof(Collector, _aether_base) == 0,
                "Collector's ActorBase must be its first member");
 #endif
 
-static AETHER_HOT void Collector_handle_Result(Collector* self, void* _msg_data) {
-    Result* _pattern = (Result*)_msg_data;
-    int id = _pattern->id;
-    int bound = _pattern->bound;
-    int count = _pattern->primes;
+static AETHER_HOT void Collector_handle_Result(Collector* self, void* _ae_msg_data) {
+    Result* _ae_pattern = (Result*)_ae_msg_data;
+    int id = _ae_pattern->id;
+    int bound = _ae_pattern->bound;
+    int count = _ae_pattern->primes;
 #line 64 "examples/02-actors/07-worker-pool.ae"
 (self->bounds[aether_array_index((int64_t)(id), 8, "examples/02-actors/07-worker-pool.ae", 64)] = bound);
 #line 65 "examples/02-actors/07-worker-pool.ae"
@@ -1033,8 +1033,8 @@ static AETHER_HOT void Collector_handle_Result(Collector* self, void* _msg_data)
 aether_state_store32(&self->received, (AETHER_STATE_LOAD(self->received) + 1));
 }
 
-static AETHER_HOT void Collector_handle_Report(Collector* self, void* _msg_data) {
-    Report* _pattern = (Report*)_msg_data; (void)_pattern;
+static AETHER_HOT void Collector_handle_Report(Collector* self, void* _ae_msg_data) {
+    Report* _ae_pattern = (Report*)_ae_msg_data; (void)_ae_pattern;
 #line 69 "examples/02-actors/07-worker-pool.ae"
     {
 #line 69 "examples/02-actors/07-worker-pool.ae"
@@ -1049,7 +1049,7 @@ _aether_interp_print("job %d: %d primes below %d\n", (int)i, (int)self->primes[a
         }
     }
 #line 72 "examples/02-actors/07-worker-pool.ae"
-    { int _reply_val = (int)(AETHER_STATE_LOAD(self->received)); scheduler_reply((ActorBase*)self, &_reply_val, sizeof(_reply_val)); }
+    { int _ae_reply_val = (int)(AETHER_STATE_LOAD(self->received)); scheduler_reply((ActorBase*)self, &_ae_reply_val, sizeof(_ae_reply_val)); }
 }
 
 typedef void (*Collector_MessageHandler)(Collector*, void*);
@@ -1073,8 +1073,8 @@ void _aether_step_Collector(Collector* self) {
     }
     if (msg._reply_slot) aether_reply_slot_set(msg._reply_slot);
     
-    void* _msg_data = aether_message_take_payload(&self->_aether_base, &msg, &self->_aether_step_inline);
-    int _msg_id = msg.type;
+    void* _ae_msg_data = aether_message_take_payload(&self->_aether_base, &msg, &self->_aether_step_inline);
+    int _ae_msg_id = msg.type;
     
     #if AETHER_GCC_COMPAT && !defined(__EMSCRIPTEN__) && \
         !defined(__wasi__) && !defined(__wasm__)
@@ -1083,12 +1083,12 @@ void _aether_step_Collector(Collector* self) {
         [1] = &&handle_Result,
         [2] = &&handle_Report,
     };
-    if (likely(_msg_id >= 0 && _msg_id < 256 && dispatch_table[_msg_id])) {
-        goto *dispatch_table[_msg_id];
+    if (likely(_ae_msg_id >= 0 && _ae_msg_id < 256 && dispatch_table[_ae_msg_id])) {
+        goto *dispatch_table[_ae_msg_id];
     }
     #else
     // MSVC: switch-case dispatch fallback
-    switch (_msg_id) {
+    switch (_ae_msg_id) {
     case 1: goto handle_Result;
     case 2: goto handle_Report;
     default: break;
@@ -1098,36 +1098,36 @@ void _aether_step_Collector(Collector* self) {
     return;  // Unknown message type
     
     handle_Result:
-        self->_aether_base.step_payload = _msg_data;
-        self->_aether_base.step_type = _msg_id;
-        Collector_handle_Result(self, _msg_data);
+        self->_aether_base.step_payload = _ae_msg_data;
+        self->_aether_base.step_type = _ae_msg_id;
+        Collector_handle_Result(self, _ae_msg_data);
         self->_aether_base.step_payload = NULL;
-        aether_message_payload_done(_msg_data, &self->_aether_step_inline);
+        aether_message_payload_done(_ae_msg_data, &self->_aether_step_inline);
         return;
     
     handle_Report:
-        if (unlikely(_msg_data != NULL)) {
-            self->_aether_base.step_payload = _msg_data;
-            self->_aether_base.step_type = _msg_id;
-            Collector_handle_Report(self, _msg_data);
+        if (unlikely(_ae_msg_data != NULL)) {
+            self->_aether_base.step_payload = _ae_msg_data;
+            self->_aether_base.step_type = _ae_msg_id;
+            Collector_handle_Report(self, _ae_msg_data);
             self->_aether_base.step_payload = NULL;
         } else {
-            Collector_handle_Report(self, _msg_data);
+            Collector_handle_Report(self, _ae_msg_data);
         }
-        aether_message_payload_done(_msg_data, &self->_aether_step_inline);
+        aether_message_payload_done(_ae_msg_data, &self->_aether_step_inline);
         return;
     
 }
 
 Collector* spawn_Collector(int preferred_core) {
     // AETHER_SINGLE_CORE=1 forces all actors to core 0 (eliminates cross-core overhead)
-    static _Atomic int _single_core_cached = -1;
-    int _single_core = atomic_load_explicit(&_single_core_cached, memory_order_relaxed);
-    if (_single_core < 0) {
-        _single_core = (getenv("AETHER_SINGLE_CORE") != NULL);
-        atomic_store_explicit(&_single_core_cached, _single_core, memory_order_relaxed);
+    static _Atomic int _ae_single_core_cached = -1;
+    int _ae_single_core = atomic_load_explicit(&_ae_single_core_cached, memory_order_relaxed);
+    if (_ae_single_core < 0) {
+        _ae_single_core = (getenv("AETHER_SINGLE_CORE") != NULL);
+        atomic_store_explicit(&_ae_single_core_cached, _ae_single_core, memory_order_relaxed);
     }
-    int core = (preferred_core >= 0) ? preferred_core : (_single_core ? 0 : -1);
+    int core = (preferred_core >= 0) ? preferred_core : (_ae_single_core ? 0 : -1);
     Collector* actor = (Collector*)scheduler_spawn_actor(core, (void (*)(void*))_aether_step_Collector, sizeof(Collector));
     if (!actor) return NULL;
     
@@ -1198,7 +1198,7 @@ _AE_C11_ONLY(void* _ae_at0;)     {
 #line 78 "examples/02-actors/07-worker-pool.ae"
 Collector* collector = spawn_Collector(-1);
 #line 79 "examples/02-actors/07-worker-pool.ae"
-_AE_AUTO(Worker*) _eo0 = (spawn_Worker(-1)); _AE_AUTO(Worker*) _eo1 = (spawn_Worker(-1)); Worker* workers[3] = {_eo0, _eo1, spawn_Worker(-1)};
+_AE_AUTO(Worker*) _ae_eo0 = (spawn_Worker(-1)); _AE_AUTO(Worker*) _ae_eo1 = (spawn_Worker(-1)); Worker* workers[3] = {_ae_eo0, _ae_eo1, spawn_Worker(-1)};
         (void)workers;
 #line 80 "examples/02-actors/07-worker-pool.ae"
         scheduler_send_batch_start();
@@ -1209,7 +1209,7 @@ int i = 0;
             for (; (i < ae_const_JOBS); (++(i))) {
                 {
 #line 81 "examples/02-actors/07-worker-pool.ae"
-{ void* _ae_to = (void*)(workers[_ae_mod_i32(i, ae_const_WORKERS, "division_by_zero: division by zero at " "examples/02-actors/07-worker-pool.ae" ":81:19")]); Job _msg = { ._message_id = 0, .id = i, .bound = ((i + 1) * 1000), .report_to = collector }; aether_send_message_batch((ActorBase*)_aether_send_target(_ae_to, "null_actor_send: send to a null actor reference at " "examples/02-actors/07-worker-pool.ae" ":81:16"), &_msg, sizeof(Job)); };
+{ void* _ae_to = (void*)(workers[_ae_mod_i32(i, ae_const_WORKERS, "division_by_zero: division by zero at " "examples/02-actors/07-worker-pool.ae" ":81:19")]); Job _ae_msg = { ._message_id = 0, .id = i, .bound = ((i + 1) * 1000), .report_to = collector }; aether_send_message_batch((ActorBase*)_aether_send_target(_ae_to, "null_actor_send: send to a null actor reference at " "examples/02-actors/07-worker-pool.ae" ":81:16"), &_ae_msg, sizeof(Job)); };
                 }
             }
             scheduler_send_batch_flush();
@@ -1219,7 +1219,7 @@ scheduler_wait();
 #line 84 "examples/02-actors/07-worker-pool.ae"
 int done = 
 #if AETHER_GCC_COMPAT
-({ void* _ask_to = (void*)(collector); Report _msg = { ._message_id = 2 }; void* _ask_r = scheduler_ask_message_status((ActorBase*)_aether_send_target(_ask_to, "null_actor_ask: ask to a null actor reference at " "examples/02-actors/07-worker-pool.ae" ":84:12"), &_msg, sizeof(Report), 5000, NULL); int _ask_val = _ask_r ? *(int*)_ask_r : (int){0}; free(_ask_r); _ask_val; })
+({ void* _ae_ask_to = (void*)(collector); Report _ae_msg = { ._message_id = 2 }; void* _ae_ask_r = scheduler_ask_message_status((ActorBase*)_aether_send_target(_ae_ask_to, "null_actor_ask: ask to a null actor reference at " "examples/02-actors/07-worker-pool.ae" ":84:12"), &_ae_msg, sizeof(Report), 5000, NULL); int _ae_ask_val = _ae_ask_r ? *(int*)_ae_ask_r : (int){0}; free(_ae_ask_r); _ae_ask_val; })
 #else
 _AE_SEQ_OPEN _AE_SEQ_LET(_ae_at0) (void*)(collector) _AE_SEQ_NEXT (*(int*)_aether_ask_helper((ActorBase*)_aether_send_target(_ae_at0, "null_actor_ask: ask to a null actor reference at " "examples/02-actors/07-worker-pool.ae" ":84:12"), &(Report){ ._message_id = 2 }, sizeof(Report), 5000, 0, sizeof(int), NULL, (void*)&(int){0}, NULL)) _AE_SEQ_CLOSE
 #endif

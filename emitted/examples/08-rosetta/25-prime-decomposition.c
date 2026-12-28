@@ -380,18 +380,18 @@ extern void aether_string_release_captured(const char*);
 static inline const char* aether_str_capture(const char* s) {
     return aether_string_capture_owned(s);
 }
-typedef union { atomic_long _refs; long double _ld; void* _p; long long _ll; } _AeCellHeader;
+typedef union { atomic_long _ae_refs; long double _ld; void* _p; long long _ll; } _AeCellHeader;
 static inline void* _aether_cell_new(size_t size) {
     _AeCellHeader* h = (_AeCellHeader*)_aether_alloc(sizeof(_AeCellHeader) + size, 1, "out of memory allocating a captured variable");
-    atomic_init(&h->_refs, 1);
+    atomic_init(&h->_ae_refs, 1);
     return (void*)(h + 1);
 }
 static inline void* _aether_cell_retain(void* cell) {
-    if (cell) atomic_fetch_add_explicit(&((_AeCellHeader*)cell - 1)->_refs, 1, memory_order_relaxed);
+    if (cell) atomic_fetch_add_explicit(&((_AeCellHeader*)cell - 1)->_ae_refs, 1, memory_order_relaxed);
     return cell;
 }
 static inline int _aether_cell_last(_AeCellHeader* h) {
-    return atomic_fetch_sub_explicit(&h->_refs, 1, memory_order_acq_rel) == 1;
+    return atomic_fetch_sub_explicit(&h->_ae_refs, 1, memory_order_acq_rel) == 1;
 }
 static inline void _aether_cell_release(const void* cell) {
     if (!cell) return;
@@ -569,11 +569,11 @@ static inline _AeFnPtr _aether_callee_fn(_AeFnPtr fn, const char* where) {
     if (!fn) aether_panic(where);
     return fn;
 }
-static inline void _aether_closure_env_retain(void* e) { if (e) atomic_fetch_add_explicit(&((_AeEnvHead*)e)->_refs, 1, memory_order_relaxed); }
+static inline void _aether_closure_env_retain(void* e) { if (e) atomic_fetch_add_explicit(&((_AeEnvHead*)e)->_ae_refs, 1, memory_order_relaxed); }
 static inline AETHER_MAYBE_UNUSED void _aether_closure_elems_take(_AeClosure* into, const volatile _AeClosure* src, int n) {
     for (int _k = 0; _k < n; _k++) { into[_k] = src[_k]; _aether_closure_env_retain(into[_k].env); }
 }
-static inline void _aether_closure_env_release(void* e) { if (e) ((_AeEnvHead*)e)->_dtor(e); }
+static inline void _aether_closure_env_release(void* e) { if (e) ((_AeEnvHead*)e)->_ae_dtor(e); }
 static inline _AeClosure _aether_closure_retain(_AeClosure c) { _aether_closure_env_retain(c.env); return c; }
 static inline AETHER_MAYBE_UNUSED int _aether_closure_holds_take(_AeClosure c) { int h = c.fn != 0; _aether_closure_env_release(c.env); return h; }
 static AETHER_MAYBE_UNUSED void _aether_closure_drop_unwind(const void* p) { _AeClosure* c = (_AeClosure*)p; _aether_closure_env_release(c->env); c->env = (void*)0; }
@@ -780,7 +780,7 @@ static inline AETHER_MAYBE_UNUSED bignum_BN _aether_copy_bignum_BN(bignum_BN src
     return src;
 }
 static inline AETHER_MAYBE_UNUSED void _aether_dup_each_bignum_BN(bignum_BN* into, bignum_BN const volatile* src, int n) {
-    for (int _k = 0; _k < n; _k++) into[_k] = _aether_copy_bignum_BN(src[_k]);
+    for (int _ae_g_k = 0; _ae_g_k < n; _ae_g_k++) into[_ae_g_k] = _aether_copy_bignum_BN(src[_ae_g_k]);
 }
 static inline AETHER_MAYBE_UNUSED bignum_BN _aether_move_bignum_BN(bignum_BN* s) {
     bignum_BN v = *s;
@@ -840,7 +840,7 @@ static inline AETHER_MAYBE_UNUSED hmac_HmacCtx _aether_copy_hmac_HmacCtx(hmac_Hm
     return src;
 }
 static inline AETHER_MAYBE_UNUSED void _aether_dup_each_hmac_HmacCtx(hmac_HmacCtx* into, hmac_HmacCtx const volatile* src, int n) {
-    for (int _k = 0; _k < n; _k++) into[_k] = _aether_copy_hmac_HmacCtx(src[_k]);
+    for (int _ae_g_k = 0; _ae_g_k < n; _ae_g_k++) into[_ae_g_k] = _aether_copy_hmac_HmacCtx(src[_ae_g_k]);
 }
 static inline AETHER_MAYBE_UNUSED hmac_HmacCtx _aether_move_hmac_HmacCtx(hmac_HmacCtx* s) {
     hmac_HmacCtx v = *s;
@@ -1828,76 +1828,76 @@ const char* cryptography_base64url_decode_owned(const char*);
 int string_char_at_n(const char*, int, int);
 
 
-static void _ae_defer_0(const void* _p);
-static void _ae_defer_1(const void* _p);
-static void _ae_defer_2(const void* _p);
-static void _ae_defer_3(const void* _p);
-static void _ae_defer_4(const void* _p);
-static void _ae_defer_5(const void* _p);
-static void _ae_defer_6(const void* _p);
-static void _ae_defer_7(const void* _p);
-static void _ae_defer_8(const void* _p);
-static void _ae_defer_9(const void* _p);
-static void _ae_defer_10(const void* _p);
-static void _ae_defer_11(const void* _p);
-static void _ae_defer_12(const void* _p);
-static void _ae_defer_13(const void* _p);
-static void _ae_defer_14(const void* _p);
-static void _ae_defer_15(const void* _p);
-static void _ae_defer_16(const void* _p);
-static void _ae_defer_17(const void* _p);
-static void _ae_defer_18(const void* _p);
-static void _ae_defer_19(const void* _p);
-static void _ae_defer_20(const void* _p);
-static void _ae_defer_21(const void* _p);
-static void _ae_defer_22(const void* _p);
-static void _ae_defer_23(const void* _p);
-static void _ae_defer_24(const void* _p);
-static void _ae_defer_25(const void* _p);
-static void _ae_defer_26(const void* _p);
-static void _ae_defer_27(const void* _p);
-static void _ae_defer_28(const void* _p);
-static void _ae_defer_29(const void* _p);
-static void _ae_defer_30(const void* _p);
-static void _ae_defer_31(const void* _p);
-static void _ae_defer_32(const void* _p);
-static void _ae_defer_33(const void* _p);
-static void _ae_defer_34(const void* _p);
-static void _ae_defer_35(const void* _p);
-static void _ae_defer_36(const void* _p);
-static void _ae_defer_37(const void* _p);
-static void _ae_defer_38(const void* _p);
-static void _ae_defer_39(const void* _p);
-static void _ae_defer_40(const void* _p);
-static void _ae_defer_41(const void* _p);
-static void _ae_defer_42(const void* _p);
-static void _ae_defer_43(const void* _p);
-static void _ae_defer_44(const void* _p);
-static void _ae_defer_45(const void* _p);
-static void _ae_defer_46(const void* _p);
-static void _ae_defer_47(const void* _p);
-static void _ae_defer_48(const void* _p);
-static void _ae_defer_49(const void* _p);
-static void _ae_defer_50(const void* _p);
-static void _ae_defer_51(const void* _p);
-static void _ae_defer_52(const void* _p);
-static void _ae_defer_53(const void* _p);
-static void _ae_defer_54(const void* _p);
-static void _ae_defer_55(const void* _p);
-static void _ae_defer_56(const void* _p);
-static void _ae_defer_57(const void* _p);
-static void _ae_defer_58(const void* _p);
-static void _ae_defer_59(const void* _p);
-static void _ae_defer_60(const void* _p);
-static void _ae_defer_61(const void* _p);
-static void _ae_defer_62(const void* _p);
-static void _ae_defer_63(const void* _p);
-static void _ae_defer_64(const void* _p);
-static void _ae_defer_65(const void* _p);
-static void _ae_defer_66(const void* _p);
-static void _ae_defer_67(const void* _p);
-static void _ae_defer_68(const void* _p);
-static void _ae_owned_drop_bignum_free(void* _p);
+static void _ae_defer_0(const void* _ae_p);
+static void _ae_defer_1(const void* _ae_p);
+static void _ae_defer_2(const void* _ae_p);
+static void _ae_defer_3(const void* _ae_p);
+static void _ae_defer_4(const void* _ae_p);
+static void _ae_defer_5(const void* _ae_p);
+static void _ae_defer_6(const void* _ae_p);
+static void _ae_defer_7(const void* _ae_p);
+static void _ae_defer_8(const void* _ae_p);
+static void _ae_defer_9(const void* _ae_p);
+static void _ae_defer_10(const void* _ae_p);
+static void _ae_defer_11(const void* _ae_p);
+static void _ae_defer_12(const void* _ae_p);
+static void _ae_defer_13(const void* _ae_p);
+static void _ae_defer_14(const void* _ae_p);
+static void _ae_defer_15(const void* _ae_p);
+static void _ae_defer_16(const void* _ae_p);
+static void _ae_defer_17(const void* _ae_p);
+static void _ae_defer_18(const void* _ae_p);
+static void _ae_defer_19(const void* _ae_p);
+static void _ae_defer_20(const void* _ae_p);
+static void _ae_defer_21(const void* _ae_p);
+static void _ae_defer_22(const void* _ae_p);
+static void _ae_defer_23(const void* _ae_p);
+static void _ae_defer_24(const void* _ae_p);
+static void _ae_defer_25(const void* _ae_p);
+static void _ae_defer_26(const void* _ae_p);
+static void _ae_defer_27(const void* _ae_p);
+static void _ae_defer_28(const void* _ae_p);
+static void _ae_defer_29(const void* _ae_p);
+static void _ae_defer_30(const void* _ae_p);
+static void _ae_defer_31(const void* _ae_p);
+static void _ae_defer_32(const void* _ae_p);
+static void _ae_defer_33(const void* _ae_p);
+static void _ae_defer_34(const void* _ae_p);
+static void _ae_defer_35(const void* _ae_p);
+static void _ae_defer_36(const void* _ae_p);
+static void _ae_defer_37(const void* _ae_p);
+static void _ae_defer_38(const void* _ae_p);
+static void _ae_defer_39(const void* _ae_p);
+static void _ae_defer_40(const void* _ae_p);
+static void _ae_defer_41(const void* _ae_p);
+static void _ae_defer_42(const void* _ae_p);
+static void _ae_defer_43(const void* _ae_p);
+static void _ae_defer_44(const void* _ae_p);
+static void _ae_defer_45(const void* _ae_p);
+static void _ae_defer_46(const void* _ae_p);
+static void _ae_defer_47(const void* _ae_p);
+static void _ae_defer_48(const void* _ae_p);
+static void _ae_defer_49(const void* _ae_p);
+static void _ae_defer_50(const void* _ae_p);
+static void _ae_defer_51(const void* _ae_p);
+static void _ae_defer_52(const void* _ae_p);
+static void _ae_defer_53(const void* _ae_p);
+static void _ae_defer_54(const void* _ae_p);
+static void _ae_defer_55(const void* _ae_p);
+static void _ae_defer_56(const void* _ae_p);
+static void _ae_defer_57(const void* _ae_p);
+static void _ae_defer_58(const void* _ae_p);
+static void _ae_defer_59(const void* _ae_p);
+static void _ae_defer_60(const void* _ae_p);
+static void _ae_defer_61(const void* _ae_p);
+static void _ae_defer_62(const void* _ae_p);
+static void _ae_defer_63(const void* _ae_p);
+static void _ae_defer_64(const void* _ae_p);
+static void _ae_defer_65(const void* _ae_p);
+static void _ae_defer_66(const void* _ae_p);
+static void _ae_defer_67(const void* _ae_p);
+static void _ae_defer_68(const void* _ae_p);
+static void _ae_owned_drop_bignum_free(void* _ae_p);
 // Import: std.bignum
 // Import: std.string
 #line 18 "examples/08-rosetta/25-prime-decomposition.ae"
@@ -1963,7 +1963,7 @@ if (bignum_compare(rest, one) > 0) {
     }
 #line 39 "examples/08-rosetta/25-prime-decomposition.ae"
     {
-        AetherSlice _builder_ret = aether_slice_take((AetherSlice*)&(factors));
+        AetherSlice _ae_builder_ret = aether_slice_take((AetherSlice*)&(factors));
 #line 39 "examples/08-rosetta/25-prime-decomposition.ae"
         /* deferred */ {
             aether_unwind_forget_tok(_ae_dt0, (const void*)_ae_dfc0);
@@ -1976,7 +1976,7 @@ aether_slice_release((AetherSlice*)&(factors));
         /* deferred */ if (_aeo_d) aether_unwind_forget((const void*)&d); if (d) { bignum_free((void*)d); d = NULL; }
         /* deferred */ if (_aeo_rest) aether_unwind_forget((const void*)&rest); if (rest) { bignum_free((void*)rest); rest = NULL; }
 #line 39 "examples/08-rosetta/25-prime-decomposition.ae"
-        return _builder_ret;
+        return _ae_builder_ret;
     }
     /* deferred */ {
         aether_unwind_forget_tok(_ae_dt0, (const void*)_ae_dfc0);
@@ -2008,14 +2008,14 @@ bignum_BN* n = ((bignum_BN*)(calloc(1, ((int)sizeof(struct bignum_BN)))));
 (n->len = len);
 #line 85 "std/bignum/module.ae"
     {
-        bignum_BN* _builder_ret = n;
+        bignum_BN* _ae_builder_ret = n;
 #line 85 "std/bignum/module.ae"
         /* deferred */ {
             aether_unwind_forget_tok(_ae_dt1, (const void*)_ae_dfc1);
 aether_slice_release((AetherSlice*)&(mag));
         }
 #line 85 "std/bignum/module.ae"
-        return _builder_ret;
+        return _ae_builder_ret;
     }
     /* deferred */ {
         aether_unwind_forget_tok(_ae_dt1, (const void*)_ae_dfc1);
@@ -2027,10 +2027,10 @@ aether_slice_release((AetherSlice*)&(mag));
 static inline AETHER_MAYBE_UNUSED bignum_BN* bignum_bn_zero(void) {
 #line 90 "std/bignum/module.ae"
     {
-        bignum_BN* _builder_ret = bignum_bn_alloc(0, aether_slice_make((void*)0, 0), 0);
+        bignum_BN* _ae_builder_ret = bignum_bn_alloc(0, aether_slice_make((void*)0, 0), 0);
 #line 90 "std/bignum/module.ae"
 #line 90 "std/bignum/module.ae"
-        return _builder_ret;
+        return _ae_builder_ret;
     }
 }
 
@@ -2038,10 +2038,10 @@ static inline AETHER_MAYBE_UNUSED bignum_BN* bignum_bn_zero(void) {
 static AETHER_MAYBE_UNUSED int64_t bignum_limb__aether_view(AetherSlice mag, int i) {
 #line 95 "std/bignum/module.ae"
     {
-        int64_t _builder_ret = ((int64_t)(*(int*)aether_slice_view_at(mag, (int64_t)(i), sizeof(int))) & 0xFFFFFFFF);
+        int64_t _ae_builder_ret = ((int64_t)(*(int*)aether_slice_view_at(mag, (int64_t)(i), sizeof(int))) & 0xFFFFFFFF);
 #line 95 "std/bignum/module.ae"
 #line 95 "std/bignum/module.ae"
-        return _builder_ret;
+        return _ae_builder_ret;
     }
 }
 
@@ -2050,10 +2050,10 @@ static inline AETHER_MAYBE_UNUSED int64_t bignum_limb(AetherSlice mag, int i) {
     if (mag.len == AETHER_SLICE_UNBOUNDED) return bignum_limb__aether_view(mag, i);
 #line 95 "std/bignum/module.ae"
     {
-        int64_t _builder_ret = ((int64_t)(*(int*)aether_slice_at(mag, (int64_t)(i), sizeof(int), "std/bignum/module.ae", 95)) & 0xFFFFFFFF);
+        int64_t _ae_builder_ret = ((int64_t)(*(int*)aether_slice_at(mag, (int64_t)(i), sizeof(int), "std/bignum/module.ae", 95)) & 0xFFFFFFFF);
 #line 95 "std/bignum/module.ae"
 #line 95 "std/bignum/module.ae"
-        return _builder_ret;
+        return _ae_builder_ret;
     }
 }
 
@@ -2083,14 +2083,14 @@ if (i == len) {
 aether_slice_free(aether_slice_take((AetherSlice*)&(mag)), "std/bignum/module.ae", 113);
 #line 114 "std/bignum/module.ae"
             {
-                bignum_BN* _builder_ret = bignum_bn_zero();
+                bignum_BN* _ae_builder_ret = bignum_bn_zero();
 #line 114 "std/bignum/module.ae"
                 /* deferred */ {
                     aether_unwind_forget_tok(_ae_dt2, (const void*)_ae_dfc2);
 aether_slice_release((AetherSlice*)&(mag));
                 }
 #line 114 "std/bignum/module.ae"
-                return _builder_ret;
+                return _ae_builder_ret;
             }
         }
     }
@@ -2099,14 +2099,14 @@ if (i == 0) {
         {
 #line 118 "std/bignum/module.ae"
             {
-                bignum_BN* _builder_ret = bignum_bn_alloc(signum, aether_slice_take((AetherSlice*)&(mag)), len);
+                bignum_BN* _ae_builder_ret = bignum_bn_alloc(signum, aether_slice_take((AetherSlice*)&(mag)), len);
 #line 118 "std/bignum/module.ae"
                 /* deferred */ {
                     aether_unwind_forget_tok(_ae_dt2, (const void*)_ae_dfc2);
 aether_slice_release((AetherSlice*)&(mag));
                 }
 #line 118 "std/bignum/module.ae"
-                return _builder_ret;
+                return _ae_builder_ret;
             }
         }
     }
@@ -2131,7 +2131,7 @@ j = (j + 1);
 aether_slice_free(aether_slice_take((AetherSlice*)&(mag)), "std/bignum/module.ae", 128);
 #line 129 "std/bignum/module.ae"
     {
-        bignum_BN* _builder_ret = bignum_bn_alloc(signum, aether_slice_take((AetherSlice*)&(nm)), newlen);
+        bignum_BN* _ae_builder_ret = bignum_bn_alloc(signum, aether_slice_take((AetherSlice*)&(nm)), newlen);
 #line 129 "std/bignum/module.ae"
         /* deferred */ {
             aether_unwind_forget_tok(_ae_dt3, (const void*)_ae_dfc3);
@@ -2143,7 +2143,7 @@ aether_slice_release((AetherSlice*)&(nm));
 aether_slice_release((AetherSlice*)&(mag));
         }
 #line 129 "std/bignum/module.ae"
-        return _builder_ret;
+        return _ae_builder_ret;
     }
     /* deferred */ {
         aether_unwind_forget_tok(_ae_dt3, (const void*)_ae_dfc3);
@@ -2183,14 +2183,14 @@ if (i == len) {
 aether_slice_free(aether_slice_take((AetherSlice*)&(mag)), "std/bignum/module.ae", 113);
 #line 114 "std/bignum/module.ae"
             {
-                bignum_BN* _builder_ret = bignum_bn_zero();
+                bignum_BN* _ae_builder_ret = bignum_bn_zero();
 #line 114 "std/bignum/module.ae"
                 /* deferred */ {
                     aether_unwind_forget_tok(_ae_dt4, (const void*)_ae_dfc4);
 aether_slice_release((AetherSlice*)&(mag));
                 }
 #line 114 "std/bignum/module.ae"
-                return _builder_ret;
+                return _ae_builder_ret;
             }
         }
     }
@@ -2199,14 +2199,14 @@ if (i == 0) {
         {
 #line 118 "std/bignum/module.ae"
             {
-                bignum_BN* _builder_ret = bignum_bn_alloc(signum, aether_slice_take((AetherSlice*)&(mag)), len);
+                bignum_BN* _ae_builder_ret = bignum_bn_alloc(signum, aether_slice_take((AetherSlice*)&(mag)), len);
 #line 118 "std/bignum/module.ae"
                 /* deferred */ {
                     aether_unwind_forget_tok(_ae_dt4, (const void*)_ae_dfc4);
 aether_slice_release((AetherSlice*)&(mag));
                 }
 #line 118 "std/bignum/module.ae"
-                return _builder_ret;
+                return _ae_builder_ret;
             }
         }
     }
@@ -2231,7 +2231,7 @@ j = (j + 1);
 aether_slice_free(aether_slice_take((AetherSlice*)&(mag)), "std/bignum/module.ae", 128);
 #line 129 "std/bignum/module.ae"
     {
-        bignum_BN* _builder_ret = bignum_bn_alloc(signum, aether_slice_take((AetherSlice*)&(nm)), newlen);
+        bignum_BN* _ae_builder_ret = bignum_bn_alloc(signum, aether_slice_take((AetherSlice*)&(nm)), newlen);
 #line 129 "std/bignum/module.ae"
         /* deferred */ {
             aether_unwind_forget_tok(_ae_dt5, (const void*)_ae_dfc5);
@@ -2243,7 +2243,7 @@ aether_slice_release((AetherSlice*)&(nm));
 aether_slice_release((AetherSlice*)&(mag));
         }
 #line 129 "std/bignum/module.ae"
-        return _builder_ret;
+        return _ae_builder_ret;
     }
     /* deferred */ {
         aether_unwind_forget_tok(_ae_dt5, (const void*)_ae_dfc5);
@@ -2275,7 +2275,7 @@ i = (i + 1);
     }
 #line 140 "std/bignum/module.ae"
     {
-        AetherSlice _builder_ret = aether_slice_take((AetherSlice*)&(nm));
+        AetherSlice _ae_builder_ret = aether_slice_take((AetherSlice*)&(nm));
 #line 140 "std/bignum/module.ae"
         /* deferred */ {
             aether_unwind_forget_tok(_ae_dt6, (const void*)_ae_dfc6);
@@ -2283,7 +2283,7 @@ i = (i + 1);
 aether_slice_release((AetherSlice*)&(nm));
         }
 #line 140 "std/bignum/module.ae"
-        return _builder_ret;
+        return _ae_builder_ret;
     }
     /* deferred */ {
         aether_unwind_forget_tok(_ae_dt6, (const void*)_ae_dfc6);
@@ -2312,7 +2312,7 @@ i = (i + 1);
     }
 #line 140 "std/bignum/module.ae"
     {
-        AetherSlice _builder_ret = aether_slice_take((AetherSlice*)&(nm));
+        AetherSlice _ae_builder_ret = aether_slice_take((AetherSlice*)&(nm));
 #line 140 "std/bignum/module.ae"
         /* deferred */ {
             aether_unwind_forget_tok(_ae_dt7, (const void*)_ae_dfc7);
@@ -2320,7 +2320,7 @@ i = (i + 1);
 aether_slice_release((AetherSlice*)&(nm));
         }
 #line 140 "std/bignum/module.ae"
-        return _builder_ret;
+        return _ae_builder_ret;
     }
     /* deferred */ {
         aether_unwind_forget_tok(_ae_dt7, (const void*)_ae_dfc7);
@@ -2336,10 +2336,10 @@ if (v == 0) {
         {
 #line 330 "std/bignum/module.ae"
             {
-                void* _builder_ret = bignum_bn_zero();
+                void* _ae_builder_ret = bignum_bn_zero();
 #line 330 "std/bignum/module.ae"
 #line 330 "std/bignum/module.ae"
-                return _builder_ret;
+                return _ae_builder_ret;
             }
         }
     }
@@ -2374,7 +2374,7 @@ AetherSlice mag = aether_slice_alloc((int64_t)(2), sizeof(int), NULL);
 ((*(int*)aether_slice_at_w(mag, (int64_t)(1), sizeof(int), "std/bignum/module.ae", 347)) = (lo & 0xFFFFFFFF));
 #line 348 "std/bignum/module.ae"
             {
-                void* _builder_ret = bignum_bn_alloc(s, aether_slice_take((AetherSlice*)&(mag)), 2);
+                void* _ae_builder_ret = bignum_bn_alloc(s, aether_slice_take((AetherSlice*)&(mag)), 2);
 #line 348 "std/bignum/module.ae"
                 /* deferred */ {
                     aether_unwind_forget_tok(_ae_dt8, (const void*)_ae_dfc8);
@@ -2382,7 +2382,7 @@ AetherSlice mag = aether_slice_alloc((int64_t)(2), sizeof(int), NULL);
 aether_slice_release((AetherSlice*)&(mag));
                 }
 #line 348 "std/bignum/module.ae"
-                return _builder_ret;
+                return _ae_builder_ret;
             }
             /* deferred */ {
                 aether_unwind_forget_tok(_ae_dt8, (const void*)_ae_dfc8);
@@ -2400,7 +2400,7 @@ AetherSlice mag = aether_slice_alloc((int64_t)(1), sizeof(int), NULL);
 ((*(int*)aether_slice_at_w(mag, (int64_t)(0), sizeof(int), "std/bignum/module.ae", 351)) = (lo & 0xFFFFFFFF));
 #line 352 "std/bignum/module.ae"
     {
-        void* _builder_ret = bignum_bn_alloc(s, aether_slice_take((AetherSlice*)&(mag)), 1);
+        void* _ae_builder_ret = bignum_bn_alloc(s, aether_slice_take((AetherSlice*)&(mag)), 1);
 #line 352 "std/bignum/module.ae"
         /* deferred */ {
             aether_unwind_forget_tok(_ae_dt9, (const void*)_ae_dfc9);
@@ -2408,7 +2408,7 @@ AetherSlice mag = aether_slice_alloc((int64_t)(1), sizeof(int), NULL);
 aether_slice_release((AetherSlice*)&(mag));
         }
 #line 352 "std/bignum/module.ae"
-        return _builder_ret;
+        return _ae_builder_ret;
     }
     /* deferred */ {
         aether_unwind_forget_tok(_ae_dt9, (const void*)_ae_dfc9);
@@ -2426,19 +2426,19 @@ if (bn->sign == 0) {
         {
 #line 360 "std/bignum/module.ae"
             {
-                int _builder_ret = 1;
+                int _ae_builder_ret = 1;
 #line 360 "std/bignum/module.ae"
 #line 360 "std/bignum/module.ae"
-                return _builder_ret;
+                return _ae_builder_ret;
             }
         }
     }
 #line 362 "std/bignum/module.ae"
     {
-        int _builder_ret = 0;
+        int _ae_builder_ret = 0;
 #line 362 "std/bignum/module.ae"
 #line 362 "std/bignum/module.ae"
-        return _builder_ret;
+        return _ae_builder_ret;
     }
 }
 
@@ -2451,19 +2451,19 @@ if (u == 0) {
         {
 #line 374 "std/bignum/module.ae"
             {
-                int _builder_ret = 0;
+                int _ae_builder_ret = 0;
 #line 374 "std/bignum/module.ae"
 #line 374 "std/bignum/module.ae"
-                return _builder_ret;
+                return _ae_builder_ret;
             }
         }
     }
 #line 377 "std/bignum/module.ae"
     {
-        int _builder_ret = (32 - bits_clz32((u & 0xFFFFFFFF)));
+        int _ae_builder_ret = (32 - bits_clz32((u & 0xFFFFFFFF)));
 #line 377 "std/bignum/module.ae"
 #line 377 "std/bignum/module.ae"
-        return _builder_ret;
+        return _ae_builder_ret;
     }
 }
 
@@ -2476,10 +2476,10 @@ if (bn->sign == 0) {
         {
 #line 409 "std/bignum/module.ae"
             {
-                int _builder_ret = 0;
+                int _ae_builder_ret = 0;
 #line 409 "std/bignum/module.ae"
 #line 409 "std/bignum/module.ae"
-                return _builder_ret;
+                return _ae_builder_ret;
             }
         }
     }
@@ -2510,7 +2510,7 @@ if (indx >= len) {
         {
 #line 421 "std/bignum/module.ae"
             {
-                int _builder_ret = 0;
+                int _ae_builder_ret = 0;
 #line 421 "std/bignum/module.ae"
                 /* deferred */ {
                     aether_unwind_forget_tok(_ae_dt10, (const void*)_ae_dfc10);
@@ -2518,7 +2518,7 @@ if (indx >= len) {
 aether_slice_release((AetherSlice*)&(mag));
                 }
 #line 421 "std/bignum/module.ae"
-                return _builder_ret;
+                return _ae_builder_ret;
             }
         }
     }
@@ -2568,7 +2568,7 @@ bitlength = (bitlength - 1);
     }
 #line 446 "std/bignum/module.ae"
     {
-        int _builder_ret = bitlength;
+        int _ae_builder_ret = bitlength;
 #line 446 "std/bignum/module.ae"
         /* deferred */ {
             aether_unwind_forget_tok(_ae_dt10, (const void*)_ae_dfc10);
@@ -2576,7 +2576,7 @@ bitlength = (bitlength - 1);
 aether_slice_release((AetherSlice*)&(mag));
         }
 #line 446 "std/bignum/module.ae"
-        return _builder_ret;
+        return _ae_builder_ret;
     }
     /* deferred */ {
         aether_unwind_forget_tok(_ae_dt10, (const void*)_ae_dfc10);
@@ -2595,19 +2595,19 @@ if (xlen < ylen) {
                 {
 #line 456 "std/bignum/module.ae"
                     {
-                        int _builder_ret = (-(1));
+                        int _ae_builder_ret = (-(1));
 #line 456 "std/bignum/module.ae"
 #line 456 "std/bignum/module.ae"
-                        return _builder_ret;
+                        return _ae_builder_ret;
                     }
                 }
             }
 #line 458 "std/bignum/module.ae"
             {
-                int _builder_ret = 1;
+                int _ae_builder_ret = 1;
 #line 458 "std/bignum/module.ae"
 #line 458 "std/bignum/module.ae"
-                return _builder_ret;
+                return _ae_builder_ret;
             }
         }
     }
@@ -2629,19 +2629,19 @@ if (v1 < v2) {
                         {
 #line 466 "std/bignum/module.ae"
                             {
-                                int _builder_ret = (-(1));
+                                int _ae_builder_ret = (-(1));
 #line 466 "std/bignum/module.ae"
 #line 466 "std/bignum/module.ae"
-                                return _builder_ret;
+                                return _ae_builder_ret;
                             }
                         }
                     }
 #line 468 "std/bignum/module.ae"
                     {
-                        int _builder_ret = 1;
+                        int _ae_builder_ret = 1;
 #line 468 "std/bignum/module.ae"
 #line 468 "std/bignum/module.ae"
-                        return _builder_ret;
+                        return _ae_builder_ret;
                     }
                 }
             }
@@ -2651,10 +2651,10 @@ i = (i + 1);
     }
 #line 472 "std/bignum/module.ae"
     {
-        int _builder_ret = 0;
+        int _ae_builder_ret = 0;
 #line 472 "std/bignum/module.ae"
 #line 472 "std/bignum/module.ae"
-        return _builder_ret;
+        return _ae_builder_ret;
     }
 }
 
@@ -2669,10 +2669,10 @@ if (ba->sign < bb->sign) {
         {
 #line 479 "std/bignum/module.ae"
             {
-                int _builder_ret = (-(1));
+                int _ae_builder_ret = (-(1));
 #line 479 "std/bignum/module.ae"
 #line 479 "std/bignum/module.ae"
-                return _builder_ret;
+                return _ae_builder_ret;
             }
         }
     }
@@ -2681,10 +2681,10 @@ if (ba->sign > bb->sign) {
         {
 #line 482 "std/bignum/module.ae"
             {
-                int _builder_ret = 1;
+                int _ae_builder_ret = 1;
 #line 482 "std/bignum/module.ae"
 #line 482 "std/bignum/module.ae"
-                return _builder_ret;
+                return _ae_builder_ret;
             }
         }
     }
@@ -2693,19 +2693,19 @@ if (ba->sign == 0) {
         {
 #line 485 "std/bignum/module.ae"
             {
-                int _builder_ret = 0;
+                int _ae_builder_ret = 0;
 #line 485 "std/bignum/module.ae"
 #line 485 "std/bignum/module.ae"
-                return _builder_ret;
+                return _ae_builder_ret;
             }
         }
     }
 #line 487 "std/bignum/module.ae"
     {
-        int _builder_ret = (ba->sign * bignum_compare_mag(ba->mag, ba->len, bb->mag, bb->len));
+        int _ae_builder_ret = (ba->sign * bignum_compare_mag(ba->mag, ba->len, bb->mag, bb->len));
 #line 487 "std/bignum/module.ae"
 #line 487 "std/bignum/module.ae"
-        return _builder_ret;
+        return _ae_builder_ret;
     }
 }
 
@@ -2717,10 +2717,10 @@ if (xlen < ylen) {
         {
 #line 497 "std/bignum/module.ae"
             {
-                _tuple_AetherSlice_int _builder_ret = (_ae_ct6 = bignum_mag_add(y, ylen, x, xlen), _ae_ct6);
+                _tuple_AetherSlice_int _ae_builder_ret = (_ae_ct6 = bignum_mag_add(y, ylen, x, xlen), _ae_ct6);
 #line 497 "std/bignum/module.ae"
 #line 497 "std/bignum/module.ae"
-                return _builder_ret;
+                return _ae_builder_ret;
             }
         }
     }
@@ -2771,7 +2771,7 @@ ri = (ri - 1);
 ((*(int*)aether_slice_at_w(res, (int64_t)(0), sizeof(int), "std/bignum/module.ae", 520)) = (m & 0xFFFFFFFF));
 #line 521 "std/bignum/module.ae"
     {
-        _tuple_AetherSlice_int _builder_ret = (_tuple_AetherSlice_int){aether_slice_take((AetherSlice*)&(res)), (xlen + 1)};
+        _tuple_AetherSlice_int _ae_builder_ret = (_tuple_AetherSlice_int){aether_slice_take((AetherSlice*)&(res)), (xlen + 1)};
 #line 521 "std/bignum/module.ae"
         /* deferred */ {
             aether_unwind_forget_tok(_ae_dt11, (const void*)_ae_dfc11);
@@ -2779,7 +2779,7 @@ ri = (ri - 1);
 aether_slice_release((AetherSlice*)&(res));
         }
 #line 521 "std/bignum/module.ae"
-        return _builder_ret;
+        return _ae_builder_ret;
     }
     /* deferred */ {
         aether_unwind_forget_tok(_ae_dt11, (const void*)_ae_dfc11);
@@ -2852,7 +2852,7 @@ ti = (ti - 1);
     }
 #line 553 "std/bignum/module.ae"
     {
-        _tuple_AetherSlice_int _builder_ret = (_tuple_AetherSlice_int){aether_slice_take((AetherSlice*)&(res)), xlen};
+        _tuple_AetherSlice_int _ae_builder_ret = (_tuple_AetherSlice_int){aether_slice_take((AetherSlice*)&(res)), xlen};
 #line 553 "std/bignum/module.ae"
         /* deferred */ {
             aether_unwind_forget_tok(_ae_dt12, (const void*)_ae_dfc12);
@@ -2860,7 +2860,7 @@ ti = (ti - 1);
 aether_slice_release((AetherSlice*)&(res));
         }
 #line 553 "std/bignum/module.ae"
-        return _builder_ret;
+        return _ae_builder_ret;
     }
     /* deferred */ {
         aether_unwind_forget_tok(_ae_dt12, (const void*)_ae_dfc12);
@@ -2880,10 +2880,10 @@ if (ba->sign == 0) {
         {
 #line 562 "std/bignum/module.ae"
             {
-                void* _builder_ret = bignum_clone(b);
+                void* _ae_builder_ret = bignum_clone(b);
 #line 562 "std/bignum/module.ae"
 #line 562 "std/bignum/module.ae"
-                return _builder_ret;
+                return _ae_builder_ret;
             }
         }
     }
@@ -2892,26 +2892,26 @@ if (bb->sign == 0) {
         {
 #line 565 "std/bignum/module.ae"
             {
-                void* _builder_ret = bignum_clone(a);
+                void* _ae_builder_ret = bignum_clone(a);
 #line 565 "std/bignum/module.ae"
 #line 565 "std/bignum/module.ae"
-                return _builder_ret;
+                return _ae_builder_ret;
             }
         }
     }
-_AE_C11_ONLY(int _eo0;) 
+_AE_C11_ONLY(int _ae_eo0;) 
 #line 567 "std/bignum/module.ae"
 if (ba->sign == bb->sign) {
         {
 #line 568 "std/bignum/module.ae"
-            _tuple_AetherSlice_int _tup0 = bignum_mag_add(ba->mag, ba->len, bb->mag, bb->len);
-            AetherSlice mag = _tup0._0;
-            int len = _tup0._1;
+            _tuple_AetherSlice_int _ae_tup0 = bignum_mag_add(ba->mag, ba->len, bb->mag, bb->len);
+            AetherSlice mag = _ae_tup0._0;
+            int len = _ae_tup0._1;
             void* _ae_dfc13[1] = { (void*)&mag }; int _ae_dt13 = aether_unwind_track((const void*)_ae_dfc13, _ae_defer_13);
             (void)_ae_dt13;
 #line 569 "std/bignum/module.ae"
             {
-                void* _builder_ret = _AE_SEQ_OPEN _AE_SEQ_LET(_eo0) (ba->sign) _AE_SEQ_NEXT bignum_bn_from_mag_checked(_eo0, aether_slice_copy(mag), len) _AE_SEQ_CLOSE;
+                void* _ae_builder_ret = _AE_SEQ_OPEN _AE_SEQ_LET(_ae_eo0) (ba->sign) _AE_SEQ_NEXT bignum_bn_from_mag_checked(_ae_eo0, aether_slice_copy(mag), len) _AE_SEQ_CLOSE;
 #line 569 "std/bignum/module.ae"
                 /* deferred */ {
                     aether_unwind_forget_tok(_ae_dt13, (const void*)_ae_dfc13);
@@ -2919,7 +2919,7 @@ if (ba->sign == bb->sign) {
 aether_slice_release((AetherSlice*)&(mag));
                 }
 #line 569 "std/bignum/module.ae"
-                return _builder_ret;
+                return _ae_builder_ret;
             }
             /* deferred */ {
                 aether_unwind_forget_tok(_ae_dt13, (const void*)_ae_dfc13);
@@ -2935,26 +2935,26 @@ if (c == 0) {
         {
 #line 574 "std/bignum/module.ae"
             {
-                void* _builder_ret = bignum_bn_zero();
+                void* _ae_builder_ret = bignum_bn_zero();
 #line 574 "std/bignum/module.ae"
 #line 574 "std/bignum/module.ae"
-                return _builder_ret;
+                return _ae_builder_ret;
             }
         }
     }
-_AE_C11_ONLY(int _eo1;) 
+_AE_C11_ONLY(int _ae_eo1;) 
 #line 576 "std/bignum/module.ae"
 if (c > 0) {
         {
 #line 577 "std/bignum/module.ae"
-            _tuple_AetherSlice_int _tup1 = bignum_mag_sub(ba->mag, ba->len, bb->mag, bb->len);
-            AetherSlice mag = _tup1._0;
-            int len = _tup1._1;
+            _tuple_AetherSlice_int _ae_tup1 = bignum_mag_sub(ba->mag, ba->len, bb->mag, bb->len);
+            AetherSlice mag = _ae_tup1._0;
+            int len = _ae_tup1._1;
             void* _ae_dfc14[1] = { (void*)&mag }; int _ae_dt14 = aether_unwind_track((const void*)_ae_dfc14, _ae_defer_14);
             (void)_ae_dt14;
 #line 578 "std/bignum/module.ae"
             {
-                void* _builder_ret = _AE_SEQ_OPEN _AE_SEQ_LET(_eo1) (ba->sign) _AE_SEQ_NEXT bignum_bn_from_mag_checked(_eo1, aether_slice_copy(mag), len) _AE_SEQ_CLOSE;
+                void* _ae_builder_ret = _AE_SEQ_OPEN _AE_SEQ_LET(_ae_eo1) (ba->sign) _AE_SEQ_NEXT bignum_bn_from_mag_checked(_ae_eo1, aether_slice_copy(mag), len) _AE_SEQ_CLOSE;
 #line 578 "std/bignum/module.ae"
                 /* deferred */ {
                     aether_unwind_forget_tok(_ae_dt14, (const void*)_ae_dfc14);
@@ -2962,7 +2962,7 @@ if (c > 0) {
 aether_slice_release((AetherSlice*)&(mag));
                 }
 #line 578 "std/bignum/module.ae"
-                return _builder_ret;
+                return _ae_builder_ret;
             }
             /* deferred */ {
                 aether_unwind_forget_tok(_ae_dt14, (const void*)_ae_dfc14);
@@ -2972,15 +2972,15 @@ aether_slice_release((AetherSlice*)&(mag));
         }
     }
 #line 580 "std/bignum/module.ae"
-    _tuple_AetherSlice_int _tup2 = bignum_mag_sub(bb->mag, bb->len, ba->mag, ba->len);
-    AetherSlice mag = _tup2._0;
-    int len = _tup2._1;
+    _tuple_AetherSlice_int _ae_tup2 = bignum_mag_sub(bb->mag, bb->len, ba->mag, ba->len);
+    AetherSlice mag = _ae_tup2._0;
+    int len = _ae_tup2._1;
     void* _ae_dfc15[1] = { (void*)&mag }; int _ae_dt15 = aether_unwind_track((const void*)_ae_dfc15, _ae_defer_15);
     (void)_ae_dt15;
-_AE_C11_ONLY(int _eo2;) 
+_AE_C11_ONLY(int _ae_eo2;) 
 #line 581 "std/bignum/module.ae"
     {
-        void* _builder_ret = _AE_SEQ_OPEN _AE_SEQ_LET(_eo2) (bb->sign) _AE_SEQ_NEXT bignum_bn_from_mag_checked(_eo2, aether_slice_copy(mag), len) _AE_SEQ_CLOSE;
+        void* _ae_builder_ret = _AE_SEQ_OPEN _AE_SEQ_LET(_ae_eo2) (bb->sign) _AE_SEQ_NEXT bignum_bn_from_mag_checked(_ae_eo2, aether_slice_copy(mag), len) _AE_SEQ_CLOSE;
 #line 581 "std/bignum/module.ae"
         /* deferred */ {
             aether_unwind_forget_tok(_ae_dt15, (const void*)_ae_dfc15);
@@ -2988,7 +2988,7 @@ _AE_C11_ONLY(int _eo2;)
 aether_slice_release((AetherSlice*)&(mag));
         }
 #line 581 "std/bignum/module.ae"
-        return _builder_ret;
+        return _ae_builder_ret;
     }
     /* deferred */ {
         aether_unwind_forget_tok(_ae_dt15, (const void*)_ae_dfc15);
@@ -3006,10 +3006,10 @@ if (bb->sign == 0) {
         {
 #line 587 "std/bignum/module.ae"
             {
-                void* _builder_ret = bignum_clone(a);
+                void* _ae_builder_ret = bignum_clone(a);
 #line 587 "std/bignum/module.ae"
 #line 587 "std/bignum/module.ae"
-                return _builder_ret;
+                return _ae_builder_ret;
             }
         }
     }
@@ -3020,26 +3020,26 @@ if (ba->sign == 0) {
         {
 #line 592 "std/bignum/module.ae"
             {
-                void* _builder_ret = bignum_negate(b);
+                void* _ae_builder_ret = bignum_negate(b);
 #line 592 "std/bignum/module.ae"
 #line 592 "std/bignum/module.ae"
-                return _builder_ret;
+                return _ae_builder_ret;
             }
         }
     }
-_AE_C11_ONLY(int _eo3;) 
+_AE_C11_ONLY(int _ae_eo3;) 
 #line 594 "std/bignum/module.ae"
 if (ba->sign != bb->sign) {
         {
 #line 596 "std/bignum/module.ae"
-            _tuple_AetherSlice_int _tup3 = bignum_mag_add(ba->mag, ba->len, bb->mag, bb->len);
-            AetherSlice mag = _tup3._0;
-            int len = _tup3._1;
+            _tuple_AetherSlice_int _ae_tup3 = bignum_mag_add(ba->mag, ba->len, bb->mag, bb->len);
+            AetherSlice mag = _ae_tup3._0;
+            int len = _ae_tup3._1;
             void* _ae_dfc16[1] = { (void*)&mag }; int _ae_dt16 = aether_unwind_track((const void*)_ae_dfc16, _ae_defer_16);
             (void)_ae_dt16;
 #line 597 "std/bignum/module.ae"
             {
-                void* _builder_ret = _AE_SEQ_OPEN _AE_SEQ_LET(_eo3) (ba->sign) _AE_SEQ_NEXT bignum_bn_from_mag_checked(_eo3, aether_slice_copy(mag), len) _AE_SEQ_CLOSE;
+                void* _ae_builder_ret = _AE_SEQ_OPEN _AE_SEQ_LET(_ae_eo3) (ba->sign) _AE_SEQ_NEXT bignum_bn_from_mag_checked(_ae_eo3, aether_slice_copy(mag), len) _AE_SEQ_CLOSE;
 #line 597 "std/bignum/module.ae"
                 /* deferred */ {
                     aether_unwind_forget_tok(_ae_dt16, (const void*)_ae_dfc16);
@@ -3047,7 +3047,7 @@ if (ba->sign != bb->sign) {
 aether_slice_release((AetherSlice*)&(mag));
                 }
 #line 597 "std/bignum/module.ae"
-                return _builder_ret;
+                return _ae_builder_ret;
             }
             /* deferred */ {
                 aether_unwind_forget_tok(_ae_dt16, (const void*)_ae_dfc16);
@@ -3063,26 +3063,26 @@ if (c == 0) {
         {
 #line 602 "std/bignum/module.ae"
             {
-                void* _builder_ret = bignum_bn_zero();
+                void* _ae_builder_ret = bignum_bn_zero();
 #line 602 "std/bignum/module.ae"
 #line 602 "std/bignum/module.ae"
-                return _builder_ret;
+                return _ae_builder_ret;
             }
         }
     }
-_AE_C11_ONLY(int _eo4;) 
+_AE_C11_ONLY(int _ae_eo4;) 
 #line 604 "std/bignum/module.ae"
 if (c > 0) {
         {
 #line 605 "std/bignum/module.ae"
-            _tuple_AetherSlice_int _tup4 = bignum_mag_sub(ba->mag, ba->len, bb->mag, bb->len);
-            AetherSlice mag = _tup4._0;
-            int len = _tup4._1;
+            _tuple_AetherSlice_int _ae_tup4 = bignum_mag_sub(ba->mag, ba->len, bb->mag, bb->len);
+            AetherSlice mag = _ae_tup4._0;
+            int len = _ae_tup4._1;
             void* _ae_dfc17[1] = { (void*)&mag }; int _ae_dt17 = aether_unwind_track((const void*)_ae_dfc17, _ae_defer_17);
             (void)_ae_dt17;
 #line 606 "std/bignum/module.ae"
             {
-                void* _builder_ret = _AE_SEQ_OPEN _AE_SEQ_LET(_eo4) (ba->sign) _AE_SEQ_NEXT bignum_bn_from_mag_checked(_eo4, aether_slice_copy(mag), len) _AE_SEQ_CLOSE;
+                void* _ae_builder_ret = _AE_SEQ_OPEN _AE_SEQ_LET(_ae_eo4) (ba->sign) _AE_SEQ_NEXT bignum_bn_from_mag_checked(_ae_eo4, aether_slice_copy(mag), len) _AE_SEQ_CLOSE;
 #line 606 "std/bignum/module.ae"
                 /* deferred */ {
                     aether_unwind_forget_tok(_ae_dt17, (const void*)_ae_dfc17);
@@ -3090,7 +3090,7 @@ if (c > 0) {
 aether_slice_release((AetherSlice*)&(mag));
                 }
 #line 606 "std/bignum/module.ae"
-                return _builder_ret;
+                return _ae_builder_ret;
             }
             /* deferred */ {
                 aether_unwind_forget_tok(_ae_dt17, (const void*)_ae_dfc17);
@@ -3100,15 +3100,15 @@ aether_slice_release((AetherSlice*)&(mag));
         }
     }
 #line 608 "std/bignum/module.ae"
-    _tuple_AetherSlice_int _tup5 = bignum_mag_sub(bb->mag, bb->len, ba->mag, ba->len);
-    AetherSlice mag = _tup5._0;
-    int len = _tup5._1;
+    _tuple_AetherSlice_int _ae_tup5 = bignum_mag_sub(bb->mag, bb->len, ba->mag, ba->len);
+    AetherSlice mag = _ae_tup5._0;
+    int len = _ae_tup5._1;
     void* _ae_dfc18[1] = { (void*)&mag }; int _ae_dt18 = aether_unwind_track((const void*)_ae_dfc18, _ae_defer_18);
     (void)_ae_dt18;
-_AE_C11_ONLY(int _eo5;) 
+_AE_C11_ONLY(int _ae_eo5;) 
 #line 609 "std/bignum/module.ae"
     {
-        void* _builder_ret = _AE_SEQ_OPEN _AE_SEQ_LET(_eo5) ((-(ba->sign))) _AE_SEQ_NEXT bignum_bn_from_mag_checked(_eo5, aether_slice_copy(mag), len) _AE_SEQ_CLOSE;
+        void* _ae_builder_ret = _AE_SEQ_OPEN _AE_SEQ_LET(_ae_eo5) ((-(ba->sign))) _AE_SEQ_NEXT bignum_bn_from_mag_checked(_ae_eo5, aether_slice_copy(mag), len) _AE_SEQ_CLOSE;
 #line 609 "std/bignum/module.ae"
         /* deferred */ {
             aether_unwind_forget_tok(_ae_dt18, (const void*)_ae_dfc18);
@@ -3116,7 +3116,7 @@ _AE_C11_ONLY(int _eo5;)
 aether_slice_release((AetherSlice*)&(mag));
         }
 #line 609 "std/bignum/module.ae"
-        return _builder_ret;
+        return _ae_builder_ret;
     }
     /* deferred */ {
         aether_unwind_forget_tok(_ae_dt18, (const void*)_ae_dfc18);
@@ -3134,20 +3134,20 @@ if (bn->sign == 0) {
         {
 #line 615 "std/bignum/module.ae"
             {
-                void* _builder_ret = bignum_bn_zero();
+                void* _ae_builder_ret = bignum_bn_zero();
 #line 615 "std/bignum/module.ae"
 #line 615 "std/bignum/module.ae"
-                return _builder_ret;
+                return _ae_builder_ret;
             }
         }
     }
-_AE_C11_ONLY(int _eo6;) _AE_C11_ONLY(AetherSlice _eo7;) 
+_AE_C11_ONLY(int _ae_eo6;) _AE_C11_ONLY(AetherSlice _ae_eo7;) 
 #line 617 "std/bignum/module.ae"
     {
-        void* _builder_ret = _AE_SEQ_OPEN _AE_SEQ_LET(_eo6) ((-(bn->sign))) _AE_SEQ_NEXT _AE_SEQ_LET(_eo7) (bignum_mag_clone(bn->mag, bn->len)) _AE_SEQ_NEXT bignum_bn_alloc(_eo6, _eo7, bn->len) _AE_SEQ_CLOSE;
+        void* _ae_builder_ret = _AE_SEQ_OPEN _AE_SEQ_LET(_ae_eo6) ((-(bn->sign))) _AE_SEQ_NEXT _AE_SEQ_LET(_ae_eo7) (bignum_mag_clone(bn->mag, bn->len)) _AE_SEQ_NEXT bignum_bn_alloc(_ae_eo6, _ae_eo7, bn->len) _AE_SEQ_CLOSE;
 #line 617 "std/bignum/module.ae"
 #line 617 "std/bignum/module.ae"
-        return _builder_ret;
+        return _ae_builder_ret;
     }
 }
 
@@ -3160,19 +3160,19 @@ if (bn->sign >= 0) {
         {
 #line 623 "std/bignum/module.ae"
             {
-                void* _builder_ret = bignum_clone(n);
+                void* _ae_builder_ret = bignum_clone(n);
 #line 623 "std/bignum/module.ae"
 #line 623 "std/bignum/module.ae"
-                return _builder_ret;
+                return _ae_builder_ret;
             }
         }
     }
 #line 625 "std/bignum/module.ae"
     {
-        void* _builder_ret = bignum_negate(n);
+        void* _ae_builder_ret = bignum_negate(n);
 #line 625 "std/bignum/module.ae"
 #line 625 "std/bignum/module.ae"
-        return _builder_ret;
+        return _ae_builder_ret;
     }
 }
 
@@ -3185,20 +3185,20 @@ if (bn->sign == 0) {
         {
 #line 632 "std/bignum/module.ae"
             {
-                void* _builder_ret = bignum_bn_zero();
+                void* _ae_builder_ret = bignum_bn_zero();
 #line 632 "std/bignum/module.ae"
 #line 632 "std/bignum/module.ae"
-                return _builder_ret;
+                return _ae_builder_ret;
             }
         }
     }
-_AE_C11_ONLY(int _eo8;) _AE_C11_ONLY(AetherSlice _eo9;) 
+_AE_C11_ONLY(int _ae_eo8;) _AE_C11_ONLY(AetherSlice _ae_eo9;) 
 #line 634 "std/bignum/module.ae"
     {
-        void* _builder_ret = _AE_SEQ_OPEN _AE_SEQ_LET(_eo8) (bn->sign) _AE_SEQ_NEXT _AE_SEQ_LET(_eo9) (bignum_mag_clone(bn->mag, bn->len)) _AE_SEQ_NEXT bignum_bn_alloc(_eo8, _eo9, bn->len) _AE_SEQ_CLOSE;
+        void* _ae_builder_ret = _AE_SEQ_OPEN _AE_SEQ_LET(_ae_eo8) (bn->sign) _AE_SEQ_NEXT _AE_SEQ_LET(_ae_eo9) (bignum_mag_clone(bn->mag, bn->len)) _AE_SEQ_NEXT bignum_bn_alloc(_ae_eo8, _ae_eo9, bn->len) _AE_SEQ_CLOSE;
 #line 634 "std/bignum/module.ae"
 #line 634 "std/bignum/module.ae"
-        return _builder_ret;
+        return _ae_builder_ret;
     }
 }
 
@@ -3305,10 +3305,10 @@ if (xbase >= 0) {
 static inline AETHER_MAYBE_UNUSED int bignum_karatsuba_threshold(void) {
 #line 681 "std/bignum/module.ae"
     {
-        int _builder_ret = 40;
+        int _ae_builder_ret = 40;
 #line 681 "std/bignum/module.ae"
 #line 681 "std/bignum/module.ae"
-        return _builder_ret;
+        return _ae_builder_ret;
     }
 }
 
@@ -3331,7 +3331,7 @@ i = (i + 1);
     }
 #line 693 "std/bignum/module.ae"
     {
-        AetherSlice _builder_ret = aether_slice_take((AetherSlice*)&(out));
+        AetherSlice _ae_builder_ret = aether_slice_take((AetherSlice*)&(out));
 #line 693 "std/bignum/module.ae"
         /* deferred */ {
             aether_unwind_forget_tok(_ae_dt19, (const void*)_ae_dfc19);
@@ -3339,7 +3339,7 @@ i = (i + 1);
 aether_slice_release((AetherSlice*)&(out));
         }
 #line 693 "std/bignum/module.ae"
-        return _builder_ret;
+        return _ae_builder_ret;
     }
     /* deferred */ {
         aether_unwind_forget_tok(_ae_dt19, (const void*)_ae_dfc19);
@@ -3368,7 +3368,7 @@ i = (i + 1);
     }
 #line 693 "std/bignum/module.ae"
     {
-        AetherSlice _builder_ret = aether_slice_take((AetherSlice*)&(out));
+        AetherSlice _ae_builder_ret = aether_slice_take((AetherSlice*)&(out));
 #line 693 "std/bignum/module.ae"
         /* deferred */ {
             aether_unwind_forget_tok(_ae_dt20, (const void*)_ae_dfc20);
@@ -3376,7 +3376,7 @@ i = (i + 1);
 aether_slice_release((AetherSlice*)&(out));
         }
 #line 693 "std/bignum/module.ae"
-        return _builder_ret;
+        return _ae_builder_ret;
     }
     /* deferred */ {
         aether_unwind_forget_tok(_ae_dt20, (const void*)_ae_dfc20);
@@ -3404,7 +3404,7 @@ i = (i + 1);
     }
 #line 705 "std/bignum/module.ae"
     {
-        AetherSlice _builder_ret = aether_slice_take((AetherSlice*)&(out));
+        AetherSlice _ae_builder_ret = aether_slice_take((AetherSlice*)&(out));
 #line 705 "std/bignum/module.ae"
         /* deferred */ {
             aether_unwind_forget_tok(_ae_dt21, (const void*)_ae_dfc21);
@@ -3412,7 +3412,7 @@ i = (i + 1);
 aether_slice_release((AetherSlice*)&(out));
         }
 #line 705 "std/bignum/module.ae"
-        return _builder_ret;
+        return _ae_builder_ret;
     }
     /* deferred */ {
         aether_unwind_forget_tok(_ae_dt21, (const void*)_ae_dfc21);
@@ -3441,7 +3441,7 @@ i = (i + 1);
     }
 #line 705 "std/bignum/module.ae"
     {
-        AetherSlice _builder_ret = aether_slice_take((AetherSlice*)&(out));
+        AetherSlice _ae_builder_ret = aether_slice_take((AetherSlice*)&(out));
 #line 705 "std/bignum/module.ae"
         /* deferred */ {
             aether_unwind_forget_tok(_ae_dt22, (const void*)_ae_dfc22);
@@ -3449,7 +3449,7 @@ i = (i + 1);
 aether_slice_release((AetherSlice*)&(out));
         }
 #line 705 "std/bignum/module.ae"
-        return _builder_ret;
+        return _ae_builder_ret;
     }
     /* deferred */ {
         aether_unwind_forget_tok(_ae_dt22, (const void*)_ae_dfc22);
@@ -3465,10 +3465,10 @@ if (i < 0) {
         {
 #line 711 "std/bignum/module.ae"
             {
-                int64_t _builder_ret = 0;
+                int64_t _ae_builder_ret = 0;
 #line 711 "std/bignum/module.ae"
 #line 711 "std/bignum/module.ae"
-                return _builder_ret;
+                return _ae_builder_ret;
             }
         }
     }
@@ -3477,19 +3477,19 @@ if (i >= alen) {
         {
 #line 714 "std/bignum/module.ae"
             {
-                int64_t _builder_ret = 0;
+                int64_t _ae_builder_ret = 0;
 #line 714 "std/bignum/module.ae"
 #line 714 "std/bignum/module.ae"
-                return _builder_ret;
+                return _ae_builder_ret;
             }
         }
     }
 #line 716 "std/bignum/module.ae"
     {
-        int64_t _builder_ret = ((int64_t)(*(int*)aether_slice_view_at(a, (int64_t)(i), sizeof(int))) & 0xFFFFFFFF);
+        int64_t _ae_builder_ret = ((int64_t)(*(int*)aether_slice_view_at(a, (int64_t)(i), sizeof(int))) & 0xFFFFFFFF);
 #line 716 "std/bignum/module.ae"
 #line 716 "std/bignum/module.ae"
-        return _builder_ret;
+        return _ae_builder_ret;
     }
 }
 
@@ -3501,10 +3501,10 @@ if (i < 0) {
         {
 #line 711 "std/bignum/module.ae"
             {
-                int64_t _builder_ret = 0;
+                int64_t _ae_builder_ret = 0;
 #line 711 "std/bignum/module.ae"
 #line 711 "std/bignum/module.ae"
-                return _builder_ret;
+                return _ae_builder_ret;
             }
         }
     }
@@ -3513,19 +3513,19 @@ if (i >= alen) {
         {
 #line 714 "std/bignum/module.ae"
             {
-                int64_t _builder_ret = 0;
+                int64_t _ae_builder_ret = 0;
 #line 714 "std/bignum/module.ae"
 #line 714 "std/bignum/module.ae"
-                return _builder_ret;
+                return _ae_builder_ret;
             }
         }
     }
 #line 716 "std/bignum/module.ae"
     {
-        int64_t _builder_ret = ((int64_t)(*(int*)aether_slice_at(a, (int64_t)(i), sizeof(int), "std/bignum/module.ae", 716)) & 0xFFFFFFFF);
+        int64_t _ae_builder_ret = ((int64_t)(*(int*)aether_slice_at(a, (int64_t)(i), sizeof(int), "std/bignum/module.ae", 716)) & 0xFFFFFFFF);
 #line 716 "std/bignum/module.ae"
 #line 716 "std/bignum/module.ae"
-        return _builder_ret;
+        return _ae_builder_ret;
     }
 }
 
@@ -3575,7 +3575,7 @@ i = (i + 1);
     }
 #line 738 "std/bignum/module.ae"
     {
-        AetherSlice _builder_ret = aether_slice_take((AetherSlice*)&(res));
+        AetherSlice _ae_builder_ret = aether_slice_take((AetherSlice*)&(res));
 #line 738 "std/bignum/module.ae"
         /* deferred */ {
             aether_unwind_forget_tok(_ae_dt23, (const void*)_ae_dfc23);
@@ -3583,7 +3583,7 @@ i = (i + 1);
 aether_slice_release((AetherSlice*)&(res));
         }
 #line 738 "std/bignum/module.ae"
-        return _builder_ret;
+        return _ae_builder_ret;
     }
     /* deferred */ {
         aether_unwind_forget_tok(_ae_dt23, (const void*)_ae_dfc23);
@@ -3634,10 +3634,10 @@ k = (k + 1);
     }
 #line 762 "std/bignum/module.ae"
     {
-        int64_t _builder_ret = carry;
+        int64_t _ae_builder_ret = carry;
 #line 762 "std/bignum/module.ae"
 #line 762 "std/bignum/module.ae"
-        return _builder_ret;
+        return _ae_builder_ret;
     }
 }
 
@@ -3684,10 +3684,10 @@ k = (k + 1);
     }
 #line 762 "std/bignum/module.ae"
     {
-        int64_t _builder_ret = carry;
+        int64_t _ae_builder_ret = carry;
 #line 762 "std/bignum/module.ae"
 #line 762 "std/bignum/module.ae"
-        return _builder_ret;
+        return _ae_builder_ret;
     }
 }
 
@@ -3707,10 +3707,10 @@ if (nmin < bignum_karatsuba_threshold()) {
         {
 #line 773 "std/bignum/module.ae"
             {
-                AetherSlice _builder_ret = bignum_le_schoolbook(x, xn, y, yn);
+                AetherSlice _ae_builder_ret = bignum_le_schoolbook(x, xn, y, yn);
 #line 773 "std/bignum/module.ae"
 #line 773 "std/bignum/module.ae"
-                return _builder_ret;
+                return _ae_builder_ret;
             }
         }
     }
@@ -3911,7 +3911,7 @@ aether_slice_free(aether_slice_take((AetherSlice*)&(z1)), "std/bignum/module.ae"
 aether_slice_free(aether_slice_take((AetherSlice*)&(z2)), "std/bignum/module.ae", 872);
 #line 873 "std/bignum/module.ae"
     {
-        AetherSlice _builder_ret = aether_slice_copy(res);
+        AetherSlice _ae_builder_ret = aether_slice_copy(res);
 #line 873 "std/bignum/module.ae"
         /* deferred */ {
             aether_unwind_forget_tok(_ae_dt33, (const void*)_ae_dfc33);
@@ -3964,7 +3964,7 @@ aether_slice_release((AetherSlice*)&(yl));
 aether_slice_release((AetherSlice*)&(xl));
         }
 #line 873 "std/bignum/module.ae"
-        return _builder_ret;
+        return _ae_builder_ret;
     }
     /* deferred */ {
         aether_unwind_forget_tok(_ae_dt33, (const void*)_ae_dfc33);
@@ -4035,10 +4035,10 @@ if (nmin < bignum_karatsuba_threshold()) {
         {
 #line 773 "std/bignum/module.ae"
             {
-                AetherSlice _builder_ret = bignum_le_schoolbook(x, xn, y, yn);
+                AetherSlice _ae_builder_ret = bignum_le_schoolbook(x, xn, y, yn);
 #line 773 "std/bignum/module.ae"
 #line 773 "std/bignum/module.ae"
-                return _builder_ret;
+                return _ae_builder_ret;
             }
         }
     }
@@ -4239,7 +4239,7 @@ aether_slice_free(aether_slice_take((AetherSlice*)&(z1)), "std/bignum/module.ae"
 aether_slice_free(aether_slice_take((AetherSlice*)&(z2)), "std/bignum/module.ae", 872);
 #line 873 "std/bignum/module.ae"
     {
-        AetherSlice _builder_ret = aether_slice_copy(res);
+        AetherSlice _ae_builder_ret = aether_slice_copy(res);
 #line 873 "std/bignum/module.ae"
         /* deferred */ {
             aether_unwind_forget_tok(_ae_dt43, (const void*)_ae_dfc43);
@@ -4292,7 +4292,7 @@ aether_slice_release((AetherSlice*)&(yl));
 aether_slice_release((AetherSlice*)&(xl));
         }
 #line 873 "std/bignum/module.ae"
-        return _builder_ret;
+        return _ae_builder_ret;
     }
     /* deferred */ {
         aether_unwind_forget_tok(_ae_dt43, (const void*)_ae_dfc43);
@@ -4358,10 +4358,10 @@ k = (k - 1);
     }
 #line 882 "std/bignum/module.ae"
     {
-        int _builder_ret = k;
+        int _ae_builder_ret = k;
 #line 882 "std/bignum/module.ae"
 #line 882 "std/bignum/module.ae"
-        return _builder_ret;
+        return _ae_builder_ret;
     }
 }
 
@@ -4378,10 +4378,10 @@ k = (k - 1);
     }
 #line 882 "std/bignum/module.ae"
     {
-        int _builder_ret = k;
+        int _ae_builder_ret = k;
 #line 882 "std/bignum/module.ae"
 #line 882 "std/bignum/module.ae"
-        return _builder_ret;
+        return _ae_builder_ret;
     }
 }
 
@@ -4392,10 +4392,10 @@ if (xn == 0) {
         {
 #line 890 "std/bignum/module.ae"
             {
-                AetherSlice _builder_ret = aether_slice_alloc((int64_t)(yn), sizeof(int), NULL);
+                AetherSlice _ae_builder_ret = aether_slice_alloc((int64_t)(yn), sizeof(int), NULL);
 #line 890 "std/bignum/module.ae"
 #line 890 "std/bignum/module.ae"
-                return _builder_ret;
+                return _ae_builder_ret;
             }
         }
     }
@@ -4404,19 +4404,19 @@ if (yn == 0) {
         {
 #line 893 "std/bignum/module.ae"
             {
-                AetherSlice _builder_ret = aether_slice_alloc((int64_t)(xn), sizeof(int), NULL);
+                AetherSlice _ae_builder_ret = aether_slice_alloc((int64_t)(xn), sizeof(int), NULL);
 #line 893 "std/bignum/module.ae"
 #line 893 "std/bignum/module.ae"
-                return _builder_ret;
+                return _ae_builder_ret;
             }
         }
     }
 #line 895 "std/bignum/module.ae"
     {
-        AetherSlice _builder_ret = bignum_le_karatsuba(x, xn, y, yn);
+        AetherSlice _ae_builder_ret = bignum_le_karatsuba(x, xn, y, yn);
 #line 895 "std/bignum/module.ae"
 #line 895 "std/bignum/module.ae"
-        return _builder_ret;
+        return _ae_builder_ret;
     }
 }
 
@@ -4553,10 +4553,10 @@ k = (k + 1);
 static inline AETHER_MAYBE_UNUSED int bignum_toom3_threshold(void) {
 #line 949 "std/bignum/module.ae"
     {
-        int _builder_ret = 1500;
+        int _ae_builder_ret = 1500;
 #line 949 "std/bignum/module.ae"
 #line 949 "std/bignum/module.ae"
-        return _builder_ret;
+        return _ae_builder_ret;
     }
 }
 
@@ -4577,10 +4577,10 @@ bignum_free(ax);
 bignum_free(hi);
 #line 960 "std/bignum/module.ae"
     {
-        _tuple_ptr_ptr_ptr _builder_ret = (_tuple_ptr_ptr_ptr){x0, x1, x2};
+        _tuple_ptr_ptr_ptr _ae_builder_ret = (_tuple_ptr_ptr_ptr){x0, x1, x2};
 #line 960 "std/bignum/module.ae"
 #line 960 "std/bignum/module.ae"
-        return _builder_ret;
+        return _ae_builder_ret;
     }
 }
 
@@ -4604,10 +4604,10 @@ bignum_free(t);
 bignum_free(t2);
 #line 972 "std/bignum/module.ae"
     {
-        _tuple_ptr_ptr_ptr _builder_ret = (_tuple_ptr_ptr_ptr){v1, vm1, vm2};
+        _tuple_ptr_ptr_ptr _ae_builder_ret = (_tuple_ptr_ptr_ptr){v1, vm1, vm2};
 #line 972 "std/bignum/module.ae"
 #line 972 "std/bignum/module.ae"
-        return _builder_ret;
+        return _ae_builder_ret;
     }
 }
 
@@ -4629,25 +4629,25 @@ nmax = bb->len;
 #line 982 "std/bignum/module.ae"
 int k = ((nmax + 2) / 3);
 #line 983 "std/bignum/module.ae"
-    _tuple_ptr_ptr_ptr _tup6 = bignum_toom3_split(a, k);
-    void* a0 = _tup6._0;
-    void* a1 = _tup6._1;
-    void* a2 = _tup6._2;
+    _tuple_ptr_ptr_ptr _ae_tup6 = bignum_toom3_split(a, k);
+    void* a0 = _ae_tup6._0;
+    void* a1 = _ae_tup6._1;
+    void* a2 = _ae_tup6._2;
 #line 984 "std/bignum/module.ae"
-    _tuple_ptr_ptr_ptr _tup7 = bignum_toom3_split(b, k);
-    void* b0 = _tup7._0;
-    void* b1 = _tup7._1;
-    void* b2 = _tup7._2;
+    _tuple_ptr_ptr_ptr _ae_tup7 = bignum_toom3_split(b, k);
+    void* b0 = _ae_tup7._0;
+    void* b1 = _ae_tup7._1;
+    void* b2 = _ae_tup7._2;
 #line 985 "std/bignum/module.ae"
-    _tuple_ptr_ptr_ptr _tup8 = bignum_toom3_eval(a0, a1, a2);
-    void* a_1 = _tup8._0;
-    void* a_m1 = _tup8._1;
-    void* a_m2 = _tup8._2;
+    _tuple_ptr_ptr_ptr _ae_tup8 = bignum_toom3_eval(a0, a1, a2);
+    void* a_1 = _ae_tup8._0;
+    void* a_m1 = _ae_tup8._1;
+    void* a_m2 = _ae_tup8._2;
 #line 986 "std/bignum/module.ae"
-    _tuple_ptr_ptr_ptr _tup9 = bignum_toom3_eval(b0, b1, b2);
-    void* b_1 = _tup9._0;
-    void* b_m1 = _tup9._1;
-    void* b_m2 = _tup9._2;
+    _tuple_ptr_ptr_ptr _ae_tup9 = bignum_toom3_eval(b0, b1, b2);
+    void* b_1 = _ae_tup9._0;
+    void* b_m1 = _ae_tup9._1;
+    void* b_m2 = _ae_tup9._2;
 #line 987 "std/bignum/module.ae"
 void* r0 = bignum_multiply(a0, b0);
 #line 988 "std/bignum/module.ae"
@@ -4757,19 +4757,19 @@ void* neg = bignum_negate(res);
 bignum_free(res);
 #line 1031 "std/bignum/module.ae"
             {
-                void* _builder_ret = neg;
+                void* _ae_builder_ret = neg;
 #line 1031 "std/bignum/module.ae"
 #line 1031 "std/bignum/module.ae"
-                return _builder_ret;
+                return _ae_builder_ret;
             }
         }
     }
 #line 1033 "std/bignum/module.ae"
     {
-        void* _builder_ret = res;
+        void* _ae_builder_ret = res;
 #line 1033 "std/bignum/module.ae"
 #line 1033 "std/bignum/module.ae"
-        return _builder_ret;
+        return _ae_builder_ret;
     }
 }
 
@@ -4784,10 +4784,10 @@ if (ba->sign == 0) {
         {
 #line 1040 "std/bignum/module.ae"
             {
-                void* _builder_ret = bignum_bn_zero();
+                void* _ae_builder_ret = bignum_bn_zero();
 #line 1040 "std/bignum/module.ae"
 #line 1040 "std/bignum/module.ae"
-                return _builder_ret;
+                return _ae_builder_ret;
             }
         }
     }
@@ -4796,10 +4796,10 @@ if (bb->sign == 0) {
         {
 #line 1043 "std/bignum/module.ae"
             {
-                void* _builder_ret = bignum_bn_zero();
+                void* _ae_builder_ret = bignum_bn_zero();
 #line 1043 "std/bignum/module.ae"
 #line 1043 "std/bignum/module.ae"
-                return _builder_ret;
+                return _ae_builder_ret;
             }
         }
     }
@@ -4826,10 +4826,10 @@ if (nmin >= bignum_toom3_threshold()) {
         {
 #line 1057 "std/bignum/module.ae"
             {
-                void* _builder_ret = bignum_toom3_multiply(a, b);
+                void* _ae_builder_ret = bignum_toom3_multiply(a, b);
 #line 1057 "std/bignum/module.ae"
 #line 1057 "std/bignum/module.ae"
-                return _builder_ret;
+                return _ae_builder_ret;
             }
         }
     }
@@ -4864,7 +4864,7 @@ aether_slice_free(aether_slice_take((AetherSlice*)&(yle)), "std/bignum/module.ae
 aether_slice_free(aether_slice_take((AetherSlice*)&(zle)), "std/bignum/module.ae", 1065);
 #line 1066 "std/bignum/module.ae"
             {
-                void* _builder_ret = bignum_bn_from_mag_checked(rsign, aether_slice_take((AetherSlice*)&(res)), reslen);
+                void* _ae_builder_ret = bignum_bn_from_mag_checked(rsign, aether_slice_take((AetherSlice*)&(res)), reslen);
 #line 1066 "std/bignum/module.ae"
                 /* deferred */ {
                     aether_unwind_forget_tok(_ae_dt47, (const void*)_ae_dfc47);
@@ -4887,7 +4887,7 @@ aether_slice_release((AetherSlice*)&(yle));
 aether_slice_release((AetherSlice*)&(xle));
                 }
 #line 1066 "std/bignum/module.ae"
-                return _builder_ret;
+                return _ae_builder_ret;
             }
             /* deferred */ {
                 aether_unwind_forget_tok(_ae_dt47, (const void*)_ae_dfc47);
@@ -4922,7 +4922,7 @@ AetherSlice res = aether_slice_alloc((int64_t)(reslen), sizeof(int), NULL);
 bignum_mag_multiply(res, reslen, ba->mag, ba->len, bb->mag, bb->len);
 #line 1071 "std/bignum/module.ae"
     {
-        void* _builder_ret = bignum_bn_from_mag_checked(rsign, aether_slice_copy(res), reslen);
+        void* _ae_builder_ret = bignum_bn_from_mag_checked(rsign, aether_slice_copy(res), reslen);
 #line 1071 "std/bignum/module.ae"
         /* deferred */ {
             aether_unwind_forget_tok(_ae_dt48, (const void*)_ae_dfc48);
@@ -4930,7 +4930,7 @@ bignum_mag_multiply(res, reslen, ba->mag, ba->len, bb->mag, bb->len);
 aether_slice_release((AetherSlice*)&(res));
         }
 #line 1071 "std/bignum/module.ae"
-        return _builder_ret;
+        return _ae_builder_ret;
     }
     /* deferred */ {
         aether_unwind_forget_tok(_ae_dt48, (const void*)_ae_dfc48);
@@ -4943,10 +4943,10 @@ aether_slice_release((AetherSlice*)&(res));
 static AETHER_MAYBE_UNUSED int64_t bignum_ul__aether_view(AetherSlice a, int i) {
 #line 1102 "std/bignum/module.ae"
     {
-        int64_t _builder_ret = ((int64_t)(*(int*)aether_slice_view_at(a, (int64_t)(i), sizeof(int))) & 0xFFFFFFFF);
+        int64_t _ae_builder_ret = ((int64_t)(*(int*)aether_slice_view_at(a, (int64_t)(i), sizeof(int))) & 0xFFFFFFFF);
 #line 1102 "std/bignum/module.ae"
 #line 1102 "std/bignum/module.ae"
-        return _builder_ret;
+        return _ae_builder_ret;
     }
 }
 
@@ -4955,10 +4955,10 @@ static inline AETHER_MAYBE_UNUSED int64_t bignum_ul(AetherSlice a, int i) {
     if (a.len == AETHER_SLICE_UNBOUNDED) return bignum_ul__aether_view(a, i);
 #line 1102 "std/bignum/module.ae"
     {
-        int64_t _builder_ret = ((int64_t)(*(int*)aether_slice_at(a, (int64_t)(i), sizeof(int), "std/bignum/module.ae", 1102)) & 0xFFFFFFFF);
+        int64_t _ae_builder_ret = ((int64_t)(*(int*)aether_slice_at(a, (int64_t)(i), sizeof(int), "std/bignum/module.ae", 1102)) & 0xFFFFFFFF);
 #line 1102 "std/bignum/module.ae"
 #line 1102 "std/bignum/module.ae"
-        return _builder_ret;
+        return _ae_builder_ret;
     }
 }
 
@@ -4969,32 +4969,32 @@ if (bits_ucmp64(qhat, 4294967296) >= 0) {
         {
 #line 1110 "std/bignum/module.ae"
             {
-                int _builder_ret = 1;
+                int _ae_builder_ret = 1;
 #line 1110 "std/bignum/module.ae"
 #line 1110 "std/bignum/module.ae"
-                return _builder_ret;
+                return _ae_builder_ret;
             }
         }
     }
-_AE_C11_ONLY(int64_t _eo10;) 
+_AE_C11_ONLY(int64_t _ae_eo10;) 
 #line 1112 "std/bignum/module.ae"
-if (_AE_SEQ_OPEN _AE_SEQ_LET(_eo10) (bits_wrapping_mul64(qhat, vnext)) _AE_SEQ_NEXT bits_ucmp64(_eo10, bignum_join(rhat, next)) _AE_SEQ_CLOSE > 0) {
+if (_AE_SEQ_OPEN _AE_SEQ_LET(_ae_eo10) (bits_wrapping_mul64(qhat, vnext)) _AE_SEQ_NEXT bits_ucmp64(_ae_eo10, bignum_join(rhat, next)) _AE_SEQ_CLOSE > 0) {
         {
 #line 1113 "std/bignum/module.ae"
             {
-                int _builder_ret = 1;
+                int _ae_builder_ret = 1;
 #line 1113 "std/bignum/module.ae"
 #line 1113 "std/bignum/module.ae"
-                return _builder_ret;
+                return _ae_builder_ret;
             }
         }
     }
 #line 1115 "std/bignum/module.ae"
     {
-        int _builder_ret = 0;
+        int _ae_builder_ret = 0;
 #line 1115 "std/bignum/module.ae"
 #line 1115 "std/bignum/module.ae"
-        return _builder_ret;
+        return _ae_builder_ret;
     }
 }
 
@@ -5002,10 +5002,10 @@ if (_AE_SEQ_OPEN _AE_SEQ_LET(_eo10) (bits_wrapping_mul64(qhat, vnext)) _AE_SEQ_N
 static inline AETHER_MAYBE_UNUSED int64_t bignum_join(int64_t hi, int64_t lo) {
 #line 1122 "std/bignum/module.ae"
     {
-        int64_t _builder_ret = (bits_wrapping_mul64(hi, 4294967296) | lo);
+        int64_t _ae_builder_ret = (bits_wrapping_mul64(hi, 4294967296) | lo);
 #line 1122 "std/bignum/module.ae"
 #line 1122 "std/bignum/module.ae"
-        return _builder_ret;
+        return _ae_builder_ret;
     }
 }
 
@@ -5041,7 +5041,7 @@ AetherSlice r = aether_slice_alloc((int64_t)(n), sizeof(int), NULL);
 int64_t b = 4294967296;
 #line 1138 "std/bignum/module.ae"
 int64_t mask = 0xFFFFFFFF;
-_AE_C11_ONLY(int64_t _eo11;) _AE_C11_ONLY(int64_t _eo12;) _AE_C11_ONLY(int64_t _eo13;) 
+_AE_C11_ONLY(int64_t _ae_eo11;) _AE_C11_ONLY(int64_t _ae_eo12;) _AE_C11_ONLY(int64_t _ae_eo13;) 
 #line 1140 "std/bignum/module.ae"
     int j = 0;
 if (n == 1) {
@@ -5083,7 +5083,7 @@ int i = (n - 1);
 while (i > 0) {
                 {
 #line 1162 "std/bignum/module.ae"
-((*(int*)aether_slice_at_w(vn, (int64_t)(i), sizeof(int), "std/bignum/module.ae", 1162)) = (_AE_SEQ_OPEN _AE_SEQ_LET(_eo11) (((int64_t)(((uint64_t)(bignum_ul(v, i))) << ((sh) & 63)))) _AE_SEQ_NEXT (_eo11 | bits_lsr64(bignum_ul(v, (i - 1)), (32 - sh))) _AE_SEQ_CLOSE & mask));
+((*(int*)aether_slice_at_w(vn, (int64_t)(i), sizeof(int), "std/bignum/module.ae", 1162)) = (_AE_SEQ_OPEN _AE_SEQ_LET(_ae_eo11) (((int64_t)(((uint64_t)(bignum_ul(v, i))) << ((sh) & 63)))) _AE_SEQ_NEXT (_ae_eo11 | bits_lsr64(bignum_ul(v, (i - 1)), (32 - sh))) _AE_SEQ_CLOSE & mask));
 #line 1163 "std/bignum/module.ae"
 i = (i - 1);
                 }
@@ -5102,7 +5102,7 @@ i = (m - 1);
 while (i > 0) {
                 {
 #line 1170 "std/bignum/module.ae"
-((*(int*)aether_slice_at_w(un, (int64_t)(i), sizeof(int), "std/bignum/module.ae", 1170)) = (_AE_SEQ_OPEN _AE_SEQ_LET(_eo12) (((int64_t)(((uint64_t)(bignum_ul(u, i))) << ((sh) & 63)))) _AE_SEQ_NEXT (_eo12 | bits_lsr64(bignum_ul(u, (i - 1)), (32 - sh))) _AE_SEQ_CLOSE & mask));
+((*(int*)aether_slice_at_w(un, (int64_t)(i), sizeof(int), "std/bignum/module.ae", 1170)) = (_AE_SEQ_OPEN _AE_SEQ_LET(_ae_eo12) (((int64_t)(((uint64_t)(bignum_ul(u, i))) << ((sh) & 63)))) _AE_SEQ_NEXT (_ae_eo12 | bits_lsr64(bignum_ul(u, (i - 1)), (32 - sh))) _AE_SEQ_CLOSE & mask));
 #line 1171 "std/bignum/module.ae"
 i = (i - 1);
                 }
@@ -5206,7 +5206,7 @@ i = 0;
 while (i < (n - 1)) {
                 {
 #line 1229 "std/bignum/module.ae"
-((*(int*)aether_slice_at_w(r, (int64_t)(i), sizeof(int), "std/bignum/module.ae", 1229)) = _AE_SEQ_OPEN _AE_SEQ_LET(_eo13) (bits_lsr64(bignum_ul(un, i), sh)) _AE_SEQ_NEXT (_eo13 | ((int64_t)(((uint64_t)((bignum_ul(un, (i + 1)) & low))) << ((((int64_t)32 - (int64_t)sh)) & 63)))) _AE_SEQ_CLOSE);
+((*(int*)aether_slice_at_w(r, (int64_t)(i), sizeof(int), "std/bignum/module.ae", 1229)) = _AE_SEQ_OPEN _AE_SEQ_LET(_ae_eo13) (bits_lsr64(bignum_ul(un, i), sh)) _AE_SEQ_NEXT (_ae_eo13 | ((int64_t)(((uint64_t)((bignum_ul(un, (i + 1)) & low))) << ((((int64_t)32 - (int64_t)sh)) & 63)))) _AE_SEQ_CLOSE);
 #line 1230 "std/bignum/module.ae"
 i = (i + 1);
                 }
@@ -5249,7 +5249,7 @@ aether_slice_free(aether_slice_take((AetherSlice*)&(q)), "std/bignum/module.ae",
 aether_slice_free(aether_slice_take((AetherSlice*)&(r)), "std/bignum/module.ae", 1241);
 #line 1242 "std/bignum/module.ae"
     {
-        _AE_AUTO(bignum_BN*) _eo14 = (bignum_bn_from_mag_checked(1, aether_slice_take((AetherSlice*)&(qbe)), qlen)); _tuple_ptr_ptr _builder_ret = (_tuple_ptr_ptr){_eo14, bignum_bn_from_mag_checked(1, aether_slice_take((AetherSlice*)&(rbe)), n)};
+        _AE_AUTO(bignum_BN*) _ae_eo14 = (bignum_bn_from_mag_checked(1, aether_slice_take((AetherSlice*)&(qbe)), qlen)); _tuple_ptr_ptr _ae_builder_ret = (_tuple_ptr_ptr){_ae_eo14, bignum_bn_from_mag_checked(1, aether_slice_take((AetherSlice*)&(rbe)), n)};
 #line 1242 "std/bignum/module.ae"
         /* deferred */ {
             aether_unwind_forget_tok(_ae_dt56, (const void*)_ae_dfc56);
@@ -5282,7 +5282,7 @@ aether_slice_release((AetherSlice*)&(v));
 aether_slice_release((AetherSlice*)&(u));
         }
 #line 1242 "std/bignum/module.ae"
-        return _builder_ret;
+        return _ae_builder_ret;
     }
     /* deferred */ {
         aether_unwind_forget_tok(_ae_dt56, (const void*)_ae_dfc56);
@@ -5325,10 +5325,10 @@ if (bb->sign == 0) {
         {
 #line 1248 "std/bignum/module.ae"
             {
-                void* _builder_ret = bignum_bn_zero();
+                void* _ae_builder_ret = bignum_bn_zero();
 #line 1248 "std/bignum/module.ae"
 #line 1248 "std/bignum/module.ae"
-                return _builder_ret;
+                return _ae_builder_ret;
             }
         }
     }
@@ -5339,10 +5339,10 @@ if (ba->sign == 0) {
         {
 #line 1252 "std/bignum/module.ae"
             {
-                void* _builder_ret = bignum_bn_zero();
+                void* _ae_builder_ret = bignum_bn_zero();
 #line 1252 "std/bignum/module.ae"
 #line 1252 "std/bignum/module.ae"
-                return _builder_ret;
+                return _ae_builder_ret;
             }
         }
     }
@@ -5351,17 +5351,17 @@ if (bignum_compare_mag(ba->mag, ba->len, bb->mag, bb->len) < 0) {
         {
 #line 1255 "std/bignum/module.ae"
             {
-                void* _builder_ret = bignum_bn_zero();
+                void* _ae_builder_ret = bignum_bn_zero();
 #line 1255 "std/bignum/module.ae"
 #line 1255 "std/bignum/module.ae"
-                return _builder_ret;
+                return _ae_builder_ret;
             }
         }
     }
 #line 1257 "std/bignum/module.ae"
-    _tuple_ptr_ptr _tup10 = bignum_mag_divmod_bn(ba->mag, ba->len, bb->mag, bb->len);
-    void* q = _tup10._0;
-    void* r = _tup10._1;
+    _tuple_ptr_ptr _ae_tup10 = bignum_mag_divmod_bn(ba->mag, ba->len, bb->mag, bb->len);
+    void* q = _ae_tup10._0;
+    void* r = _ae_tup10._1;
 #line 1258 "std/bignum/module.ae"
 bignum_free(r);
 #line 1259 "std/bignum/module.ae"
@@ -5380,10 +5380,10 @@ if (ba->sign != bb->sign) {
     }
 #line 1265 "std/bignum/module.ae"
     {
-        void* _builder_ret = q;
+        void* _ae_builder_ret = q;
 #line 1265 "std/bignum/module.ae"
 #line 1265 "std/bignum/module.ae"
-        return _builder_ret;
+        return _ae_builder_ret;
     }
 }
 
@@ -5396,10 +5396,10 @@ if (bb->sign == 0) {
         {
 #line 1271 "std/bignum/module.ae"
             {
-                void* _builder_ret = bignum_bn_zero();
+                void* _ae_builder_ret = bignum_bn_zero();
 #line 1271 "std/bignum/module.ae"
 #line 1271 "std/bignum/module.ae"
-                return _builder_ret;
+                return _ae_builder_ret;
             }
         }
     }
@@ -5410,10 +5410,10 @@ if (ba->sign == 0) {
         {
 #line 1275 "std/bignum/module.ae"
             {
-                void* _builder_ret = bignum_bn_zero();
+                void* _ae_builder_ret = bignum_bn_zero();
 #line 1275 "std/bignum/module.ae"
 #line 1275 "std/bignum/module.ae"
-                return _builder_ret;
+                return _ae_builder_ret;
             }
         }
     }
@@ -5422,17 +5422,17 @@ if (bignum_compare_mag(ba->mag, ba->len, bb->mag, bb->len) < 0) {
         {
 #line 1278 "std/bignum/module.ae"
             {
-                void* _builder_ret = bignum_clone(a);
+                void* _ae_builder_ret = bignum_clone(a);
 #line 1278 "std/bignum/module.ae"
 #line 1278 "std/bignum/module.ae"
-                return _builder_ret;
+                return _ae_builder_ret;
             }
         }
     }
 #line 1280 "std/bignum/module.ae"
-    _tuple_ptr_ptr _tup11 = bignum_mag_divmod_bn(ba->mag, ba->len, bb->mag, bb->len);
-    void* q = _tup11._0;
-    void* r = _tup11._1;
+    _tuple_ptr_ptr _ae_tup11 = bignum_mag_divmod_bn(ba->mag, ba->len, bb->mag, bb->len);
+    void* q = _ae_tup11._0;
+    void* r = _ae_tup11._1;
 #line 1281 "std/bignum/module.ae"
 bignum_free(q);
 #line 1282 "std/bignum/module.ae"
@@ -5451,10 +5451,10 @@ if (ba->sign < 0) {
     }
 #line 1289 "std/bignum/module.ae"
     {
-        void* _builder_ret = r;
+        void* _ae_builder_ret = r;
 #line 1289 "std/bignum/module.ae"
 #line 1289 "std/bignum/module.ae"
-        return _builder_ret;
+        return _ae_builder_ret;
     }
 }
 
@@ -5467,10 +5467,10 @@ if (bn->sign == 0) {
         {
 #line 1517 "std/bignum/module.ae"
             {
-                void* _builder_ret = bignum_bn_zero();
+                void* _ae_builder_ret = bignum_bn_zero();
 #line 1517 "std/bignum/module.ae"
 #line 1517 "std/bignum/module.ae"
-                return _builder_ret;
+                return _ae_builder_ret;
             }
         }
     }
@@ -5513,7 +5513,7 @@ int64_t mask = (((int64_t)(((uint64_t)(1)) << ((rem) & 63))) - (int64_t)1);
     }
 #line 1535 "std/bignum/module.ae"
     {
-        void* _builder_ret = bignum_bn_from_mag_checked(1, aether_slice_take((AetherSlice*)&(mag)), take);
+        void* _ae_builder_ret = bignum_bn_from_mag_checked(1, aether_slice_take((AetherSlice*)&(mag)), take);
 #line 1535 "std/bignum/module.ae"
         /* deferred */ {
             aether_unwind_forget_tok(_ae_dt57, (const void*)_ae_dfc57);
@@ -5521,7 +5521,7 @@ int64_t mask = (((int64_t)(((uint64_t)(1)) << ((rem) & 63))) - (int64_t)1);
 aether_slice_release((AetherSlice*)&(mag));
         }
 #line 1535 "std/bignum/module.ae"
-        return _builder_ret;
+        return _ae_builder_ret;
     }
     /* deferred */ {
         aether_unwind_forget_tok(_ae_dt57, (const void*)_ae_dfc57);
@@ -5558,7 +5558,7 @@ i = (i + 1);
             }
 #line 1864 "std/bignum/module.ae"
             {
-                _tuple_AetherSlice_int _builder_ret = (_tuple_AetherSlice_int){aether_slice_take((AetherSlice*)&(nm)), newlen};
+                _tuple_AetherSlice_int _ae_builder_ret = (_tuple_AetherSlice_int){aether_slice_take((AetherSlice*)&(nm)), newlen};
 #line 1864 "std/bignum/module.ae"
                 /* deferred */ {
                     aether_unwind_forget_tok(_ae_dt58, (const void*)_ae_dfc58);
@@ -5566,7 +5566,7 @@ i = (i + 1);
 aether_slice_release((AetherSlice*)&(nm));
                 }
 #line 1864 "std/bignum/module.ae"
-                return _builder_ret;
+                return _ae_builder_ret;
             }
             /* deferred */ {
                 aether_unwind_forget_tok(_ae_dt58, (const void*)_ae_dfc58);
@@ -5636,7 +5636,7 @@ int64_t last = (((int64_t)(((uint64_t)(bignum_limb(mag, (maglen - 1)))) << ((nbi
 ((*(int*)aether_slice_at_w(nm, (int64_t)(i), sizeof(int), "std/bignum/module.ae", 1891)) = (last & 0xFFFFFFFF));
 #line 1893 "std/bignum/module.ae"
     {
-        _tuple_AetherSlice_int _builder_ret = (_tuple_AetherSlice_int){aether_slice_take((AetherSlice*)&(nm)), newlen};
+        _tuple_AetherSlice_int _ae_builder_ret = (_tuple_AetherSlice_int){aether_slice_take((AetherSlice*)&(nm)), newlen};
 #line 1893 "std/bignum/module.ae"
         /* deferred */ {
             aether_unwind_forget_tok(_ae_dt59, (const void*)_ae_dfc59);
@@ -5644,7 +5644,7 @@ int64_t last = (((int64_t)(((uint64_t)(bignum_limb(mag, (maglen - 1)))) << ((nbi
 aether_slice_release((AetherSlice*)&(nm));
         }
 #line 1893 "std/bignum/module.ae"
-        return _builder_ret;
+        return _ae_builder_ret;
     }
     /* deferred */ {
         aether_unwind_forget_tok(_ae_dt59, (const void*)_ae_dfc59);
@@ -5682,7 +5682,7 @@ i = (i + 1);
             }
 #line 1864 "std/bignum/module.ae"
             {
-                _tuple_AetherSlice_int _builder_ret = (_tuple_AetherSlice_int){aether_slice_take((AetherSlice*)&(nm)), newlen};
+                _tuple_AetherSlice_int _ae_builder_ret = (_tuple_AetherSlice_int){aether_slice_take((AetherSlice*)&(nm)), newlen};
 #line 1864 "std/bignum/module.ae"
                 /* deferred */ {
                     aether_unwind_forget_tok(_ae_dt60, (const void*)_ae_dfc60);
@@ -5690,7 +5690,7 @@ i = (i + 1);
 aether_slice_release((AetherSlice*)&(nm));
                 }
 #line 1864 "std/bignum/module.ae"
-                return _builder_ret;
+                return _ae_builder_ret;
             }
             /* deferred */ {
                 aether_unwind_forget_tok(_ae_dt60, (const void*)_ae_dfc60);
@@ -5760,7 +5760,7 @@ int64_t last = (((int64_t)(((uint64_t)(bignum_limb(mag, (maglen - 1)))) << ((nbi
 ((*(int*)aether_slice_at_w(nm, (int64_t)(i), sizeof(int), "std/bignum/module.ae", 1891)) = (last & 0xFFFFFFFF));
 #line 1893 "std/bignum/module.ae"
     {
-        _tuple_AetherSlice_int _builder_ret = (_tuple_AetherSlice_int){aether_slice_take((AetherSlice*)&(nm)), newlen};
+        _tuple_AetherSlice_int _ae_builder_ret = (_tuple_AetherSlice_int){aether_slice_take((AetherSlice*)&(nm)), newlen};
 #line 1893 "std/bignum/module.ae"
         /* deferred */ {
             aether_unwind_forget_tok(_ae_dt61, (const void*)_ae_dfc61);
@@ -5768,7 +5768,7 @@ int64_t last = (((int64_t)(((uint64_t)(bignum_limb(mag, (maglen - 1)))) << ((nbi
 aether_slice_release((AetherSlice*)&(nm));
         }
 #line 1893 "std/bignum/module.ae"
-        return _builder_ret;
+        return _ae_builder_ret;
     }
     /* deferred */ {
         aether_unwind_forget_tok(_ae_dt61, (const void*)_ae_dfc61);
@@ -5786,10 +5786,10 @@ if (bn->sign == 0) {
         {
 #line 1901 "std/bignum/module.ae"
             {
-                void* _builder_ret = bignum_bn_zero();
+                void* _ae_builder_ret = bignum_bn_zero();
 #line 1901 "std/bignum/module.ae"
 #line 1901 "std/bignum/module.ae"
-                return _builder_ret;
+                return _ae_builder_ret;
             }
         }
     }
@@ -5798,10 +5798,10 @@ if (bits_to == 0) {
         {
 #line 1904 "std/bignum/module.ae"
             {
-                void* _builder_ret = bignum_clone(n);
+                void* _ae_builder_ret = bignum_clone(n);
 #line 1904 "std/bignum/module.ae"
 #line 1904 "std/bignum/module.ae"
-                return _builder_ret;
+                return _ae_builder_ret;
             }
         }
     }
@@ -5819,32 +5819,32 @@ void* res = bignum_shift_right(part, 1);
 bignum_free(part);
 #line 1913 "std/bignum/module.ae"
                     {
-                        void* _builder_ret = res;
+                        void* _ae_builder_ret = res;
 #line 1913 "std/bignum/module.ae"
 #line 1913 "std/bignum/module.ae"
-                        return _builder_ret;
+                        return _ae_builder_ret;
                     }
                 }
             }
 #line 1915 "std/bignum/module.ae"
             {
-                void* _builder_ret = bignum_shift_right(n, (0 - bits_to));
+                void* _ae_builder_ret = bignum_shift_right(n, (0 - bits_to));
 #line 1915 "std/bignum/module.ae"
 #line 1915 "std/bignum/module.ae"
-                return _builder_ret;
+                return _ae_builder_ret;
             }
         }
     }
 #line 1917 "std/bignum/module.ae"
-    _tuple_AetherSlice_int _tup12 = bignum_mag_shift_left(bn->mag, bn->len, bits_to);
-    AetherSlice mag = _tup12._0;
-    int len = _tup12._1;
+    _tuple_AetherSlice_int _ae_tup12 = bignum_mag_shift_left(bn->mag, bn->len, bits_to);
+    AetherSlice mag = _ae_tup12._0;
+    int len = _ae_tup12._1;
     void* _ae_dfc62[1] = { (void*)&mag }; int _ae_dt62 = aether_unwind_track((const void*)_ae_dfc62, _ae_defer_62);
     (void)_ae_dt62;
-_AE_C11_ONLY(int _eo15;) 
+_AE_C11_ONLY(int _ae_eo15;) 
 #line 1918 "std/bignum/module.ae"
     {
-        void* _builder_ret = _AE_SEQ_OPEN _AE_SEQ_LET(_eo15) (bn->sign) _AE_SEQ_NEXT bignum_bn_from_mag_checked(_eo15, aether_slice_copy(mag), len) _AE_SEQ_CLOSE;
+        void* _ae_builder_ret = _AE_SEQ_OPEN _AE_SEQ_LET(_ae_eo15) (bn->sign) _AE_SEQ_NEXT bignum_bn_from_mag_checked(_ae_eo15, aether_slice_copy(mag), len) _AE_SEQ_CLOSE;
 #line 1918 "std/bignum/module.ae"
         /* deferred */ {
             aether_unwind_forget_tok(_ae_dt62, (const void*)_ae_dfc62);
@@ -5852,7 +5852,7 @@ _AE_C11_ONLY(int _eo15;)
 aether_slice_release((AetherSlice*)&(mag));
         }
 #line 1918 "std/bignum/module.ae"
-        return _builder_ret;
+        return _ae_builder_ret;
     }
     /* deferred */ {
         aether_unwind_forget_tok(_ae_dt62, (const void*)_ae_dfc62);
@@ -5870,14 +5870,14 @@ if (bits_to == 0) {
         {
 #line 1924 "std/bignum/module.ae"
             {
-                void* _builder_ret = bignum_clone(n);
+                void* _ae_builder_ret = bignum_clone(n);
 #line 1924 "std/bignum/module.ae"
 #line 1924 "std/bignum/module.ae"
-                return _builder_ret;
+                return _ae_builder_ret;
             }
         }
     }
-_AE_C11_ONLY(int _eo16;) 
+_AE_C11_ONLY(int _ae_eo16;) 
 #line 1926 "std/bignum/module.ae"
 if (bits_to < 0) {
         {
@@ -5889,22 +5889,22 @@ if (bn->sign == 0) {
                         {
 #line 1932 "std/bignum/module.ae"
                             {
-                                void* _builder_ret = bignum_bn_zero();
+                                void* _ae_builder_ret = bignum_bn_zero();
 #line 1932 "std/bignum/module.ae"
 #line 1932 "std/bignum/module.ae"
-                                return _builder_ret;
+                                return _ae_builder_ret;
                             }
                         }
                     }
 #line 1934 "std/bignum/module.ae"
-                    _tuple_AetherSlice_int _tup13 = bignum_mag_shift_left(bn->mag, bn->len, bits_to);
-                    AetherSlice mag = _tup13._0;
-                    int len = _tup13._1;
+                    _tuple_AetherSlice_int _ae_tup13 = bignum_mag_shift_left(bn->mag, bn->len, bits_to);
+                    AetherSlice mag = _ae_tup13._0;
+                    int len = _ae_tup13._1;
                     void* _ae_dfc63[1] = { (void*)&mag }; int _ae_dt63 = aether_unwind_track((const void*)_ae_dfc63, _ae_defer_63);
                     (void)_ae_dt63;
 #line 1935 "std/bignum/module.ae"
                     {
-                        void* _builder_ret = _AE_SEQ_OPEN _AE_SEQ_LET(_eo16) (bn->sign) _AE_SEQ_NEXT bignum_bn_from_mag_checked(_eo16, aether_slice_copy(mag), len) _AE_SEQ_CLOSE;
+                        void* _ae_builder_ret = _AE_SEQ_OPEN _AE_SEQ_LET(_ae_eo16) (bn->sign) _AE_SEQ_NEXT bignum_bn_from_mag_checked(_ae_eo16, aether_slice_copy(mag), len) _AE_SEQ_CLOSE;
 #line 1935 "std/bignum/module.ae"
                         /* deferred */ {
                             aether_unwind_forget_tok(_ae_dt63, (const void*)_ae_dfc63);
@@ -5912,7 +5912,7 @@ if (bn->sign == 0) {
 aether_slice_release((AetherSlice*)&(mag));
                         }
 #line 1935 "std/bignum/module.ae"
-                        return _builder_ret;
+                        return _ae_builder_ret;
                     }
                     /* deferred */ {
                         aether_unwind_forget_tok(_ae_dt63, (const void*)_ae_dfc63);
@@ -5923,10 +5923,10 @@ aether_slice_release((AetherSlice*)&(mag));
             }
 #line 1937 "std/bignum/module.ae"
             {
-                void* _builder_ret = bignum_shift_left(n, (0 - bits_to));
+                void* _ae_builder_ret = bignum_shift_left(n, (0 - bits_to));
 #line 1937 "std/bignum/module.ae"
 #line 1937 "std/bignum/module.ae"
-                return _builder_ret;
+                return _ae_builder_ret;
             }
         }
     }
@@ -5947,7 +5947,7 @@ AetherSlice m = aether_slice_alloc((int64_t)(1), sizeof(int), NULL);
 ((*(int*)aether_slice_at_w(m, (int64_t)(0), sizeof(int), "std/bignum/module.ae", 1944)) = 1);
 #line 1945 "std/bignum/module.ae"
                     {
-                        void* _builder_ret = bignum_bn_alloc((-(1)), aether_slice_take((AetherSlice*)&(m)), 1);
+                        void* _ae_builder_ret = bignum_bn_alloc((-(1)), aether_slice_take((AetherSlice*)&(m)), 1);
 #line 1945 "std/bignum/module.ae"
                         /* deferred */ {
                             aether_unwind_forget_tok(_ae_dt64, (const void*)_ae_dfc64);
@@ -5955,7 +5955,7 @@ AetherSlice m = aether_slice_alloc((int64_t)(1), sizeof(int), NULL);
 aether_slice_release((AetherSlice*)&(m));
                         }
 #line 1945 "std/bignum/module.ae"
-                        return _builder_ret;
+                        return _ae_builder_ret;
                     }
                     /* deferred */ {
                         aether_unwind_forget_tok(_ae_dt64, (const void*)_ae_dfc64);
@@ -5966,10 +5966,10 @@ aether_slice_release((AetherSlice*)&(m));
             }
 #line 1947 "std/bignum/module.ae"
             {
-                void* _builder_ret = bignum_bn_zero();
+                void* _ae_builder_ret = bignum_bn_zero();
 #line 1947 "std/bignum/module.ae"
 #line 1947 "std/bignum/module.ae"
-                return _builder_ret;
+                return _ae_builder_ret;
             }
         }
     }
@@ -6032,9 +6032,9 @@ i = (i - 1);
             }
         }
     }
-_AE_C11_ONLY(int _eo17;) 
+_AE_C11_ONLY(int _ae_eo17;) 
 #line 1980 "std/bignum/module.ae"
-bignum_BN* shifted = _AE_SEQ_OPEN _AE_SEQ_LET(_eo17) (bn->sign) _AE_SEQ_NEXT bignum_bn_from_mag_checked(_eo17, aether_slice_take((AetherSlice*)&(res)), resultlength) _AE_SEQ_CLOSE;
+bignum_BN* shifted = _AE_SEQ_OPEN _AE_SEQ_LET(_ae_eo17) (bn->sign) _AE_SEQ_NEXT bignum_bn_from_mag_checked(_ae_eo17, aether_slice_take((AetherSlice*)&(res)), resultlength) _AE_SEQ_CLOSE;
 #line 1981 "std/bignum/module.ae"
 if (bn->sign < 0) {
         {
@@ -6051,7 +6051,7 @@ bignum_free(one);
 bignum_free(shifted);
 #line 1988 "std/bignum/module.ae"
                     {
-                        void* _builder_ret = adjusted;
+                        void* _ae_builder_ret = adjusted;
 #line 1988 "std/bignum/module.ae"
                         /* deferred */ {
                             aether_unwind_forget_tok(_ae_dt65, (const void*)_ae_dfc65);
@@ -6059,7 +6059,7 @@ bignum_free(shifted);
 aether_slice_release((AetherSlice*)&(res));
                         }
 #line 1988 "std/bignum/module.ae"
-                        return _builder_ret;
+                        return _ae_builder_ret;
                     }
                 }
             }
@@ -6067,7 +6067,7 @@ aether_slice_release((AetherSlice*)&(res));
     }
 #line 1991 "std/bignum/module.ae"
     {
-        void* _builder_ret = shifted;
+        void* _ae_builder_ret = shifted;
 #line 1991 "std/bignum/module.ae"
         /* deferred */ {
             aether_unwind_forget_tok(_ae_dt65, (const void*)_ae_dfc65);
@@ -6075,7 +6075,7 @@ aether_slice_release((AetherSlice*)&(res));
 aether_slice_release((AetherSlice*)&(res));
         }
 #line 1991 "std/bignum/module.ae"
-        return _builder_ret;
+        return _ae_builder_ret;
     }
     /* deferred */ {
         aether_unwind_forget_tok(_ae_dt65, (const void*)_ae_dfc65);
@@ -6092,10 +6092,10 @@ if (nbits <= 0) {
         {
 #line 1997 "std/bignum/module.ae"
             {
-                int _builder_ret = 0;
+                int _ae_builder_ret = 0;
 #line 1997 "std/bignum/module.ae"
 #line 1997 "std/bignum/module.ae"
-                return _builder_ret;
+                return _ae_builder_ret;
             }
         }
     }
@@ -6114,10 +6114,10 @@ if (idx < 0) {
                 {
 #line 2006 "std/bignum/module.ae"
                     {
-                        int _builder_ret = 0;
+                        int _ae_builder_ret = 0;
 #line 2006 "std/bignum/module.ae"
 #line 2006 "std/bignum/module.ae"
-                        return _builder_ret;
+                        return _ae_builder_ret;
                     }
                 }
             }
@@ -6126,10 +6126,10 @@ if (bignum_limb(mag, idx) != 0) {
                 {
 #line 2009 "std/bignum/module.ae"
                     {
-                        int _builder_ret = 1;
+                        int _ae_builder_ret = 1;
 #line 2009 "std/bignum/module.ae"
 #line 2009 "std/bignum/module.ae"
-                        return _builder_ret;
+                        return _ae_builder_ret;
                     }
                 }
             }
@@ -6152,10 +6152,10 @@ if ((bignum_limb(mag, idx) & (int64_t)mask) != 0) {
                         {
 #line 2018 "std/bignum/module.ae"
                             {
-                                int _builder_ret = 1;
+                                int _ae_builder_ret = 1;
 #line 2018 "std/bignum/module.ae"
 #line 2018 "std/bignum/module.ae"
-                                return _builder_ret;
+                                return _ae_builder_ret;
                             }
                         }
                     }
@@ -6165,10 +6165,10 @@ if ((bignum_limb(mag, idx) & (int64_t)mask) != 0) {
     }
 #line 2022 "std/bignum/module.ae"
     {
-        int _builder_ret = 0;
+        int _ae_builder_ret = 0;
 #line 2022 "std/bignum/module.ae"
 #line 2022 "std/bignum/module.ae"
-        return _builder_ret;
+        return _ae_builder_ret;
     }
 }
 
@@ -6218,10 +6218,10 @@ i = (i + 1);
     }
 #line 2272 "std/bignum/module.ae"
     {
-        int64_t _builder_ret = rem;
+        int64_t _ae_builder_ret = rem;
 #line 2272 "std/bignum/module.ae"
 #line 2272 "std/bignum/module.ae"
-        return _builder_ret;
+        return _ae_builder_ret;
     }
 }
 
@@ -6250,10 +6250,10 @@ i = (i + 1);
     }
 #line 2272 "std/bignum/module.ae"
     {
-        int64_t _builder_ret = rem;
+        int64_t _ae_builder_ret = rem;
 #line 2272 "std/bignum/module.ae"
 #line 2272 "std/bignum/module.ae"
-        return _builder_ret;
+        return _ae_builder_ret;
     }
 }
 
@@ -6268,10 +6268,10 @@ if (bignum_limb(mag, i) != 0) {
                 {
 #line 2280 "std/bignum/module.ae"
                     {
-                        int _builder_ret = 0;
+                        int _ae_builder_ret = 0;
 #line 2280 "std/bignum/module.ae"
 #line 2280 "std/bignum/module.ae"
-                        return _builder_ret;
+                        return _ae_builder_ret;
                     }
                 }
             }
@@ -6281,10 +6281,10 @@ i = (i + 1);
     }
 #line 2284 "std/bignum/module.ae"
     {
-        int _builder_ret = 1;
+        int _ae_builder_ret = 1;
 #line 2284 "std/bignum/module.ae"
 #line 2284 "std/bignum/module.ae"
-        return _builder_ret;
+        return _ae_builder_ret;
     }
 }
 
@@ -6297,10 +6297,10 @@ if (bn->sign == 0) {
         {
 #line 2293 "std/bignum/module.ae"
             {
-                const char* _builder_ret = ((const char*)&_ae_slit_af63ad4c86019caf);
+                const char* _ae_builder_ret = ((const char*)&_ae_slit_af63ad4c86019caf);
 #line 2293 "std/bignum/module.ae"
 #line 2293 "std/bignum/module.ae"
-                return _builder_ret;
+                return _ae_builder_ret;
             }
         }
     }
@@ -6368,7 +6368,7 @@ i = (i - 1);
 aether_slice_free(aether_slice_take((AetherSlice*)&(chunks)), "std/bignum/module.ae", 2327);
 #line 2328 "std/bignum/module.ae"
     {
-        const char* _builder_ret = (const char*)(strbuilder_finish(sb));
+        const char* _ae_builder_ret = (const char*)(strbuilder_finish(sb));
 #line 2328 "std/bignum/module.ae"
         /* deferred */ {
             aether_unwind_forget_tok(_ae_dt67, (const void*)_ae_dfc67);
@@ -6381,7 +6381,7 @@ aether_slice_release((AetherSlice*)&(chunks));
 aether_slice_release((AetherSlice*)&(work));
         }
 #line 2328 "std/bignum/module.ae"
-        return _builder_ret;
+        return _ae_builder_ret;
     }
     /* deferred */ {
         aether_unwind_forget_tok(_ae_dt67, (const void*)_ae_dfc67);
@@ -6455,10 +6455,10 @@ if (n == 0) {
         {
 #line 2370 "std/bignum/module.ae"
             {
-                _tuple_ptr_string _builder_ret = (_tuple_ptr_string){NULL, ((const char*)&_ae_slit_8b94d91efca6bc76)};
+                _tuple_ptr_string _ae_builder_ret = (_tuple_ptr_string){NULL, ((const char*)&_ae_slit_8b94d91efca6bc76)};
 #line 2370 "std/bignum/module.ae"
 #line 2370 "std/bignum/module.ae"
-                return _builder_ret;
+                return _ae_builder_ret;
             }
         }
     }
@@ -6478,10 +6478,10 @@ if (n == 1) {
                 {
 #line 2378 "std/bignum/module.ae"
                     {
-                        _tuple_ptr_string _builder_ret = (_tuple_ptr_string){NULL, ((const char*)&_ae_slit_98cdd83cf9454e49)};
+                        _tuple_ptr_string _ae_builder_ret = (_tuple_ptr_string){NULL, ((const char*)&_ae_slit_98cdd83cf9454e49)};
 #line 2378 "std/bignum/module.ae"
 #line 2378 "std/bignum/module.ae"
-                        return _builder_ret;
+                        return _ae_builder_ret;
                     }
                 }
             }
@@ -6516,10 +6516,10 @@ if ((c < 48) || (c > 57)) {
 bignum_free(acc);
 #line 2392 "std/bignum/module.ae"
                             {
-                                _tuple_ptr_string _builder_ret = (_tuple_ptr_string){NULL, ((const char*)&_ae_slit_570a9a9bbd8346fe)};
+                                _tuple_ptr_string _ae_builder_ret = (_tuple_ptr_string){NULL, ((const char*)&_ae_slit_570a9a9bbd8346fe)};
 #line 2392 "std/bignum/module.ae"
 #line 2392 "std/bignum/module.ae"
-                                return _builder_ret;
+                                return _ae_builder_ret;
                             }
                         }
                     }
@@ -6570,19 +6570,19 @@ void* neg_acc = bignum_negate(acc);
 bignum_free(acc);
 #line 2418 "std/bignum/module.ae"
             {
-                _tuple_ptr_string _builder_ret = (_tuple_ptr_string){neg_acc, ((const char*)&_ae_slit_cbf29ce484222325)};
+                _tuple_ptr_string _ae_builder_ret = (_tuple_ptr_string){neg_acc, ((const char*)&_ae_slit_cbf29ce484222325)};
 #line 2418 "std/bignum/module.ae"
 #line 2418 "std/bignum/module.ae"
-                return _builder_ret;
+                return _ae_builder_ret;
             }
         }
     }
 #line 2420 "std/bignum/module.ae"
     {
-        _tuple_ptr_string _builder_ret = (_tuple_ptr_string){acc, ((const char*)&_ae_slit_cbf29ce484222325)};
+        _tuple_ptr_string _ae_builder_ret = (_tuple_ptr_string){acc, ((const char*)&_ae_slit_cbf29ce484222325)};
 #line 2420 "std/bignum/module.ae"
 #line 2420 "std/bignum/module.ae"
-        return _builder_ret;
+        return _ae_builder_ret;
     }
 }
 
@@ -6590,10 +6590,10 @@ bignum_free(acc);
 static inline AETHER_MAYBE_UNUSED const char* ae_string_join(StringSeq* s, const char* sep) {
 #line 527 "std/string/module.ae"
     {
-        const char* _builder_ret = (const char*)(aether_string_adopt(string_seq_join(s, sep)));
+        const char* _ae_builder_ret = (const char*)(aether_string_adopt(string_seq_join(s, sep)));
 #line 527 "std/string/module.ae"
 #line 527 "std/string/module.ae"
-        return _builder_ret;
+        return _ae_builder_ret;
     }
 }
 
@@ -6616,13 +6616,13 @@ i = (i - 1);
     }
 #line 915 "std/string/module.ae"
     {
-        StringSeq* _builder_ret = string_seq_retain(s);
+        StringSeq* _ae_builder_ret = string_seq_retain(s);
 #line 915 "std/string/module.ae"
         aether_unwind_forget((const void*)&s);
         /* deferred */
     string_seq_free((*(StringSeq**)&s)); (*(StringSeq**)&s) = (StringSeq*)0;
 #line 915 "std/string/module.ae"
-        return _builder_ret;
+        return _ae_builder_ret;
     }
     aether_unwind_forget((const void*)&s);
     /* deferred */
@@ -6649,13 +6649,13 @@ i = (i - 1);
     }
 #line 915 "std/string/module.ae"
     {
-        StringSeq* _builder_ret = string_seq_retain(s);
+        StringSeq* _ae_builder_ret = string_seq_retain(s);
 #line 915 "std/string/module.ae"
         aether_unwind_forget((const void*)&s);
         /* deferred */
     string_seq_free((*(StringSeq**)&s)); (*(StringSeq**)&s) = (StringSeq*)0;
 #line 915 "std/string/module.ae"
-        return _builder_ret;
+        return _ae_builder_ret;
     }
     aether_unwind_forget((const void*)&s);
     /* deferred */
@@ -6666,10 +6666,10 @@ i = (i - 1);
 static inline AETHER_MAYBE_UNUSED int bits_lsr32(int x, int n) {
 #line 54 "std/bits/module.ae"
     {
-        int _builder_ret = aether_bits_lsr32(x, n);
+        int _ae_builder_ret = aether_bits_lsr32(x, n);
 #line 54 "std/bits/module.ae"
 #line 54 "std/bits/module.ae"
-        return _builder_ret;
+        return _ae_builder_ret;
     }
 }
 
@@ -6677,10 +6677,10 @@ static inline AETHER_MAYBE_UNUSED int bits_lsr32(int x, int n) {
 static inline AETHER_MAYBE_UNUSED int64_t bits_lsr64(int64_t x, int n) {
 #line 57 "std/bits/module.ae"
     {
-        int64_t _builder_ret = aether_bits_lsr64(x, n);
+        int64_t _ae_builder_ret = aether_bits_lsr64(x, n);
 #line 57 "std/bits/module.ae"
 #line 57 "std/bits/module.ae"
-        return _builder_ret;
+        return _ae_builder_ret;
     }
 }
 
@@ -6688,10 +6688,10 @@ static inline AETHER_MAYBE_UNUSED int64_t bits_lsr64(int64_t x, int n) {
 static inline AETHER_MAYBE_UNUSED int bits_clz32(int x) {
 #line 85 "std/bits/module.ae"
     {
-        int _builder_ret = aether_bits_clz32(x);
+        int _ae_builder_ret = aether_bits_clz32(x);
 #line 85 "std/bits/module.ae"
 #line 85 "std/bits/module.ae"
-        return _builder_ret;
+        return _ae_builder_ret;
     }
 }
 
@@ -6699,10 +6699,10 @@ static inline AETHER_MAYBE_UNUSED int bits_clz32(int x) {
 static inline AETHER_MAYBE_UNUSED int64_t bits_udiv64(int64_t a, int64_t b) {
 #line 99 "std/bits/module.ae"
     {
-        int64_t _builder_ret = aether_bits_udiv64(a, b);
+        int64_t _ae_builder_ret = aether_bits_udiv64(a, b);
 #line 99 "std/bits/module.ae"
 #line 99 "std/bits/module.ae"
-        return _builder_ret;
+        return _ae_builder_ret;
     }
 }
 
@@ -6710,10 +6710,10 @@ static inline AETHER_MAYBE_UNUSED int64_t bits_udiv64(int64_t a, int64_t b) {
 static inline AETHER_MAYBE_UNUSED int64_t bits_urem64(int64_t a, int64_t b) {
 #line 102 "std/bits/module.ae"
     {
-        int64_t _builder_ret = aether_bits_urem64(a, b);
+        int64_t _ae_builder_ret = aether_bits_urem64(a, b);
 #line 102 "std/bits/module.ae"
 #line 102 "std/bits/module.ae"
-        return _builder_ret;
+        return _ae_builder_ret;
     }
 }
 
@@ -6721,10 +6721,10 @@ static inline AETHER_MAYBE_UNUSED int64_t bits_urem64(int64_t a, int64_t b) {
 static inline AETHER_MAYBE_UNUSED int bits_ucmp64(int64_t a, int64_t b) {
 #line 107 "std/bits/module.ae"
     {
-        int _builder_ret = aether_bits_ucmp64(a, b);
+        int _ae_builder_ret = aether_bits_ucmp64(a, b);
 #line 107 "std/bits/module.ae"
 #line 107 "std/bits/module.ae"
-        return _builder_ret;
+        return _ae_builder_ret;
     }
 }
 
@@ -6732,10 +6732,10 @@ static inline AETHER_MAYBE_UNUSED int bits_ucmp64(int64_t a, int64_t b) {
 static inline AETHER_MAYBE_UNUSED int64_t bits_wrapping_mul64(int64_t a, int64_t b) {
 #line 120 "std/bits/module.ae"
     {
-        int64_t _builder_ret = aether_bits_wrapping_mul64(a, b);
+        int64_t _ae_builder_ret = aether_bits_wrapping_mul64(a, b);
 #line 120 "std/bits/module.ae"
 #line 120 "std/bits/module.ae"
-        return _builder_ret;
+        return _ae_builder_ret;
     }
 }
 
@@ -6743,10 +6743,10 @@ static inline AETHER_MAYBE_UNUSED int64_t bits_wrapping_mul64(int64_t a, int64_t
 static inline AETHER_MAYBE_UNUSED void* strbuilder_new(int cap_hint) {
 #line 71 "std/strbuilder/module.ae"
     {
-        void* _builder_ret = aether_strbuilder_new(cap_hint);
+        void* _ae_builder_ret = aether_strbuilder_new(cap_hint);
 #line 71 "std/strbuilder/module.ae"
 #line 71 "std/strbuilder/module.ae"
-        return _builder_ret;
+        return _ae_builder_ret;
     }
 }
 
@@ -6754,10 +6754,10 @@ static inline AETHER_MAYBE_UNUSED void* strbuilder_new(int cap_hint) {
 static inline AETHER_MAYBE_UNUSED int strbuilder_append_byte(void* b, int c) {
 #line 106 "std/strbuilder/module.ae"
     {
-        int _builder_ret = aether_strbuilder_append_byte(b, c);
+        int _ae_builder_ret = aether_strbuilder_append_byte(b, c);
 #line 106 "std/strbuilder/module.ae"
 #line 106 "std/strbuilder/module.ae"
-        return _builder_ret;
+        return _ae_builder_ret;
     }
 }
 
@@ -6765,10 +6765,10 @@ static inline AETHER_MAYBE_UNUSED int strbuilder_append_byte(void* b, int c) {
 static inline AETHER_MAYBE_UNUSED const char* strbuilder_finish(void* b) {
 #line 194 "std/strbuilder/module.ae"
     {
-        const char* _builder_ret = (const char*)(aether_string_adopt(aether_strbuilder_finish(b)));
+        const char* _ae_builder_ret = (const char*)(aether_string_adopt(aether_strbuilder_finish(b)));
 #line 194 "std/strbuilder/module.ae"
 #line 194 "std/strbuilder/module.ae"
-        return _builder_ret;
+        return _ae_builder_ret;
     }
 }
 
@@ -6806,11 +6806,11 @@ int64_t _fi_i_0 = 0;
 #line 43 "examples/08-rosetta/25-prime-decomposition.ae"
                 for (; (_fi_i_0 < _fi_n_0); (++(_fi_i_0))) {
                     {
-{ const char* _ae_new = aether_uniform_heap_str((const char*)(_fi_xs_0[aether_array_index((int64_t)(_fi_i_0), 4, "examples/08-rosetta/25-prime-decomposition.ae", 43)]), 0); const char* _tmp_old = text; text = _ae_new; aether_heap_str_free(_tmp_old); }
+{ const char* _ae_new = aether_uniform_heap_str((const char*)(_fi_xs_0[aether_array_index((int64_t)(_fi_i_0), 4, "examples/08-rosetta/25-prime-decomposition.ae", 43)]), 0); const char* _ae_tmp_old = text; text = _ae_new; aether_heap_str_free(_ae_tmp_old); }
 #line 44 "examples/08-rosetta/25-prime-decomposition.ae"
-                        _tuple_ptr_string _tup14 = bignum_from_decimal(text);
-                        void* parsed = _tup14._0;
-                        if (_tup14._1) aether_heap_str_free(_tup14._1);
+                        _tuple_ptr_string _ae_tup14 = bignum_from_decimal(text);
+                        void* parsed = _ae_tup14._0;
+                        if (_ae_tup14._1) aether_heap_str_free(_ae_tup14._1);
 #line 45 "examples/08-rosetta/25-prime-decomposition.ae"
                         { void* _ae_on = (void*)(((void*)(parsed))); void* _ae_oo = n; n = _ae_on; if (_ae_oo) bignum_free(_ae_oo); }
 #line 46 "examples/08-rosetta/25-prime-decomposition.ae"
@@ -6819,7 +6819,7 @@ AetherSlice factors = decompose(n);
                         void* _ae_dfc68[1] = { (void*)&factors }; int _ae_dt68 = aether_slice_journal((const void*)_ae_dfc68, *(AetherSlice*)&factors, _ae_defer_68);
                         (void)_ae_dt68;
 #line 47 "examples/08-rosetta/25-prime-decomposition.ae"
-{ const char* _ad_0 = (const char*)(text); const char* _ad_1 = (const char*)(ae_string_join((aether_unwind_track((const void*)&_ae_cat0, _aether_seq_drop_unwind), string_seq_free(_ae_cat0), _ae_cat0 = string_seq_from_strings(factors), _ae_cat0), ((const char*)&_ae_slit_c38ed617ce95df3d))); _aether_interp_print("%s = %s\n", (const void*)(_ad_0), (const void*)(_ad_1)); aether_heap_str_free(_ad_1); };
+{ const char* _ae_ad_0 = (const char*)(text); const char* _ae_ad_1 = (const char*)(ae_string_join((aether_unwind_track((const void*)&_ae_cat0, _aether_seq_drop_unwind), string_seq_free(_ae_cat0), _ae_cat0 = string_seq_from_strings(factors), _ae_cat0), ((const char*)&_ae_slit_c38ed617ce95df3d))); _aether_interp_print("%s = %s\n", (const void*)(_ae_ad_0), (const void*)(_ae_ad_1)); aether_heap_str_free(_ae_ad_1); };
                         aether_unwind_forget((const void*)&_ae_cat0);
                         /* deferred */
     string_seq_free((*(StringSeq**)&_ae_cat0)); (*(StringSeq**)&_ae_cat0) = (StringSeq*)0;
@@ -6839,486 +6839,486 @@ aether_slice_release((AetherSlice*)&(factors));
 }
 
 // Deferred statements a panic runs (#2923)
-static void _ae_defer_0(const void* _p) {
-    void* const* _c = (void* const*)_p; (void)_c;
-    AetherSlice factors; memcpy(&factors, _c[0], sizeof(factors));
+static void _ae_defer_0(const void* _ae_p) {
+    void* const* _ae_c = (void* const*)_ae_p; (void)_ae_c;
+    AetherSlice factors; memcpy(&factors, _ae_c[0], sizeof(factors));
 #line 19 "examples/08-rosetta/25-prime-decomposition.ae"
 aether_slice_release((AetherSlice*)&(factors));
-    memcpy(_c[0], &factors, sizeof(factors));
+    memcpy(_ae_c[0], &factors, sizeof(factors));
 }
-static void _ae_defer_1(const void* _p) {
-    void* const* _c = (void* const*)_p; (void)_c;
-    AetherSlice mag; memcpy(&mag, _c[0], sizeof(mag));
+static void _ae_defer_1(const void* _ae_p) {
+    void* const* _ae_c = (void* const*)_ae_p; (void)_ae_c;
+    AetherSlice mag; memcpy(&mag, _ae_c[0], sizeof(mag));
 aether_slice_release((AetherSlice*)&(mag));
-    memcpy(_c[0], &mag, sizeof(mag));
+    memcpy(_ae_c[0], &mag, sizeof(mag));
 }
-static void _ae_defer_2(const void* _p) {
-    void* const* _c = (void* const*)_p; (void)_c;
-    AetherSlice mag; memcpy(&mag, _c[0], sizeof(mag));
+static void _ae_defer_2(const void* _ae_p) {
+    void* const* _ae_c = (void* const*)_ae_p; (void)_ae_c;
+    AetherSlice mag; memcpy(&mag, _ae_c[0], sizeof(mag));
 aether_slice_release((AetherSlice*)&(mag));
-    memcpy(_c[0], &mag, sizeof(mag));
+    memcpy(_ae_c[0], &mag, sizeof(mag));
 }
-static void _ae_defer_3(const void* _p) {
-    void* const* _c = (void* const*)_p; (void)_c;
-    AetherSlice nm; memcpy(&nm, _c[0], sizeof(nm));
+static void _ae_defer_3(const void* _ae_p) {
+    void* const* _ae_c = (void* const*)_ae_p; (void)_ae_c;
+    AetherSlice nm; memcpy(&nm, _ae_c[0], sizeof(nm));
 #line 122 "std/bignum/module.ae"
 aether_slice_release((AetherSlice*)&(nm));
-    memcpy(_c[0], &nm, sizeof(nm));
+    memcpy(_ae_c[0], &nm, sizeof(nm));
 }
-static void _ae_defer_4(const void* _p) {
-    void* const* _c = (void* const*)_p; (void)_c;
-    AetherSlice mag; memcpy(&mag, _c[0], sizeof(mag));
+static void _ae_defer_4(const void* _ae_p) {
+    void* const* _ae_c = (void* const*)_ae_p; (void)_ae_c;
+    AetherSlice mag; memcpy(&mag, _ae_c[0], sizeof(mag));
 aether_slice_release((AetherSlice*)&(mag));
-    memcpy(_c[0], &mag, sizeof(mag));
+    memcpy(_ae_c[0], &mag, sizeof(mag));
 }
-static void _ae_defer_5(const void* _p) {
-    void* const* _c = (void* const*)_p; (void)_c;
-    AetherSlice nm; memcpy(&nm, _c[0], sizeof(nm));
+static void _ae_defer_5(const void* _ae_p) {
+    void* const* _ae_c = (void* const*)_ae_p; (void)_ae_c;
+    AetherSlice nm; memcpy(&nm, _ae_c[0], sizeof(nm));
 #line 122 "std/bignum/module.ae"
 aether_slice_release((AetherSlice*)&(nm));
-    memcpy(_c[0], &nm, sizeof(nm));
+    memcpy(_ae_c[0], &nm, sizeof(nm));
 }
-static void _ae_defer_6(const void* _p) {
-    void* const* _c = (void* const*)_p; (void)_c;
-    AetherSlice nm; memcpy(&nm, _c[0], sizeof(nm));
+static void _ae_defer_6(const void* _ae_p) {
+    void* const* _ae_c = (void* const*)_ae_p; (void)_ae_c;
+    AetherSlice nm; memcpy(&nm, _ae_c[0], sizeof(nm));
 #line 134 "std/bignum/module.ae"
 aether_slice_release((AetherSlice*)&(nm));
-    memcpy(_c[0], &nm, sizeof(nm));
+    memcpy(_ae_c[0], &nm, sizeof(nm));
 }
-static void _ae_defer_7(const void* _p) {
-    void* const* _c = (void* const*)_p; (void)_c;
-    AetherSlice nm; memcpy(&nm, _c[0], sizeof(nm));
+static void _ae_defer_7(const void* _ae_p) {
+    void* const* _ae_c = (void* const*)_ae_p; (void)_ae_c;
+    AetherSlice nm; memcpy(&nm, _ae_c[0], sizeof(nm));
 #line 134 "std/bignum/module.ae"
 aether_slice_release((AetherSlice*)&(nm));
-    memcpy(_c[0], &nm, sizeof(nm));
+    memcpy(_ae_c[0], &nm, sizeof(nm));
 }
-static void _ae_defer_8(const void* _p) {
-    void* const* _c = (void* const*)_p; (void)_c;
-    AetherSlice mag; memcpy(&mag, _c[0], sizeof(mag));
+static void _ae_defer_8(const void* _ae_p) {
+    void* const* _ae_c = (void* const*)_ae_p; (void)_ae_c;
+    AetherSlice mag; memcpy(&mag, _ae_c[0], sizeof(mag));
 #line 345 "std/bignum/module.ae"
 aether_slice_release((AetherSlice*)&(mag));
-    memcpy(_c[0], &mag, sizeof(mag));
+    memcpy(_ae_c[0], &mag, sizeof(mag));
 }
-static void _ae_defer_9(const void* _p) {
-    void* const* _c = (void* const*)_p; (void)_c;
-    AetherSlice mag; memcpy(&mag, _c[0], sizeof(mag));
+static void _ae_defer_9(const void* _ae_p) {
+    void* const* _ae_c = (void* const*)_ae_p; (void)_ae_c;
+    AetherSlice mag; memcpy(&mag, _ae_c[0], sizeof(mag));
 #line 350 "std/bignum/module.ae"
 aether_slice_release((AetherSlice*)&(mag));
-    memcpy(_c[0], &mag, sizeof(mag));
+    memcpy(_ae_c[0], &mag, sizeof(mag));
 }
-static void _ae_defer_10(const void* _p) {
-    void* const* _c = (void* const*)_p; (void)_c;
-    AetherSlice mag; memcpy(&mag, _c[0], sizeof(mag));
+static void _ae_defer_10(const void* _ae_p) {
+    void* const* _ae_c = (void* const*)_ae_p; (void)_ae_c;
+    AetherSlice mag; memcpy(&mag, _ae_c[0], sizeof(mag));
 #line 411 "std/bignum/module.ae"
 aether_slice_release((AetherSlice*)&(mag));
-    memcpy(_c[0], &mag, sizeof(mag));
+    memcpy(_ae_c[0], &mag, sizeof(mag));
 }
-static void _ae_defer_11(const void* _p) {
-    void* const* _c = (void* const*)_p; (void)_c;
-    AetherSlice res; memcpy(&res, _c[0], sizeof(res));
+static void _ae_defer_11(const void* _ae_p) {
+    void* const* _ae_c = (void* const*)_ae_p; (void)_ae_c;
+    AetherSlice res; memcpy(&res, _ae_c[0], sizeof(res));
 #line 499 "std/bignum/module.ae"
 aether_slice_release((AetherSlice*)&(res));
-    memcpy(_c[0], &res, sizeof(res));
+    memcpy(_ae_c[0], &res, sizeof(res));
 }
-static void _ae_defer_12(const void* _p) {
-    void* const* _c = (void* const*)_p; (void)_c;
-    AetherSlice res; memcpy(&res, _c[0], sizeof(res));
+static void _ae_defer_12(const void* _ae_p) {
+    void* const* _ae_c = (void* const*)_ae_p; (void)_ae_c;
+    AetherSlice res; memcpy(&res, _ae_c[0], sizeof(res));
 #line 527 "std/bignum/module.ae"
 aether_slice_release((AetherSlice*)&(res));
-    memcpy(_c[0], &res, sizeof(res));
+    memcpy(_ae_c[0], &res, sizeof(res));
 }
-static void _ae_defer_13(const void* _p) {
-    void* const* _c = (void* const*)_p; (void)_c;
-    AetherSlice mag; memcpy(&mag, _c[0], sizeof(mag));
+static void _ae_defer_13(const void* _ae_p) {
+    void* const* _ae_c = (void* const*)_ae_p; (void)_ae_c;
+    AetherSlice mag; memcpy(&mag, _ae_c[0], sizeof(mag));
 #line 568 "std/bignum/module.ae"
 aether_slice_release((AetherSlice*)&(mag));
-    memcpy(_c[0], &mag, sizeof(mag));
+    memcpy(_ae_c[0], &mag, sizeof(mag));
 }
-static void _ae_defer_14(const void* _p) {
-    void* const* _c = (void* const*)_p; (void)_c;
-    AetherSlice mag; memcpy(&mag, _c[0], sizeof(mag));
+static void _ae_defer_14(const void* _ae_p) {
+    void* const* _ae_c = (void* const*)_ae_p; (void)_ae_c;
+    AetherSlice mag; memcpy(&mag, _ae_c[0], sizeof(mag));
 #line 577 "std/bignum/module.ae"
 aether_slice_release((AetherSlice*)&(mag));
-    memcpy(_c[0], &mag, sizeof(mag));
+    memcpy(_ae_c[0], &mag, sizeof(mag));
 }
-static void _ae_defer_15(const void* _p) {
-    void* const* _c = (void* const*)_p; (void)_c;
-    AetherSlice mag; memcpy(&mag, _c[0], sizeof(mag));
+static void _ae_defer_15(const void* _ae_p) {
+    void* const* _ae_c = (void* const*)_ae_p; (void)_ae_c;
+    AetherSlice mag; memcpy(&mag, _ae_c[0], sizeof(mag));
 #line 580 "std/bignum/module.ae"
 aether_slice_release((AetherSlice*)&(mag));
-    memcpy(_c[0], &mag, sizeof(mag));
+    memcpy(_ae_c[0], &mag, sizeof(mag));
 }
-static void _ae_defer_16(const void* _p) {
-    void* const* _c = (void* const*)_p; (void)_c;
-    AetherSlice mag; memcpy(&mag, _c[0], sizeof(mag));
+static void _ae_defer_16(const void* _ae_p) {
+    void* const* _ae_c = (void* const*)_ae_p; (void)_ae_c;
+    AetherSlice mag; memcpy(&mag, _ae_c[0], sizeof(mag));
 #line 596 "std/bignum/module.ae"
 aether_slice_release((AetherSlice*)&(mag));
-    memcpy(_c[0], &mag, sizeof(mag));
+    memcpy(_ae_c[0], &mag, sizeof(mag));
 }
-static void _ae_defer_17(const void* _p) {
-    void* const* _c = (void* const*)_p; (void)_c;
-    AetherSlice mag; memcpy(&mag, _c[0], sizeof(mag));
+static void _ae_defer_17(const void* _ae_p) {
+    void* const* _ae_c = (void* const*)_ae_p; (void)_ae_c;
+    AetherSlice mag; memcpy(&mag, _ae_c[0], sizeof(mag));
 #line 605 "std/bignum/module.ae"
 aether_slice_release((AetherSlice*)&(mag));
-    memcpy(_c[0], &mag, sizeof(mag));
+    memcpy(_ae_c[0], &mag, sizeof(mag));
 }
-static void _ae_defer_18(const void* _p) {
-    void* const* _c = (void* const*)_p; (void)_c;
-    AetherSlice mag; memcpy(&mag, _c[0], sizeof(mag));
+static void _ae_defer_18(const void* _ae_p) {
+    void* const* _ae_c = (void* const*)_ae_p; (void)_ae_c;
+    AetherSlice mag; memcpy(&mag, _ae_c[0], sizeof(mag));
 #line 608 "std/bignum/module.ae"
 aether_slice_release((AetherSlice*)&(mag));
-    memcpy(_c[0], &mag, sizeof(mag));
+    memcpy(_ae_c[0], &mag, sizeof(mag));
 }
-static void _ae_defer_19(const void* _p) {
-    void* const* _c = (void* const*)_p; (void)_c;
-    AetherSlice out; memcpy(&out, _c[0], sizeof(out));
+static void _ae_defer_19(const void* _ae_p) {
+    void* const* _ae_c = (void* const*)_ae_p; (void)_ae_c;
+    AetherSlice out; memcpy(&out, _ae_c[0], sizeof(out));
 #line 687 "std/bignum/module.ae"
 aether_slice_release((AetherSlice*)&(out));
-    memcpy(_c[0], &out, sizeof(out));
+    memcpy(_ae_c[0], &out, sizeof(out));
 }
-static void _ae_defer_20(const void* _p) {
-    void* const* _c = (void* const*)_p; (void)_c;
-    AetherSlice out; memcpy(&out, _c[0], sizeof(out));
+static void _ae_defer_20(const void* _ae_p) {
+    void* const* _ae_c = (void* const*)_ae_p; (void)_ae_c;
+    AetherSlice out; memcpy(&out, _ae_c[0], sizeof(out));
 #line 687 "std/bignum/module.ae"
 aether_slice_release((AetherSlice*)&(out));
-    memcpy(_c[0], &out, sizeof(out));
+    memcpy(_ae_c[0], &out, sizeof(out));
 }
-static void _ae_defer_21(const void* _p) {
-    void* const* _c = (void* const*)_p; (void)_c;
-    AetherSlice out; memcpy(&out, _c[0], sizeof(out));
+static void _ae_defer_21(const void* _ae_p) {
+    void* const* _ae_c = (void* const*)_ae_p; (void)_ae_c;
+    AetherSlice out; memcpy(&out, _ae_c[0], sizeof(out));
 #line 699 "std/bignum/module.ae"
 aether_slice_release((AetherSlice*)&(out));
-    memcpy(_c[0], &out, sizeof(out));
+    memcpy(_ae_c[0], &out, sizeof(out));
 }
-static void _ae_defer_22(const void* _p) {
-    void* const* _c = (void* const*)_p; (void)_c;
-    AetherSlice out; memcpy(&out, _c[0], sizeof(out));
+static void _ae_defer_22(const void* _ae_p) {
+    void* const* _ae_c = (void* const*)_ae_p; (void)_ae_c;
+    AetherSlice out; memcpy(&out, _ae_c[0], sizeof(out));
 #line 699 "std/bignum/module.ae"
 aether_slice_release((AetherSlice*)&(out));
-    memcpy(_c[0], &out, sizeof(out));
+    memcpy(_ae_c[0], &out, sizeof(out));
 }
-static void _ae_defer_23(const void* _p) {
-    void* const* _c = (void* const*)_p; (void)_c;
-    AetherSlice res; memcpy(&res, _c[0], sizeof(res));
+static void _ae_defer_23(const void* _ae_p) {
+    void* const* _ae_c = (void* const*)_ae_p; (void)_ae_c;
+    AetherSlice res; memcpy(&res, _ae_c[0], sizeof(res));
 #line 721 "std/bignum/module.ae"
 aether_slice_release((AetherSlice*)&(res));
-    memcpy(_c[0], &res, sizeof(res));
+    memcpy(_ae_c[0], &res, sizeof(res));
 }
-static void _ae_defer_24(const void* _p) {
-    void* const* _c = (void* const*)_p; (void)_c;
-    AetherSlice xl; memcpy(&xl, _c[0], sizeof(xl));
+static void _ae_defer_24(const void* _ae_p) {
+    void* const* _ae_c = (void* const*)_ae_p; (void)_ae_c;
+    AetherSlice xl; memcpy(&xl, _ae_c[0], sizeof(xl));
 #line 795 "std/bignum/module.ae"
 aether_slice_release((AetherSlice*)&(xl));
-    memcpy(_c[0], &xl, sizeof(xl));
+    memcpy(_ae_c[0], &xl, sizeof(xl));
 }
-static void _ae_defer_25(const void* _p) {
-    void* const* _c = (void* const*)_p; (void)_c;
-    AetherSlice yl; memcpy(&yl, _c[0], sizeof(yl));
+static void _ae_defer_25(const void* _ae_p) {
+    void* const* _ae_c = (void* const*)_ae_p; (void)_ae_c;
+    AetherSlice yl; memcpy(&yl, _ae_c[0], sizeof(yl));
 #line 801 "std/bignum/module.ae"
 aether_slice_release((AetherSlice*)&(yl));
-    memcpy(_c[0], &yl, sizeof(yl));
+    memcpy(_ae_c[0], &yl, sizeof(yl));
 }
-static void _ae_defer_26(const void* _p) {
-    void* const* _c = (void* const*)_p; (void)_c;
-    AetherSlice xh; memcpy(&xh, _c[0], sizeof(xh));
+static void _ae_defer_26(const void* _ae_p) {
+    void* const* _ae_c = (void* const*)_ae_p; (void)_ae_c;
+    AetherSlice xh; memcpy(&xh, _ae_c[0], sizeof(xh));
 #line 808 "std/bignum/module.ae"
 aether_slice_release((AetherSlice*)&(xh));
-    memcpy(_c[0], &xh, sizeof(xh));
+    memcpy(_ae_c[0], &xh, sizeof(xh));
 }
-static void _ae_defer_27(const void* _p) {
-    void* const* _c = (void* const*)_p; (void)_c;
-    AetherSlice yh; memcpy(&yh, _c[0], sizeof(yh));
+static void _ae_defer_27(const void* _ae_p) {
+    void* const* _ae_c = (void* const*)_ae_p; (void)_ae_c;
+    AetherSlice yh; memcpy(&yh, _ae_c[0], sizeof(yh));
 #line 814 "std/bignum/module.ae"
 aether_slice_release((AetherSlice*)&(yh));
-    memcpy(_c[0], &yh, sizeof(yh));
+    memcpy(_ae_c[0], &yh, sizeof(yh));
 }
-static void _ae_defer_28(const void* _p) {
-    void* const* _c = (void* const*)_p; (void)_c;
-    AetherSlice z0; memcpy(&z0, _c[0], sizeof(z0));
+static void _ae_defer_28(const void* _ae_p) {
+    void* const* _ae_c = (void* const*)_ae_p; (void)_ae_c;
+    AetherSlice z0; memcpy(&z0, _ae_c[0], sizeof(z0));
 #line 822 "std/bignum/module.ae"
 aether_slice_release((AetherSlice*)&(z0));
-    memcpy(_c[0], &z0, sizeof(z0));
+    memcpy(_ae_c[0], &z0, sizeof(z0));
 }
-static void _ae_defer_29(const void* _p) {
-    void* const* _c = (void* const*)_p; (void)_c;
-    AetherSlice z2; memcpy(&z2, _c[0], sizeof(z2));
+static void _ae_defer_29(const void* _ae_p) {
+    void* const* _ae_c = (void* const*)_ae_p; (void)_ae_c;
+    AetherSlice z2; memcpy(&z2, _ae_c[0], sizeof(z2));
 #line 823 "std/bignum/module.ae"
 aether_slice_release((AetherSlice*)&(z2));
-    memcpy(_c[0], &z2, sizeof(z2));
+    memcpy(_ae_c[0], &z2, sizeof(z2));
 }
-static void _ae_defer_30(const void* _p) {
-    void* const* _c = (void* const*)_p; (void)_c;
-    AetherSlice sx; memcpy(&sx, _c[0], sizeof(sx));
+static void _ae_defer_30(const void* _ae_p) {
+    void* const* _ae_c = (void* const*)_ae_p; (void)_ae_c;
+    AetherSlice sx; memcpy(&sx, _ae_c[0], sizeof(sx));
 #line 831 "std/bignum/module.ae"
 aether_slice_release((AetherSlice*)&(sx));
-    memcpy(_c[0], &sx, sizeof(sx));
+    memcpy(_ae_c[0], &sx, sizeof(sx));
 }
-static void _ae_defer_31(const void* _p) {
-    void* const* _c = (void* const*)_p; (void)_c;
-    AetherSlice sy; memcpy(&sy, _c[0], sizeof(sy));
+static void _ae_defer_31(const void* _ae_p) {
+    void* const* _ae_c = (void* const*)_ae_p; (void)_ae_c;
+    AetherSlice sy; memcpy(&sy, _ae_c[0], sizeof(sy));
 #line 844 "std/bignum/module.ae"
 aether_slice_release((AetherSlice*)&(sy));
-    memcpy(_c[0], &sy, sizeof(sy));
+    memcpy(_ae_c[0], &sy, sizeof(sy));
 }
-static void _ae_defer_32(const void* _p) {
-    void* const* _c = (void* const*)_p; (void)_c;
-    AetherSlice z1; memcpy(&z1, _c[0], sizeof(z1));
+static void _ae_defer_32(const void* _ae_p) {
+    void* const* _ae_c = (void* const*)_ae_p; (void)_ae_c;
+    AetherSlice z1; memcpy(&z1, _ae_c[0], sizeof(z1));
 #line 853 "std/bignum/module.ae"
 aether_slice_release((AetherSlice*)&(z1));
-    memcpy(_c[0], &z1, sizeof(z1));
+    memcpy(_ae_c[0], &z1, sizeof(z1));
 }
-static void _ae_defer_33(const void* _p) {
-    void* const* _c = (void* const*)_p; (void)_c;
-    AetherSlice res; memcpy(&res, _c[0], sizeof(res));
+static void _ae_defer_33(const void* _ae_p) {
+    void* const* _ae_c = (void* const*)_ae_p; (void)_ae_c;
+    AetherSlice res; memcpy(&res, _ae_c[0], sizeof(res));
 #line 865 "std/bignum/module.ae"
 aether_slice_release((AetherSlice*)&(res));
-    memcpy(_c[0], &res, sizeof(res));
+    memcpy(_ae_c[0], &res, sizeof(res));
 }
-static void _ae_defer_34(const void* _p) {
-    void* const* _c = (void* const*)_p; (void)_c;
-    AetherSlice xl; memcpy(&xl, _c[0], sizeof(xl));
+static void _ae_defer_34(const void* _ae_p) {
+    void* const* _ae_c = (void* const*)_ae_p; (void)_ae_c;
+    AetherSlice xl; memcpy(&xl, _ae_c[0], sizeof(xl));
 #line 795 "std/bignum/module.ae"
 aether_slice_release((AetherSlice*)&(xl));
-    memcpy(_c[0], &xl, sizeof(xl));
+    memcpy(_ae_c[0], &xl, sizeof(xl));
 }
-static void _ae_defer_35(const void* _p) {
-    void* const* _c = (void* const*)_p; (void)_c;
-    AetherSlice yl; memcpy(&yl, _c[0], sizeof(yl));
+static void _ae_defer_35(const void* _ae_p) {
+    void* const* _ae_c = (void* const*)_ae_p; (void)_ae_c;
+    AetherSlice yl; memcpy(&yl, _ae_c[0], sizeof(yl));
 #line 801 "std/bignum/module.ae"
 aether_slice_release((AetherSlice*)&(yl));
-    memcpy(_c[0], &yl, sizeof(yl));
+    memcpy(_ae_c[0], &yl, sizeof(yl));
 }
-static void _ae_defer_36(const void* _p) {
-    void* const* _c = (void* const*)_p; (void)_c;
-    AetherSlice xh; memcpy(&xh, _c[0], sizeof(xh));
+static void _ae_defer_36(const void* _ae_p) {
+    void* const* _ae_c = (void* const*)_ae_p; (void)_ae_c;
+    AetherSlice xh; memcpy(&xh, _ae_c[0], sizeof(xh));
 #line 808 "std/bignum/module.ae"
 aether_slice_release((AetherSlice*)&(xh));
-    memcpy(_c[0], &xh, sizeof(xh));
+    memcpy(_ae_c[0], &xh, sizeof(xh));
 }
-static void _ae_defer_37(const void* _p) {
-    void* const* _c = (void* const*)_p; (void)_c;
-    AetherSlice yh; memcpy(&yh, _c[0], sizeof(yh));
+static void _ae_defer_37(const void* _ae_p) {
+    void* const* _ae_c = (void* const*)_ae_p; (void)_ae_c;
+    AetherSlice yh; memcpy(&yh, _ae_c[0], sizeof(yh));
 #line 814 "std/bignum/module.ae"
 aether_slice_release((AetherSlice*)&(yh));
-    memcpy(_c[0], &yh, sizeof(yh));
+    memcpy(_ae_c[0], &yh, sizeof(yh));
 }
-static void _ae_defer_38(const void* _p) {
-    void* const* _c = (void* const*)_p; (void)_c;
-    AetherSlice z0; memcpy(&z0, _c[0], sizeof(z0));
+static void _ae_defer_38(const void* _ae_p) {
+    void* const* _ae_c = (void* const*)_ae_p; (void)_ae_c;
+    AetherSlice z0; memcpy(&z0, _ae_c[0], sizeof(z0));
 #line 822 "std/bignum/module.ae"
 aether_slice_release((AetherSlice*)&(z0));
-    memcpy(_c[0], &z0, sizeof(z0));
+    memcpy(_ae_c[0], &z0, sizeof(z0));
 }
-static void _ae_defer_39(const void* _p) {
-    void* const* _c = (void* const*)_p; (void)_c;
-    AetherSlice z2; memcpy(&z2, _c[0], sizeof(z2));
+static void _ae_defer_39(const void* _ae_p) {
+    void* const* _ae_c = (void* const*)_ae_p; (void)_ae_c;
+    AetherSlice z2; memcpy(&z2, _ae_c[0], sizeof(z2));
 #line 823 "std/bignum/module.ae"
 aether_slice_release((AetherSlice*)&(z2));
-    memcpy(_c[0], &z2, sizeof(z2));
+    memcpy(_ae_c[0], &z2, sizeof(z2));
 }
-static void _ae_defer_40(const void* _p) {
-    void* const* _c = (void* const*)_p; (void)_c;
-    AetherSlice sx; memcpy(&sx, _c[0], sizeof(sx));
+static void _ae_defer_40(const void* _ae_p) {
+    void* const* _ae_c = (void* const*)_ae_p; (void)_ae_c;
+    AetherSlice sx; memcpy(&sx, _ae_c[0], sizeof(sx));
 #line 831 "std/bignum/module.ae"
 aether_slice_release((AetherSlice*)&(sx));
-    memcpy(_c[0], &sx, sizeof(sx));
+    memcpy(_ae_c[0], &sx, sizeof(sx));
 }
-static void _ae_defer_41(const void* _p) {
-    void* const* _c = (void* const*)_p; (void)_c;
-    AetherSlice sy; memcpy(&sy, _c[0], sizeof(sy));
+static void _ae_defer_41(const void* _ae_p) {
+    void* const* _ae_c = (void* const*)_ae_p; (void)_ae_c;
+    AetherSlice sy; memcpy(&sy, _ae_c[0], sizeof(sy));
 #line 844 "std/bignum/module.ae"
 aether_slice_release((AetherSlice*)&(sy));
-    memcpy(_c[0], &sy, sizeof(sy));
+    memcpy(_ae_c[0], &sy, sizeof(sy));
 }
-static void _ae_defer_42(const void* _p) {
-    void* const* _c = (void* const*)_p; (void)_c;
-    AetherSlice z1; memcpy(&z1, _c[0], sizeof(z1));
+static void _ae_defer_42(const void* _ae_p) {
+    void* const* _ae_c = (void* const*)_ae_p; (void)_ae_c;
+    AetherSlice z1; memcpy(&z1, _ae_c[0], sizeof(z1));
 #line 853 "std/bignum/module.ae"
 aether_slice_release((AetherSlice*)&(z1));
-    memcpy(_c[0], &z1, sizeof(z1));
+    memcpy(_ae_c[0], &z1, sizeof(z1));
 }
-static void _ae_defer_43(const void* _p) {
-    void* const* _c = (void* const*)_p; (void)_c;
-    AetherSlice res; memcpy(&res, _c[0], sizeof(res));
+static void _ae_defer_43(const void* _ae_p) {
+    void* const* _ae_c = (void* const*)_ae_p; (void)_ae_c;
+    AetherSlice res; memcpy(&res, _ae_c[0], sizeof(res));
 #line 865 "std/bignum/module.ae"
 aether_slice_release((AetherSlice*)&(res));
-    memcpy(_c[0], &res, sizeof(res));
+    memcpy(_ae_c[0], &res, sizeof(res));
 }
-static void _ae_defer_44(const void* _p) {
-    void* const* _c = (void* const*)_p; (void)_c;
-    AetherSlice xle; memcpy(&xle, _c[0], sizeof(xle));
+static void _ae_defer_44(const void* _ae_p) {
+    void* const* _ae_c = (void* const*)_ae_p; (void)_ae_c;
+    AetherSlice xle; memcpy(&xle, _ae_c[0], sizeof(xle));
 #line 1060 "std/bignum/module.ae"
 aether_slice_release((AetherSlice*)&(xle));
-    memcpy(_c[0], &xle, sizeof(xle));
+    memcpy(_ae_c[0], &xle, sizeof(xle));
 }
-static void _ae_defer_45(const void* _p) {
-    void* const* _c = (void* const*)_p; (void)_c;
-    AetherSlice yle; memcpy(&yle, _c[0], sizeof(yle));
+static void _ae_defer_45(const void* _ae_p) {
+    void* const* _ae_c = (void* const*)_ae_p; (void)_ae_c;
+    AetherSlice yle; memcpy(&yle, _ae_c[0], sizeof(yle));
 #line 1061 "std/bignum/module.ae"
 aether_slice_release((AetherSlice*)&(yle));
-    memcpy(_c[0], &yle, sizeof(yle));
+    memcpy(_ae_c[0], &yle, sizeof(yle));
 }
-static void _ae_defer_46(const void* _p) {
-    void* const* _c = (void* const*)_p; (void)_c;
-    AetherSlice zle; memcpy(&zle, _c[0], sizeof(zle));
+static void _ae_defer_46(const void* _ae_p) {
+    void* const* _ae_c = (void* const*)_ae_p; (void)_ae_c;
+    AetherSlice zle; memcpy(&zle, _ae_c[0], sizeof(zle));
 #line 1062 "std/bignum/module.ae"
 aether_slice_release((AetherSlice*)&(zle));
-    memcpy(_c[0], &zle, sizeof(zle));
+    memcpy(_ae_c[0], &zle, sizeof(zle));
 }
-static void _ae_defer_47(const void* _p) {
-    void* const* _c = (void* const*)_p; (void)_c;
-    AetherSlice res; memcpy(&res, _c[0], sizeof(res));
+static void _ae_defer_47(const void* _ae_p) {
+    void* const* _ae_c = (void* const*)_ae_p; (void)_ae_c;
+    AetherSlice res; memcpy(&res, _ae_c[0], sizeof(res));
 #line 1064 "std/bignum/module.ae"
 aether_slice_release((AetherSlice*)&(res));
-    memcpy(_c[0], &res, sizeof(res));
+    memcpy(_ae_c[0], &res, sizeof(res));
 }
-static void _ae_defer_48(const void* _p) {
-    void* const* _c = (void* const*)_p; (void)_c;
-    AetherSlice res; memcpy(&res, _c[0], sizeof(res));
+static void _ae_defer_48(const void* _ae_p) {
+    void* const* _ae_c = (void* const*)_ae_p; (void)_ae_c;
+    AetherSlice res; memcpy(&res, _ae_c[0], sizeof(res));
 #line 1069 "std/bignum/module.ae"
 aether_slice_release((AetherSlice*)&(res));
-    memcpy(_c[0], &res, sizeof(res));
+    memcpy(_ae_c[0], &res, sizeof(res));
 }
-static void _ae_defer_49(const void* _p) {
-    void* const* _c = (void* const*)_p; (void)_c;
-    AetherSlice u; memcpy(&u, _c[0], sizeof(u));
+static void _ae_defer_49(const void* _ae_p) {
+    void* const* _ae_c = (void* const*)_ae_p; (void)_ae_c;
+    AetherSlice u; memcpy(&u, _ae_c[0], sizeof(u));
 #line 1132 "std/bignum/module.ae"
 aether_slice_release((AetherSlice*)&(u));
-    memcpy(_c[0], &u, sizeof(u));
+    memcpy(_ae_c[0], &u, sizeof(u));
 }
-static void _ae_defer_50(const void* _p) {
-    void* const* _c = (void* const*)_p; (void)_c;
-    AetherSlice v; memcpy(&v, _c[0], sizeof(v));
+static void _ae_defer_50(const void* _ae_p) {
+    void* const* _ae_c = (void* const*)_ae_p; (void)_ae_c;
+    AetherSlice v; memcpy(&v, _ae_c[0], sizeof(v));
 #line 1133 "std/bignum/module.ae"
 aether_slice_release((AetherSlice*)&(v));
-    memcpy(_c[0], &v, sizeof(v));
+    memcpy(_ae_c[0], &v, sizeof(v));
 }
-static void _ae_defer_51(const void* _p) {
-    void* const* _c = (void* const*)_p; (void)_c;
-    AetherSlice q; memcpy(&q, _c[0], sizeof(q));
+static void _ae_defer_51(const void* _ae_p) {
+    void* const* _ae_c = (void* const*)_ae_p; (void)_ae_c;
+    AetherSlice q; memcpy(&q, _ae_c[0], sizeof(q));
 #line 1135 "std/bignum/module.ae"
 aether_slice_release((AetherSlice*)&(q));
-    memcpy(_c[0], &q, sizeof(q));
+    memcpy(_ae_c[0], &q, sizeof(q));
 }
-static void _ae_defer_52(const void* _p) {
-    void* const* _c = (void* const*)_p; (void)_c;
-    AetherSlice r; memcpy(&r, _c[0], sizeof(r));
+static void _ae_defer_52(const void* _ae_p) {
+    void* const* _ae_c = (void* const*)_ae_p; (void)_ae_c;
+    AetherSlice r; memcpy(&r, _ae_c[0], sizeof(r));
 #line 1136 "std/bignum/module.ae"
 aether_slice_release((AetherSlice*)&(r));
-    memcpy(_c[0], &r, sizeof(r));
+    memcpy(_ae_c[0], &r, sizeof(r));
 }
-static void _ae_defer_53(const void* _p) {
-    void* const* _c = (void* const*)_p; (void)_c;
-    AetherSlice vn; memcpy(&vn, _c[0], sizeof(vn));
+static void _ae_defer_53(const void* _ae_p) {
+    void* const* _ae_c = (void* const*)_ae_p; (void)_ae_c;
+    AetherSlice vn; memcpy(&vn, _ae_c[0], sizeof(vn));
 #line 1159 "std/bignum/module.ae"
 aether_slice_release((AetherSlice*)&(vn));
-    memcpy(_c[0], &vn, sizeof(vn));
+    memcpy(_ae_c[0], &vn, sizeof(vn));
 }
-static void _ae_defer_54(const void* _p) {
-    void* const* _c = (void* const*)_p; (void)_c;
-    AetherSlice un; memcpy(&un, _c[0], sizeof(un));
+static void _ae_defer_54(const void* _ae_p) {
+    void* const* _ae_c = (void* const*)_ae_p; (void)_ae_c;
+    AetherSlice un; memcpy(&un, _ae_c[0], sizeof(un));
 #line 1166 "std/bignum/module.ae"
 aether_slice_release((AetherSlice*)&(un));
-    memcpy(_c[0], &un, sizeof(un));
+    memcpy(_ae_c[0], &un, sizeof(un));
 }
-static void _ae_defer_55(const void* _p) {
-    void* const* _c = (void* const*)_p; (void)_c;
-    AetherSlice qbe; memcpy(&qbe, _c[0], sizeof(qbe));
+static void _ae_defer_55(const void* _ae_p) {
+    void* const* _ae_c = (void* const*)_ae_p; (void)_ae_c;
+    AetherSlice qbe; memcpy(&qbe, _ae_c[0], sizeof(qbe));
 #line 1238 "std/bignum/module.ae"
 aether_slice_release((AetherSlice*)&(qbe));
-    memcpy(_c[0], &qbe, sizeof(qbe));
+    memcpy(_ae_c[0], &qbe, sizeof(qbe));
 }
-static void _ae_defer_56(const void* _p) {
-    void* const* _c = (void* const*)_p; (void)_c;
-    AetherSlice rbe; memcpy(&rbe, _c[0], sizeof(rbe));
+static void _ae_defer_56(const void* _ae_p) {
+    void* const* _ae_c = (void* const*)_ae_p; (void)_ae_c;
+    AetherSlice rbe; memcpy(&rbe, _ae_c[0], sizeof(rbe));
 #line 1239 "std/bignum/module.ae"
 aether_slice_release((AetherSlice*)&(rbe));
-    memcpy(_c[0], &rbe, sizeof(rbe));
+    memcpy(_ae_c[0], &rbe, sizeof(rbe));
 }
-static void _ae_defer_57(const void* _p) {
-    void* const* _c = (void* const*)_p; (void)_c;
-    AetherSlice mag; memcpy(&mag, _c[0], sizeof(mag));
+static void _ae_defer_57(const void* _ae_p) {
+    void* const* _ae_c = (void* const*)_ae_p; (void)_ae_c;
+    AetherSlice mag; memcpy(&mag, _ae_c[0], sizeof(mag));
 #line 1524 "std/bignum/module.ae"
 aether_slice_release((AetherSlice*)&(mag));
-    memcpy(_c[0], &mag, sizeof(mag));
+    memcpy(_ae_c[0], &mag, sizeof(mag));
 }
-static void _ae_defer_58(const void* _p) {
-    void* const* _c = (void* const*)_p; (void)_c;
-    AetherSlice nm; memcpy(&nm, _c[0], sizeof(nm));
+static void _ae_defer_58(const void* _ae_p) {
+    void* const* _ae_c = (void* const*)_ae_p; (void)_ae_c;
+    AetherSlice nm; memcpy(&nm, _ae_c[0], sizeof(nm));
 #line 1857 "std/bignum/module.ae"
 aether_slice_release((AetherSlice*)&(nm));
-    memcpy(_c[0], &nm, sizeof(nm));
+    memcpy(_ae_c[0], &nm, sizeof(nm));
 }
-static void _ae_defer_59(const void* _p) {
-    void* const* _c = (void* const*)_p; (void)_c;
-    AetherSlice nm; memcpy(&nm, _c[0], sizeof(nm));
+static void _ae_defer_59(const void* _ae_p) {
+    void* const* _ae_c = (void* const*)_ae_p; (void)_ae_c;
+    AetherSlice nm; memcpy(&nm, _ae_c[0], sizeof(nm));
 #line 1874 "std/bignum/module.ae"
 aether_slice_release((AetherSlice*)&(nm));
-    memcpy(_c[0], &nm, sizeof(nm));
+    memcpy(_ae_c[0], &nm, sizeof(nm));
 }
-static void _ae_defer_60(const void* _p) {
-    void* const* _c = (void* const*)_p; (void)_c;
-    AetherSlice nm; memcpy(&nm, _c[0], sizeof(nm));
+static void _ae_defer_60(const void* _ae_p) {
+    void* const* _ae_c = (void* const*)_ae_p; (void)_ae_c;
+    AetherSlice nm; memcpy(&nm, _ae_c[0], sizeof(nm));
 #line 1857 "std/bignum/module.ae"
 aether_slice_release((AetherSlice*)&(nm));
-    memcpy(_c[0], &nm, sizeof(nm));
+    memcpy(_ae_c[0], &nm, sizeof(nm));
 }
-static void _ae_defer_61(const void* _p) {
-    void* const* _c = (void* const*)_p; (void)_c;
-    AetherSlice nm; memcpy(&nm, _c[0], sizeof(nm));
+static void _ae_defer_61(const void* _ae_p) {
+    void* const* _ae_c = (void* const*)_ae_p; (void)_ae_c;
+    AetherSlice nm; memcpy(&nm, _ae_c[0], sizeof(nm));
 #line 1874 "std/bignum/module.ae"
 aether_slice_release((AetherSlice*)&(nm));
-    memcpy(_c[0], &nm, sizeof(nm));
+    memcpy(_ae_c[0], &nm, sizeof(nm));
 }
-static void _ae_defer_62(const void* _p) {
-    void* const* _c = (void* const*)_p; (void)_c;
-    AetherSlice mag; memcpy(&mag, _c[0], sizeof(mag));
+static void _ae_defer_62(const void* _ae_p) {
+    void* const* _ae_c = (void* const*)_ae_p; (void)_ae_c;
+    AetherSlice mag; memcpy(&mag, _ae_c[0], sizeof(mag));
 #line 1917 "std/bignum/module.ae"
 aether_slice_release((AetherSlice*)&(mag));
-    memcpy(_c[0], &mag, sizeof(mag));
+    memcpy(_ae_c[0], &mag, sizeof(mag));
 }
-static void _ae_defer_63(const void* _p) {
-    void* const* _c = (void* const*)_p; (void)_c;
-    AetherSlice mag; memcpy(&mag, _c[0], sizeof(mag));
+static void _ae_defer_63(const void* _ae_p) {
+    void* const* _ae_c = (void* const*)_ae_p; (void)_ae_c;
+    AetherSlice mag; memcpy(&mag, _ae_c[0], sizeof(mag));
 #line 1934 "std/bignum/module.ae"
 aether_slice_release((AetherSlice*)&(mag));
-    memcpy(_c[0], &mag, sizeof(mag));
+    memcpy(_ae_c[0], &mag, sizeof(mag));
 }
-static void _ae_defer_64(const void* _p) {
-    void* const* _c = (void* const*)_p; (void)_c;
-    AetherSlice m; memcpy(&m, _c[0], sizeof(m));
+static void _ae_defer_64(const void* _ae_p) {
+    void* const* _ae_c = (void* const*)_ae_p; (void)_ae_c;
+    AetherSlice m; memcpy(&m, _ae_c[0], sizeof(m));
 #line 1943 "std/bignum/module.ae"
 aether_slice_release((AetherSlice*)&(m));
-    memcpy(_c[0], &m, sizeof(m));
+    memcpy(_ae_c[0], &m, sizeof(m));
 }
-static void _ae_defer_65(const void* _p) {
-    void* const* _c = (void* const*)_p; (void)_c;
-    AetherSlice res; memcpy(&res, _c[0], sizeof(res));
+static void _ae_defer_65(const void* _ae_p) {
+    void* const* _ae_c = (void* const*)_ae_p; (void)_ae_c;
+    AetherSlice res; memcpy(&res, _ae_c[0], sizeof(res));
 #line 1956 "std/bignum/module.ae"
 aether_slice_release((AetherSlice*)&(res));
-    memcpy(_c[0], &res, sizeof(res));
+    memcpy(_ae_c[0], &res, sizeof(res));
 }
-static void _ae_defer_66(const void* _p) {
-    void* const* _c = (void* const*)_p; (void)_c;
-    AetherSlice work; memcpy(&work, _c[0], sizeof(work));
+static void _ae_defer_66(const void* _ae_p) {
+    void* const* _ae_c = (void* const*)_ae_p; (void)_ae_c;
+    AetherSlice work; memcpy(&work, _ae_c[0], sizeof(work));
 #line 2297 "std/bignum/module.ae"
 aether_slice_release((AetherSlice*)&(work));
-    memcpy(_c[0], &work, sizeof(work));
+    memcpy(_ae_c[0], &work, sizeof(work));
 }
-static void _ae_defer_67(const void* _p) {
-    void* const* _c = (void* const*)_p; (void)_c;
-    AetherSlice chunks; memcpy(&chunks, _c[0], sizeof(chunks));
+static void _ae_defer_67(const void* _ae_p) {
+    void* const* _ae_c = (void* const*)_ae_p; (void)_ae_c;
+    AetherSlice chunks; memcpy(&chunks, _ae_c[0], sizeof(chunks));
 #line 2302 "std/bignum/module.ae"
 aether_slice_release((AetherSlice*)&(chunks));
-    memcpy(_c[0], &chunks, sizeof(chunks));
+    memcpy(_ae_c[0], &chunks, sizeof(chunks));
 }
-static void _ae_defer_68(const void* _p) {
-    void* const* _c = (void* const*)_p; (void)_c;
-    AetherSlice factors; memcpy(&factors, _c[0], sizeof(factors));
+static void _ae_defer_68(const void* _ae_p) {
+    void* const* _ae_c = (void* const*)_ae_p; (void)_ae_c;
+    AetherSlice factors; memcpy(&factors, _ae_c[0], sizeof(factors));
 #line 46 "examples/08-rosetta/25-prime-decomposition.ae"
 aether_slice_release((AetherSlice*)&(factors));
-    memcpy(_c[0], &factors, sizeof(factors));
+    memcpy(_ae_c[0], &factors, sizeof(factors));
 }
 
 // The drops of owned places a panic runs (#3413)
-static void _ae_owned_drop_bignum_free(void* _p) { bignum_free((void*)_p); }
+static void _ae_owned_drop_bignum_free(void* _ae_p) { bignum_free((void*)_ae_p); }

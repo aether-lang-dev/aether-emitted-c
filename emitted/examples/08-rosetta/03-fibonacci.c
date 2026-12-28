@@ -377,18 +377,18 @@ extern void aether_string_release_captured(const char*);
 static inline const char* aether_str_capture(const char* s) {
     return aether_string_capture_owned(s);
 }
-typedef union { atomic_long _refs; long double _ld; void* _p; long long _ll; } _AeCellHeader;
+typedef union { atomic_long _ae_refs; long double _ld; void* _p; long long _ll; } _AeCellHeader;
 static inline void* _aether_cell_new(size_t size) {
     _AeCellHeader* h = (_AeCellHeader*)_aether_alloc(sizeof(_AeCellHeader) + size, 1, "out of memory allocating a captured variable");
-    atomic_init(&h->_refs, 1);
+    atomic_init(&h->_ae_refs, 1);
     return (void*)(h + 1);
 }
 static inline void* _aether_cell_retain(void* cell) {
-    if (cell) atomic_fetch_add_explicit(&((_AeCellHeader*)cell - 1)->_refs, 1, memory_order_relaxed);
+    if (cell) atomic_fetch_add_explicit(&((_AeCellHeader*)cell - 1)->_ae_refs, 1, memory_order_relaxed);
     return cell;
 }
 static inline int _aether_cell_last(_AeCellHeader* h) {
-    return atomic_fetch_sub_explicit(&h->_refs, 1, memory_order_acq_rel) == 1;
+    return atomic_fetch_sub_explicit(&h->_ae_refs, 1, memory_order_acq_rel) == 1;
 }
 static inline void _aether_cell_release(const void* cell) {
     if (!cell) return;
@@ -566,11 +566,11 @@ static inline _AeFnPtr _aether_callee_fn(_AeFnPtr fn, const char* where) {
     if (!fn) aether_panic(where);
     return fn;
 }
-static inline void _aether_closure_env_retain(void* e) { if (e) atomic_fetch_add_explicit(&((_AeEnvHead*)e)->_refs, 1, memory_order_relaxed); }
+static inline void _aether_closure_env_retain(void* e) { if (e) atomic_fetch_add_explicit(&((_AeEnvHead*)e)->_ae_refs, 1, memory_order_relaxed); }
 static inline AETHER_MAYBE_UNUSED void _aether_closure_elems_take(_AeClosure* into, const volatile _AeClosure* src, int n) {
     for (int _k = 0; _k < n; _k++) { into[_k] = src[_k]; _aether_closure_env_retain(into[_k].env); }
 }
-static inline void _aether_closure_env_release(void* e) { if (e) ((_AeEnvHead*)e)->_dtor(e); }
+static inline void _aether_closure_env_release(void* e) { if (e) ((_AeEnvHead*)e)->_ae_dtor(e); }
 static inline _AeClosure _aether_closure_retain(_AeClosure c) { _aether_closure_env_retain(c.env); return c; }
 static inline AETHER_MAYBE_UNUSED int _aether_closure_holds_take(_AeClosure c) { int h = c.fn != 0; _aether_closure_env_release(c.env); return h; }
 static AETHER_MAYBE_UNUSED void _aether_closure_drop_unwind(const void* p) { _AeClosure* c = (_AeClosure*)p; _aether_closure_env_release(c->env); c->env = (void*)0; }
@@ -729,10 +729,10 @@ int64_t fib(int);
 #line 12 "examples/08-rosetta/03-fibonacci.ae"
 static AETHER_MAYBE_UNUSED int64_t _aether_clause0_fib(int n) {
     {
-        int64_t _builder_ret = ((((n % 2) == 0)) ? ((-(fib((-(n)))))) : (fib((-(n)))));
+        int64_t _ae_builder_ret = ((((n % 2) == 0)) ? ((-(fib((-(n)))))) : (fib((-(n)))));
 #line 12 "examples/08-rosetta/03-fibonacci.ae"
 #line 12 "examples/08-rosetta/03-fibonacci.ae"
-        return _builder_ret;
+        return _ae_builder_ret;
     }
 }
 
@@ -750,28 +750,28 @@ int i = 0;
         for (; (i < n); (++(i))) {
             {
 #line 17 "examples/08-rosetta/03-fibonacci.ae"
-                _tuple_int64_t_int64_t _tup0 = (_tuple_int64_t_int64_t){ b, (a + b) };
-                a = _tup0._0;
-                b = _tup0._1;
+                _tuple_int64_t_int64_t _ae_tup0 = (_tuple_int64_t_int64_t){ b, (a + b) };
+                a = _ae_tup0._0;
+                b = _ae_tup0._1;
             }
         }
     }
 #line 19 "examples/08-rosetta/03-fibonacci.ae"
     {
-        int64_t _builder_ret = a;
+        int64_t _ae_builder_ret = a;
 #line 19 "examples/08-rosetta/03-fibonacci.ae"
 #line 19 "examples/08-rosetta/03-fibonacci.ae"
-        return _builder_ret;
+        return _ae_builder_ret;
     }
 }
 
 #line 12 "examples/08-rosetta/03-fibonacci.ae"
-int64_t fib(int _arg0) {
+int64_t fib(int _ae_arg0) {
     {
-        int n = _arg0; (void)n;
-        if ((n < 0)) return _aether_clause0_fib(_arg0);
+        int n = _ae_arg0; (void)n;
+        if ((n < 0)) return _aether_clause0_fib(_ae_arg0);
     }
-    return _aether_clause1_fib(_arg0);
+    return _aether_clause1_fib(_ae_arg0);
 }
 
 #ifdef ESP_PLATFORM
@@ -787,9 +787,9 @@ int main(int argc, char** argv) {
     
     const char* line = NULL;
     aether_unwind_track_str_place((const void*)&line, NULL);
-const char* _ad_0; long long _ad_1; const char* _it_r0; const char* _ad_2; long long _ad_3; const char* _it_r1;     {
+const char* _ae_ad_0; long long _ae_ad_1; const char* _ae_it_r0; const char* _ae_ad_2; long long _ae_ad_3; const char* _ae_it_r1;     {
 #line 23 "examples/08-rosetta/03-fibonacci.ae"
-{ const char* _ae_new = ((const char*)&_ae_slit_0be4c199428e403c); const char* _tmp_old = line; line = _ae_new; aether_heap_str_free(_tmp_old); }
+{ const char* _ae_new = ((const char*)&_ae_slit_0be4c199428e403c); const char* _ae_tmp_old = line; line = _ae_new; aether_heap_str_free(_ae_tmp_old); }
 #line 24 "examples/08-rosetta/03-fibonacci.ae"
         {
 #line 24 "examples/08-rosetta/03-fibonacci.ae"
@@ -798,14 +798,14 @@ int n = 0;
             for (; (n < 16); (++(n))) {
                 {
 #line 25 "examples/08-rosetta/03-fibonacci.ae"
-{ const char* _ae_new = (const char*)((_ad_0 = (const char*)(line), _ad_1 = (long long)(fib(n)), _it_r0 = _aether_interp("%s %lld", (const void*)(_ad_0), (long long)_ad_1), _it_r0)); const char* _tmp_old = line; line = _ae_new; aether_heap_str_free(_tmp_old); }
+{ const char* _ae_new = (const char*)((_ae_ad_0 = (const char*)(line), _ae_ad_1 = (long long)(fib(n)), _ae_it_r0 = _aether_interp("%s %lld", (const void*)(_ae_ad_0), (long long)_ae_ad_1), _ae_it_r0)); const char* _ae_tmp_old = line; line = _ae_new; aether_heap_str_free(_ae_tmp_old); }
                 }
             }
         }
 #line 27 "examples/08-rosetta/03-fibonacci.ae"
 _aether_println_str(line);
 #line 28 "examples/08-rosetta/03-fibonacci.ae"
-{ const char* _ae_new = ((const char*)&_ae_slit_0b6e62590e6337e3); const char* _tmp_old = line; line = _ae_new; aether_heap_str_free(_tmp_old); }
+{ const char* _ae_new = ((const char*)&_ae_slit_0b6e62590e6337e3); const char* _ae_tmp_old = line; line = _ae_new; aether_heap_str_free(_ae_tmp_old); }
 #line 29 "examples/08-rosetta/03-fibonacci.ae"
         {
 #line 29 "examples/08-rosetta/03-fibonacci.ae"
@@ -814,7 +814,7 @@ int n = 1;
             for (; (n < 9); (++(n))) {
                 {
 #line 30 "examples/08-rosetta/03-fibonacci.ae"
-{ const char* _ae_new = (const char*)((_ad_2 = (const char*)(line), _ad_3 = (long long)(fib((-(n)))), _it_r1 = _aether_interp("%s %lld", (const void*)(_ad_2), (long long)_ad_3), _it_r1)); const char* _tmp_old = line; line = _ae_new; aether_heap_str_free(_tmp_old); }
+{ const char* _ae_new = (const char*)((_ae_ad_2 = (const char*)(line), _ae_ad_3 = (long long)(fib((-(n)))), _ae_it_r1 = _aether_interp("%s %lld", (const void*)(_ae_ad_2), (long long)_ae_ad_3), _ae_it_r1)); const char* _ae_tmp_old = line; line = _ae_new; aether_heap_str_free(_ae_tmp_old); }
                 }
             }
         }

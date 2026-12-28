@@ -377,18 +377,18 @@ extern void aether_string_release_captured(const char*);
 static inline const char* aether_str_capture(const char* s) {
     return aether_string_capture_owned(s);
 }
-typedef union { atomic_long _refs; long double _ld; void* _p; long long _ll; } _AeCellHeader;
+typedef union { atomic_long _ae_refs; long double _ld; void* _p; long long _ll; } _AeCellHeader;
 static inline void* _aether_cell_new(size_t size) {
     _AeCellHeader* h = (_AeCellHeader*)_aether_alloc(sizeof(_AeCellHeader) + size, 1, "out of memory allocating a captured variable");
-    atomic_init(&h->_refs, 1);
+    atomic_init(&h->_ae_refs, 1);
     return (void*)(h + 1);
 }
 static inline void* _aether_cell_retain(void* cell) {
-    if (cell) atomic_fetch_add_explicit(&((_AeCellHeader*)cell - 1)->_refs, 1, memory_order_relaxed);
+    if (cell) atomic_fetch_add_explicit(&((_AeCellHeader*)cell - 1)->_ae_refs, 1, memory_order_relaxed);
     return cell;
 }
 static inline int _aether_cell_last(_AeCellHeader* h) {
-    return atomic_fetch_sub_explicit(&h->_refs, 1, memory_order_acq_rel) == 1;
+    return atomic_fetch_sub_explicit(&h->_ae_refs, 1, memory_order_acq_rel) == 1;
 }
 static inline void _aether_cell_release(const void* cell) {
     if (!cell) return;
@@ -566,11 +566,11 @@ static inline _AeFnPtr _aether_callee_fn(_AeFnPtr fn, const char* where) {
     if (!fn) aether_panic(where);
     return fn;
 }
-static inline void _aether_closure_env_retain(void* e) { if (e) atomic_fetch_add_explicit(&((_AeEnvHead*)e)->_refs, 1, memory_order_relaxed); }
+static inline void _aether_closure_env_retain(void* e) { if (e) atomic_fetch_add_explicit(&((_AeEnvHead*)e)->_ae_refs, 1, memory_order_relaxed); }
 static inline AETHER_MAYBE_UNUSED void _aether_closure_elems_take(_AeClosure* into, const volatile _AeClosure* src, int n) {
     for (int _k = 0; _k < n; _k++) { into[_k] = src[_k]; _aether_closure_env_retain(into[_k].env); }
 }
-static inline void _aether_closure_env_release(void* e) { if (e) ((_AeEnvHead*)e)->_dtor(e); }
+static inline void _aether_closure_env_release(void* e) { if (e) ((_AeEnvHead*)e)->_ae_dtor(e); }
 static inline _AeClosure _aether_closure_retain(_AeClosure c) { _aether_closure_env_retain(c.env); return c; }
 static inline AETHER_MAYBE_UNUSED int _aether_closure_holds_take(_AeClosure c) { int h = c.fn != 0; _aether_closure_env_release(c.env); return h; }
 static AETHER_MAYBE_UNUSED void _aether_closure_drop_unwind(const void* p) { _AeClosure* c = (_AeClosure*)p; _aether_closure_env_release(c->env); c->env = (void*)0; }
@@ -719,9 +719,9 @@ void aether_console_init(void);
 AetherSlice primes_up_to(int);
 
 
-static void _ae_defer_0(const void* _p);
-static void _ae_defer_1(const void* _p);
-static void _ae_defer_2(const void* _p);
+static void _ae_defer_0(const void* _ae_p);
+static void _ae_defer_1(const void* _ae_p);
+static void _ae_defer_2(const void* _ae_p);
 #line 11 "examples/08-rosetta/06-sieve.ae"
 AetherSlice primes_up_to(int limit) {
 #line 12 "examples/08-rosetta/06-sieve.ae"
@@ -766,7 +766,7 @@ m += n;
     }
 #line 22 "examples/08-rosetta/06-sieve.ae"
     {
-        AetherSlice _builder_ret = aether_slice_take((AetherSlice*)&(primes));
+        AetherSlice _ae_builder_ret = aether_slice_take((AetherSlice*)&(primes));
 #line 22 "examples/08-rosetta/06-sieve.ae"
         /* deferred */ {
             aether_unwind_forget_tok(_ae_dt1, (const void*)_ae_dfc1);
@@ -779,7 +779,7 @@ aether_slice_release((AetherSlice*)&(primes));
 aether_slice_release((AetherSlice*)&(crossed));
         }
 #line 22 "examples/08-rosetta/06-sieve.ae"
-        return _builder_ret;
+        return _ae_builder_ret;
     }
     /* deferred */ {
         aether_unwind_forget_tok(_ae_dt1, (const void*)_ae_dfc1);
@@ -813,7 +813,7 @@ AetherSlice primes = primes_up_to(100);
         void* _ae_dfc2[1] = { (void*)&primes }; int _ae_dt2 = aether_slice_journal((const void*)_ae_dfc2, *(AetherSlice*)&primes, _ae_defer_2);
         (void)_ae_dt2;
 #line 27 "examples/08-rosetta/06-sieve.ae"
-{ const char* _ae_new = (const char*)(_aether_interp("%d primes up to 100:", (int)(aether_slice_len_int(primes)))); const char* _tmp_old = line; line = _ae_new; aether_heap_str_free(_tmp_old); }
+{ const char* _ae_new = (const char*)(_aether_interp("%d primes up to 100:", (int)(aether_slice_len_int(primes)))); const char* _ae_tmp_old = line; line = _ae_new; aether_heap_str_free(_ae_tmp_old); }
 #line 28 "examples/08-rosetta/06-sieve.ae"
         {
 int64_t _fi_n_0 = (aether_slice_len(primes));
@@ -827,7 +827,7 @@ int64_t _fi_i_0 = 0;
                     {
 int p = (*(int*)aether_slice_view_at(primes, (int64_t)(_fi_i_0), sizeof(int)));
 #line 29 "examples/08-rosetta/06-sieve.ae"
-{ const char* _ae_new = (const char*)(_aether_interp("%s %d", (const void*)(line), (int)p)); const char* _tmp_old = line; line = _ae_new; aether_heap_str_free(_tmp_old); }
+{ const char* _ae_new = (const char*)(_aether_interp("%s %d", (const void*)(line), (int)p)); const char* _ae_tmp_old = line; line = _ae_new; aether_heap_str_free(_ae_tmp_old); }
                     }
                 }
             }
@@ -845,24 +845,24 @@ aether_slice_release((AetherSlice*)&(primes));
 }
 
 // Deferred statements a panic runs (#2923)
-static void _ae_defer_0(const void* _p) {
-    void* const* _c = (void* const*)_p; (void)_c;
-    AetherSlice crossed; memcpy(&crossed, _c[0], sizeof(crossed));
+static void _ae_defer_0(const void* _ae_p) {
+    void* const* _ae_c = (void* const*)_ae_p; (void)_ae_c;
+    AetherSlice crossed; memcpy(&crossed, _ae_c[0], sizeof(crossed));
 #line 12 "examples/08-rosetta/06-sieve.ae"
 aether_slice_release((AetherSlice*)&(crossed));
-    memcpy(_c[0], &crossed, sizeof(crossed));
+    memcpy(_ae_c[0], &crossed, sizeof(crossed));
 }
-static void _ae_defer_1(const void* _p) {
-    void* const* _c = (void* const*)_p; (void)_c;
-    AetherSlice primes; memcpy(&primes, _c[0], sizeof(primes));
+static void _ae_defer_1(const void* _ae_p) {
+    void* const* _ae_c = (void* const*)_ae_p; (void)_ae_c;
+    AetherSlice primes; memcpy(&primes, _ae_c[0], sizeof(primes));
 #line 13 "examples/08-rosetta/06-sieve.ae"
 aether_slice_release((AetherSlice*)&(primes));
-    memcpy(_c[0], &primes, sizeof(primes));
+    memcpy(_ae_c[0], &primes, sizeof(primes));
 }
-static void _ae_defer_2(const void* _p) {
-    void* const* _c = (void* const*)_p; (void)_c;
-    AetherSlice primes; memcpy(&primes, _c[0], sizeof(primes));
+static void _ae_defer_2(const void* _ae_p) {
+    void* const* _ae_c = (void* const*)_ae_p; (void)_ae_c;
+    AetherSlice primes; memcpy(&primes, _ae_c[0], sizeof(primes));
 #line 26 "examples/08-rosetta/06-sieve.ae"
 aether_slice_release((AetherSlice*)&(primes));
-    memcpy(_c[0], &primes, sizeof(primes));
+    memcpy(_ae_c[0], &primes, sizeof(primes));
 }

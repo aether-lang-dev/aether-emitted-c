@@ -379,18 +379,18 @@ extern void aether_string_release_captured(const char*);
 static inline const char* aether_str_capture(const char* s) {
     return aether_string_capture_owned(s);
 }
-typedef union { atomic_long _refs; long double _ld; void* _p; long long _ll; } _AeCellHeader;
+typedef union { atomic_long _ae_refs; long double _ld; void* _p; long long _ll; } _AeCellHeader;
 static inline void* _aether_cell_new(size_t size) {
     _AeCellHeader* h = (_AeCellHeader*)_aether_alloc(sizeof(_AeCellHeader) + size, 1, "out of memory allocating a captured variable");
-    atomic_init(&h->_refs, 1);
+    atomic_init(&h->_ae_refs, 1);
     return (void*)(h + 1);
 }
 static inline void* _aether_cell_retain(void* cell) {
-    if (cell) atomic_fetch_add_explicit(&((_AeCellHeader*)cell - 1)->_refs, 1, memory_order_relaxed);
+    if (cell) atomic_fetch_add_explicit(&((_AeCellHeader*)cell - 1)->_ae_refs, 1, memory_order_relaxed);
     return cell;
 }
 static inline int _aether_cell_last(_AeCellHeader* h) {
-    return atomic_fetch_sub_explicit(&h->_refs, 1, memory_order_acq_rel) == 1;
+    return atomic_fetch_sub_explicit(&h->_ae_refs, 1, memory_order_acq_rel) == 1;
 }
 static inline void _aether_cell_release(const void* cell) {
     if (!cell) return;
@@ -568,11 +568,11 @@ static inline _AeFnPtr _aether_callee_fn(_AeFnPtr fn, const char* where) {
     if (!fn) aether_panic(where);
     return fn;
 }
-static inline void _aether_closure_env_retain(void* e) { if (e) atomic_fetch_add_explicit(&((_AeEnvHead*)e)->_refs, 1, memory_order_relaxed); }
+static inline void _aether_closure_env_retain(void* e) { if (e) atomic_fetch_add_explicit(&((_AeEnvHead*)e)->_ae_refs, 1, memory_order_relaxed); }
 static inline AETHER_MAYBE_UNUSED void _aether_closure_elems_take(_AeClosure* into, const volatile _AeClosure* src, int n) {
     for (int _k = 0; _k < n; _k++) { into[_k] = src[_k]; _aether_closure_env_retain(into[_k].env); }
 }
-static inline void _aether_closure_env_release(void* e) { if (e) ((_AeEnvHead*)e)->_dtor(e); }
+static inline void _aether_closure_env_release(void* e) { if (e) ((_AeEnvHead*)e)->_ae_dtor(e); }
 static inline _AeClosure _aether_closure_retain(_AeClosure c) { _aether_closure_env_retain(c.env); return c; }
 static inline AETHER_MAYBE_UNUSED int _aether_closure_holds_take(_AeClosure c) { int h = c.fn != 0; _aether_closure_env_release(c.env); return h; }
 static AETHER_MAYBE_UNUSED void _aether_closure_drop_unwind(const void* p) { _AeClosure* c = (_AeClosure*)p; _aether_closure_env_release(c->env); c->env = (void*)0; }
@@ -998,12 +998,12 @@ const char* next_term(const char* term) {
     const char* out = NULL;
     aether_unwind_track_str_place((const void*)&out, NULL);
 #line 14 "examples/08-rosetta/22-look-and-say.ae"
-{ const char* _ae_new = ((const char*)&_ae_slit_cbf29ce484222325); const char* _tmp_old = out; out = _ae_new; aether_heap_str_free(_tmp_old); }
+{ const char* _ae_new = ((const char*)&_ae_slit_cbf29ce484222325); const char* _ae_tmp_old = out; out = _ae_new; aether_heap_str_free(_ae_tmp_old); }
 #line 15 "examples/08-rosetta/22-look-and-say.ae"
 int n = aether_string_length_inline(term);
 #line 16 "examples/08-rosetta/22-look-and-say.ae"
 int i = 0;
-const char* _ad_0; int _ad_1; const char* _ad_2; const char* _it_r0;     int j = 0;
+const char* _ae_ad_0; int _ae_ad_1; const char* _ae_ad_2; const char* _ae_it_r0;     int j = 0;
 while (i < n) {
         {
 #line 18 "examples/08-rosetta/22-look-and-say.ae"
@@ -1015,18 +1015,18 @@ j += 1;
                 }
             }
 #line 22 "examples/08-rosetta/22-look-and-say.ae"
-{ const char* _ae_new = (const char*)((_ad_0 = (const char*)(out), _ad_1 = (int)((j - i)), _ad_2 = (const char*)(aether_string_adopt(string_substring(term, i, (i + 1)))), _it_r0 = _aether_interp("%s%d%s", (const void*)(_ad_0), (int)_ad_1, (const void*)(_ad_2)), aether_heap_str_free(_ad_2), _it_r0)); const char* _tmp_old = out; out = _ae_new; aether_heap_str_free(_tmp_old); }
+{ const char* _ae_new = (const char*)((_ae_ad_0 = (const char*)(out), _ae_ad_1 = (int)((j - i)), _ae_ad_2 = (const char*)(aether_string_adopt(string_substring(term, i, (i + 1)))), _ae_it_r0 = _aether_interp("%s%d%s", (const void*)(_ae_ad_0), (int)_ae_ad_1, (const void*)(_ae_ad_2)), aether_heap_str_free(_ae_ad_2), _ae_it_r0)); const char* _ae_tmp_old = out; out = _ae_new; aether_heap_str_free(_ae_tmp_old); }
 #line 23 "examples/08-rosetta/22-look-and-say.ae"
 i = j;
         }
     }
 #line 25 "examples/08-rosetta/22-look-and-say.ae"
     {
-        const char* _builder_ret = aether_uniform_heap_str((const char*)(out), 0);
+        const char* _ae_builder_ret = aether_uniform_heap_str((const char*)(out), 0);
 #line 25 "examples/08-rosetta/22-look-and-say.ae"
         /* deferred */ aether_unwind_forget((const void*)&out); aether_heap_str_free(out); out = NULL;
 #line 25 "examples/08-rosetta/22-look-and-say.ae"
-        return _builder_ret;
+        return _ae_builder_ret;
     }
     /* deferred */ aether_unwind_forget((const void*)&out); aether_heap_str_free(out); out = NULL;
 }
@@ -1046,7 +1046,7 @@ int main(int argc, char** argv) {
     aether_unwind_track_str_place((const void*)&term, NULL);
     {
 #line 29 "examples/08-rosetta/22-look-and-say.ae"
-{ const char* _ae_new = ((const char*)&_ae_slit_af63ac4c86019afc); const char* _tmp_old = term; term = _ae_new; aether_heap_str_free(_tmp_old); }
+{ const char* _ae_new = ((const char*)&_ae_slit_af63ac4c86019afc); const char* _ae_tmp_old = term; term = _ae_new; aether_heap_str_free(_ae_tmp_old); }
 #line 30 "examples/08-rosetta/22-look-and-say.ae"
         {
 #line 30 "examples/08-rosetta/22-look-and-say.ae"
@@ -1057,7 +1057,7 @@ int k = 0;
 #line 31 "examples/08-rosetta/22-look-and-say.ae"
 _aether_println_str(term);
 #line 32 "examples/08-rosetta/22-look-and-say.ae"
-{ const char* _ae_new = (const char*)(next_term(term)); const char* _tmp_old = term; term = _ae_new; aether_heap_str_free(_tmp_old); }
+{ const char* _ae_new = (const char*)(next_term(term)); const char* _ae_tmp_old = term; term = _ae_new; aether_heap_str_free(_ae_tmp_old); }
                 }
             }
         }

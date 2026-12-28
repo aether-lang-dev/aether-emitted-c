@@ -377,18 +377,18 @@ extern void aether_string_release_captured(const char*);
 static inline const char* aether_str_capture(const char* s) {
     return aether_string_capture_owned(s);
 }
-typedef union { atomic_long _refs; long double _ld; void* _p; long long _ll; } _AeCellHeader;
+typedef union { atomic_long _ae_refs; long double _ld; void* _p; long long _ll; } _AeCellHeader;
 static inline void* _aether_cell_new(size_t size) {
     _AeCellHeader* h = (_AeCellHeader*)_aether_alloc(sizeof(_AeCellHeader) + size, 1, "out of memory allocating a captured variable");
-    atomic_init(&h->_refs, 1);
+    atomic_init(&h->_ae_refs, 1);
     return (void*)(h + 1);
 }
 static inline void* _aether_cell_retain(void* cell) {
-    if (cell) atomic_fetch_add_explicit(&((_AeCellHeader*)cell - 1)->_refs, 1, memory_order_relaxed);
+    if (cell) atomic_fetch_add_explicit(&((_AeCellHeader*)cell - 1)->_ae_refs, 1, memory_order_relaxed);
     return cell;
 }
 static inline int _aether_cell_last(_AeCellHeader* h) {
-    return atomic_fetch_sub_explicit(&h->_refs, 1, memory_order_acq_rel) == 1;
+    return atomic_fetch_sub_explicit(&h->_ae_refs, 1, memory_order_acq_rel) == 1;
 }
 static inline void _aether_cell_release(const void* cell) {
     if (!cell) return;
@@ -566,11 +566,11 @@ static inline _AeFnPtr _aether_callee_fn(_AeFnPtr fn, const char* where) {
     if (!fn) aether_panic(where);
     return fn;
 }
-static inline void _aether_closure_env_retain(void* e) { if (e) atomic_fetch_add_explicit(&((_AeEnvHead*)e)->_refs, 1, memory_order_relaxed); }
+static inline void _aether_closure_env_retain(void* e) { if (e) atomic_fetch_add_explicit(&((_AeEnvHead*)e)->_ae_refs, 1, memory_order_relaxed); }
 static inline AETHER_MAYBE_UNUSED void _aether_closure_elems_take(_AeClosure* into, const volatile _AeClosure* src, int n) {
     for (int _k = 0; _k < n; _k++) { into[_k] = src[_k]; _aether_closure_env_retain(into[_k].env); }
 }
-static inline void _aether_closure_env_release(void* e) { if (e) ((_AeEnvHead*)e)->_dtor(e); }
+static inline void _aether_closure_env_release(void* e) { if (e) ((_AeEnvHead*)e)->_ae_dtor(e); }
 static inline _AeClosure _aether_closure_retain(_AeClosure c) { _aether_closure_env_retain(c.env); return c; }
 static inline AETHER_MAYBE_UNUSED int _aether_closure_holds_take(_AeClosure c) { int h = c.fn != 0; _aether_closure_env_release(c.env); return h; }
 static AETHER_MAYBE_UNUSED void _aether_closure_drop_unwind(const void* p) { _AeClosure* c = (_AeClosure*)p; _aether_closure_env_release(c->env); c->env = (void*)0; }
@@ -980,9 +980,9 @@ void aether_bytes_wipe_free(void*);
 
 // Extern C function: exit (libc-provided, declaration skipped)
 
-static void _ae_defer_0(const void* _p);
-static void _ae_defer_1(const void* _p);
-static void _ae_defer_2(const void* _p);
+static void _ae_defer_0(const void* _ae_p);
+static void _ae_defer_1(const void* _ae_p);
+static void _ae_defer_2(const void* _ae_p);
 // Import: std.verify
 // Import: std.bytes
 #line 26 "examples/03-std/12-verify.ae"
@@ -1003,10 +1003,10 @@ i = (i + 1);
 bytes_set_length(b, (aether_slice_len_int(vals)));
 #line 34 "examples/03-std/12-verify.ae"
     {
-        void* _builder_ret = b;
+        void* _ae_builder_ret = b;
 #line 34 "examples/03-std/12-verify.ae"
 #line 34 "examples/03-std/12-verify.ae"
-        return _builder_ret;
+        return _ae_builder_ret;
     }
 }
 
@@ -1029,10 +1029,10 @@ i = (i + 1);
 bytes_set_length(b, (aether_slice_len_int(vals)));
 #line 34 "examples/03-std/12-verify.ae"
     {
-        void* _builder_ret = b;
+        void* _ae_builder_ret = b;
 #line 34 "examples/03-std/12-verify.ae"
 #line 34 "examples/03-std/12-verify.ae"
-        return _builder_ret;
+        return _ae_builder_ret;
     }
 }
 
@@ -1045,9 +1045,9 @@ _tuple_int_string verify_npi(AetherSlice vals) {
 #line 42 "examples/03-std/12-verify.ae"
 void* b = to_bytes(vals);
 #line 43 "examples/03-std/12-verify.ae"
-    _tuple_ptr_string _tup0 = verify_open_bytes(b);
-    void* v = _tup0._0;
-    { const char* _tmp_old = err; err = _tup0._1; aether_heap_str_free(_tmp_old); }
+    _tuple_ptr_string _ae_tup0 = verify_open_bytes(b);
+    void* v = _ae_tup0._0;
+    { const char* _ae_tmp_old = err; err = _ae_tup0._1; aether_heap_str_free(_ae_tmp_old); }
 #line 44 "examples/03-std/12-verify.ae"
 if (!string_equals(err, ((const char*)&_ae_slit_cbf29ce484222325))) {
         {
@@ -1055,12 +1055,12 @@ if (!string_equals(err, ((const char*)&_ae_slit_cbf29ce484222325))) {
 bytes_free(b);
 #line 46 "examples/03-std/12-verify.ae"
             {
-                _tuple_int_string _builder_ret = (_tuple_int_string){false, aether_uniform_heap_str((const char*)(err), 0)};
+                _tuple_int_string _ae_builder_ret = (_tuple_int_string){false, aether_uniform_heap_str((const char*)(err), 0)};
 #line 46 "examples/03-std/12-verify.ae"
                 /* deferred */ aether_unwind_forget((const void*)&reason); aether_heap_str_free(reason); reason = NULL;
                 /* deferred */ aether_unwind_forget((const void*)&err); aether_heap_str_free(err); err = NULL;
 #line 46 "examples/03-std/12-verify.ae"
-                return _builder_ret;
+                return _ae_builder_ret;
             }
         }
     }
@@ -1116,7 +1116,7 @@ verify_expect_end(v);
 #line 72 "examples/03-std/12-verify.ae"
 int ok = verify_done(v);
 #line 73 "examples/03-std/12-verify.ae"
-{ const char* _ae_new = (const char*)(verify_error(v)); const char* _tmp_old = reason; reason = _ae_new; aether_heap_str_free(_tmp_old); }
+{ const char* _ae_new = (const char*)(verify_error(v)); const char* _ae_tmp_old = reason; reason = _ae_new; aether_heap_str_free(_ae_tmp_old); }
 #line 74 "examples/03-std/12-verify.ae"
 verify_free(v);
 #line 75 "examples/03-std/12-verify.ae"
@@ -1124,12 +1124,12 @@ bytes_free(b);
 const char* _ae_mv0; 
 #line 76 "examples/03-std/12-verify.ae"
     {
-        _tuple_int_string _builder_ret = (_tuple_int_string){ok, (_ae_mv0 = reason, reason = NULL, _ae_mv0)};
+        _tuple_int_string _ae_builder_ret = (_tuple_int_string){ok, (_ae_mv0 = reason, reason = NULL, _ae_mv0)};
 #line 76 "examples/03-std/12-verify.ae"
         /* deferred */ aether_unwind_forget((const void*)&reason); aether_heap_str_free(reason); reason = NULL;
         /* deferred */ aether_unwind_forget((const void*)&err); aether_heap_str_free(err); err = NULL;
 #line 76 "examples/03-std/12-verify.ae"
-        return _builder_ret;
+        return _ae_builder_ret;
     }
     /* deferred */ aether_unwind_forget((const void*)&reason); aether_heap_str_free(reason); reason = NULL;
     /* deferred */ aether_unwind_forget((const void*)&err); aether_heap_str_free(err); err = NULL;
@@ -1142,10 +1142,10 @@ if (len < 0) {
         {
 #line 111 "std/verify/module.ae"
             {
-                _tuple_ptr_string _builder_ret = (_tuple_ptr_string){NULL, ((const char*)&_ae_slit_06c3927a6ef04555)};
+                _tuple_ptr_string _ae_builder_ret = (_tuple_ptr_string){NULL, ((const char*)&_ae_slit_06c3927a6ef04555)};
 #line 111 "std/verify/module.ae"
 #line 111 "std/verify/module.ae"
-                return _builder_ret;
+                return _ae_builder_ret;
             }
         }
     }
@@ -1154,10 +1154,10 @@ if ((data == NULL) && (len > 0)) {
         {
 #line 114 "std/verify/module.ae"
             {
-                _tuple_ptr_string _builder_ret = (_tuple_ptr_string){NULL, ((const char*)&_ae_slit_50d7146851093bcb)};
+                _tuple_ptr_string _ae_builder_ret = (_tuple_ptr_string){NULL, ((const char*)&_ae_slit_50d7146851093bcb)};
 #line 114 "std/verify/module.ae"
 #line 114 "std/verify/module.ae"
-                return _builder_ret;
+                return _ae_builder_ret;
             }
         }
     }
@@ -1168,19 +1168,19 @@ if (v == NULL) {
         {
 #line 118 "std/verify/module.ae"
             {
-                _tuple_ptr_string _builder_ret = (_tuple_ptr_string){NULL, ((const char*)&_ae_slit_b9e086e32551d9d4)};
+                _tuple_ptr_string _ae_builder_ret = (_tuple_ptr_string){NULL, ((const char*)&_ae_slit_b9e086e32551d9d4)};
 #line 118 "std/verify/module.ae"
 #line 118 "std/verify/module.ae"
-                return _builder_ret;
+                return _ae_builder_ret;
             }
         }
     }
 #line 120 "std/verify/module.ae"
     {
-        _tuple_ptr_string _builder_ret = (_tuple_ptr_string){v, ((const char*)&_ae_slit_cbf29ce484222325)};
+        _tuple_ptr_string _ae_builder_ret = (_tuple_ptr_string){v, ((const char*)&_ae_slit_cbf29ce484222325)};
 #line 120 "std/verify/module.ae"
 #line 120 "std/verify/module.ae"
-        return _builder_ret;
+        return _ae_builder_ret;
     }
 }
 
@@ -1193,11 +1193,11 @@ if (b == NULL) {
         {
 #line 128 "std/verify/module.ae"
             {
-                _tuple_ptr_string _builder_ret = (_tuple_ptr_string){NULL, ((const char*)&_ae_slit_be44fc995198856f)};
+                _tuple_ptr_string _ae_builder_ret = (_tuple_ptr_string){NULL, ((const char*)&_ae_slit_be44fc995198856f)};
 #line 128 "std/verify/module.ae"
                 /* deferred */ aether_unwind_forget((const void*)&e); aether_heap_str_free(e); e = NULL;
 #line 128 "std/verify/module.ae"
-                return _builder_ret;
+                return _ae_builder_ret;
             }
         }
     }
@@ -1206,17 +1206,17 @@ void* d = bytes_data(b);
 #line 131 "std/verify/module.ae"
 int n = bytes_length(b);
 #line 132 "std/verify/module.ae"
-    _tuple_ptr_string _tup1 = verify_open(d, n);
-    void* v = _tup1._0;
-    { const char* _tmp_old = e; e = _tup1._1; aether_heap_str_free(_tmp_old); }
+    _tuple_ptr_string _ae_tup1 = verify_open(d, n);
+    void* v = _ae_tup1._0;
+    { const char* _ae_tmp_old = e; e = _ae_tup1._1; aether_heap_str_free(_ae_tmp_old); }
 const char* _ae_mv1; 
 #line 133 "std/verify/module.ae"
     {
-        _tuple_ptr_string _builder_ret = (_tuple_ptr_string){v, (_ae_mv1 = e, e = NULL, _ae_mv1)};
+        _tuple_ptr_string _ae_builder_ret = (_tuple_ptr_string){v, (_ae_mv1 = e, e = NULL, _ae_mv1)};
 #line 133 "std/verify/module.ae"
         /* deferred */ aether_unwind_forget((const void*)&e); aether_heap_str_free(e); e = NULL;
 #line 133 "std/verify/module.ae"
-        return _builder_ret;
+        return _ae_builder_ret;
     }
     /* deferred */ aether_unwind_forget((const void*)&e); aether_heap_str_free(e); e = NULL;
 }
@@ -1231,10 +1231,10 @@ aether_verify_free(v);
 static inline AETHER_MAYBE_UNUSED int verify_failed(void* v) {
 #line 148 "std/verify/module.ae"
     {
-        int _builder_ret = (aether_verify_failed(v) == 1);
+        int _ae_builder_ret = (aether_verify_failed(v) == 1);
 #line 148 "std/verify/module.ae"
 #line 148 "std/verify/module.ae"
-        return _builder_ret;
+        return _ae_builder_ret;
     }
 }
 
@@ -1242,10 +1242,10 @@ static inline AETHER_MAYBE_UNUSED int verify_failed(void* v) {
 static inline AETHER_MAYBE_UNUSED int verify_done(void* v) {
 #line 159 "std/verify/module.ae"
     {
-        int _builder_ret = (aether_verify_done(v) == 1);
+        int _ae_builder_ret = (aether_verify_done(v) == 1);
 #line 159 "std/verify/module.ae"
 #line 159 "std/verify/module.ae"
-        return _builder_ret;
+        return _ae_builder_ret;
     }
 }
 
@@ -1253,10 +1253,10 @@ static inline AETHER_MAYBE_UNUSED int verify_done(void* v) {
 static inline AETHER_MAYBE_UNUSED const char* verify_error(void* v) {
 #line 166 "std/verify/module.ae"
     {
-        const char* _builder_ret = aether_uniform_heap_str((const char*)(aether_verify_error(v)), 0);
+        const char* _ae_builder_ret = aether_uniform_heap_str((const char*)(aether_verify_error(v)), 0);
 #line 166 "std/verify/module.ae"
 #line 166 "std/verify/module.ae"
-        return _builder_ret;
+        return _ae_builder_ret;
     }
 }
 
@@ -1264,10 +1264,10 @@ static inline AETHER_MAYBE_UNUSED const char* verify_error(void* v) {
 static inline AETHER_MAYBE_UNUSED int64_t verify_pos(void* v) {
 #line 171 "std/verify/module.ae"
     {
-        int64_t _builder_ret = aether_verify_pos(v);
+        int64_t _ae_builder_ret = aether_verify_pos(v);
 #line 171 "std/verify/module.ae"
 #line 171 "std/verify/module.ae"
-        return _builder_ret;
+        return _ae_builder_ret;
     }
 }
 
@@ -1275,10 +1275,10 @@ static inline AETHER_MAYBE_UNUSED int64_t verify_pos(void* v) {
 static inline AETHER_MAYBE_UNUSED int verify_read_u8(void* v) {
 #line 196 "std/verify/module.ae"
     {
-        int _builder_ret = aether_verify_read_u8(v);
+        int _ae_builder_ret = aether_verify_read_u8(v);
 #line 196 "std/verify/module.ae"
 #line 196 "std/verify/module.ae"
-        return _builder_ret;
+        return _ae_builder_ret;
     }
 }
 
@@ -1286,10 +1286,10 @@ static inline AETHER_MAYBE_UNUSED int verify_read_u8(void* v) {
 static inline AETHER_MAYBE_UNUSED int verify_read_be_u32(void* v) {
 #line 209 "std/verify/module.ae"
     {
-        int _builder_ret = aether_verify_read_be_u32(v);
+        int _ae_builder_ret = aether_verify_read_be_u32(v);
 #line 209 "std/verify/module.ae"
 #line 209 "std/verify/module.ae"
-        return _builder_ret;
+        return _ae_builder_ret;
     }
 }
 
@@ -1297,10 +1297,10 @@ static inline AETHER_MAYBE_UNUSED int verify_read_be_u32(void* v) {
 static inline AETHER_MAYBE_UNUSED int verify_read_le_u32(void* v) {
 #line 227 "std/verify/module.ae"
     {
-        int _builder_ret = aether_verify_read_le_u32(v);
+        int _ae_builder_ret = aether_verify_read_le_u32(v);
 #line 227 "std/verify/module.ae"
 #line 227 "std/verify/module.ae"
-        return _builder_ret;
+        return _ae_builder_ret;
     }
 }
 
@@ -1308,10 +1308,10 @@ static inline AETHER_MAYBE_UNUSED int verify_read_le_u32(void* v) {
 static inline AETHER_MAYBE_UNUSED int64_t verify_read_uleb(void* v) {
 #line 243 "std/verify/module.ae"
     {
-        int64_t _builder_ret = aether_verify_read_uleb(v);
+        int64_t _ae_builder_ret = aether_verify_read_uleb(v);
 #line 243 "std/verify/module.ae"
 #line 243 "std/verify/module.ae"
-        return _builder_ret;
+        return _ae_builder_ret;
     }
 }
 
@@ -1319,10 +1319,10 @@ static inline AETHER_MAYBE_UNUSED int64_t verify_read_uleb(void* v) {
 static inline AETHER_MAYBE_UNUSED int verify_read_u8_range(void* v, int lo, int hi) {
 #line 275 "std/verify/module.ae"
     {
-        int _builder_ret = aether_verify_read_u8_range(v, lo, hi);
+        int _ae_builder_ret = aether_verify_read_u8_range(v, lo, hi);
 #line 275 "std/verify/module.ae"
 #line 275 "std/verify/module.ae"
-        return _builder_ret;
+        return _ae_builder_ret;
     }
 }
 
@@ -1330,10 +1330,10 @@ static inline AETHER_MAYBE_UNUSED int verify_read_u8_range(void* v, int lo, int 
 static inline AETHER_MAYBE_UNUSED int verify_reject(void* v, const char* msg) {
 #line 284 "std/verify/module.ae"
     {
-        int _builder_ret = (aether_verify_reject(v, aether_string_data(msg)) == 1);
+        int _ae_builder_ret = (aether_verify_reject(v, aether_string_data(msg)) == 1);
 #line 284 "std/verify/module.ae"
 #line 284 "std/verify/module.ae"
-        return _builder_ret;
+        return _ae_builder_ret;
     }
 }
 
@@ -1341,10 +1341,10 @@ static inline AETHER_MAYBE_UNUSED int verify_reject(void* v, const char* msg) {
 static inline AETHER_MAYBE_UNUSED int64_t verify_declared(void* v, int64_t n, int64_t unit) {
 #line 294 "std/verify/module.ae"
     {
-        int64_t _builder_ret = aether_verify_declared(v, n, unit);
+        int64_t _ae_builder_ret = aether_verify_declared(v, n, unit);
 #line 294 "std/verify/module.ae"
 #line 294 "std/verify/module.ae"
-        return _builder_ret;
+        return _ae_builder_ret;
     }
 }
 
@@ -1352,10 +1352,10 @@ static inline AETHER_MAYBE_UNUSED int64_t verify_declared(void* v, int64_t n, in
 static inline AETHER_MAYBE_UNUSED int verify_seek(void* v, int64_t pos) {
 #line 317 "std/verify/module.ae"
     {
-        int _builder_ret = (aether_verify_seek(v, pos) == 1);
+        int _ae_builder_ret = (aether_verify_seek(v, pos) == 1);
 #line 317 "std/verify/module.ae"
 #line 317 "std/verify/module.ae"
-        return _builder_ret;
+        return _ae_builder_ret;
     }
 }
 
@@ -1363,10 +1363,10 @@ static inline AETHER_MAYBE_UNUSED int verify_seek(void* v, int64_t pos) {
 static inline AETHER_MAYBE_UNUSED int verify_expect_end(void* v) {
 #line 325 "std/verify/module.ae"
     {
-        int _builder_ret = (aether_verify_expect_end(v) == 1);
+        int _ae_builder_ret = (aether_verify_expect_end(v) == 1);
 #line 325 "std/verify/module.ae"
 #line 325 "std/verify/module.ae"
-        return _builder_ret;
+        return _ae_builder_ret;
     }
 }
 
@@ -1374,10 +1374,10 @@ static inline AETHER_MAYBE_UNUSED int verify_expect_end(void* v) {
 static inline AETHER_MAYBE_UNUSED int verify_mark(void* v, int64_t off) {
 #line 342 "std/verify/module.ae"
     {
-        int _builder_ret = (aether_verify_mark(v, off) == 1);
+        int _ae_builder_ret = (aether_verify_mark(v, off) == 1);
 #line 342 "std/verify/module.ae"
 #line 342 "std/verify/module.ae"
-        return _builder_ret;
+        return _ae_builder_ret;
     }
 }
 
@@ -1385,30 +1385,30 @@ static inline AETHER_MAYBE_UNUSED int verify_mark(void* v, int64_t off) {
 static inline AETHER_MAYBE_UNUSED int verify_link_or_null(void* v, int64_t off) {
 #line 359 "std/verify/module.ae"
     {
-        int _builder_ret = (aether_verify_link_or_null(v, off) == 1);
+        int _ae_builder_ret = (aether_verify_link_or_null(v, off) == 1);
 #line 359 "std/verify/module.ae"
 #line 359 "std/verify/module.ae"
-        return _builder_ret;
+        return _ae_builder_ret;
     }
 }
 
 #line 84 "std/bytes/module.ae"
 static inline AETHER_MAYBE_UNUSED void* bytes_data(void* b) {
     {
-        void* _builder_ret = aether_bytes_data(b);
+        void* _ae_builder_ret = aether_bytes_data(b);
 #line 84 "std/bytes/module.ae"
 #line 84 "std/bytes/module.ae"
-        return _builder_ret;
+        return _ae_builder_ret;
     }
 }
 
 #line 91 "std/bytes/module.ae"
 static inline AETHER_MAYBE_UNUSED int bytes_set_length(void* b, int length) {
     {
-        int _builder_ret = aether_bytes_set_length(b, length);
+        int _ae_builder_ret = aether_bytes_set_length(b, length);
 #line 91 "std/bytes/module.ae"
 #line 91 "std/bytes/module.ae"
-        return _builder_ret;
+        return _ae_builder_ret;
     }
 }
 
@@ -1416,10 +1416,10 @@ static inline AETHER_MAYBE_UNUSED int bytes_set_length(void* b, int length) {
 static inline AETHER_MAYBE_UNUSED void* bytes_new(int initial_capacity) {
 #line 94 "std/bytes/module.ae"
     {
-        void* _builder_ret = aether_bytes_new(initial_capacity);
+        void* _ae_builder_ret = aether_bytes_new(initial_capacity);
 #line 94 "std/bytes/module.ae"
 #line 94 "std/bytes/module.ae"
-        return _builder_ret;
+        return _ae_builder_ret;
     }
 }
 
@@ -1427,10 +1427,10 @@ static inline AETHER_MAYBE_UNUSED void* bytes_new(int initial_capacity) {
 static inline AETHER_MAYBE_UNUSED int bytes_length(void* b) {
 #line 173 "std/bytes/module.ae"
     {
-        int _builder_ret = aether_bytes_length(b);
+        int _ae_builder_ret = aether_bytes_length(b);
 #line 173 "std/bytes/module.ae"
 #line 173 "std/bytes/module.ae"
-        return _builder_ret;
+        return _ae_builder_ret;
     }
 }
 
@@ -1438,10 +1438,10 @@ static inline AETHER_MAYBE_UNUSED int bytes_length(void* b) {
 static inline AETHER_MAYBE_UNUSED int bytes_set(void* b, int index, int value) {
 #line 183 "std/bytes/module.ae"
     {
-        int _builder_ret = aether_bytes_set(b, index, value);
+        int _ae_builder_ret = aether_bytes_set(b, index, value);
 #line 183 "std/bytes/module.ae"
 #line 183 "std/bytes/module.ae"
-        return _builder_ret;
+        return _ae_builder_ret;
     }
 }
 
@@ -1479,9 +1479,9 @@ int vals[35] = {0x4E, 0x50, 0x49, 0x31, 0x03, 0x02, 0x00, 0x0F, 0x00, 0x00, 0x00
 #line 89 "examples/03-std/12-verify.ae"
 _aether_interp_print("an NPI1 node-pool image: %d bytes, 3 nodes, links as u32le offsets\n", (int)(35));
 #line 91 "examples/03-std/12-verify.ae"
-        _tuple_int_string _tup2 = verify_npi(aether_slice_borrowed(aether_slice_make((void*)(vals), 35)));
-        int ok = _tup2._0;
-        { const char* _tmp_old = reason; reason = _tup2._1; aether_heap_str_free(_tmp_old); }
+        _tuple_int_string _ae_tup2 = verify_npi(aether_slice_borrowed(aether_slice_make((void*)(vals), 35)));
+        int ok = _ae_tup2._0;
+        { const char* _ae_tmp_old = reason; reason = _ae_tup2._1; aether_heap_str_free(_ae_tmp_old); }
 #line 92 "examples/03-std/12-verify.ae"
 if ((!(ok))) {
             {
@@ -1502,9 +1502,9 @@ puts("verified: done() is true, so the values may be built");
 #line 100 "examples/03-std/12-verify.ae"
 void* b = to_bytes(aether_slice_borrowed(aether_slice_make((void*)(vals), 35)));
 #line 101 "examples/03-std/12-verify.ae"
-        _tuple_ptr_string _tup3 = verify_open_bytes(b);
-        void* v = _tup3._0;
-        { const char* _tmp_old = _e; _e = _tup3._1; aether_heap_str_free(_tmp_old); }
+        _tuple_ptr_string _ae_tup3 = verify_open_bytes(b);
+        void* v = _ae_tup3._0;
+        { const char* _ae_tmp_old = _e; _e = _ae_tup3._1; aether_heap_str_free(_ae_tmp_old); }
 #line 102 "examples/03-std/12-verify.ae"
 verify_seek(v, 5);
 #line 103 "examples/03-std/12-verify.ae"
@@ -1562,9 +1562,9 @@ i = (i + 1);
 #line 128 "examples/03-std/12-verify.ae"
 ((*(int*)aether_slice_at_w(tampered, (int64_t)(7), sizeof(int), "examples/03-std/12-verify.ae", 128)) = 200);
 #line 129 "examples/03-std/12-verify.ae"
-        _tuple_int_string _tup4 = verify_npi(tampered);
-        int ok2 = _tup4._0;
-        { const char* _tmp_old = reason2; reason2 = _tup4._1; aether_heap_str_free(_tmp_old); }
+        _tuple_int_string _ae_tup4 = verify_npi(tampered);
+        int ok2 = _ae_tup4._0;
+        { const char* _ae_tmp_old = reason2; reason2 = _ae_tup4._1; aether_heap_str_free(_ae_tmp_old); }
 #line 130 "examples/03-std/12-verify.ae"
 _aether_interp_print("tampered link: refused = %s, because %s\n", (!(ok2)) ? "true" : "false", (const void*)(reason2));
 #line 135 "examples/03-std/12-verify.ae"
@@ -1583,9 +1583,9 @@ AetherSlice bomb = aether_slice_alloc((int64_t)(25), sizeof(int), NULL);
 #line 140 "examples/03-std/12-verify.ae"
 ((*(int*)aether_slice_at_w(bomb, (int64_t)(4), sizeof(int), "examples/03-std/12-verify.ae", 140)) = 127);
 #line 141 "examples/03-std/12-verify.ae"
-        _tuple_int_string _tup5 = verify_npi(bomb);
-        int ok3 = _tup5._0;
-        { const char* _tmp_old = reason3; reason3 = _tup5._1; aether_heap_str_free(_tmp_old); }
+        _tuple_int_string _ae_tup5 = verify_npi(bomb);
+        int ok3 = _ae_tup5._0;
+        { const char* _ae_tmp_old = reason3; reason3 = _ae_tup5._1; aether_heap_str_free(_ae_tmp_old); }
 #line 142 "examples/03-std/12-verify.ae"
 _aether_interp_print("count bomb: refused = %s, because %s\n", (!(ok3)) ? "true" : "false", (const void*)(reason3));
 #line 146 "examples/03-std/12-verify.ae"
@@ -1604,9 +1604,9 @@ i = (i + 1);
             }
         }
 #line 152 "examples/03-std/12-verify.ae"
-        _tuple_int_string _tup6 = verify_npi(truncated);
-        int ok4 = _tup6._0;
-        { const char* _tmp_old = reason4; reason4 = _tup6._1; aether_heap_str_free(_tmp_old); }
+        _tuple_int_string _ae_tup6 = verify_npi(truncated);
+        int ok4 = _ae_tup6._0;
+        { const char* _ae_tmp_old = reason4; reason4 = _ae_tup6._1; aether_heap_str_free(_ae_tmp_old); }
 #line 153 "examples/03-std/12-verify.ae"
 _aether_interp_print("truncated image: refused = %s, because %s\n", (!(ok4)) ? "true" : "false", (const void*)(reason4));
         /* deferred */ {
@@ -1634,24 +1634,24 @@ aether_slice_release((AetherSlice*)&(tampered));
 }
 
 // Deferred statements a panic runs (#2923)
-static void _ae_defer_0(const void* _p) {
-    void* const* _c = (void* const*)_p; (void)_c;
-    AetherSlice tampered; memcpy(&tampered, _c[0], sizeof(tampered));
+static void _ae_defer_0(const void* _ae_p) {
+    void* const* _ae_c = (void* const*)_ae_p; (void)_ae_c;
+    AetherSlice tampered; memcpy(&tampered, _ae_c[0], sizeof(tampered));
 #line 122 "examples/03-std/12-verify.ae"
 aether_slice_release((AetherSlice*)&(tampered));
-    memcpy(_c[0], &tampered, sizeof(tampered));
+    memcpy(_ae_c[0], &tampered, sizeof(tampered));
 }
-static void _ae_defer_1(const void* _p) {
-    void* const* _c = (void* const*)_p; (void)_c;
-    AetherSlice bomb; memcpy(&bomb, _c[0], sizeof(bomb));
+static void _ae_defer_1(const void* _ae_p) {
+    void* const* _ae_c = (void* const*)_ae_p; (void)_ae_c;
+    AetherSlice bomb; memcpy(&bomb, _ae_c[0], sizeof(bomb));
 #line 135 "examples/03-std/12-verify.ae"
 aether_slice_release((AetherSlice*)&(bomb));
-    memcpy(_c[0], &bomb, sizeof(bomb));
+    memcpy(_ae_c[0], &bomb, sizeof(bomb));
 }
-static void _ae_defer_2(const void* _p) {
-    void* const* _c = (void* const*)_p; (void)_c;
-    AetherSlice truncated; memcpy(&truncated, _c[0], sizeof(truncated));
+static void _ae_defer_2(const void* _ae_p) {
+    void* const* _ae_c = (void* const*)_ae_p; (void)_ae_c;
+    AetherSlice truncated; memcpy(&truncated, _ae_c[0], sizeof(truncated));
 #line 146 "examples/03-std/12-verify.ae"
 aether_slice_release((AetherSlice*)&(truncated));
-    memcpy(_c[0], &truncated, sizeof(truncated));
+    memcpy(_ae_c[0], &truncated, sizeof(truncated));
 }

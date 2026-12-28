@@ -377,18 +377,18 @@ extern void aether_string_release_captured(const char*);
 static inline const char* aether_str_capture(const char* s) {
     return aether_string_capture_owned(s);
 }
-typedef union { atomic_long _refs; long double _ld; void* _p; long long _ll; } _AeCellHeader;
+typedef union { atomic_long _ae_refs; long double _ld; void* _p; long long _ll; } _AeCellHeader;
 static inline void* _aether_cell_new(size_t size) {
     _AeCellHeader* h = (_AeCellHeader*)_aether_alloc(sizeof(_AeCellHeader) + size, 1, "out of memory allocating a captured variable");
-    atomic_init(&h->_refs, 1);
+    atomic_init(&h->_ae_refs, 1);
     return (void*)(h + 1);
 }
 static inline void* _aether_cell_retain(void* cell) {
-    if (cell) atomic_fetch_add_explicit(&((_AeCellHeader*)cell - 1)->_refs, 1, memory_order_relaxed);
+    if (cell) atomic_fetch_add_explicit(&((_AeCellHeader*)cell - 1)->_ae_refs, 1, memory_order_relaxed);
     return cell;
 }
 static inline int _aether_cell_last(_AeCellHeader* h) {
-    return atomic_fetch_sub_explicit(&h->_refs, 1, memory_order_acq_rel) == 1;
+    return atomic_fetch_sub_explicit(&h->_ae_refs, 1, memory_order_acq_rel) == 1;
 }
 static inline void _aether_cell_release(const void* cell) {
     if (!cell) return;
@@ -566,11 +566,11 @@ static inline _AeFnPtr _aether_callee_fn(_AeFnPtr fn, const char* where) {
     if (!fn) aether_panic(where);
     return fn;
 }
-static inline void _aether_closure_env_retain(void* e) { if (e) atomic_fetch_add_explicit(&((_AeEnvHead*)e)->_refs, 1, memory_order_relaxed); }
+static inline void _aether_closure_env_retain(void* e) { if (e) atomic_fetch_add_explicit(&((_AeEnvHead*)e)->_ae_refs, 1, memory_order_relaxed); }
 static inline AETHER_MAYBE_UNUSED void _aether_closure_elems_take(_AeClosure* into, const volatile _AeClosure* src, int n) {
     for (int _k = 0; _k < n; _k++) { into[_k] = src[_k]; _aether_closure_env_retain(into[_k].env); }
 }
-static inline void _aether_closure_env_release(void* e) { if (e) ((_AeEnvHead*)e)->_dtor(e); }
+static inline void _aether_closure_env_release(void* e) { if (e) ((_AeEnvHead*)e)->_ae_dtor(e); }
 static inline _AeClosure _aether_closure_retain(_AeClosure c) { _aether_closure_env_retain(c.env); return c; }
 static inline AETHER_MAYBE_UNUSED int _aether_closure_holds_take(_AeClosure c) { int h = c.fn != 0; _aether_closure_env_release(c.env); return h; }
 static AETHER_MAYBE_UNUSED void _aether_closure_drop_unwind(const void* p) { _AeClosure* c = (_AeClosure*)p; _aether_closure_env_release(c->env); c->env = (void*)0; }
@@ -825,52 +825,52 @@ typedef struct Press {
 #line 24 "examples/02-actors/08-state-machine.ae"
 ae_opt_Door next(Door d, Event e) {
 #line 25 "examples/02-actors/08-state-machine.ae"
-    ae_opt_Door _ret_match0;
+    ae_opt_Door _ae_ret_match0;
     {
-        int _match_val = d;
-        if (_match_val == Door_Closed) {
+        int _ae_match_val = d;
+        if (_ae_match_val == Door_Closed) {
 #line 26 "examples/02-actors/08-state-machine.ae"
             {
-                int _match_val = e;
-                if (_match_val == Event_Push) {
-                    _ret_match0 = (ae_opt_Door){ .has = 1, .val = Door_Open };
+                int _ae_match_val = e;
+                if (_ae_match_val == Event_Push) {
+                    _ae_ret_match0 = (ae_opt_Door){ .has = 1, .val = Door_Open };
                 }
-                else if (_match_val == Event_Lock) {
-                    _ret_match0 = (ae_opt_Door){ .has = 1, .val = Door_Locked };
+                else if (_ae_match_val == Event_Lock) {
+                    _ae_ret_match0 = (ae_opt_Door){ .has = 1, .val = Door_Locked };
                 }
                 else {
-                    _ret_match0 = (ae_opt_Door){0};
+                    _ae_ret_match0 = (ae_opt_Door){0};
                 }
             }
         }
-        else if (_match_val == Door_Open) {
+        else if (_ae_match_val == Door_Open) {
 #line 31 "examples/02-actors/08-state-machine.ae"
             {
-                int _match_val = e;
-                if (_match_val == Event_Pull) {
-                    _ret_match0 = (ae_opt_Door){ .has = 1, .val = Door_Closed };
+                int _ae_match_val = e;
+                if (_ae_match_val == Event_Pull) {
+                    _ae_ret_match0 = (ae_opt_Door){ .has = 1, .val = Door_Closed };
                 }
                 else {
-                    _ret_match0 = (ae_opt_Door){0};
+                    _ae_ret_match0 = (ae_opt_Door){0};
                 }
             }
         }
-        else if (_match_val == Door_Locked) {
+        else if (_ae_match_val == Door_Locked) {
 #line 35 "examples/02-actors/08-state-machine.ae"
             {
-                int _match_val = e;
-                if (_match_val == Event_Unlock) {
-                    _ret_match0 = (ae_opt_Door){ .has = 1, .val = Door_Closed };
+                int _ae_match_val = e;
+                if (_ae_match_val == Event_Unlock) {
+                    _ae_ret_match0 = (ae_opt_Door){ .has = 1, .val = Door_Closed };
                 }
                 else {
-                    _ret_match0 = (ae_opt_Door){0};
+                    _ae_ret_match0 = (ae_opt_Door){0};
                 }
             }
         }
     }
     {
-        ae_opt_Door _builder_ret = _ret_match0;
-        return _builder_ret;
+        ae_opt_Door _ae_builder_ret = _ae_ret_match0;
+        return _ae_builder_ret;
     }
 }
 
@@ -878,22 +878,22 @@ ae_opt_Door next(Door d, Event e) {
 const char* door_name(Door d) {
 const char* _ae_mv0; 
 #line 43 "examples/02-actors/08-state-machine.ae"
-    const char* _ret_match1 = NULL;
+    const char* _ae_ret_match1 = NULL;
     {
-        int _match_val = d;
-        if (_match_val == Door_Closed) {
-            { const char* _ae_new = ((const char*)&_ae_slit_85530f5090e836c5); const char* _tmp_old = _ret_match1; _ret_match1 = _ae_new; aether_heap_str_free(_tmp_old); }
+        int _ae_match_val = d;
+        if (_ae_match_val == Door_Closed) {
+            { const char* _ae_new = ((const char*)&_ae_slit_85530f5090e836c5); const char* _ae_tmp_old = _ae_ret_match1; _ae_ret_match1 = _ae_new; aether_heap_str_free(_ae_tmp_old); }
         }
-        else if (_match_val == Door_Open) {
-            { const char* _ae_new = ((const char*)&_ae_slit_f84f97b4633670e9); const char* _tmp_old = _ret_match1; _ret_match1 = _ae_new; aether_heap_str_free(_tmp_old); }
+        else if (_ae_match_val == Door_Open) {
+            { const char* _ae_new = ((const char*)&_ae_slit_f84f97b4633670e9); const char* _ae_tmp_old = _ae_ret_match1; _ae_ret_match1 = _ae_new; aether_heap_str_free(_ae_tmp_old); }
         }
-        else if (_match_val == Door_Locked) {
-            { const char* _ae_new = ((const char*)&_ae_slit_aa616bdfe454ecb3); const char* _tmp_old = _ret_match1; _ret_match1 = _ae_new; aether_heap_str_free(_tmp_old); }
+        else if (_ae_match_val == Door_Locked) {
+            { const char* _ae_new = ((const char*)&_ae_slit_aa616bdfe454ecb3); const char* _ae_tmp_old = _ae_ret_match1; _ae_ret_match1 = _ae_new; aether_heap_str_free(_ae_tmp_old); }
         }
     }
     {
-        const char* _builder_ret = (_ae_mv0 = _ret_match1, _ret_match1 = NULL, _ae_mv0);
-        return _builder_ret;
+        const char* _ae_builder_ret = (_ae_mv0 = _ae_ret_match1, _ae_ret_match1 = NULL, _ae_mv0);
+        return _ae_builder_ret;
     }
 }
 
@@ -901,25 +901,25 @@ const char* _ae_mv0;
 const char* event_name(Event e) {
 const char* _ae_mv1; 
 #line 51 "examples/02-actors/08-state-machine.ae"
-    const char* _ret_match2 = NULL;
+    const char* _ae_ret_match2 = NULL;
     {
-        int _match_val = e;
-        if (_match_val == Event_Push) {
-            { const char* _ae_new = ((const char*)&_ae_slit_6c80030e2762459d); const char* _tmp_old = _ret_match2; _ret_match2 = _ae_new; aether_heap_str_free(_tmp_old); }
+        int _ae_match_val = e;
+        if (_ae_match_val == Event_Push) {
+            { const char* _ae_new = ((const char*)&_ae_slit_6c80030e2762459d); const char* _ae_tmp_old = _ae_ret_match2; _ae_ret_match2 = _ae_new; aether_heap_str_free(_ae_tmp_old); }
         }
-        else if (_match_val == Event_Pull) {
-            { const char* _ae_new = ((const char*)&_ae_slit_6c23fd0e2713dcbe); const char* _tmp_old = _ret_match2; _ret_match2 = _ae_new; aether_heap_str_free(_tmp_old); }
+        else if (_ae_match_val == Event_Pull) {
+            { const char* _ae_new = ((const char*)&_ae_slit_6c23fd0e2713dcbe); const char* _ae_tmp_old = _ae_ret_match2; _ae_ret_match2 = _ae_new; aether_heap_str_free(_ae_tmp_old); }
         }
-        else if (_match_val == Event_Lock) {
-            { const char* _ae_new = ((const char*)&_ae_slit_ce14f5ad70f6ece2); const char* _tmp_old = _ret_match2; _ret_match2 = _ae_new; aether_heap_str_free(_tmp_old); }
+        else if (_ae_match_val == Event_Lock) {
+            { const char* _ae_new = ((const char*)&_ae_slit_ce14f5ad70f6ece2); const char* _ae_tmp_old = _ae_ret_match2; _ae_ret_match2 = _ae_new; aether_heap_str_free(_ae_tmp_old); }
         }
-        else if (_match_val == Event_Unlock) {
-            { const char* _ae_new = ((const char*)&_ae_slit_782e6ca8b0d19235); const char* _tmp_old = _ret_match2; _ret_match2 = _ae_new; aether_heap_str_free(_tmp_old); }
+        else if (_ae_match_val == Event_Unlock) {
+            { const char* _ae_new = ((const char*)&_ae_slit_782e6ca8b0d19235); const char* _ae_tmp_old = _ae_ret_match2; _ae_ret_match2 = _ae_new; aether_heap_str_free(_ae_tmp_old); }
         }
     }
     {
-        const char* _builder_ret = (_ae_mv1 = _ret_match2, _ret_match2 = NULL, _ae_mv1);
-        return _builder_ret;
+        const char* _ae_builder_ret = (_ae_mv1 = _ae_ret_match2, _ae_ret_match2 = NULL, _ae_mv1);
+        return _ae_builder_ret;
     }
 }
 
@@ -936,8 +936,8 @@ DoorControl {
     Door door;
     AetherMsgInline _aether_step_inline;
 } DoorControl;
-static void _aether_state_drop_DoorControl(void* _p) {
-    DoorControl* self = (DoorControl*)_p;
+static void _aether_state_drop_DoorControl(void* _ae_p) {
+    DoorControl* self = (DoorControl*)_ae_p;
     (void)self;
 }
 
@@ -946,22 +946,22 @@ _Static_assert(offsetof(DoorControl, _aether_base) == 0,
                "DoorControl's ActorBase must be its first member");
 #endif
 
-static AETHER_HOT void DoorControl_handle_Press(DoorControl* self, void* _msg_data) {
-    Press* _pattern = (Press*)_msg_data;
-    Event event = _pattern->event;
+static AETHER_HOT void DoorControl_handle_Press(DoorControl* self, void* _ae_msg_data) {
+    Press* _ae_pattern = (Press*)_ae_msg_data;
+    Event event = _ae_pattern->event;
     const char* answer = NULL;
     aether_unwind_track_str_place((const void*)&answer, NULL);
 #line 64 "examples/02-actors/08-state-machine.ae"
-{ const char* _ae_new = ((const char*)&_ae_slit_cbf29ce484222325); const char* _tmp_old = answer; answer = _ae_new; aether_heap_str_free(_tmp_old); }
+{ const char* _ae_new = ((const char*)&_ae_slit_cbf29ce484222325); const char* _ae_tmp_old = answer; answer = _ae_new; aether_heap_str_free(_ae_tmp_old); }
 #line 65 "examples/02-actors/08-state-machine.ae"
     ae_opt_Door to = next(self->door, event);
     (void)to;
-const char* _ad_0; const char* _ad_1; const char* _ad_2; const char* _it_r2; const char* _ad_3; const char* _ad_4; const char* _it_r3; 
+const char* _ae_ad_0; const char* _ae_ad_1; const char* _ae_ad_2; const char* _ae_it_r2; const char* _ae_ad_3; const char* _ae_ad_4; const char* _ae_it_r3; 
 #line 66 "examples/02-actors/08-state-machine.ae"
 if (((to).has)) {
         {
 #line 67 "examples/02-actors/08-state-machine.ae"
-{ const char* _ae_new = (const char*)((_ad_0 = (const char*)(event_name(event)), _ad_1 = (const char*)(door_name(self->door)), _ad_2 = (const char*)(door_name(to.val)), _it_r2 = _aether_interp("%s: %s -> %s", (const void*)(_ad_0), (const void*)(_ad_1), (const void*)(_ad_2)), aether_heap_str_free(_ad_0), aether_heap_str_free(_ad_1), aether_heap_str_free(_ad_2), _it_r2)); const char* _tmp_old = answer; answer = _ae_new; aether_heap_str_free(_tmp_old); }
+{ const char* _ae_new = (const char*)((_ae_ad_0 = (const char*)(event_name(event)), _ae_ad_1 = (const char*)(door_name(self->door)), _ae_ad_2 = (const char*)(door_name(to.val)), _ae_it_r2 = _aether_interp("%s: %s -> %s", (const void*)(_ae_ad_0), (const void*)(_ae_ad_1), (const void*)(_ae_ad_2)), aether_heap_str_free(_ae_ad_0), aether_heap_str_free(_ae_ad_1), aether_heap_str_free(_ae_ad_2), _ae_it_r2)); const char* _ae_tmp_old = answer; answer = _ae_new; aether_heap_str_free(_ae_tmp_old); }
 #line 68 "examples/02-actors/08-state-machine.ae"
 self->door = to.val;
         }
@@ -969,11 +969,11 @@ self->door = to.val;
     } else {
         {
 #line 70 "examples/02-actors/08-state-machine.ae"
-{ const char* _ae_new = (const char*)((_ad_3 = (const char*)(event_name(event)), _ad_4 = (const char*)(door_name(self->door)), _it_r3 = _aether_interp("%s: refused, the door is %s", (const void*)(_ad_3), (const void*)(_ad_4)), aether_heap_str_free(_ad_3), aether_heap_str_free(_ad_4), _it_r3)); const char* _tmp_old = answer; answer = _ae_new; aether_heap_str_free(_tmp_old); }
+{ const char* _ae_new = (const char*)((_ae_ad_3 = (const char*)(event_name(event)), _ae_ad_4 = (const char*)(door_name(self->door)), _ae_it_r3 = _aether_interp("%s: refused, the door is %s", (const void*)(_ae_ad_3), (const void*)(_ae_ad_4)), aether_heap_str_free(_ae_ad_3), aether_heap_str_free(_ae_ad_4), _ae_it_r3)); const char* _ae_tmp_old = answer; answer = _ae_new; aether_heap_str_free(_ae_tmp_old); }
         }
     }
 #line 72 "examples/02-actors/08-state-machine.ae"
-    { const char* _reply_val = answer; _reply_val = _aether_msg_str(_reply_val, 0); scheduler_reply_owned((ActorBase*)self, &_reply_val, sizeof(const char*), _aether_release_string_buf); }
+    { const char* _ae_reply_val = answer; _ae_reply_val = _aether_msg_str(_ae_reply_val, 0); scheduler_reply_owned((ActorBase*)self, &_ae_reply_val, sizeof(const char*), _aether_release_string_buf); }
     /* deferred */ aether_unwind_forget((const void*)&answer); aether_heap_str_free(answer); answer = NULL;
 }
 
@@ -997,8 +997,8 @@ void _aether_step_DoorControl(DoorControl* self) {
     }
     if (msg._reply_slot) aether_reply_slot_set(msg._reply_slot);
     
-    void* _msg_data = aether_message_take_payload(&self->_aether_base, &msg, &self->_aether_step_inline);
-    int _msg_id = msg.type;
+    void* _ae_msg_data = aether_message_take_payload(&self->_aether_base, &msg, &self->_aether_step_inline);
+    int _ae_msg_id = msg.type;
     
     #if AETHER_GCC_COMPAT && !defined(__EMSCRIPTEN__) && \
         !defined(__wasi__) && !defined(__wasm__)
@@ -1006,12 +1006,12 @@ void _aether_step_DoorControl(DoorControl* self) {
     static void* dispatch_table[256] = {
         [0] = &&handle_Press,
     };
-    if (likely(_msg_id >= 0 && _msg_id < 256 && dispatch_table[_msg_id])) {
-        goto *dispatch_table[_msg_id];
+    if (likely(_ae_msg_id >= 0 && _ae_msg_id < 256 && dispatch_table[_ae_msg_id])) {
+        goto *dispatch_table[_ae_msg_id];
     }
     #else
     // MSVC: switch-case dispatch fallback
-    switch (_msg_id) {
+    switch (_ae_msg_id) {
     case 0: goto handle_Press;
     default: break;
     }
@@ -1020,24 +1020,24 @@ void _aether_step_DoorControl(DoorControl* self) {
     return;  // Unknown message type
     
     handle_Press:
-        self->_aether_base.step_payload = _msg_data;
-        self->_aether_base.step_type = _msg_id;
-        DoorControl_handle_Press(self, _msg_data);
+        self->_aether_base.step_payload = _ae_msg_data;
+        self->_aether_base.step_type = _ae_msg_id;
+        DoorControl_handle_Press(self, _ae_msg_data);
         self->_aether_base.step_payload = NULL;
-        aether_message_payload_done(_msg_data, &self->_aether_step_inline);
+        aether_message_payload_done(_ae_msg_data, &self->_aether_step_inline);
         return;
     
 }
 
 DoorControl* spawn_DoorControl(int preferred_core) {
     // AETHER_SINGLE_CORE=1 forces all actors to core 0 (eliminates cross-core overhead)
-    static _Atomic int _single_core_cached = -1;
-    int _single_core = atomic_load_explicit(&_single_core_cached, memory_order_relaxed);
-    if (_single_core < 0) {
-        _single_core = (getenv("AETHER_SINGLE_CORE") != NULL);
-        atomic_store_explicit(&_single_core_cached, _single_core, memory_order_relaxed);
+    static _Atomic int _ae_single_core_cached = -1;
+    int _ae_single_core = atomic_load_explicit(&_ae_single_core_cached, memory_order_relaxed);
+    if (_ae_single_core < 0) {
+        _ae_single_core = (getenv("AETHER_SINGLE_CORE") != NULL);
+        atomic_store_explicit(&_ae_single_core_cached, _ae_single_core, memory_order_relaxed);
     }
-    int core = (preferred_core >= 0) ? preferred_core : (_single_core ? 0 : -1);
+    int core = (preferred_core >= 0) ? preferred_core : (_ae_single_core ? 0 : -1);
     DoorControl* actor = (DoorControl*)scheduler_spawn_actor(core, (void (*)(void*))_aether_step_DoorControl, sizeof(DoorControl));
     if (!actor) return NULL;
     
@@ -1100,7 +1100,7 @@ static const char* const _aether_trace_msg_names[1] = {
     scheduler_start();
     aether_core_id_set(-1);  // Main thread is not a scheduler thread
     
-char* _ad_5; _AE_C11_ONLY(void* _ae_at4;) int _ad_5_j;     {
+char* _ae_ad_5; _AE_C11_ONLY(void* _ae_at4;) int _ae_ad_5_j;     {
 #line 78 "examples/02-actors/08-state-machine.ae"
 DoorControl* d = spawn_DoorControl(-1);
 #line 79 "examples/02-actors/08-state-machine.ae"
@@ -1114,13 +1114,13 @@ int i = 0;
             for (; (i < (7)); (++(i))) {
                 {
 #line 81 "examples/02-actors/08-state-machine.ae"
-(_ad_5 = (char*)(
+(_ae_ad_5 = (char*)(
 #if AETHER_GCC_COMPAT
-({ void* _ask_to = (void*)(d); Press _msg = { ._message_id = 0, .event = events[i] }; void* _ask_r = scheduler_ask_message_status((ActorBase*)_aether_send_target(_ask_to, "null_actor_ask: ask to a null actor reference at " "examples/02-actors/08-state-machine.ae" ":81:17"), &_msg, sizeof(Press), 5000, NULL); const char* _ask_val = _ask_r ? *(const char**)_ask_r : (const char*){0}; free(_ask_r); _ask_val; })
+({ void* _ae_ask_to = (void*)(d); Press _ae_msg = { ._message_id = 0, .event = events[i] }; void* _ae_ask_r = scheduler_ask_message_status((ActorBase*)_aether_send_target(_ae_ask_to, "null_actor_ask: ask to a null actor reference at " "examples/02-actors/08-state-machine.ae" ":81:17"), &_ae_msg, sizeof(Press), 5000, NULL); const char* _ae_ask_val = _ae_ask_r ? *(const char**)_ae_ask_r : (const char*){0}; free(_ae_ask_r); _ae_ask_val; })
 #else
 _AE_SEQ_OPEN _AE_SEQ_LET(_ae_at4) (void*)(d) _AE_SEQ_NEXT (*(const char**)_aether_ask_helper((ActorBase*)_aether_send_target(_ae_at4, "null_actor_ask: ask to a null actor reference at " "examples/02-actors/08-state-machine.ae" ":81:17"), &(Press){ ._message_id = 0, .event = events[i] }, sizeof(Press), 5000, 0, sizeof(const char*), NULL, (void*)&(const char*){0}, NULL)) _AE_SEQ_CLOSE
 #endif
-), _ad_5_j = aether_unwind_track_str_place((const void*)&_ad_5, NULL), _aether_println_str(_ad_5), aether_unwind_forget_tok(_ad_5_j, (const void*)&_ad_5), aether_heap_str_free(_ad_5));
+), _ae_ad_5_j = aether_unwind_track_str_place((const void*)&_ae_ad_5, NULL), _aether_println_str(_ae_ad_5), aether_unwind_forget_tok(_ae_ad_5_j, (const void*)&_ae_ad_5), aether_heap_str_free(_ae_ad_5));
                 }
             }
         }

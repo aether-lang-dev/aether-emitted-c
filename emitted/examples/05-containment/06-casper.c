@@ -377,18 +377,18 @@ extern void aether_string_release_captured(const char*);
 static inline const char* aether_str_capture(const char* s) {
     return aether_string_capture_owned(s);
 }
-typedef union { atomic_long _refs; long double _ld; void* _p; long long _ll; } _AeCellHeader;
+typedef union { atomic_long _ae_refs; long double _ld; void* _p; long long _ll; } _AeCellHeader;
 static inline void* _aether_cell_new(size_t size) {
     _AeCellHeader* h = (_AeCellHeader*)_aether_alloc(sizeof(_AeCellHeader) + size, 1, "out of memory allocating a captured variable");
-    atomic_init(&h->_refs, 1);
+    atomic_init(&h->_ae_refs, 1);
     return (void*)(h + 1);
 }
 static inline void* _aether_cell_retain(void* cell) {
-    if (cell) atomic_fetch_add_explicit(&((_AeCellHeader*)cell - 1)->_refs, 1, memory_order_relaxed);
+    if (cell) atomic_fetch_add_explicit(&((_AeCellHeader*)cell - 1)->_ae_refs, 1, memory_order_relaxed);
     return cell;
 }
 static inline int _aether_cell_last(_AeCellHeader* h) {
-    return atomic_fetch_sub_explicit(&h->_refs, 1, memory_order_acq_rel) == 1;
+    return atomic_fetch_sub_explicit(&h->_ae_refs, 1, memory_order_acq_rel) == 1;
 }
 static inline void _aether_cell_release(const void* cell) {
     if (!cell) return;
@@ -566,11 +566,11 @@ static inline _AeFnPtr _aether_callee_fn(_AeFnPtr fn, const char* where) {
     if (!fn) aether_panic(where);
     return fn;
 }
-static inline void _aether_closure_env_retain(void* e) { if (e) atomic_fetch_add_explicit(&((_AeEnvHead*)e)->_refs, 1, memory_order_relaxed); }
+static inline void _aether_closure_env_retain(void* e) { if (e) atomic_fetch_add_explicit(&((_AeEnvHead*)e)->_ae_refs, 1, memory_order_relaxed); }
 static inline AETHER_MAYBE_UNUSED void _aether_closure_elems_take(_AeClosure* into, const volatile _AeClosure* src, int n) {
     for (int _k = 0; _k < n; _k++) { into[_k] = src[_k]; _aether_closure_env_retain(into[_k].env); }
 }
-static inline void _aether_closure_env_release(void* e) { if (e) ((_AeEnvHead*)e)->_dtor(e); }
+static inline void _aether_closure_env_release(void* e) { if (e) ((_AeEnvHead*)e)->_ae_dtor(e); }
 static inline _AeClosure _aether_closure_retain(_AeClosure c) { _aether_closure_env_retain(c.env); return c; }
 static inline AETHER_MAYBE_UNUSED int _aether_closure_holds_take(_AeClosure c) { int h = c.fn != 0; _aether_closure_env_release(c.env); return h; }
 static AETHER_MAYBE_UNUSED void _aether_closure_drop_unwind(const void* p) { _AeClosure* c = (_AeClosure*)p; _aether_closure_env_release(c->env); c->env = (void*)0; }
@@ -811,18 +811,18 @@ const char* aether_casper_pwd_home(void*, const char*);
 const char* aether_casper_sysctl_str(void*, const char*);
 
 
-static void _ae_defer_0(const void* _p);
-static void _ae_defer_1(const void* _p);
+static void _ae_defer_0(const void* _ae_p);
+static void _ae_defer_1(const void* _ae_p);
 // Import: std.capsicum
 // Import: std.casper
 #line 130 "std/capsicum/module.ae"
 static inline AETHER_MAYBE_UNUSED int capsicum_enter(void) {
 #line 131 "std/capsicum/module.ae"
     {
-        int _builder_ret = aether_capsicum_enter();
+        int _ae_builder_ret = aether_capsicum_enter();
 #line 131 "std/capsicum/module.ae"
 #line 131 "std/capsicum/module.ae"
-        return _builder_ret;
+        return _ae_builder_ret;
     }
 }
 
@@ -830,10 +830,10 @@ static inline AETHER_MAYBE_UNUSED int capsicum_enter(void) {
 static inline AETHER_MAYBE_UNUSED int capsicum_in_mode(void) {
 #line 136 "std/capsicum/module.ae"
     {
-        int _builder_ret = aether_capsicum_in_mode();
+        int _ae_builder_ret = aether_capsicum_in_mode();
 #line 136 "std/capsicum/module.ae"
 #line 136 "std/capsicum/module.ae"
-        return _builder_ret;
+        return _ae_builder_ret;
     }
 }
 
@@ -841,10 +841,10 @@ static inline AETHER_MAYBE_UNUSED int capsicum_in_mode(void) {
 static inline AETHER_MAYBE_UNUSED int casper_available(void) {
 #line 73 "std/casper/module.ae"
     {
-        int _builder_ret = aether_casper_available();
+        int _ae_builder_ret = aether_casper_available();
 #line 73 "std/casper/module.ae"
 #line 73 "std/casper/module.ae"
-        return _builder_ret;
+        return _ae_builder_ret;
     }
 }
 
@@ -852,10 +852,10 @@ static inline AETHER_MAYBE_UNUSED int casper_available(void) {
 static inline AETHER_MAYBE_UNUSED void* casper_init(void) {
 #line 78 "std/casper/module.ae"
     {
-        void* _builder_ret = aether_casper_init();
+        void* _ae_builder_ret = aether_casper_init();
 #line 78 "std/casper/module.ae"
 #line 78 "std/casper/module.ae"
-        return _builder_ret;
+        return _ae_builder_ret;
     }
 }
 
@@ -863,10 +863,10 @@ static inline AETHER_MAYBE_UNUSED void* casper_init(void) {
 static inline AETHER_MAYBE_UNUSED void* casper_service(void* casper, const char* name) {
 #line 83 "std/casper/module.ae"
     {
-        void* _builder_ret = aether_casper_service_open(casper, aether_string_data(name));
+        void* _ae_builder_ret = aether_casper_service_open(casper, aether_string_data(name));
 #line 83 "std/casper/module.ae"
 #line 83 "std/casper/module.ae"
-        return _builder_ret;
+        return _ae_builder_ret;
     }
 }
 
@@ -881,27 +881,27 @@ static inline AETHER_MAYBE_UNUSED _tuple_string_string casper_dns_resolve(void* 
     const char* ip = NULL;
     aether_unwind_track_str_place((const void*)&ip, NULL);
 #line 94 "std/casper/module.ae"
-{ const char* _ae_new = (const char*)(aether_string_adopt(aether_casper_resolve(netchan, aether_string_data(hostname)))); const char* _tmp_old = ip; ip = _ae_new; aether_heap_str_free(_tmp_old); }
+{ const char* _ae_new = (const char*)(aether_string_adopt(aether_casper_resolve(netchan, aether_string_data(hostname)))); const char* _ae_tmp_old = ip; ip = _ae_new; aether_heap_str_free(_ae_tmp_old); }
 #line 95 "std/casper/module.ae"
 if (ip == NULL) {
         {
 #line 96 "std/casper/module.ae"
             {
-                _tuple_string_string _builder_ret = (_tuple_string_string){((const char*)&_ae_slit_cbf29ce484222325), ((const char*)&_ae_slit_aedf41e8348da8fa)};
+                _tuple_string_string _ae_builder_ret = (_tuple_string_string){((const char*)&_ae_slit_cbf29ce484222325), ((const char*)&_ae_slit_aedf41e8348da8fa)};
 #line 96 "std/casper/module.ae"
                 /* deferred */ aether_unwind_forget((const void*)&ip); aether_heap_str_free(ip); ip = NULL;
 #line 96 "std/casper/module.ae"
-                return _builder_ret;
+                return _ae_builder_ret;
             }
         }
     }
 #line 98 "std/casper/module.ae"
     {
-        _tuple_string_string _builder_ret = (_tuple_string_string){(const char*)(aether_string_adopt(string_concat(ip, ((const char*)&_ae_slit_cbf29ce484222325)))), ((const char*)&_ae_slit_cbf29ce484222325)};
+        _tuple_string_string _ae_builder_ret = (_tuple_string_string){(const char*)(aether_string_adopt(string_concat(ip, ((const char*)&_ae_slit_cbf29ce484222325)))), ((const char*)&_ae_slit_cbf29ce484222325)};
 #line 98 "std/casper/module.ae"
         /* deferred */ aether_unwind_forget((const void*)&ip); aether_heap_str_free(ip); ip = NULL;
 #line 98 "std/casper/module.ae"
-        return _builder_ret;
+        return _ae_builder_ret;
     }
     /* deferred */ aether_unwind_forget((const void*)&ip); aether_heap_str_free(ip); ip = NULL;
 }
@@ -911,27 +911,27 @@ static inline AETHER_MAYBE_UNUSED _tuple_string_string casper_sysctl(void* sysct
     const char* v = NULL;
     aether_unwind_track_str_place((const void*)&v, NULL);
 #line 119 "std/casper/module.ae"
-{ const char* _ae_new = (const char*)(aether_string_adopt(aether_casper_sysctl_str(sysctlchan, aether_string_data(name)))); const char* _tmp_old = v; v = _ae_new; aether_heap_str_free(_tmp_old); }
+{ const char* _ae_new = (const char*)(aether_string_adopt(aether_casper_sysctl_str(sysctlchan, aether_string_data(name)))); const char* _ae_tmp_old = v; v = _ae_new; aether_heap_str_free(_ae_tmp_old); }
 #line 120 "std/casper/module.ae"
 if (v == NULL) {
         {
 #line 121 "std/casper/module.ae"
             {
-                _tuple_string_string _builder_ret = (_tuple_string_string){((const char*)&_ae_slit_cbf29ce484222325), ((const char*)&_ae_slit_c0a924bfa90bb156)};
+                _tuple_string_string _ae_builder_ret = (_tuple_string_string){((const char*)&_ae_slit_cbf29ce484222325), ((const char*)&_ae_slit_c0a924bfa90bb156)};
 #line 121 "std/casper/module.ae"
                 /* deferred */ aether_unwind_forget((const void*)&v); aether_heap_str_free(v); v = NULL;
 #line 121 "std/casper/module.ae"
-                return _builder_ret;
+                return _ae_builder_ret;
             }
         }
     }
 #line 123 "std/casper/module.ae"
     {
-        _tuple_string_string _builder_ret = (_tuple_string_string){(const char*)(aether_string_adopt(string_concat(v, ((const char*)&_ae_slit_cbf29ce484222325)))), ((const char*)&_ae_slit_cbf29ce484222325)};
+        _tuple_string_string _ae_builder_ret = (_tuple_string_string){(const char*)(aether_string_adopt(string_concat(v, ((const char*)&_ae_slit_cbf29ce484222325)))), ((const char*)&_ae_slit_cbf29ce484222325)};
 #line 123 "std/casper/module.ae"
         /* deferred */ aether_unwind_forget((const void*)&v); aether_heap_str_free(v); v = NULL;
 #line 123 "std/casper/module.ae"
-        return _builder_ret;
+        return _ae_builder_ret;
     }
     /* deferred */ aether_unwind_forget((const void*)&v); aether_heap_str_free(v); v = NULL;
 }
@@ -1039,9 +1039,9 @@ casper_close(net);
 #line 54 "examples/05-containment/06-casper.ae"
 _aether_interp_print("in capability mode: %s\n", (capsicum_in_mode() == 1) ? "true" : "false");
 #line 57 "examples/05-containment/06-casper.ae"
-        _tuple_string_string _tup0 = casper_dns_resolve(net, ((const char*)&_ae_slit_245dfc18ebbff4dc));
-        { const char* _tmp_old = ip; ip = _tup0._0; aether_heap_str_free(_tmp_old); }
-        { const char* _tmp_old = derr; derr = _tup0._1; aether_heap_str_free(_tmp_old); }
+        _tuple_string_string _ae_tup0 = casper_dns_resolve(net, ((const char*)&_ae_slit_245dfc18ebbff4dc));
+        { const char* _ae_tmp_old = ip; ip = _ae_tup0._0; aether_heap_str_free(_ae_tmp_old); }
+        { const char* _ae_tmp_old = derr; derr = _ae_tup0._1; aether_heap_str_free(_ae_tmp_old); }
 #line 58 "examples/05-containment/06-casper.ae"
 if (string_equals(derr, ((const char*)&_ae_slit_cbf29ce484222325))) {
             {
@@ -1056,9 +1056,9 @@ _aether_interp_print("dns_resolve failed: %s\n", (const void*)(derr));
             }
         }
 #line 63 "examples/05-containment/06-casper.ae"
-        _tuple_string_string _tup1 = casper_sysctl(sysctl_ch, ((const char*)&_ae_slit_62bdfe90a7daa7ac));
-        { const char* _tmp_old = host; host = _tup1._0; aether_heap_str_free(_tmp_old); }
-        { const char* _tmp_old = serr; serr = _tup1._1; aether_heap_str_free(_tmp_old); }
+        _tuple_string_string _ae_tup1 = casper_sysctl(sysctl_ch, ((const char*)&_ae_slit_62bdfe90a7daa7ac));
+        { const char* _ae_tmp_old = host; host = _ae_tup1._0; aether_heap_str_free(_ae_tmp_old); }
+        { const char* _ae_tmp_old = serr; serr = _ae_tup1._1; aether_heap_str_free(_ae_tmp_old); }
 #line 64 "examples/05-containment/06-casper.ae"
 if (string_equals(serr, ((const char*)&_ae_slit_cbf29ce484222325))) {
             {
@@ -1092,17 +1092,17 @@ casper_close(net);
 }
 
 // Deferred statements a panic runs (#2923)
-static void _ae_defer_0(const void* _p) {
-    void* const* _c = (void* const*)_p; (void)_c;
-    void* net; memcpy(&net, _c[0], sizeof(net));
+static void _ae_defer_0(const void* _ae_p) {
+    void* const* _ae_c = (void* const*)_ae_p; (void)_ae_c;
+    void* net; memcpy(&net, _ae_c[0], sizeof(net));
 #line 46 "examples/05-containment/06-casper.ae"
 casper_close(net);
-    memcpy(_c[0], &net, sizeof(net));
+    memcpy(_ae_c[0], &net, sizeof(net));
 }
-static void _ae_defer_1(const void* _p) {
-    void* const* _c = (void* const*)_p; (void)_c;
-    void* sysctl_ch; memcpy(&sysctl_ch, _c[0], sizeof(sysctl_ch));
+static void _ae_defer_1(const void* _ae_p) {
+    void* const* _ae_c = (void* const*)_ae_p; (void)_ae_c;
+    void* sysctl_ch; memcpy(&sysctl_ch, _ae_c[0], sizeof(sysctl_ch));
 #line 47 "examples/05-containment/06-casper.ae"
 casper_close(sysctl_ch);
-    memcpy(_c[0], &sysctl_ch, sizeof(sysctl_ch));
+    memcpy(_ae_c[0], &sysctl_ch, sizeof(sysctl_ch));
 }

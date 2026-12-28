@@ -377,18 +377,18 @@ extern void aether_string_release_captured(const char*);
 static inline const char* aether_str_capture(const char* s) {
     return aether_string_capture_owned(s);
 }
-typedef union { atomic_long _refs; long double _ld; void* _p; long long _ll; } _AeCellHeader;
+typedef union { atomic_long _ae_refs; long double _ld; void* _p; long long _ll; } _AeCellHeader;
 static inline void* _aether_cell_new(size_t size) {
     _AeCellHeader* h = (_AeCellHeader*)_aether_alloc(sizeof(_AeCellHeader) + size, 1, "out of memory allocating a captured variable");
-    atomic_init(&h->_refs, 1);
+    atomic_init(&h->_ae_refs, 1);
     return (void*)(h + 1);
 }
 static inline void* _aether_cell_retain(void* cell) {
-    if (cell) atomic_fetch_add_explicit(&((_AeCellHeader*)cell - 1)->_refs, 1, memory_order_relaxed);
+    if (cell) atomic_fetch_add_explicit(&((_AeCellHeader*)cell - 1)->_ae_refs, 1, memory_order_relaxed);
     return cell;
 }
 static inline int _aether_cell_last(_AeCellHeader* h) {
-    return atomic_fetch_sub_explicit(&h->_refs, 1, memory_order_acq_rel) == 1;
+    return atomic_fetch_sub_explicit(&h->_ae_refs, 1, memory_order_acq_rel) == 1;
 }
 static inline void _aether_cell_release(const void* cell) {
     if (!cell) return;
@@ -566,11 +566,11 @@ static inline _AeFnPtr _aether_callee_fn(_AeFnPtr fn, const char* where) {
     if (!fn) aether_panic(where);
     return fn;
 }
-static inline void _aether_closure_env_retain(void* e) { if (e) atomic_fetch_add_explicit(&((_AeEnvHead*)e)->_refs, 1, memory_order_relaxed); }
+static inline void _aether_closure_env_retain(void* e) { if (e) atomic_fetch_add_explicit(&((_AeEnvHead*)e)->_ae_refs, 1, memory_order_relaxed); }
 static inline AETHER_MAYBE_UNUSED void _aether_closure_elems_take(_AeClosure* into, const volatile _AeClosure* src, int n) {
     for (int _k = 0; _k < n; _k++) { into[_k] = src[_k]; _aether_closure_env_retain(into[_k].env); }
 }
-static inline void _aether_closure_env_release(void* e) { if (e) ((_AeEnvHead*)e)->_dtor(e); }
+static inline void _aether_closure_env_release(void* e) { if (e) ((_AeEnvHead*)e)->_ae_dtor(e); }
 static inline _AeClosure _aether_closure_retain(_AeClosure c) { _aether_closure_env_retain(c.env); return c; }
 static inline AETHER_MAYBE_UNUSED int _aether_closure_holds_take(_AeClosure c) { int h = c.fn != 0; _aether_closure_env_release(c.env); return h; }
 static AETHER_MAYBE_UNUSED void _aether_closure_drop_unwind(const void* p) { _AeClosure* c = (_AeClosure*)p; _aether_closure_env_release(c->env); c->env = (void*)0; }
@@ -758,10 +758,10 @@ void log_line(const char*);
 int area(int width, int height) {
 #line 16 "examples/01-language/05-functions.ae"
     {
-        int _builder_ret = (width * height);
+        int _ae_builder_ret = (width * height);
 #line 16 "examples/01-language/05-functions.ae"
 #line 16 "examples/01-language/05-functions.ae"
-        return _builder_ret;
+        return _ae_builder_ret;
     }
 }
 
@@ -769,10 +769,10 @@ int area(int width, int height) {
 const char* greet(const char* name, const char* greeting) {
 #line 20 "examples/01-language/05-functions.ae"
     {
-        const char* _builder_ret = (const char*)(_aether_interp("%s, %s!", (const void*)(greeting), (const void*)(name)));
+        const char* _ae_builder_ret = (const char*)(_aether_interp("%s, %s!", (const void*)(greeting), (const void*)(name)));
 #line 20 "examples/01-language/05-functions.ae"
 #line 20 "examples/01-language/05-functions.ae"
-        return _builder_ret;
+        return _ae_builder_ret;
     }
 }
 
@@ -780,52 +780,52 @@ const char* greet(const char* name, const char* greeting) {
 _tuple_int_int divide(int a, int b) {
 #line 25 "examples/01-language/05-functions.ae"
     {
-        _tuple_int_int _builder_ret = (_tuple_int_int){_ae_div_i32(a, b, "division_by_zero: division by zero at " "examples/01-language/05-functions.ae" ":25:14"), _ae_mod_i32(a, b, "division_by_zero: division by zero at " "examples/01-language/05-functions.ae" ":25:21")};
+        _tuple_int_int _ae_builder_ret = (_tuple_int_int){_ae_div_i32(a, b, "division_by_zero: division by zero at " "examples/01-language/05-functions.ae" ":25:14"), _ae_mod_i32(a, b, "division_by_zero: division by zero at " "examples/01-language/05-functions.ae" ":25:21")};
 #line 25 "examples/01-language/05-functions.ae"
 #line 25 "examples/01-language/05-functions.ae"
-        return _builder_ret;
+        return _ae_builder_ret;
     }
 }
 
 #line 29 "examples/01-language/05-functions.ae"
 int square(int x) {
     {
-        int _builder_ret = (x * x);
+        int _ae_builder_ret = (x * x);
 #line 29 "examples/01-language/05-functions.ae"
 #line 29 "examples/01-language/05-functions.ae"
-        return _builder_ret;
+        return _ae_builder_ret;
     }
 }
 
 #line 32 "examples/01-language/05-functions.ae"
-static inline AETHER_MAYBE_UNUSED int _aether_clause0_factorial(int _pattern_0) {
-    (void)_pattern_0;
+static inline AETHER_MAYBE_UNUSED int _aether_clause0_factorial(int _ae_pattern_0) {
+    (void)_ae_pattern_0;
     {
-        int _builder_ret = 1;
+        int _ae_builder_ret = 1;
 #line 32 "examples/01-language/05-functions.ae"
 #line 32 "examples/01-language/05-functions.ae"
-        return _builder_ret;
+        return _ae_builder_ret;
     }
 }
 
 #line 33 "examples/01-language/05-functions.ae"
 static AETHER_MAYBE_UNUSED int _aether_clause1_factorial(int n) {
     {
-        int _builder_ret = (n * factorial((n - 1)));
+        int _ae_builder_ret = (n * factorial((n - 1)));
 #line 33 "examples/01-language/05-functions.ae"
 #line 33 "examples/01-language/05-functions.ae"
-        return _builder_ret;
+        return _ae_builder_ret;
     }
 }
 
 #line 32 "examples/01-language/05-functions.ae"
-int factorial(int _arg0) {
-    if (_arg0 == 0) {
-        return _aether_clause0_factorial(_arg0);
+int factorial(int _ae_arg0) {
+    if (_ae_arg0 == 0) {
+        return _aether_clause0_factorial(_ae_arg0);
     }
     {
-        int n = _arg0; (void)n;
-        if ((n > 0)) return _aether_clause1_factorial(_arg0);
+        int n = _ae_arg0; (void)n;
+        if ((n > 0)) return _aether_clause1_factorial(_ae_arg0);
     }
     return 0;
 }
@@ -833,58 +833,58 @@ int factorial(int _arg0) {
 #line 35 "examples/01-language/05-functions.ae"
 static inline AETHER_MAYBE_UNUSED const char* _aether_clause0_grade(int score) {
     {
-        const char* _builder_ret = ((const char*)&_ae_slit_af63fc4c860222ec);
+        const char* _ae_builder_ret = ((const char*)&_ae_slit_af63fc4c860222ec);
 #line 35 "examples/01-language/05-functions.ae"
 #line 35 "examples/01-language/05-functions.ae"
-        return _builder_ret;
+        return _ae_builder_ret;
     }
 }
 
 #line 36 "examples/01-language/05-functions.ae"
 static inline AETHER_MAYBE_UNUSED const char* _aether_clause1_grade(int score) {
     {
-        const char* _builder_ret = ((const char*)&_ae_slit_af63ff4c86022805);
+        const char* _ae_builder_ret = ((const char*)&_ae_slit_af63ff4c86022805);
 #line 36 "examples/01-language/05-functions.ae"
 #line 36 "examples/01-language/05-functions.ae"
-        return _builder_ret;
+        return _ae_builder_ret;
     }
 }
 
 #line 37 "examples/01-language/05-functions.ae"
 static inline AETHER_MAYBE_UNUSED const char* _aether_clause2_grade(int score) {
     {
-        const char* _builder_ret = ((const char*)&_ae_slit_af63fe4c86022652);
+        const char* _ae_builder_ret = ((const char*)&_ae_slit_af63fe4c86022652);
 #line 37 "examples/01-language/05-functions.ae"
 #line 37 "examples/01-language/05-functions.ae"
-        return _builder_ret;
+        return _ae_builder_ret;
     }
 }
 
 #line 38 "examples/01-language/05-functions.ae"
 static inline AETHER_MAYBE_UNUSED const char* _aether_clause3_grade(int score) {
     {
-        const char* _builder_ret = ((const char*)&_ae_slit_af63fb4c86022139);
+        const char* _ae_builder_ret = ((const char*)&_ae_slit_af63fb4c86022139);
 #line 38 "examples/01-language/05-functions.ae"
 #line 38 "examples/01-language/05-functions.ae"
-        return _builder_ret;
+        return _ae_builder_ret;
     }
 }
 
 #line 35 "examples/01-language/05-functions.ae"
-const char* grade(int _arg0) {
+const char* grade(int _ae_arg0) {
     {
-        int score = _arg0; (void)score;
-        if ((score >= 90)) return _aether_clause0_grade(_arg0);
+        int score = _ae_arg0; (void)score;
+        if ((score >= 90)) return _aether_clause0_grade(_ae_arg0);
     }
     {
-        int score = _arg0; (void)score;
-        if ((score >= 75)) return _aether_clause1_grade(_arg0);
+        int score = _ae_arg0; (void)score;
+        if ((score >= 75)) return _aether_clause1_grade(_ae_arg0);
     }
     {
-        int score = _arg0; (void)score;
-        if ((score >= 50)) return _aether_clause2_grade(_arg0);
+        int score = _ae_arg0; (void)score;
+        if ((score >= 50)) return _aether_clause2_grade(_ae_arg0);
     }
-    return _aether_clause3_grade(_arg0);
+    return _aether_clause3_grade(_ae_arg0);
 }
 
 #line 41 "examples/01-language/05-functions.ae"
@@ -894,25 +894,25 @@ if (b == 0) {
         {
 #line 43 "examples/01-language/05-functions.ae"
             {
-                int _builder_ret = a;
+                int _ae_builder_ret = a;
 #line 43 "examples/01-language/05-functions.ae"
 #line 43 "examples/01-language/05-functions.ae"
-                return _builder_ret;
+                return _ae_builder_ret;
             }
         }
     }
 #line 45 "examples/01-language/05-functions.ae"
     {
-        int _builder_ret = gcd__aether_body(b, _ae_mod_i32(a, b, "division_by_zero: division by zero at " "examples/01-language/05-functions.ae" ":45:21"));
+        int _ae_builder_ret = gcd__aether_body(b, _ae_mod_i32(a, b, "division_by_zero: division by zero at " "examples/01-language/05-functions.ae" ":45:21"));
 #line 45 "examples/01-language/05-functions.ae"
 #line 45 "examples/01-language/05-functions.ae"
-        return _builder_ret;
+        return _ae_builder_ret;
     }
 }
 
 #ifdef AETHER_OWN_BODIES
-int gcd(int _arg0, int _arg1) {
-    return gcd__aether_body(_arg0, _arg1);
+int gcd(int _ae_arg0, int _ae_arg1) {
+    return gcd__aether_body(_ae_arg0, _ae_arg1);
 }
 #endif
 
@@ -933,30 +933,30 @@ int main(int argc, char** argv) {
     aether_args_init(argc, argv);
     aether_capsicum_autosandbox();
     
-char* _ad_0; int _ad_0_j; char* _ad_1; int _ad_1_j; char* _ad_2; int _ad_2_j;     {
+char* _ae_ad_0; int _ae_ad_0_j; char* _ae_ad_1; int _ae_ad_1_j; char* _ae_ad_2; int _ae_ad_2_j;     {
 #line 53 "examples/01-language/05-functions.ae"
 printf("%d\n", (int)(area(3, 4)));
 #line 54 "examples/01-language/05-functions.ae"
-(_ad_0 = (char*)(greet(((const char*)&_ae_slit_f9aee019a006c49b), ((const char*)&_ae_slit_63f0bfacf2c00f6b))), _ad_0_j = aether_unwind_track_str_place((const void*)&_ad_0, NULL), _aether_println_str(_ad_0), aether_unwind_forget_tok(_ad_0_j, (const void*)&_ad_0), aether_heap_str_free(_ad_0));
+(_ae_ad_0 = (char*)(greet(((const char*)&_ae_slit_f9aee019a006c49b), ((const char*)&_ae_slit_63f0bfacf2c00f6b))), _ae_ad_0_j = aether_unwind_track_str_place((const void*)&_ae_ad_0, NULL), _aether_println_str(_ae_ad_0), aether_unwind_forget_tok(_ae_ad_0_j, (const void*)&_ae_ad_0), aether_heap_str_free(_ae_ad_0));
 #line 55 "examples/01-language/05-functions.ae"
-(_ad_1 = (char*)(greet(((const char*)&_ae_slit_f9aee019a006c49b), ((const char*)&_ae_slit_cdb1bac161852c73))), _ad_1_j = aether_unwind_track_str_place((const void*)&_ad_1, NULL), _aether_println_str(_ad_1), aether_unwind_forget_tok(_ad_1_j, (const void*)&_ad_1), aether_heap_str_free(_ad_1));
+(_ae_ad_1 = (char*)(greet(((const char*)&_ae_slit_f9aee019a006c49b), ((const char*)&_ae_slit_cdb1bac161852c73))), _ae_ad_1_j = aether_unwind_track_str_place((const void*)&_ae_ad_1, NULL), _aether_println_str(_ae_ad_1), aether_unwind_forget_tok(_ae_ad_1_j, (const void*)&_ae_ad_1), aether_heap_str_free(_ae_ad_1));
 #line 56 "examples/01-language/05-functions.ae"
-(_ad_2 = (char*)(greet(((const char*)&_ae_slit_ef05628fe6f8b3ab), ((const char*)&_ae_slit_09275f07b5bb95ba))), _ad_2_j = aether_unwind_track_str_place((const void*)&_ad_2, NULL), _aether_println_str(_ad_2), aether_unwind_forget_tok(_ad_2_j, (const void*)&_ad_2), aether_heap_str_free(_ad_2));
+(_ae_ad_2 = (char*)(greet(((const char*)&_ae_slit_ef05628fe6f8b3ab), ((const char*)&_ae_slit_09275f07b5bb95ba))), _ae_ad_2_j = aether_unwind_track_str_place((const void*)&_ae_ad_2, NULL), _aether_println_str(_ae_ad_2), aether_unwind_forget_tok(_ae_ad_2_j, (const void*)&_ae_ad_2), aether_heap_str_free(_ae_ad_2));
 #line 58 "examples/01-language/05-functions.ae"
-        _tuple_int_int _tup0 = divide(17, 5);
-        int q = _tup0._0;
-        int r = _tup0._1;
+        _tuple_int_int _ae_tup0 = divide(17, 5);
+        int q = _ae_tup0._0;
+        int r = _ae_tup0._1;
 #line 59 "examples/01-language/05-functions.ae"
 _aether_interp_print("17 = 5 * %d + %d\n", (int)q, (int)r);
 #line 60 "examples/01-language/05-functions.ae"
-        _tuple_int_int _tup1 = divide(9, 4);
-        int rest = _tup1._1;
+        _tuple_int_int _ae_tup1 = divide(9, 4);
+        int rest = _ae_tup1._1;
 #line 61 "examples/01-language/05-functions.ae"
 _aether_interp_print("9 %% 4 = %d\n", (int)rest);
 #line 63 "examples/01-language/05-functions.ae"
-{ int _ad_3 = (int)(square(12)); int _ad_4 = (int)(factorial(10)); int _ad_5 = (int)(gcd__aether_body(84, 36)); _aether_interp_print("%d %d %d\n", (int)_ad_3, (int)_ad_4, (int)_ad_5); };
+{ int _ae_ad_3 = (int)(square(12)); int _ae_ad_4 = (int)(factorial(10)); int _ae_ad_5 = (int)(gcd__aether_body(84, 36)); _aether_interp_print("%d %d %d\n", (int)_ae_ad_3, (int)_ae_ad_4, (int)_ae_ad_5); };
 #line 64 "examples/01-language/05-functions.ae"
-{ const char* _ad_6 = (const char*)(grade(95)); const char* _ad_7 = (const char*)(grade(80)); const char* _ad_8 = (const char*)(grade(51)); const char* _ad_9 = (const char*)(grade(10)); _aether_interp_print("%s %s %s %s\n", (const void*)(_ad_6), (const void*)(_ad_7), (const void*)(_ad_8), (const void*)(_ad_9)); aether_heap_str_free(_ad_6); aether_heap_str_free(_ad_7); aether_heap_str_free(_ad_8); aether_heap_str_free(_ad_9); };
+{ const char* _ae_ad_6 = (const char*)(grade(95)); const char* _ae_ad_7 = (const char*)(grade(80)); const char* _ae_ad_8 = (const char*)(grade(51)); const char* _ae_ad_9 = (const char*)(grade(10)); _aether_interp_print("%s %s %s %s\n", (const void*)(_ae_ad_6), (const void*)(_ae_ad_7), (const void*)(_ae_ad_8), (const void*)(_ae_ad_9)); aether_heap_str_free(_ae_ad_6); aether_heap_str_free(_ae_ad_7); aether_heap_str_free(_ae_ad_8); aether_heap_str_free(_ae_ad_9); };
 #line 65 "examples/01-language/05-functions.ae"
 log_line(((const char*)&_ae_slit_dc51fb6761fd6e91));
     }

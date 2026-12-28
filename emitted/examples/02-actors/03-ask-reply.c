@@ -377,18 +377,18 @@ extern void aether_string_release_captured(const char*);
 static inline const char* aether_str_capture(const char* s) {
     return aether_string_capture_owned(s);
 }
-typedef union { atomic_long _refs; long double _ld; void* _p; long long _ll; } _AeCellHeader;
+typedef union { atomic_long _ae_refs; long double _ld; void* _p; long long _ll; } _AeCellHeader;
 static inline void* _aether_cell_new(size_t size) {
     _AeCellHeader* h = (_AeCellHeader*)_aether_alloc(sizeof(_AeCellHeader) + size, 1, "out of memory allocating a captured variable");
-    atomic_init(&h->_refs, 1);
+    atomic_init(&h->_ae_refs, 1);
     return (void*)(h + 1);
 }
 static inline void* _aether_cell_retain(void* cell) {
-    if (cell) atomic_fetch_add_explicit(&((_AeCellHeader*)cell - 1)->_refs, 1, memory_order_relaxed);
+    if (cell) atomic_fetch_add_explicit(&((_AeCellHeader*)cell - 1)->_ae_refs, 1, memory_order_relaxed);
     return cell;
 }
 static inline int _aether_cell_last(_AeCellHeader* h) {
-    return atomic_fetch_sub_explicit(&h->_refs, 1, memory_order_acq_rel) == 1;
+    return atomic_fetch_sub_explicit(&h->_ae_refs, 1, memory_order_acq_rel) == 1;
 }
 static inline void _aether_cell_release(const void* cell) {
     if (!cell) return;
@@ -566,11 +566,11 @@ static inline _AeFnPtr _aether_callee_fn(_AeFnPtr fn, const char* where) {
     if (!fn) aether_panic(where);
     return fn;
 }
-static inline void _aether_closure_env_retain(void* e) { if (e) atomic_fetch_add_explicit(&((_AeEnvHead*)e)->_refs, 1, memory_order_relaxed); }
+static inline void _aether_closure_env_retain(void* e) { if (e) atomic_fetch_add_explicit(&((_AeEnvHead*)e)->_ae_refs, 1, memory_order_relaxed); }
 static inline AETHER_MAYBE_UNUSED void _aether_closure_elems_take(_AeClosure* into, const volatile _AeClosure* src, int n) {
     for (int _k = 0; _k < n; _k++) { into[_k] = src[_k]; _aether_closure_env_retain(into[_k].env); }
 }
-static inline void _aether_closure_env_release(void* e) { if (e) ((_AeEnvHead*)e)->_dtor(e); }
+static inline void _aether_closure_env_release(void* e) { if (e) ((_AeEnvHead*)e)->_ae_dtor(e); }
 static inline _AeClosure _aether_closure_retain(_AeClosure c) { _aether_closure_env_retain(c.env); return c; }
 static inline AETHER_MAYBE_UNUSED int _aether_closure_holds_take(_AeClosure c) { int h = c.fn != 0; _aether_closure_env_release(c.env); return h; }
 static AETHER_MAYBE_UNUSED void _aether_closure_drop_unwind(const void* p) { _AeClosure* c = (_AeClosure*)p; _aether_closure_env_release(c->env); c->env = (void*)0; }
@@ -961,8 +961,8 @@ Store {
     void* entries;
     AetherMsgInline _aether_step_inline;
 } Store;
-static void _aether_state_drop_Store(void* _p) {
-    Store* self = (Store*)_p;
+static void _aether_state_drop_Store(void* _ae_p) {
+    Store* self = (Store*)_ae_p;
     (void)self;
 }
 
@@ -971,37 +971,37 @@ _Static_assert(offsetof(Store, _aether_base) == 0,
                "Store's ActorBase must be its first member");
 #endif
 
-static AETHER_HOT void Store_handle_Put(Store* self, void* _msg_data) {
-    Put* _pattern = (Put*)_msg_data;
-    const char* key = _pattern->key;
-    const char* value = _pattern->value;
+static AETHER_HOT void Store_handle_Put(Store* self, void* _ae_msg_data) {
+    Put* _ae_pattern = (Put*)_ae_msg_data;
+    const char* key = _ae_pattern->key;
+    const char* value = _ae_pattern->value;
 void* _ae_cc0; const char* _ae_ck1; void* _ae_cv2; 
 #line 42 "examples/02-actors/03-ask-reply.ae"
 (_ae_cc0 = (void*)(self->entries), _ae_ck1 = (const char*)(key), _ae_cv2 = (void*)aether_uniform_heap_str((const char*)(value), 0), _aether_map_put_adopted(_ae_cc0, _ae_ck1, _ae_cv2));
 }
 
-static AETHER_HOT void Store_handle_Get(Store* self, void* _msg_data) {
-    Get* _pattern = (Get*)_msg_data;
-    const char* key = _pattern->key;
+static AETHER_HOT void Store_handle_Get(Store* self, void* _ae_msg_data) {
+    Get* _ae_pattern = (Get*)_ae_msg_data;
+    const char* key = _ae_pattern->key;
     const char* v = NULL;
     aether_unwind_track_str_place((const void*)&v, NULL);
 #line 45 "examples/02-actors/03-ask-reply.ae"
-    _tuple_string_string _tup0 = map_get_string(self->entries, key);
-    { const char* _tmp_old = v; v = _tup0._0; aether_heap_str_free(_tmp_old); }
-    if (_tup0._1) aether_heap_str_free(_tup0._1);
+    _tuple_string_string _ae_tup0 = map_get_string(self->entries, key);
+    { const char* _ae_tmp_old = v; v = _ae_tup0._0; aether_heap_str_free(_ae_tmp_old); }
+    if (_ae_tup0._1) aether_heap_str_free(_ae_tup0._1);
 #line 46 "examples/02-actors/03-ask-reply.ae"
-    { Found _reply = { ._message_id = 3, .value = v }; _reply.value = _aether_msg_str(_reply.value, 0); scheduler_reply_owned((ActorBase*)self, &_reply, sizeof(Found), (void (*)(void*))_aether_msg_release_Found); }
+    { Found _ae_reply = { ._message_id = 3, .value = v }; _ae_reply.value = _aether_msg_str(_ae_reply.value, 0); scheduler_reply_owned((ActorBase*)self, &_ae_reply, sizeof(Found), (void (*)(void*))_aether_msg_release_Found); }
     /* deferred */ aether_unwind_forget((const void*)&v); aether_heap_str_free(v); v = NULL;
 }
 
-static AETHER_HOT void Store_handle_Count(Store* self, void* _msg_data) {
-    Count* _pattern = (Count*)_msg_data; (void)_pattern;
+static AETHER_HOT void Store_handle_Count(Store* self, void* _ae_msg_data) {
+    Count* _ae_pattern = (Count*)_ae_msg_data; (void)_ae_pattern;
 #line 49 "examples/02-actors/03-ask-reply.ae"
-    { int _reply_val = (int)(map_size(self->entries)); scheduler_reply((ActorBase*)self, &_reply_val, sizeof(_reply_val)); }
+    { int _ae_reply_val = (int)(map_size(self->entries)); scheduler_reply((ActorBase*)self, &_ae_reply_val, sizeof(_ae_reply_val)); }
 }
 
-static AETHER_HOT void Store_handle_Close(Store* self, void* _msg_data) {
-    Close* _pattern = (Close*)_msg_data; (void)_pattern;
+static AETHER_HOT void Store_handle_Close(Store* self, void* _ae_msg_data) {
+    Close* _ae_pattern = (Close*)_ae_msg_data; (void)_ae_pattern;
 #line 52 "examples/02-actors/03-ask-reply.ae"
 map_free(self->entries);
 }
@@ -1029,8 +1029,8 @@ void _aether_step_Store(Store* self) {
     }
     if (msg._reply_slot) aether_reply_slot_set(msg._reply_slot);
     
-    void* _msg_data = aether_message_take_payload(&self->_aether_base, &msg, &self->_aether_step_inline);
-    int _msg_id = msg.type;
+    void* _ae_msg_data = aether_message_take_payload(&self->_aether_base, &msg, &self->_aether_step_inline);
+    int _ae_msg_id = msg.type;
     
     #if AETHER_GCC_COMPAT && !defined(__EMSCRIPTEN__) && \
         !defined(__wasi__) && !defined(__wasm__)
@@ -1041,12 +1041,12 @@ void _aether_step_Store(Store* self) {
         [2] = &&handle_Count,
         [4] = &&handle_Close,
     };
-    if (likely(_msg_id >= 0 && _msg_id < 256 && dispatch_table[_msg_id])) {
-        goto *dispatch_table[_msg_id];
+    if (likely(_ae_msg_id >= 0 && _ae_msg_id < 256 && dispatch_table[_ae_msg_id])) {
+        goto *dispatch_table[_ae_msg_id];
     }
     #else
     // MSVC: switch-case dispatch fallback
-    switch (_msg_id) {
+    switch (_ae_msg_id) {
     case 0: goto handle_Put;
     case 1: goto handle_Get;
     case 2: goto handle_Count;
@@ -1058,58 +1058,58 @@ void _aether_step_Store(Store* self) {
     return;  // Unknown message type
     
     handle_Put:
-        self->_aether_base.step_payload = _msg_data;
-        self->_aether_base.step_type = _msg_id;
-        Store_handle_Put(self, _msg_data);
+        self->_aether_base.step_payload = _ae_msg_data;
+        self->_aether_base.step_type = _ae_msg_id;
+        Store_handle_Put(self, _ae_msg_data);
         self->_aether_base.step_payload = NULL;
-        _aether_msg_release_Put((Put*)_msg_data);
-        aether_message_payload_done(_msg_data, &self->_aether_step_inline);
+        _aether_msg_release_Put((Put*)_ae_msg_data);
+        aether_message_payload_done(_ae_msg_data, &self->_aether_step_inline);
         return;
     
     handle_Get:
-        self->_aether_base.step_payload = _msg_data;
-        self->_aether_base.step_type = _msg_id;
-        Store_handle_Get(self, _msg_data);
+        self->_aether_base.step_payload = _ae_msg_data;
+        self->_aether_base.step_type = _ae_msg_id;
+        Store_handle_Get(self, _ae_msg_data);
         self->_aether_base.step_payload = NULL;
-        _aether_msg_release_Get((Get*)_msg_data);
-        aether_message_payload_done(_msg_data, &self->_aether_step_inline);
+        _aether_msg_release_Get((Get*)_ae_msg_data);
+        aether_message_payload_done(_ae_msg_data, &self->_aether_step_inline);
         return;
     
     handle_Count:
-        if (unlikely(_msg_data != NULL)) {
-            self->_aether_base.step_payload = _msg_data;
-            self->_aether_base.step_type = _msg_id;
-            Store_handle_Count(self, _msg_data);
+        if (unlikely(_ae_msg_data != NULL)) {
+            self->_aether_base.step_payload = _ae_msg_data;
+            self->_aether_base.step_type = _ae_msg_id;
+            Store_handle_Count(self, _ae_msg_data);
             self->_aether_base.step_payload = NULL;
         } else {
-            Store_handle_Count(self, _msg_data);
+            Store_handle_Count(self, _ae_msg_data);
         }
-        aether_message_payload_done(_msg_data, &self->_aether_step_inline);
+        aether_message_payload_done(_ae_msg_data, &self->_aether_step_inline);
         return;
     
     handle_Close:
-        if (unlikely(_msg_data != NULL)) {
-            self->_aether_base.step_payload = _msg_data;
-            self->_aether_base.step_type = _msg_id;
-            Store_handle_Close(self, _msg_data);
+        if (unlikely(_ae_msg_data != NULL)) {
+            self->_aether_base.step_payload = _ae_msg_data;
+            self->_aether_base.step_type = _ae_msg_id;
+            Store_handle_Close(self, _ae_msg_data);
             self->_aether_base.step_payload = NULL;
         } else {
-            Store_handle_Close(self, _msg_data);
+            Store_handle_Close(self, _ae_msg_data);
         }
-        aether_message_payload_done(_msg_data, &self->_aether_step_inline);
+        aether_message_payload_done(_ae_msg_data, &self->_aether_step_inline);
         return;
     
 }
 
 Store* spawn_Store(int preferred_core) {
     // AETHER_SINGLE_CORE=1 forces all actors to core 0 (eliminates cross-core overhead)
-    static _Atomic int _single_core_cached = -1;
-    int _single_core = atomic_load_explicit(&_single_core_cached, memory_order_relaxed);
-    if (_single_core < 0) {
-        _single_core = (getenv("AETHER_SINGLE_CORE") != NULL);
-        atomic_store_explicit(&_single_core_cached, _single_core, memory_order_relaxed);
+    static _Atomic int _ae_single_core_cached = -1;
+    int _ae_single_core = atomic_load_explicit(&_ae_single_core_cached, memory_order_relaxed);
+    if (_ae_single_core < 0) {
+        _ae_single_core = (getenv("AETHER_SINGLE_CORE") != NULL);
+        atomic_store_explicit(&_ae_single_core_cached, _ae_single_core, memory_order_relaxed);
     }
-    int core = (preferred_core >= 0) ? preferred_core : (_single_core ? 0 : -1);
+    int core = (preferred_core >= 0) ? preferred_core : (_ae_single_core ? 0 : -1);
     Store* actor = (Store*)scheduler_spawn_actor(core, (void (*)(void*))_aether_step_Store, sizeof(Store));
     if (!actor) return NULL;
     
@@ -1148,10 +1148,10 @@ if (map == NULL) {
         {
 #line 79 "std/map/module.ae"
             {
-                _tuple_string_string _builder_ret = (_tuple_string_string){aether_uniform_heap_str((const char*)(NULL), 0), ((const char*)&_ae_slit_0b26e6e9c6c16f32)};
+                _tuple_string_string _ae_builder_ret = (_tuple_string_string){aether_uniform_heap_str((const char*)(NULL), 0), ((const char*)&_ae_slit_0b26e6e9c6c16f32)};
 #line 79 "std/map/module.ae"
 #line 79 "std/map/module.ae"
-                return _builder_ret;
+                return _ae_builder_ret;
             }
         }
     }
@@ -1162,10 +1162,10 @@ if (v == NULL) {
         {
 #line 83 "std/map/module.ae"
             {
-                _tuple_string_string _builder_ret = (_tuple_string_string){aether_uniform_heap_str((const char*)(NULL), 0), ((const char*)&_ae_slit_cbf29ce484222325)};
+                _tuple_string_string _ae_builder_ret = (_tuple_string_string){aether_uniform_heap_str((const char*)(NULL), 0), ((const char*)&_ae_slit_cbf29ce484222325)};
 #line 83 "std/map/module.ae"
 #line 83 "std/map/module.ae"
-                return _builder_ret;
+                return _ae_builder_ret;
             }
         }
     }
@@ -1174,19 +1174,19 @@ if (aether_string_is_string(v) == 0) {
         {
 #line 86 "std/map/module.ae"
             {
-                _tuple_string_string _builder_ret = (_tuple_string_string){aether_uniform_heap_str((const char*)(NULL), 0), ((const char*)&_ae_slit_07605f1c8d2c9d62)};
+                _tuple_string_string _ae_builder_ret = (_tuple_string_string){aether_uniform_heap_str((const char*)(NULL), 0), ((const char*)&_ae_slit_07605f1c8d2c9d62)};
 #line 86 "std/map/module.ae"
 #line 86 "std/map/module.ae"
-                return _builder_ret;
+                return _ae_builder_ret;
             }
         }
     }
 #line 88 "std/map/module.ae"
     {
-        _tuple_string_string _builder_ret = (_tuple_string_string){aether_uniform_heap_str((const char*)(v), 0), ((const char*)&_ae_slit_cbf29ce484222325)};
+        _tuple_string_string _ae_builder_ret = (_tuple_string_string){aether_uniform_heap_str((const char*)(v), 0), ((const char*)&_ae_slit_cbf29ce484222325)};
 #line 88 "std/map/module.ae"
 #line 88 "std/map/module.ae"
-        return _builder_ret;
+        return _ae_builder_ret;
     }
 }
 
@@ -1235,29 +1235,29 @@ _AE_C11_ONLY(void* _ae_at3;) _AE_C11_ONLY(Get _ae_am4;) _AE_C11_ONLY(void* _ae_a
 #line 58 "examples/02-actors/03-ask-reply.ae"
 Store* store = spawn_Store(-1);
 #line 59 "examples/02-actors/03-ask-reply.ae"
-{ void* _ae_to = (void*)(store); Put _msg = { ._message_id = 0, .key = ((const char*)&_ae_slit_0460dfad9060b275), .value = ((const char*)&_ae_slit_b4fd33b1e8a869f4) }; _msg.key = _aether_msg_str(_msg.key, 0); _msg.value = _aether_msg_str(_msg.value, 0); if (!_ae_to) (void)(_aether_msg_release_Put(&_msg)); aether_send_message((ActorBase*)_aether_send_target(_ae_to, "null_actor_send: send to a null actor reference at " "examples/02-actors/03-ask-reply.ae" ":59:5"), &_msg, sizeof(Put)); };
+{ void* _ae_to = (void*)(store); Put _ae_msg = { ._message_id = 0, .key = ((const char*)&_ae_slit_0460dfad9060b275), .value = ((const char*)&_ae_slit_b4fd33b1e8a869f4) }; _ae_msg.key = _aether_msg_str(_ae_msg.key, 0); _ae_msg.value = _aether_msg_str(_ae_msg.value, 0); if (!_ae_to) (void)(_aether_msg_release_Put(&_ae_msg)); aether_send_message((ActorBase*)_aether_send_target(_ae_to, "null_actor_send: send to a null actor reference at " "examples/02-actors/03-ask-reply.ae" ":59:5"), &_ae_msg, sizeof(Put)); };
 #line 60 "examples/02-actors/03-ask-reply.ae"
-{ void* _ae_to = (void*)(store); Put _msg = { ._message_id = 0, .key = ((const char*)&_ae_slit_7c64634977425edc), .value = ((const char*)&_ae_slit_18371c0b3585bf33) }; _msg.key = _aether_msg_str(_msg.key, 0); _msg.value = _aether_msg_str(_msg.value, 0); if (!_ae_to) (void)(_aether_msg_release_Put(&_msg)); aether_send_message((ActorBase*)_aether_send_target(_ae_to, "null_actor_send: send to a null actor reference at " "examples/02-actors/03-ask-reply.ae" ":60:5"), &_msg, sizeof(Put)); };
+{ void* _ae_to = (void*)(store); Put _ae_msg = { ._message_id = 0, .key = ((const char*)&_ae_slit_7c64634977425edc), .value = ((const char*)&_ae_slit_18371c0b3585bf33) }; _ae_msg.key = _aether_msg_str(_ae_msg.key, 0); _ae_msg.value = _aether_msg_str(_ae_msg.value, 0); if (!_ae_to) (void)(_aether_msg_release_Put(&_ae_msg)); aether_send_message((ActorBase*)_aether_send_target(_ae_to, "null_actor_send: send to a null actor reference at " "examples/02-actors/03-ask-reply.ae" ":60:5"), &_ae_msg, sizeof(Put)); };
 #line 62 "examples/02-actors/03-ask-reply.ae"
 { const char* _ae_new = (const char*)(
 #if AETHER_GCC_COMPAT
-({ void* _ask_to = (void*)(store); Get _msg = { ._message_id = 1, .key = ((const char*)&_ae_slit_0460dfad9060b275) }; _msg.key = _aether_msg_str(_msg.key, 0); if (!_ask_to) (void)(_aether_msg_release_Get(&_msg)); void* _ask_r = scheduler_ask_message_status((ActorBase*)_aether_send_target(_ask_to, "null_actor_ask: ask to a null actor reference at " "examples/02-actors/03-ask-reply.ae" ":62:12"), &_msg, sizeof(Get), 5000, NULL); const char* _ask_val = _ask_r ? ((Found*)_ask_r)->value : (const char*){0}; if (_ask_r) { ((Found*)_ask_r)->value = (const char*){0}; _aether_msg_release_Found((Found*)_ask_r); } free(_ask_r); _ask_val; })
+({ void* _ae_ask_to = (void*)(store); Get _ae_msg = { ._message_id = 1, .key = ((const char*)&_ae_slit_0460dfad9060b275) }; _ae_msg.key = _aether_msg_str(_ae_msg.key, 0); if (!_ae_ask_to) (void)(_aether_msg_release_Get(&_ae_msg)); void* _ae_ask_r = scheduler_ask_message_status((ActorBase*)_aether_send_target(_ae_ask_to, "null_actor_ask: ask to a null actor reference at " "examples/02-actors/03-ask-reply.ae" ":62:12"), &_ae_msg, sizeof(Get), 5000, NULL); const char* _ae_ask_val = _ae_ask_r ? ((Found*)_ae_ask_r)->value : (const char*){0}; if (_ae_ask_r) { ((Found*)_ae_ask_r)->value = (const char*){0}; _aether_msg_release_Found((Found*)_ae_ask_r); } free(_ae_ask_r); _ae_ask_val; })
 #else
 _AE_SEQ_OPEN _AE_SEQ_LET(_ae_at3) (void*)(store) _AE_SEQ_NEXT _AE_SEQ_LET(_ae_am4) (Get){ ._message_id = 1, .key = _aether_msg_str(((const char*)&_ae_slit_0460dfad9060b275), 0) } _AE_SEQ_NEXT (_ae_at3 ? (void)0 : (void)(_aether_msg_release_Get(&_ae_am4))) _AE_SEQ_NEXT (*(const char**)_aether_ask_helper((ActorBase*)_aether_send_target(_ae_at3, "null_actor_ask: ask to a null actor reference at " "examples/02-actors/03-ask-reply.ae" ":62:12"), &_ae_am4, sizeof(Get), 5000, offsetof(Found, value), sizeof(const char*), (void (*)(void*))_aether_msg_release_Found, (void*)&(const char*){0}, NULL)) _AE_SEQ_CLOSE
 #endif
-); const char* _tmp_old = lang; lang = _ae_new; aether_heap_str_free(_tmp_old); }
+); const char* _ae_tmp_old = lang; lang = _ae_new; aether_heap_str_free(_ae_tmp_old); }
 #line 63 "examples/02-actors/03-ask-reply.ae"
 { const char* _ae_new = (const char*)(
 #if AETHER_GCC_COMPAT
-({ void* _ask_to = (void*)(store); Get _msg = { ._message_id = 1, .key = ((const char*)&_ae_slit_43163887e446729d) }; _msg.key = _aether_msg_str(_msg.key, 0); if (!_ask_to) (void)(_aether_msg_release_Get(&_msg)); void* _ask_r = scheduler_ask_message_status((ActorBase*)_aether_send_target(_ask_to, "null_actor_ask: ask to a null actor reference at " "examples/02-actors/03-ask-reply.ae" ":63:15"), &_msg, sizeof(Get), 5000, NULL); const char* _ask_val = _ask_r ? ((Found*)_ask_r)->value : (const char*){0}; if (_ask_r) { ((Found*)_ask_r)->value = (const char*){0}; _aether_msg_release_Found((Found*)_ask_r); } free(_ask_r); _ask_val; })
+({ void* _ae_ask_to = (void*)(store); Get _ae_msg = { ._message_id = 1, .key = ((const char*)&_ae_slit_43163887e446729d) }; _ae_msg.key = _aether_msg_str(_ae_msg.key, 0); if (!_ae_ask_to) (void)(_aether_msg_release_Get(&_ae_msg)); void* _ae_ask_r = scheduler_ask_message_status((ActorBase*)_aether_send_target(_ae_ask_to, "null_actor_ask: ask to a null actor reference at " "examples/02-actors/03-ask-reply.ae" ":63:15"), &_ae_msg, sizeof(Get), 5000, NULL); const char* _ae_ask_val = _ae_ask_r ? ((Found*)_ae_ask_r)->value : (const char*){0}; if (_ae_ask_r) { ((Found*)_ae_ask_r)->value = (const char*){0}; _aether_msg_release_Found((Found*)_ae_ask_r); } free(_ae_ask_r); _ae_ask_val; })
 #else
 _AE_SEQ_OPEN _AE_SEQ_LET(_ae_at5) (void*)(store) _AE_SEQ_NEXT _AE_SEQ_LET(_ae_am6) (Get){ ._message_id = 1, .key = _aether_msg_str(((const char*)&_ae_slit_43163887e446729d), 0) } _AE_SEQ_NEXT (_ae_at5 ? (void)0 : (void)(_aether_msg_release_Get(&_ae_am6))) _AE_SEQ_NEXT (*(const char**)_aether_ask_helper((ActorBase*)_aether_send_target(_ae_at5, "null_actor_ask: ask to a null actor reference at " "examples/02-actors/03-ask-reply.ae" ":63:15"), &_ae_am6, sizeof(Get), 5000, offsetof(Found, value), sizeof(const char*), (void (*)(void*))_aether_msg_release_Found, (void*)&(const char*){0}, NULL)) _AE_SEQ_CLOSE
 #endif
-); const char* _tmp_old = missing; missing = _ae_new; aether_heap_str_free(_tmp_old); }
+); const char* _ae_tmp_old = missing; missing = _ae_new; aether_heap_str_free(_ae_tmp_old); }
 #line 64 "examples/02-actors/03-ask-reply.ae"
 int n = 
 #if AETHER_GCC_COMPAT
-({ void* _ask_to = (void*)(store); Count _msg = { ._message_id = 2 }; void* _ask_r = scheduler_ask_message_status((ActorBase*)_aether_send_target(_ask_to, "null_actor_ask: ask to a null actor reference at " "examples/02-actors/03-ask-reply.ae" ":64:9"), &_msg, sizeof(Count), 5000, NULL); int _ask_val = _ask_r ? *(int*)_ask_r : (int){0}; free(_ask_r); _ask_val; })
+({ void* _ae_ask_to = (void*)(store); Count _ae_msg = { ._message_id = 2 }; void* _ae_ask_r = scheduler_ask_message_status((ActorBase*)_aether_send_target(_ae_ask_to, "null_actor_ask: ask to a null actor reference at " "examples/02-actors/03-ask-reply.ae" ":64:9"), &_ae_msg, sizeof(Count), 5000, NULL); int _ae_ask_val = _ae_ask_r ? *(int*)_ae_ask_r : (int){0}; free(_ae_ask_r); _ae_ask_val; })
 #else
 _AE_SEQ_OPEN _AE_SEQ_LET(_ae_at7) (void*)(store) _AE_SEQ_NEXT (*(int*)_aether_ask_helper((ActorBase*)_aether_send_target(_ae_at7, "null_actor_ask: ask to a null actor reference at " "examples/02-actors/03-ask-reply.ae" ":64:9"), &(Count){ ._message_id = 2 }, sizeof(Count), 5000, 0, sizeof(int), NULL, (void*)&(int){0}, NULL)) _AE_SEQ_CLOSE
 #endif
@@ -1265,7 +1265,7 @@ _AE_SEQ_OPEN _AE_SEQ_LET(_ae_at7) (void*)(store) _AE_SEQ_NEXT (*(int*)_aether_as
 #line 65 "examples/02-actors/03-ask-reply.ae"
 _aether_interp_print("lang=%s colour=[%s] entries=%d\n", (const void*)(lang), (const void*)(missing), (int)n);
 #line 66 "examples/02-actors/03-ask-reply.ae"
-{ void* _ae_to = (void*)(store); Message _imsg = {4, 0, 0, NULL, {NULL, 0, 0}}; scheduler_send_remote((ActorBase*)_aether_send_target(_ae_to, "null_actor_send: send to a null actor reference at " "examples/02-actors/03-ask-reply.ae" ":66:5"), _imsg, aether_core_id_get()); };
+{ void* _ae_to = (void*)(store); Message _ae_imsg = {4, 0, 0, NULL, {NULL, 0, 0}}; scheduler_send_remote((ActorBase*)_aether_send_target(_ae_to, "null_actor_send: send to a null actor reference at " "examples/02-actors/03-ask-reply.ae" ":66:5"), _ae_imsg, aether_core_id_get()); };
 #line 67 "examples/02-actors/03-ask-reply.ae"
 scheduler_wait();
     }

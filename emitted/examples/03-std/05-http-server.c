@@ -386,18 +386,18 @@ extern void aether_string_release_captured(const char*);
 static inline const char* aether_str_capture(const char* s) {
     return aether_string_capture_owned(s);
 }
-typedef union { atomic_long _refs; long double _ld; void* _p; long long _ll; } _AeCellHeader;
+typedef union { atomic_long _ae_refs; long double _ld; void* _p; long long _ll; } _AeCellHeader;
 static inline void* _aether_cell_new(size_t size) {
     _AeCellHeader* h = (_AeCellHeader*)_aether_alloc(sizeof(_AeCellHeader) + size, 1, "out of memory allocating a captured variable");
-    atomic_init(&h->_refs, 1);
+    atomic_init(&h->_ae_refs, 1);
     return (void*)(h + 1);
 }
 static inline void* _aether_cell_retain(void* cell) {
-    if (cell) atomic_fetch_add_explicit(&((_AeCellHeader*)cell - 1)->_refs, 1, memory_order_relaxed);
+    if (cell) atomic_fetch_add_explicit(&((_AeCellHeader*)cell - 1)->_ae_refs, 1, memory_order_relaxed);
     return cell;
 }
 static inline int _aether_cell_last(_AeCellHeader* h) {
-    return atomic_fetch_sub_explicit(&h->_refs, 1, memory_order_acq_rel) == 1;
+    return atomic_fetch_sub_explicit(&h->_ae_refs, 1, memory_order_acq_rel) == 1;
 }
 static inline void _aether_cell_release(const void* cell) {
     if (!cell) return;
@@ -575,11 +575,11 @@ static inline _AeFnPtr _aether_callee_fn(_AeFnPtr fn, const char* where) {
     if (!fn) aether_panic(where);
     return fn;
 }
-static inline void _aether_closure_env_retain(void* e) { if (e) atomic_fetch_add_explicit(&((_AeEnvHead*)e)->_refs, 1, memory_order_relaxed); }
+static inline void _aether_closure_env_retain(void* e) { if (e) atomic_fetch_add_explicit(&((_AeEnvHead*)e)->_ae_refs, 1, memory_order_relaxed); }
 static inline AETHER_MAYBE_UNUSED void _aether_closure_elems_take(_AeClosure* into, const volatile _AeClosure* src, int n) {
     for (int _k = 0; _k < n; _k++) { into[_k] = src[_k]; _aether_closure_env_retain(into[_k].env); }
 }
-static inline void _aether_closure_env_release(void* e) { if (e) ((_AeEnvHead*)e)->_dtor(e); }
+static inline void _aether_closure_env_release(void* e) { if (e) ((_AeEnvHead*)e)->_ae_dtor(e); }
 static inline _AeClosure _aether_closure_retain(_AeClosure c) { _aether_closure_env_retain(c.env); return c; }
 static inline AETHER_MAYBE_UNUSED int _aether_closure_holds_take(_AeClosure c) { int h = c.fn != 0; _aether_closure_env_release(c.env); return h; }
 static AETHER_MAYBE_UNUSED void _aether_closure_drop_unwind(const void* p) { _AeClosure* c = (_AeClosure*)p; _aether_closure_env_release(c->env); c->env = (void*)0; }
@@ -830,7 +830,7 @@ static inline AETHER_MAYBE_UNUSED url_Url _aether_copy_url_Url(url_Url src) {
     return src;
 }
 static inline AETHER_MAYBE_UNUSED void _aether_dup_each_url_Url(url_Url* into, url_Url const volatile* src, int n) {
-    for (int _k = 0; _k < n; _k++) into[_k] = _aether_copy_url_Url(src[_k]);
+    for (int _ae_g_k = 0; _ae_g_k < n; _ae_g_k++) into[_ae_g_k] = _aether_copy_url_Url(src[_ae_g_k]);
 }
 static inline AETHER_MAYBE_UNUSED url_Url _aether_move_url_Url(url_Url* s) {
     url_Url v = *s;
@@ -904,7 +904,7 @@ static inline AETHER_MAYBE_UNUSED url_RefParts _aether_copy_url_RefParts(url_Ref
     return src;
 }
 static inline AETHER_MAYBE_UNUSED void _aether_dup_each_url_RefParts(url_RefParts* into, url_RefParts const volatile* src, int n) {
-    for (int _k = 0; _k < n; _k++) into[_k] = _aether_copy_url_RefParts(src[_k]);
+    for (int _ae_g_k = 0; _ae_g_k < n; _ae_g_k++) into[_ae_g_k] = _aether_copy_url_RefParts(src[_ae_g_k]);
 }
 static inline AETHER_MAYBE_UNUSED url_RefParts _aether_move_url_RefParts(url_RefParts* s) {
     url_RefParts v = *s;
@@ -1970,24 +1970,24 @@ typedef struct {
     int _dummy;
 } _closure_env_0;
 
-static void _closure_env_0_teardown(void* _p);
-static AETHER_MAYBE_UNUSED void _closure_env_0_free(void* _p) {
-    if (!_p) return;
-    _closure_env_0* _ae_ce = (_closure_env_0*)_p;
-    if (atomic_fetch_sub_explicit(&_ae_ce->_refs, 1, memory_order_acq_rel) != 1) return;
-    _ae_ce->_dtor = _closure_env_0_teardown;
-    aether_teardown(_p);
+static void _closure_env_0_teardown(void* _ae_p);
+static AETHER_MAYBE_UNUSED void _closure_env_0_free(void* _ae_p) {
+    if (!_ae_p) return;
+    _closure_env_0* _ae_ce = (_closure_env_0*)_ae_p;
+    if (atomic_fetch_sub_explicit(&_ae_ce->_ae_refs, 1, memory_order_acq_rel) != 1) return;
+    _ae_ce->_ae_dtor = _closure_env_0_teardown;
+    aether_teardown(_ae_p);
 }
 
-static void _closure_env_0_teardown(void* _p) {
-    _closure_env_0* _ae_ce = (_closure_env_0*)_p;
+static void _closure_env_0_teardown(void* _ae_p) {
+    _closure_env_0* _ae_ce = (_closure_env_0*)_ae_p;
     (void)_ae_ce;
-    free(_p);
+    free(_ae_p);
 }
 
 static void _closure_fn_0(_closure_env_0* _ae_env, const char* host, int port);
 
-static void _ae_defer_0(const void* _p);
+static void _ae_defer_0(const void* _ae_p);
 // Import: std.http
 // Import: std.http.middleware
 #line 25 "examples/03-std/05-http-server.ae"
@@ -2011,25 +2011,25 @@ void handle_greet(void* req, void* res, void* ud) {
     const char* name = NULL;
     aether_unwind_track_str_place((const void*)&name, NULL);
 #line 36 "examples/03-std/05-http-server.ae"
-{ const char* _ae_new = aether_uniform_heap_str((const char*)(http_get_query_param(req, "name")), 0); const char* _tmp_old = name; name = _ae_new; aether_heap_str_free(_tmp_old); }
+{ const char* _ae_new = aether_uniform_heap_str((const char*)(http_get_query_param(req, "name")), 0); const char* _ae_tmp_old = name; name = _ae_new; aether_heap_str_free(_ae_tmp_old); }
 #line 37 "examples/03-std/05-http-server.ae"
 if (string_equals(name, ((const char*)&_ae_slit_cbf29ce484222325))) {
         {
 #line 38 "examples/03-std/05-http-server.ae"
-{ const char* _ae_new = ((const char*)&_ae_slit_de03819cde345867); const char* _tmp_old = name; name = _ae_new; aether_heap_str_free(_tmp_old); }
+{ const char* _ae_new = ((const char*)&_ae_slit_de03819cde345867); const char* _ae_tmp_old = name; name = _ae_new; aether_heap_str_free(_ae_tmp_old); }
         }
     }
-char* _ad_0; int _ad_0_j; 
+char* _ae_ad_0; int _ae_ad_0_j; 
 #line 40 "examples/03-std/05-http-server.ae"
-(_ad_0 = (char*)(_aether_interp("hello, %s\n", (const void*)(name))), _ad_0_j = aether_unwind_track_str_place((const void*)&_ad_0, NULL), text(res, 200, _ad_0), aether_unwind_forget_tok(_ad_0_j, (const void*)&_ad_0), aether_heap_str_free(_ad_0));
+(_ae_ad_0 = (char*)(_aether_interp("hello, %s\n", (const void*)(name))), _ae_ad_0_j = aether_unwind_track_str_place((const void*)&_ae_ad_0, NULL), text(res, 200, _ae_ad_0), aether_unwind_forget_tok(_ae_ad_0_j, (const void*)&_ae_ad_0), aether_heap_str_free(_ae_ad_0));
     /* deferred */ aether_unwind_forget((const void*)&name); aether_heap_str_free(name); name = NULL;
 }
 
 #line 43 "examples/03-std/05-http-server.ae"
 void handle_echo(void* req, void* res, void* ud) {
-char* _ad_1; int _ad_1_j; 
+char* _ae_ad_1; int _ae_ad_1_j; 
 #line 44 "examples/03-std/05-http-server.ae"
-(_ad_1 = (char*)(ae_http_request_body(req)), _ad_1_j = aether_unwind_track_str_place((const void*)&_ad_1, NULL), text(res, 200, _ad_1), aether_unwind_forget_tok(_ad_1_j, (const void*)&_ad_1), aether_heap_str_free(_ad_1));
+(_ae_ad_1 = (char*)(ae_http_request_body(req)), _ae_ad_1_j = aether_unwind_track_str_place((const void*)&_ae_ad_1, NULL), text(res, 200, _ae_ad_1), aether_unwind_forget_tok(_ae_ad_1_j, (const void*)&_ae_ad_1), aether_heap_str_free(_ae_ad_1));
 }
 
 #line 49 "examples/03-std/05-http-server.ae"
@@ -2037,17 +2037,17 @@ void handle_whoami(void* req, void* res, void* ud) {
     const char* ip = NULL;
     aether_unwind_track_str_place((const void*)&ip, NULL);
 #line 50 "examples/03-std/05-http-server.ae"
-{ const char* _ae_new = aether_uniform_heap_str((const char*)(http_get_header(req, "X-Real-IP")), 0); const char* _tmp_old = ip; ip = _ae_new; aether_heap_str_free(_tmp_old); }
+{ const char* _ae_new = aether_uniform_heap_str((const char*)(http_get_header(req, "X-Real-IP")), 0); const char* _ae_tmp_old = ip; ip = _ae_new; aether_heap_str_free(_ae_tmp_old); }
 #line 51 "examples/03-std/05-http-server.ae"
 if (string_equals(ip, ((const char*)&_ae_slit_cbf29ce484222325))) {
         {
 #line 52 "examples/03-std/05-http-server.ae"
-{ const char* _ae_new = ((const char*)&_ae_slit_3fbb3e0a5fd795f5); const char* _tmp_old = ip; ip = _ae_new; aether_heap_str_free(_tmp_old); }
+{ const char* _ae_new = ((const char*)&_ae_slit_3fbb3e0a5fd795f5); const char* _ae_tmp_old = ip; ip = _ae_new; aether_heap_str_free(_ae_tmp_old); }
         }
     }
-char* _ad_2; int _ad_2_j; 
+char* _ae_ad_2; int _ae_ad_2_j; 
 #line 54 "examples/03-std/05-http-server.ae"
-(_ad_2 = (char*)(_aether_interp("client=%s\n", (const void*)(ip))), _ad_2_j = aether_unwind_track_str_place((const void*)&_ad_2, NULL), text(res, 200, _ad_2), aether_unwind_forget_tok(_ad_2_j, (const void*)&_ad_2), aether_heap_str_free(_ad_2));
+(_ae_ad_2 = (char*)(_aether_interp("client=%s\n", (const void*)(ip))), _ae_ad_2_j = aether_unwind_track_str_place((const void*)&_ae_ad_2, NULL), text(res, 200, _ae_ad_2), aether_unwind_forget_tok(_ae_ad_2_j, (const void*)&_ae_ad_2), aether_heap_str_free(_ae_ad_2));
     /* deferred */ aether_unwind_forget((const void*)&ip); aether_heap_str_free(ip); ip = NULL;
 }
 
@@ -2057,10 +2057,10 @@ char* _ad_2; int _ad_2_j;
 static inline AETHER_MAYBE_UNUSED const char* ae_http_status_text(int code) {
 #line 162 "std/http/module.ae"
     {
-        const char* _builder_ret = aether_uniform_heap_str((const char*)(http_status_text(code)), 0);
+        const char* _ae_builder_ret = aether_uniform_heap_str((const char*)(http_status_text(code)), 0);
 #line 162 "std/http/module.ae"
 #line 162 "std/http/module.ae"
-        return _builder_ret;
+        return _ae_builder_ret;
     }
 }
 
@@ -2068,10 +2068,10 @@ static inline AETHER_MAYBE_UNUSED const char* ae_http_status_text(int code) {
 static inline AETHER_MAYBE_UNUSED const char* http_server_set_keepalive(void* server, int enabled, int max_requests, int64_t idle_timeout) {
 #line 434 "std/http/module.ae"
     {
-        const char* _builder_ret = aether_uniform_heap_str((const char*)(http_server_set_keepalive_raw(server, enabled, max_requests, idle_timeout)), 0);
+        const char* _ae_builder_ret = aether_uniform_heap_str((const char*)(http_server_set_keepalive_raw(server, enabled, max_requests, idle_timeout)), 0);
 #line 434 "std/http/module.ae"
 #line 434 "std/http/module.ae"
-        return _builder_ret;
+        return _ae_builder_ret;
     }
 }
 
@@ -2091,19 +2091,19 @@ if (string_contains(host, ((const char*)&_ae_slit_af63b74c8601adad)) != 0) {
         {
 #line 634 "std/http/module.ae"
             {
-                const char* _builder_ret = (const char*)(_aether_interp("[%s]:%d", (const void*)(host), (int)port));
+                const char* _ae_builder_ret = (const char*)(_aether_interp("[%s]:%d", (const void*)(host), (int)port));
 #line 634 "std/http/module.ae"
 #line 634 "std/http/module.ae"
-                return _builder_ret;
+                return _ae_builder_ret;
             }
         }
     }
 #line 636 "std/http/module.ae"
     {
-        const char* _builder_ret = (const char*)(_aether_interp("%s:%d", (const void*)(host), (int)port));
+        const char* _ae_builder_ret = (const char*)(_aether_interp("%s:%d", (const void*)(host), (int)port));
 #line 636 "std/http/module.ae"
 #line 636 "std/http/module.ae"
-        return _builder_ret;
+        return _ae_builder_ret;
     }
 }
 
@@ -2111,10 +2111,10 @@ if (string_contains(host, ((const char*)&_ae_slit_af63b74c8601adad)) != 0) {
 static inline AETHER_MAYBE_UNUSED const char* http_server_set_health_probes(void* server, const char* live_path, const char* ready_path, void* ready_check, void* user_data) {
 #line 652 "std/http/module.ae"
     {
-        const char* _builder_ret = aether_uniform_heap_str((const char*)(http_server_set_health_probes_raw(server, aether_string_data(live_path), aether_string_data(ready_path), ready_check, user_data)), 0);
+        const char* _ae_builder_ret = aether_uniform_heap_str((const char*)(http_server_set_health_probes_raw(server, aether_string_data(live_path), aether_string_data(ready_path), ready_check, user_data)), 0);
 #line 652 "std/http/module.ae"
 #line 652 "std/http/module.ae"
-        return _builder_ret;
+        return _ae_builder_ret;
     }
 }
 
@@ -2122,10 +2122,10 @@ static inline AETHER_MAYBE_UNUSED const char* http_server_set_health_probes(void
 static inline AETHER_MAYBE_UNUSED const char* http_server_set_access_log(void* server, const char* format, const char* output_path) {
 #line 665 "std/http/module.ae"
     {
-        const char* _builder_ret = aether_uniform_heap_str((const char*)(http_server_set_access_log_raw(server, aether_string_data(format), aether_string_data(output_path))), 0);
+        const char* _ae_builder_ret = aether_uniform_heap_str((const char*)(http_server_set_access_log_raw(server, aether_string_data(format), aether_string_data(output_path))), 0);
 #line 665 "std/http/module.ae"
 #line 665 "std/http/module.ae"
-        return _builder_ret;
+        return _ae_builder_ret;
     }
 }
 
@@ -2133,10 +2133,10 @@ static inline AETHER_MAYBE_UNUSED const char* http_server_set_access_log(void* s
 static inline AETHER_MAYBE_UNUSED const char* http_server_set_metrics(void* server, const char* metrics_endpoint) {
 #line 676 "std/http/module.ae"
     {
-        const char* _builder_ret = aether_uniform_heap_str((const char*)(http_server_set_metrics_raw(server, aether_string_data(metrics_endpoint))), 0);
+        const char* _ae_builder_ret = aether_uniform_heap_str((const char*)(http_server_set_metrics_raw(server, aether_string_data(metrics_endpoint))), 0);
 #line 676 "std/http/module.ae"
 #line 676 "std/http/module.ae"
-        return _builder_ret;
+        return _ae_builder_ret;
     }
 }
 
@@ -2144,10 +2144,10 @@ static inline AETHER_MAYBE_UNUSED const char* http_server_set_metrics(void* serv
 static inline AETHER_MAYBE_UNUSED int ae_http_ws_send_text(void* ws, const char* text) {
 #line 887 "std/http/module.ae"
     {
-        int _builder_ret = http_ws_send_text(ws, aether_string_data(text));
+        int _ae_builder_ret = http_ws_send_text(ws, aether_string_data(text));
 #line 887 "std/http/module.ae"
 #line 887 "std/http/module.ae"
-        return _builder_ret;
+        return _ae_builder_ret;
     }
 }
 
@@ -2156,27 +2156,27 @@ static inline AETHER_MAYBE_UNUSED const char* http_server_error_or(void* server,
     const char* why = NULL;
     aether_unwind_track_str_place((const void*)&why, NULL);
 #line 1013 "std/http/module.ae"
-{ const char* _ae_new = aether_uniform_heap_str((const char*)(http_server_error(server)), 0); const char* _tmp_old = why; why = _ae_new; aether_heap_str_free(_tmp_old); }
+{ const char* _ae_new = aether_uniform_heap_str((const char*)(http_server_error(server)), 0); const char* _ae_tmp_old = why; why = _ae_new; aether_heap_str_free(_ae_tmp_old); }
 #line 1014 "std/http/module.ae"
 if (string_equals(why, ((const char*)&_ae_slit_cbf29ce484222325))) {
         {
 #line 1015 "std/http/module.ae"
             {
-                const char* _builder_ret = aether_uniform_heap_str((const char*)(fallback), 0);
+                const char* _ae_builder_ret = aether_uniform_heap_str((const char*)(fallback), 0);
 #line 1015 "std/http/module.ae"
                 /* deferred */ aether_unwind_forget((const void*)&why); aether_heap_str_free(why); why = NULL;
 #line 1015 "std/http/module.ae"
-                return _builder_ret;
+                return _ae_builder_ret;
             }
         }
     }
 #line 1017 "std/http/module.ae"
     {
-        const char* _builder_ret = (const char*)(aether_string_adopt(string_concat(why, ((const char*)&_ae_slit_cbf29ce484222325))));
+        const char* _ae_builder_ret = (const char*)(aether_string_adopt(string_concat(why, ((const char*)&_ae_slit_cbf29ce484222325))));
 #line 1017 "std/http/module.ae"
         /* deferred */ aether_unwind_forget((const void*)&why); aether_heap_str_free(why); why = NULL;
 #line 1017 "std/http/module.ae"
-        return _builder_ret;
+        return _ae_builder_ret;
     }
     /* deferred */ aether_unwind_forget((const void*)&why); aether_heap_str_free(why); why = NULL;
 }
@@ -2187,10 +2187,10 @@ static inline AETHER_MAYBE_UNUSED const char* ae_http_server_set_host(void* serv
 http_server_set_host(server, aether_string_data(host));
 #line 1025 "std/http/module.ae"
     {
-        const char* _builder_ret = ((const char*)&_ae_slit_cbf29ce484222325);
+        const char* _ae_builder_ret = ((const char*)&_ae_slit_cbf29ce484222325);
 #line 1025 "std/http/module.ae"
 #line 1025 "std/http/module.ae"
-        return _builder_ret;
+        return _ae_builder_ret;
     }
 }
 
@@ -2210,19 +2210,19 @@ if (rc < 0) {
         {
 #line 1034 "std/http/module.ae"
             {
-                const char* _builder_ret = (const char*)(http_server_error_or(server, ((const char*)&_ae_slit_dda94b7cb2b41453)));
+                const char* _ae_builder_ret = (const char*)(http_server_error_or(server, ((const char*)&_ae_slit_dda94b7cb2b41453)));
 #line 1034 "std/http/module.ae"
 #line 1034 "std/http/module.ae"
-                return _builder_ret;
+                return _ae_builder_ret;
             }
         }
     }
 #line 1036 "std/http/module.ae"
     {
-        const char* _builder_ret = ((const char*)&_ae_slit_cbf29ce484222325);
+        const char* _ae_builder_ret = ((const char*)&_ae_slit_cbf29ce484222325);
 #line 1036 "std/http/module.ae"
 #line 1036 "std/http/module.ae"
-        return _builder_ret;
+        return _ae_builder_ret;
     }
 }
 
@@ -2230,10 +2230,10 @@ if (rc < 0) {
 static inline AETHER_MAYBE_UNUSED const char* ae_http_request_body(void* req) {
 #line 1240 "std/http/module.ae"
     {
-        const char* _builder_ret = aether_uniform_heap_str((const char*)(http_request_body(req)), 0);
+        const char* _ae_builder_ret = aether_uniform_heap_str((const char*)(http_request_body(req)), 0);
 #line 1240 "std/http/module.ae"
 #line 1240 "std/http/module.ae"
-        return _builder_ret;
+        return _ae_builder_ret;
     }
 }
 
@@ -2246,10 +2246,10 @@ if (opts == NULL) {
         {
 #line 158 "std/http/middleware/module.ae"
             {
-                const char* _builder_ret = ((const char*)&_ae_slit_269afc14295624a1);
+                const char* _ae_builder_ret = ((const char*)&_ae_slit_269afc14295624a1);
 #line 158 "std/http/middleware/module.ae"
 #line 158 "std/http/middleware/module.ae"
-                return _builder_ret;
+                return _ae_builder_ret;
             }
         }
     }
@@ -2257,10 +2257,10 @@ if (opts == NULL) {
 http_server_use_middleware_loop_safe(server, (void*)(intptr_t)(aether_middleware_cors), opts, aether_cors_opts_free);
 #line 161 "std/http/middleware/module.ae"
     {
-        const char* _builder_ret = ((const char*)&_ae_slit_cbf29ce484222325);
+        const char* _ae_builder_ret = ((const char*)&_ae_slit_cbf29ce484222325);
 #line 161 "std/http/middleware/module.ae"
 #line 161 "std/http/middleware/module.ae"
-        return _builder_ret;
+        return _ae_builder_ret;
     }
 }
 
@@ -2273,10 +2273,10 @@ if (opts == NULL) {
         {
 #line 336 "std/http/middleware/module.ae"
             {
-                const char* _builder_ret = ((const char*)&_ae_slit_f71aad461b8893a6);
+                const char* _ae_builder_ret = ((const char*)&_ae_slit_f71aad461b8893a6);
 #line 336 "std/http/middleware/module.ae"
 #line 336 "std/http/middleware/module.ae"
-                return _builder_ret;
+                return _ae_builder_ret;
             }
         }
     }
@@ -2284,10 +2284,10 @@ if (opts == NULL) {
 http_server_use_response_transformer_owned(server, aether_xform_gzip, opts, aether_gzip_opts_free);
 #line 340 "std/http/middleware/module.ae"
     {
-        const char* _builder_ret = ((const char*)&_ae_slit_cbf29ce484222325);
+        const char* _ae_builder_ret = ((const char*)&_ae_slit_cbf29ce484222325);
 #line 340 "std/http/middleware/module.ae"
 #line 340 "std/http/middleware/module.ae"
-        return _builder_ret;
+        return _ae_builder_ret;
     }
 }
 
@@ -2298,10 +2298,10 @@ if (string_equals(trusted, ((const char*)&_ae_slit_cbf29ce484222325))) {
         {
 #line 451 "std/http/middleware/module.ae"
             {
-                const char* _builder_ret = ((const char*)&_ae_slit_59fd57f121785593);
+                const char* _ae_builder_ret = ((const char*)&_ae_slit_59fd57f121785593);
 #line 451 "std/http/middleware/module.ae"
 #line 451 "std/http/middleware/module.ae"
-                return _builder_ret;
+                return _ae_builder_ret;
             }
         }
     }
@@ -2312,10 +2312,10 @@ if (opts == NULL) {
         {
 #line 455 "std/http/middleware/module.ae"
             {
-                const char* _builder_ret = (const char*)(_aether_interp("real_ip: '%s' is not a comma-separated list of IP addresses and networks such as 10.0.0.0/8 or fd00::/8", (const void*)(trusted)));
+                const char* _ae_builder_ret = (const char*)(_aether_interp("real_ip: '%s' is not a comma-separated list of IP addresses and networks such as 10.0.0.0/8 or fd00::/8", (const void*)(trusted)));
 #line 455 "std/http/middleware/module.ae"
 #line 455 "std/http/middleware/module.ae"
-                return _builder_ret;
+                return _ae_builder_ret;
             }
         }
     }
@@ -2323,10 +2323,10 @@ if (opts == NULL) {
 http_server_use_middleware_loop_safe(server, (void*)(intptr_t)(aether_middleware_real_ip), opts, aether_real_ip_opts_free);
 #line 459 "std/http/middleware/module.ae"
     {
-        const char* _builder_ret = ((const char*)&_ae_slit_cbf29ce484222325);
+        const char* _ae_builder_ret = ((const char*)&_ae_slit_cbf29ce484222325);
 #line 459 "std/http/middleware/module.ae"
 #line 459 "std/http/middleware/module.ae"
-        return _builder_ret;
+        return _ae_builder_ret;
     }
 }
 
@@ -2357,7 +2357,7 @@ void* server = http_server_create(ae_const_PORT);
 #line 60 "examples/03-std/05-http-server.ae"
 aether_heap_str_free((void*)(ae_http_server_set_host(server, ((const char*)&_ae_slit_aabafe7104d914be))));
 #line 62 "examples/03-std/05-http-server.ae"
-{ const char* _ae_new = (const char*)(http_server_set_keepalive(server, 1, 0, 30000000000LL)); const char* _tmp_old = ka; ka = _ae_new; aether_heap_str_free(_tmp_old); }
+{ const char* _ae_new = (const char*)(http_server_set_keepalive(server, 1, 0, 30000000000LL)); const char* _ae_tmp_old = ka; ka = _ae_new; aether_heap_str_free(_ae_tmp_old); }
 #line 63 "examples/03-std/05-http-server.ae"
 if (!string_equals(ka, ((const char*)&_ae_slit_cbf29ce484222325))) {
             {
@@ -2396,7 +2396,7 @@ http_server_post(server, "/echo", handle_echo, NULL);
 #line 84 "examples/03-std/05-http-server.ae"
 http_server_get(server, "/whoami", handle_whoami, NULL);
 #line 86 "examples/03-std/05-http-server.ae"
-{ const char* _ae_new = (const char*)(http_server_start(server)); const char* _tmp_old = err; err = _ae_new; aether_heap_str_free(_tmp_old); }
+{ const char* _ae_new = (const char*)(http_server_start(server)); const char* _ae_tmp_old = err; err = _ae_new; aether_heap_str_free(_ae_tmp_old); }
 #line 87 "examples/03-std/05-http-server.ae"
 if (!string_equals(err, ((const char*)&_ae_slit_cbf29ce484222325))) {
             {
@@ -2428,16 +2428,16 @@ static void _closure_fn_0(_closure_env_0* _ae_env, const char* host, int port) {
     const char* scheme = NULL;
     aether_unwind_track_str_place((const void*)&scheme, NULL);
 #line 616 "std/http/module.ae"
-{ const char* _ae_new = ((const char*)&_ae_slit_8874a3cc15dc8285); const char* _tmp_old = scheme; scheme = _ae_new; aether_heap_str_free(_tmp_old); }
+{ const char* _ae_new = ((const char*)&_ae_slit_8874a3cc15dc8285); const char* _ae_tmp_old = scheme; scheme = _ae_new; aether_heap_str_free(_ae_tmp_old); }
 #line 617 "std/http/module.ae"
 if (http_server_monitor_tls() == 1) {
         {
 #line 618 "std/http/module.ae"
-{ const char* _ae_new = ((const char*)&_ae_slit_bab549c925b28802); const char* _tmp_old = scheme; scheme = _ae_new; aether_heap_str_free(_tmp_old); }
+{ const char* _ae_new = ((const char*)&_ae_slit_bab549c925b28802); const char* _ae_tmp_old = scheme; scheme = _ae_new; aether_heap_str_free(_ae_tmp_old); }
         }
     }
 #line 620 "std/http/module.ae"
-{ const char* _ad_3 = (const char*)(scheme); const char* _ad_4 = (const char*)(http_url_authority(host, port)); _aether_interp_print("Server running at %s://%s\n", (const void*)(_ad_3), (const void*)(_ad_4)); aether_heap_str_free(_ad_4); };
+{ const char* _ae_ad_3 = (const char*)(scheme); const char* _ae_ad_4 = (const char*)(http_url_authority(host, port)); _aether_interp_print("Server running at %s://%s\n", (const void*)(_ae_ad_3), (const void*)(_ae_ad_4)); aether_heap_str_free(_ae_ad_4); };
 #line 621 "std/http/module.ae"
 puts("Press Ctrl+C to stop\n");
     /* deferred */ aether_unwind_forget((const void*)&scheme); aether_heap_str_free(scheme); scheme = NULL;
@@ -2445,10 +2445,10 @@ puts("Press Ctrl+C to stop\n");
 
 
 // Deferred statements a panic runs (#2923)
-static void _ae_defer_0(const void* _p) {
-    void* const* _c = (void* const*)_p; (void)_c;
-    void* server; memcpy(&server, _c[0], sizeof(server));
+static void _ae_defer_0(const void* _ae_p) {
+    void* const* _ae_c = (void* const*)_ae_p; (void)_ae_c;
+    void* server; memcpy(&server, _ae_c[0], sizeof(server));
 #line 59 "examples/03-std/05-http-server.ae"
 http_server_free(server);
-    memcpy(_c[0], &server, sizeof(server));
+    memcpy(_ae_c[0], &server, sizeof(server));
 }

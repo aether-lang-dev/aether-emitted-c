@@ -377,18 +377,18 @@ extern void aether_string_release_captured(const char*);
 static inline const char* aether_str_capture(const char* s) {
     return aether_string_capture_owned(s);
 }
-typedef union { atomic_long _refs; long double _ld; void* _p; long long _ll; } _AeCellHeader;
+typedef union { atomic_long _ae_refs; long double _ld; void* _p; long long _ll; } _AeCellHeader;
 static inline void* _aether_cell_new(size_t size) {
     _AeCellHeader* h = (_AeCellHeader*)_aether_alloc(sizeof(_AeCellHeader) + size, 1, "out of memory allocating a captured variable");
-    atomic_init(&h->_refs, 1);
+    atomic_init(&h->_ae_refs, 1);
     return (void*)(h + 1);
 }
 static inline void* _aether_cell_retain(void* cell) {
-    if (cell) atomic_fetch_add_explicit(&((_AeCellHeader*)cell - 1)->_refs, 1, memory_order_relaxed);
+    if (cell) atomic_fetch_add_explicit(&((_AeCellHeader*)cell - 1)->_ae_refs, 1, memory_order_relaxed);
     return cell;
 }
 static inline int _aether_cell_last(_AeCellHeader* h) {
-    return atomic_fetch_sub_explicit(&h->_refs, 1, memory_order_acq_rel) == 1;
+    return atomic_fetch_sub_explicit(&h->_ae_refs, 1, memory_order_acq_rel) == 1;
 }
 static inline void _aether_cell_release(const void* cell) {
     if (!cell) return;
@@ -566,11 +566,11 @@ static inline _AeFnPtr _aether_callee_fn(_AeFnPtr fn, const char* where) {
     if (!fn) aether_panic(where);
     return fn;
 }
-static inline void _aether_closure_env_retain(void* e) { if (e) atomic_fetch_add_explicit(&((_AeEnvHead*)e)->_refs, 1, memory_order_relaxed); }
+static inline void _aether_closure_env_retain(void* e) { if (e) atomic_fetch_add_explicit(&((_AeEnvHead*)e)->_ae_refs, 1, memory_order_relaxed); }
 static inline AETHER_MAYBE_UNUSED void _aether_closure_elems_take(_AeClosure* into, const volatile _AeClosure* src, int n) {
     for (int _k = 0; _k < n; _k++) { into[_k] = src[_k]; _aether_closure_env_retain(into[_k].env); }
 }
-static inline void _aether_closure_env_release(void* e) { if (e) ((_AeEnvHead*)e)->_dtor(e); }
+static inline void _aether_closure_env_release(void* e) { if (e) ((_AeEnvHead*)e)->_ae_dtor(e); }
 static inline _AeClosure _aether_closure_retain(_AeClosure c) { _aether_closure_env_retain(c.env); return c; }
 static inline AETHER_MAYBE_UNUSED int _aether_closure_holds_take(_AeClosure c) { int h = c.fn != 0; _aether_closure_env_release(c.env); return h; }
 static AETHER_MAYBE_UNUSED void _aether_closure_drop_unwind(const void* p) { _AeClosure* c = (_AeClosure*)p; _aether_closure_env_release(c->env); c->env = (void*)0; }
@@ -720,36 +720,36 @@ int survivor(int, int);
 AetherSlice killing_order(int, int);
 
 
-static void _ae_defer_0(const void* _p);
-static void _ae_defer_1(const void* _p);
-static void _ae_defer_2(const void* _p);
+static void _ae_defer_0(const void* _ae_p);
+static void _ae_defer_1(const void* _ae_p);
+static void _ae_defer_2(const void* _ae_p);
 #line 11 "examples/08-rosetta/23-josephus.ae"
-static inline AETHER_MAYBE_UNUSED int _aether_clause0_survivor(int _pattern_0, int k) {
-    (void)_pattern_0;
+static inline AETHER_MAYBE_UNUSED int _aether_clause0_survivor(int _ae_pattern_0, int k) {
+    (void)_ae_pattern_0;
     {
-        int _builder_ret = 0;
+        int _ae_builder_ret = 0;
 #line 11 "examples/08-rosetta/23-josephus.ae"
 #line 11 "examples/08-rosetta/23-josephus.ae"
-        return _builder_ret;
+        return _ae_builder_ret;
     }
 }
 
 #line 12 "examples/08-rosetta/23-josephus.ae"
 static AETHER_MAYBE_UNUSED int _aether_clause1_survivor(int n, int k) {
     {
-        int _builder_ret = _ae_mod_i32((survivor((n - 1), k) + k), n, "division_by_zero: division by zero at " "examples/08-rosetta/23-josephus.ae" ":12:61");
+        int _ae_builder_ret = _ae_mod_i32((survivor((n - 1), k) + k), n, "division_by_zero: division by zero at " "examples/08-rosetta/23-josephus.ae" ":12:61");
 #line 12 "examples/08-rosetta/23-josephus.ae"
 #line 12 "examples/08-rosetta/23-josephus.ae"
-        return _builder_ret;
+        return _ae_builder_ret;
     }
 }
 
 #line 11 "examples/08-rosetta/23-josephus.ae"
-int survivor(int _arg0, int _arg1) {
-    if (_arg0 == 1) {
-        return _aether_clause0_survivor(_arg0, _arg1);
+int survivor(int _ae_arg0, int _ae_arg1) {
+    if (_ae_arg0 == 1) {
+        return _aether_clause0_survivor(_ae_arg0, _ae_arg1);
     }
-    return _aether_clause1_survivor(_arg0, _arg1);
+    return _aether_clause1_survivor(_ae_arg0, _ae_arg1);
 }
 
 #line 14 "examples/08-rosetta/23-josephus.ae"
@@ -792,7 +792,7 @@ living += 1;
     }
 #line 29 "examples/08-rosetta/23-josephus.ae"
     {
-        AetherSlice _builder_ret = aether_slice_take((AetherSlice*)&(order));
+        AetherSlice _ae_builder_ret = aether_slice_take((AetherSlice*)&(order));
 #line 29 "examples/08-rosetta/23-josephus.ae"
         /* deferred */ {
             aether_unwind_forget_tok(_ae_dt1, (const void*)_ae_dfc1);
@@ -805,7 +805,7 @@ aether_slice_release((AetherSlice*)&(order));
 aether_slice_release((AetherSlice*)&(dead));
         }
 #line 29 "examples/08-rosetta/23-josephus.ae"
-        return _builder_ret;
+        return _ae_builder_ret;
     }
     /* deferred */ {
         aether_unwind_forget_tok(_ae_dt1, (const void*)_ae_dfc1);
@@ -854,24 +854,24 @@ aether_slice_release((AetherSlice*)&(order));
 }
 
 // Deferred statements a panic runs (#2923)
-static void _ae_defer_0(const void* _p) {
-    void* const* _c = (void* const*)_p; (void)_c;
-    AetherSlice dead; memcpy(&dead, _c[0], sizeof(dead));
+static void _ae_defer_0(const void* _ae_p) {
+    void* const* _ae_c = (void* const*)_ae_p; (void)_ae_c;
+    AetherSlice dead; memcpy(&dead, _ae_c[0], sizeof(dead));
 #line 15 "examples/08-rosetta/23-josephus.ae"
 aether_slice_release((AetherSlice*)&(dead));
-    memcpy(_c[0], &dead, sizeof(dead));
+    memcpy(_ae_c[0], &dead, sizeof(dead));
 }
-static void _ae_defer_1(const void* _p) {
-    void* const* _c = (void* const*)_p; (void)_c;
-    AetherSlice order; memcpy(&order, _c[0], sizeof(order));
+static void _ae_defer_1(const void* _ae_p) {
+    void* const* _ae_c = (void* const*)_ae_p; (void)_ae_c;
+    AetherSlice order; memcpy(&order, _ae_c[0], sizeof(order));
 #line 16 "examples/08-rosetta/23-josephus.ae"
 aether_slice_release((AetherSlice*)&(order));
-    memcpy(_c[0], &order, sizeof(order));
+    memcpy(_ae_c[0], &order, sizeof(order));
 }
-static void _ae_defer_2(const void* _p) {
-    void* const* _c = (void* const*)_p; (void)_c;
-    AetherSlice order; memcpy(&order, _c[0], sizeof(order));
+static void _ae_defer_2(const void* _ae_p) {
+    void* const* _ae_c = (void* const*)_ae_p; (void)_ae_c;
+    AetherSlice order; memcpy(&order, _ae_c[0], sizeof(order));
 #line 34 "examples/08-rosetta/23-josephus.ae"
 aether_slice_release((AetherSlice*)&(order));
-    memcpy(_c[0], &order, sizeof(order));
+    memcpy(_ae_c[0], &order, sizeof(order));
 }

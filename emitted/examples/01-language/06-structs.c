@@ -377,18 +377,18 @@ extern void aether_string_release_captured(const char*);
 static inline const char* aether_str_capture(const char* s) {
     return aether_string_capture_owned(s);
 }
-typedef union { atomic_long _refs; long double _ld; void* _p; long long _ll; } _AeCellHeader;
+typedef union { atomic_long _ae_refs; long double _ld; void* _p; long long _ll; } _AeCellHeader;
 static inline void* _aether_cell_new(size_t size) {
     _AeCellHeader* h = (_AeCellHeader*)_aether_alloc(sizeof(_AeCellHeader) + size, 1, "out of memory allocating a captured variable");
-    atomic_init(&h->_refs, 1);
+    atomic_init(&h->_ae_refs, 1);
     return (void*)(h + 1);
 }
 static inline void* _aether_cell_retain(void* cell) {
-    if (cell) atomic_fetch_add_explicit(&((_AeCellHeader*)cell - 1)->_refs, 1, memory_order_relaxed);
+    if (cell) atomic_fetch_add_explicit(&((_AeCellHeader*)cell - 1)->_ae_refs, 1, memory_order_relaxed);
     return cell;
 }
 static inline int _aether_cell_last(_AeCellHeader* h) {
-    return atomic_fetch_sub_explicit(&h->_refs, 1, memory_order_acq_rel) == 1;
+    return atomic_fetch_sub_explicit(&h->_ae_refs, 1, memory_order_acq_rel) == 1;
 }
 static inline void _aether_cell_release(const void* cell) {
     if (!cell) return;
@@ -566,11 +566,11 @@ static inline _AeFnPtr _aether_callee_fn(_AeFnPtr fn, const char* where) {
     if (!fn) aether_panic(where);
     return fn;
 }
-static inline void _aether_closure_env_retain(void* e) { if (e) atomic_fetch_add_explicit(&((_AeEnvHead*)e)->_refs, 1, memory_order_relaxed); }
+static inline void _aether_closure_env_retain(void* e) { if (e) atomic_fetch_add_explicit(&((_AeEnvHead*)e)->_ae_refs, 1, memory_order_relaxed); }
 static inline AETHER_MAYBE_UNUSED void _aether_closure_elems_take(_AeClosure* into, const volatile _AeClosure* src, int n) {
     for (int _k = 0; _k < n; _k++) { into[_k] = src[_k]; _aether_closure_env_retain(into[_k].env); }
 }
-static inline void _aether_closure_env_release(void* e) { if (e) ((_AeEnvHead*)e)->_dtor(e); }
+static inline void _aether_closure_env_release(void* e) { if (e) ((_AeEnvHead*)e)->_ae_dtor(e); }
 static inline _AeClosure _aether_closure_retain(_AeClosure c) { _aether_closure_env_retain(c.env); return c; }
 static inline AETHER_MAYBE_UNUSED int _aether_closure_holds_take(_AeClosure c) { int h = c.fn != 0; _aether_closure_env_release(c.env); return h; }
 static AETHER_MAYBE_UNUSED void _aether_closure_drop_unwind(const void* p) { _AeClosure* c = (_AeClosure*)p; _aether_closure_env_release(c->env); c->env = (void*)0; }
@@ -775,7 +775,7 @@ static inline AETHER_MAYBE_UNUSED Window _aether_copy_Window(Window src) {
     return src;
 }
 static inline AETHER_MAYBE_UNUSED void _aether_dup_each_Window(Window* into, Window const volatile* src, int n) {
-    for (int _k = 0; _k < n; _k++) into[_k] = _aether_copy_Window(src[_k]);
+    for (int _ae_g_k = 0; _ae_g_k < n; _ae_g_k++) into[_ae_g_k] = _aether_copy_Window(src[_ae_g_k]);
 }
 static inline AETHER_MAYBE_UNUSED Window _aether_move_Window(Window* s) {
     Window v = *s;
@@ -802,10 +802,10 @@ int Point_eq(Point, Point);
 Point moved(Point p, int dx, int dy) {
 #line 34 "examples/01-language/06-structs.ae"
     {
-        Point _builder_ret = (Point){.x = (p.x + dx), .y = (p.y + dy)};
+        Point _ae_builder_ret = (Point){.x = (p.x + dx), .y = (p.y + dy)};
 #line 34 "examples/01-language/06-structs.ae"
 #line 34 "examples/01-language/06-structs.ae"
-        return _builder_ret;
+        return _ae_builder_ret;
     }
 }
 
@@ -818,47 +818,47 @@ void move_in_place(Point* p, int dx, int dy) {
 }
 
 #line 44 "examples/01-language/06-structs.ae"
-static inline AETHER_MAYBE_UNUSED const char* _aether_clause0_quadrant(Point _pattern_0) {
+static inline AETHER_MAYBE_UNUSED const char* _aether_clause0_quadrant(Point _ae_pattern_0) {
 #line 45 "examples/01-language/06-structs.ae"
     {
-        const char* _builder_ret = ((const char*)&_ae_slit_b9eae4fe785a14cf);
+        const char* _ae_builder_ret = ((const char*)&_ae_slit_b9eae4fe785a14cf);
 #line 45 "examples/01-language/06-structs.ae"
 #line 45 "examples/01-language/06-structs.ae"
-        return _builder_ret;
+        return _ae_builder_ret;
     }
 }
 
 #line 48 "examples/01-language/06-structs.ae"
-static inline AETHER_MAYBE_UNUSED const char* _aether_clause1_quadrant(Point _pattern_0) {
-    int a = _pattern_0.x;
-    int b = _pattern_0.y;
+static inline AETHER_MAYBE_UNUSED const char* _aether_clause1_quadrant(Point _ae_pattern_0) {
+    int a = _ae_pattern_0.x;
+    int b = _ae_pattern_0.y;
 #line 49 "examples/01-language/06-structs.ae"
 if ((a >= 0) && (b >= 0)) {
         {
 #line 50 "examples/01-language/06-structs.ae"
             {
-                const char* _builder_ret = ((const char*)&_ae_slit_321014889be6bd05);
+                const char* _ae_builder_ret = ((const char*)&_ae_slit_321014889be6bd05);
 #line 50 "examples/01-language/06-structs.ae"
 #line 50 "examples/01-language/06-structs.ae"
-                return _builder_ret;
+                return _ae_builder_ret;
             }
         }
     }
 #line 52 "examples/01-language/06-structs.ae"
     {
-        const char* _builder_ret = ((const char*)&_ae_slit_dafd1c63f1c83cab);
+        const char* _ae_builder_ret = ((const char*)&_ae_slit_dafd1c63f1c83cab);
 #line 52 "examples/01-language/06-structs.ae"
 #line 52 "examples/01-language/06-structs.ae"
-        return _builder_ret;
+        return _ae_builder_ret;
     }
 }
 
 #line 44 "examples/01-language/06-structs.ae"
-const char* quadrant(Point _arg0) {
-    if ((_arg0.x == 0) && (_arg0.y == 0)) {
-        return _aether_clause0_quadrant(_arg0);
+const char* quadrant(Point _ae_arg0) {
+    if ((_ae_arg0.x == 0) && (_ae_arg0.y == 0)) {
+        return _aether_clause0_quadrant(_ae_arg0);
     }
-    return _aether_clause1_quadrant(_arg0);
+    return _aether_clause1_quadrant(_ae_arg0);
 }
 
 #ifdef ESP_PLATFORM
@@ -888,7 +888,7 @@ move_in_place((&(a)), 1, 1);
 #line 63 "examples/01-language/06-structs.ae"
 _aether_interp_print("c=(%d, %d) a=(%d, %d)\n", (int)c.x, (int)c.y, (int)a.x, (int)a.y);
 #line 65 "examples/01-language/06-structs.ae"
-{ const char* _ad_0 = (const char*)(quadrant((Point){.x = 0, .y = 0})); const char* _ad_1 = (const char*)(quadrant(c)); _aether_interp_print("%s, %s\n", (const void*)(_ad_0), (const void*)(_ad_1)); aether_heap_str_free(_ad_0); aether_heap_str_free(_ad_1); };
+{ const char* _ae_ad_0 = (const char*)(quadrant((Point){.x = 0, .y = 0})); const char* _ae_ad_1 = (const char*)(quadrant(c)); _aether_interp_print("%s, %s\n", (const void*)(_ae_ad_0), (const void*)(_ae_ad_1)); aether_heap_str_free(_ae_ad_0); aether_heap_str_free(_ae_ad_1); };
 #line 66 "examples/01-language/06-structs.ae"
 _aether_interp_print("equal: %d\n", (int)Point_eq(c, (Point){.x = 6, .y = 7}));
 #line 68 "examples/01-language/06-structs.ae"
@@ -905,8 +905,8 @@ _aether_interp_print("%s at %d,%d size %dx%d visible=%s\n", (const void*)(win.ti
 }
 int Point_eq(Point a, Point b) {
     {
-        int _builder_ret = ((a.x == b.x) && (a.y == b.y));
-        return _builder_ret;
+        int _ae_builder_ret = ((a.x == b.x) && (a.y == b.y));
+        return _ae_builder_ret;
     }
 }
 
