@@ -1784,6 +1784,8 @@ static const char _ae_slit_5af7b90dc9f0b4f5_bytes[] = "audio: stream_push failed
 static const _AeStaticStr _ae_slit_5af7b90dc9f0b4f5 = { 0xAE57C0DEu, 0x7FFFFFFF, 25, 26, (char*)_ae_slit_5af7b90dc9f0b4f5_bytes };
 static const char _ae_slit_216839a27ddd17ce_bytes[] = "audio: generator_open failed";
 static const _AeStaticStr _ae_slit_216839a27ddd17ce = { 0xAE57C0DEu, 0x7FFFFFFF, 28, 29, (char*)_ae_slit_216839a27ddd17ce_bytes };
+static const char _ae_slit_091aff98fe9630ce_bytes[] = "audio: twin failed";
+static const _AeStaticStr _ae_slit_091aff98fe9630ce = { 0xAE57C0DEu, 0x7FFFFFFF, 18, 19, (char*)_ae_slit_091aff98fe9630ce_bytes };
 static const char _ae_slit_94b7c94c5fabba24_bytes[] = "audio: group_new failed";
 static const _AeStaticStr _ae_slit_94b7c94c5fabba24 = { 0xAE57C0DEu, 0x7FFFFFFF, 23, 24, (char*)_ae_slit_94b7c94c5fabba24_bytes };
 static const char _ae_slit_af63ad4c86019caf_bytes[] = "0";
@@ -11785,6 +11787,7 @@ static inline AETHER_MAYBE_UNUSED int64_t audio_capture_taken_at(void*, int64_t)
 static inline AETHER_MAYBE_UNUSED int64_t audio_capture_overruns(void*);
 static inline AETHER_MAYBE_UNUSED _tuple_ptr_string audio_generator_open(int, int, _AeClosure, void*);
 static inline AETHER_MAYBE_UNUSED int audio_is_generator(void*);
+static inline AETHER_MAYBE_UNUSED _tuple_ptr_string audio_twin(void*);
 static inline AETHER_MAYBE_UNUSED void audio_unload(void*);
 static inline AETHER_MAYBE_UNUSED int audio_play(void*);
 static inline AETHER_MAYBE_UNUSED int audio_pause(void*);
@@ -11807,6 +11810,7 @@ static inline AETHER_MAYBE_UNUSED int audio_is_sounding(void*);
 static inline AETHER_MAYBE_UNUSED _tuple_ptr_string audio_group_new(void);
 static inline AETHER_MAYBE_UNUSED void audio_group_free(void*);
 static inline AETHER_MAYBE_UNUSED int audio_group_volume(void*, double);
+static inline AETHER_MAYBE_UNUSED int audio_group_filter(void*, int, int, double, double, double);
 static inline AETHER_MAYBE_UNUSED double audio_group_get_volume(void*);
 static inline AETHER_MAYBE_UNUSED int audio_set_group(void*, void*);
 static inline AETHER_MAYBE_UNUSED int audio_seek_ms(void*, int64_t);
@@ -16075,6 +16079,12 @@ int aether_audio_tap_filter(void*, int, int, double, double, double);
 
 // Extern C function: aether_audio_is_sounding
 int aether_audio_is_sounding(void*);
+
+// Extern C function: aether_audio_group_filter
+int aether_audio_group_filter(void*, int, int, double, double, double);
+
+// Extern C function: aether_audio_twin
+void* aether_audio_twin(void*);
 
 // Extern C function: string_concat
 const char* string_concat(const char*, const char*);
@@ -22536,906 +22546,961 @@ static inline AETHER_MAYBE_UNUSED int64_t arena_size(void* arena) {
     }
 }
 
-#line 126 "std/audio/module.ae"
+#line 129 "std/audio/module.ae"
 static inline AETHER_MAYBE_UNUSED int audio_open(void) {
-#line 127 "std/audio/module.ae"
+#line 130 "std/audio/module.ae"
     {
         int _ae_builder_ret = (aether_audio_open() == 1);
-#line 127 "std/audio/module.ae"
-#line 127 "std/audio/module.ae"
+#line 130 "std/audio/module.ae"
+#line 130 "std/audio/module.ae"
         return _ae_builder_ret;
     }
 }
 
-#line 137 "std/audio/module.ae"
+#line 140 "std/audio/module.ae"
 static inline AETHER_MAYBE_UNUSED int audio_open_headless(int sample_rate, int channels) {
-#line 138 "std/audio/module.ae"
+#line 141 "std/audio/module.ae"
     {
         int _ae_builder_ret = (aether_audio_open_headless(sample_rate, channels) == 1);
-#line 138 "std/audio/module.ae"
-#line 138 "std/audio/module.ae"
+#line 141 "std/audio/module.ae"
+#line 141 "std/audio/module.ae"
         return _ae_builder_ret;
     }
 }
 
-#line 142 "std/audio/module.ae"
+#line 145 "std/audio/module.ae"
 static inline AETHER_MAYBE_UNUSED void audio_close(void) {
-#line 143 "std/audio/module.ae"
+#line 146 "std/audio/module.ae"
 aether_audio_close();
 }
 
-#line 149 "std/audio/module.ae"
+#line 152 "std/audio/module.ae"
 static inline AETHER_MAYBE_UNUSED int audio_is_null_backend(void) {
-#line 150 "std/audio/module.ae"
+#line 153 "std/audio/module.ae"
     {
         int _ae_builder_ret = (aether_audio_is_null_backend() == 1);
-#line 150 "std/audio/module.ae"
-#line 150 "std/audio/module.ae"
+#line 153 "std/audio/module.ae"
+#line 153 "std/audio/module.ae"
         return _ae_builder_ret;
     }
 }
 
-#line 154 "std/audio/module.ae"
+#line 157 "std/audio/module.ae"
 static inline AETHER_MAYBE_UNUSED int audio_is_headless(void) {
-#line 155 "std/audio/module.ae"
+#line 158 "std/audio/module.ae"
     {
         int _ae_builder_ret = (aether_audio_is_headless() == 1);
-#line 155 "std/audio/module.ae"
-#line 155 "std/audio/module.ae"
+#line 158 "std/audio/module.ae"
+#line 158 "std/audio/module.ae"
         return _ae_builder_ret;
     }
 }
 
-#line 162 "std/audio/module.ae"
+#line 165 "std/audio/module.ae"
 static inline AETHER_MAYBE_UNUSED int audio_render(int frames) {
-#line 163 "std/audio/module.ae"
+#line 166 "std/audio/module.ae"
     {
         int _ae_builder_ret = aether_audio_render(frames);
-#line 163 "std/audio/module.ae"
-#line 163 "std/audio/module.ae"
+#line 166 "std/audio/module.ae"
+#line 166 "std/audio/module.ae"
         return _ae_builder_ret;
     }
 }
 
-#line 170 "std/audio/module.ae"
+#line 173 "std/audio/module.ae"
 static inline AETHER_MAYBE_UNUSED double audio_rendered_peak(int channel) {
-#line 171 "std/audio/module.ae"
+#line 174 "std/audio/module.ae"
     {
         double _ae_builder_ret = aether_audio_rendered_peak(channel);
-#line 171 "std/audio/module.ae"
-#line 171 "std/audio/module.ae"
+#line 174 "std/audio/module.ae"
+#line 174 "std/audio/module.ae"
         return _ae_builder_ret;
     }
 }
 
-#line 175 "std/audio/module.ae"
+#line 178 "std/audio/module.ae"
 static inline AETHER_MAYBE_UNUSED double audio_rendered_sample(int frame, int channel) {
-#line 176 "std/audio/module.ae"
+#line 179 "std/audio/module.ae"
     {
         double _ae_builder_ret = aether_audio_rendered_sample(frame, channel);
-#line 176 "std/audio/module.ae"
-#line 176 "std/audio/module.ae"
+#line 179 "std/audio/module.ae"
+#line 179 "std/audio/module.ae"
         return _ae_builder_ret;
     }
 }
 
-#line 193 "std/audio/module.ae"
+#line 196 "std/audio/module.ae"
 static inline AETHER_MAYBE_UNUSED int audio_set_limiter(double ceiling_db, double release_ms) {
-#line 194 "std/audio/module.ae"
+#line 197 "std/audio/module.ae"
     {
         int _ae_builder_ret = (aether_audio_set_limiter(ceiling_db, release_ms) == 1);
-#line 194 "std/audio/module.ae"
-#line 194 "std/audio/module.ae"
+#line 197 "std/audio/module.ae"
+#line 197 "std/audio/module.ae"
         return _ae_builder_ret;
     }
 }
 
-#line 199 "std/audio/module.ae"
+#line 202 "std/audio/module.ae"
 static inline AETHER_MAYBE_UNUSED int audio_limiter_off(void) {
-#line 200 "std/audio/module.ae"
+#line 203 "std/audio/module.ae"
     {
         int _ae_builder_ret = (aether_audio_limiter_off() == 1);
-#line 200 "std/audio/module.ae"
-#line 200 "std/audio/module.ae"
+#line 203 "std/audio/module.ae"
+#line 203 "std/audio/module.ae"
         return _ae_builder_ret;
     }
 }
 
-#line 205 "std/audio/module.ae"
+#line 208 "std/audio/module.ae"
 static inline AETHER_MAYBE_UNUSED int audio_limiter_latency_frames(void) {
-#line 206 "std/audio/module.ae"
+#line 209 "std/audio/module.ae"
     {
         int _ae_builder_ret = aether_audio_limiter_latency_frames();
-#line 206 "std/audio/module.ae"
-#line 206 "std/audio/module.ae"
+#line 209 "std/audio/module.ae"
+#line 209 "std/audio/module.ae"
         return _ae_builder_ret;
     }
 }
 
-#line 230 "std/audio/module.ae"
+#line 233 "std/audio/module.ae"
 static inline AETHER_MAYBE_UNUSED int audio_set_resampler(int kind) {
-#line 231 "std/audio/module.ae"
+#line 234 "std/audio/module.ae"
     {
         int _ae_builder_ret = (aether_audio_set_resampler(kind) == 1);
-#line 231 "std/audio/module.ae"
-#line 231 "std/audio/module.ae"
+#line 234 "std/audio/module.ae"
+#line 234 "std/audio/module.ae"
         return _ae_builder_ret;
     }
 }
 
-#line 235 "std/audio/module.ae"
+#line 238 "std/audio/module.ae"
 static inline AETHER_MAYBE_UNUSED int audio_resampler(void) {
-#line 236 "std/audio/module.ae"
+#line 239 "std/audio/module.ae"
     {
         int _ae_builder_ret = aether_audio_resampler();
-#line 236 "std/audio/module.ae"
-#line 236 "std/audio/module.ae"
+#line 239 "std/audio/module.ae"
+#line 239 "std/audio/module.ae"
         return _ae_builder_ret;
     }
 }
 
-#line 243 "std/audio/module.ae"
+#line 246 "std/audio/module.ae"
 static inline AETHER_MAYBE_UNUSED int audio_set_period(int ms) {
-#line 244 "std/audio/module.ae"
+#line 247 "std/audio/module.ae"
     {
         int _ae_builder_ret = (aether_audio_set_period(ms) == 1);
-#line 244 "std/audio/module.ae"
-#line 244 "std/audio/module.ae"
+#line 247 "std/audio/module.ae"
+#line 247 "std/audio/module.ae"
         return _ae_builder_ret;
     }
 }
 
-#line 248 "std/audio/module.ae"
+#line 251 "std/audio/module.ae"
 static inline AETHER_MAYBE_UNUSED int audio_period(void) {
-#line 249 "std/audio/module.ae"
+#line 252 "std/audio/module.ae"
     {
         int _ae_builder_ret = aether_audio_period();
-#line 249 "std/audio/module.ae"
-#line 249 "std/audio/module.ae"
+#line 252 "std/audio/module.ae"
+#line 252 "std/audio/module.ae"
         return _ae_builder_ret;
     }
 }
 
-#line 258 "std/audio/module.ae"
+#line 261 "std/audio/module.ae"
 static inline AETHER_MAYBE_UNUSED _tuple_ptr_string audio_load_wav(const char* data, int length) {
     const char* e = NULL;
     aether_unwind_track_str_place((const void*)&e, NULL);
-#line 259 "std/audio/module.ae"
+#line 262 "std/audio/module.ae"
 void* s = aether_audio_load_wav(aether_string_data(data), length);
-#line 260 "std/audio/module.ae"
+#line 263 "std/audio/module.ae"
 if (s == NULL) {
         {
-#line 264 "std/audio/module.ae"
+#line 267 "std/audio/module.ae"
 { const char* _ae_new = aether_uniform_heap_str((const char*)(aether_audio_last_error()), 0); const char* _ae_tmp_old = e; e = _ae_new; aether_heap_str_free(_ae_tmp_old); }
-#line 265 "std/audio/module.ae"
+#line 268 "std/audio/module.ae"
 if (e == NULL) {
                 {
                     {
                         _tuple_ptr_string _ae_builder_ret = (_tuple_ptr_string){NULL, ((const char*)&_ae_slit_7824dba09c1f7b60)};
-#line 265 "std/audio/module.ae"
+#line 268 "std/audio/module.ae"
                         /* deferred */ aether_unwind_forget((const void*)&e); aether_heap_str_free(e); e = NULL;
-#line 265 "std/audio/module.ae"
+#line 268 "std/audio/module.ae"
                         return _ae_builder_ret;
                     }
                 }
             }
-#line 266 "std/audio/module.ae"
+#line 269 "std/audio/module.ae"
             {
                 _tuple_ptr_string _ae_builder_ret = (_tuple_ptr_string){NULL, aether_uniform_heap_str((const char*)(e), 0)};
-#line 266 "std/audio/module.ae"
+#line 269 "std/audio/module.ae"
                 /* deferred */ aether_unwind_forget((const void*)&e); aether_heap_str_free(e); e = NULL;
-#line 266 "std/audio/module.ae"
+#line 269 "std/audio/module.ae"
                 return _ae_builder_ret;
             }
         }
     }
-#line 268 "std/audio/module.ae"
+#line 271 "std/audio/module.ae"
     {
         _tuple_ptr_string _ae_builder_ret = (_tuple_ptr_string){ ._0 = s, ._1 = aether_uniform_heap_str((const char*)(""), 0) };
-#line 268 "std/audio/module.ae"
+#line 271 "std/audio/module.ae"
         /* deferred */ aether_unwind_forget((const void*)&e); aether_heap_str_free(e); e = NULL;
-#line 268 "std/audio/module.ae"
+#line 271 "std/audio/module.ae"
         return _ae_builder_ret;
     }
     /* deferred */ aether_unwind_forget((const void*)&e); aether_heap_str_free(e); e = NULL;
 }
 
-#line 308 "std/audio/module.ae"
+#line 311 "std/audio/module.ae"
 static inline AETHER_MAYBE_UNUSED _tuple_ptr_string audio_load_pcm(const char* data, int length, int sample_rate, int channels, int format) {
     const char* e = NULL;
     aether_unwind_track_str_place((const void*)&e, NULL);
-#line 310 "std/audio/module.ae"
+#line 313 "std/audio/module.ae"
 void* s = aether_audio_load_pcm(aether_string_data(data), length, sample_rate, channels, format);
-#line 311 "std/audio/module.ae"
+#line 314 "std/audio/module.ae"
 if (s == NULL) {
         {
-#line 312 "std/audio/module.ae"
+#line 315 "std/audio/module.ae"
 { const char* _ae_new = aether_uniform_heap_str((const char*)(aether_audio_last_error()), 0); const char* _ae_tmp_old = e; e = _ae_new; aether_heap_str_free(_ae_tmp_old); }
-#line 313 "std/audio/module.ae"
+#line 316 "std/audio/module.ae"
 if (e == NULL) {
                 {
                     {
                         _tuple_ptr_string _ae_builder_ret = (_tuple_ptr_string){NULL, ((const char*)&_ae_slit_42a8d6b515064e2d)};
-#line 313 "std/audio/module.ae"
+#line 316 "std/audio/module.ae"
                         /* deferred */ aether_unwind_forget((const void*)&e); aether_heap_str_free(e); e = NULL;
-#line 313 "std/audio/module.ae"
+#line 316 "std/audio/module.ae"
                         return _ae_builder_ret;
                     }
                 }
             }
-#line 314 "std/audio/module.ae"
+#line 317 "std/audio/module.ae"
             {
                 _tuple_ptr_string _ae_builder_ret = (_tuple_ptr_string){NULL, aether_uniform_heap_str((const char*)(e), 0)};
-#line 314 "std/audio/module.ae"
+#line 317 "std/audio/module.ae"
                 /* deferred */ aether_unwind_forget((const void*)&e); aether_heap_str_free(e); e = NULL;
-#line 314 "std/audio/module.ae"
+#line 317 "std/audio/module.ae"
                 return _ae_builder_ret;
             }
         }
     }
-#line 316 "std/audio/module.ae"
+#line 319 "std/audio/module.ae"
     {
         _tuple_ptr_string _ae_builder_ret = (_tuple_ptr_string){ ._0 = s, ._1 = aether_uniform_heap_str((const char*)(""), 0) };
-#line 316 "std/audio/module.ae"
+#line 319 "std/audio/module.ae"
         /* deferred */ aether_unwind_forget((const void*)&e); aether_heap_str_free(e); e = NULL;
-#line 316 "std/audio/module.ae"
+#line 319 "std/audio/module.ae"
         return _ae_builder_ret;
     }
     /* deferred */ aether_unwind_forget((const void*)&e); aether_heap_str_free(e); e = NULL;
 }
 
-#line 321 "std/audio/module.ae"
+#line 324 "std/audio/module.ae"
 static inline AETHER_MAYBE_UNUSED const char* audio_last_error(void) {
     const char* e = NULL;
     aether_unwind_track_str_place((const void*)&e, NULL);
-#line 322 "std/audio/module.ae"
+#line 325 "std/audio/module.ae"
 { const char* _ae_new = aether_uniform_heap_str((const char*)(aether_audio_last_error()), 0); const char* _ae_tmp_old = e; e = _ae_new; aether_heap_str_free(_ae_tmp_old); }
-#line 323 "std/audio/module.ae"
+#line 326 "std/audio/module.ae"
 if (e == NULL) {
         {
             {
                 const char* _ae_builder_ret = ((const char*)&_ae_slit_cbf29ce484222325);
-#line 323 "std/audio/module.ae"
+#line 326 "std/audio/module.ae"
                 /* deferred */ aether_unwind_forget((const void*)&e); aether_heap_str_free(e); e = NULL;
-#line 323 "std/audio/module.ae"
+#line 326 "std/audio/module.ae"
                 return _ae_builder_ret;
             }
         }
     }
-#line 324 "std/audio/module.ae"
+#line 327 "std/audio/module.ae"
     {
         const char* _ae_builder_ret = aether_uniform_heap_str((const char*)(e), 0);
-#line 324 "std/audio/module.ae"
+#line 327 "std/audio/module.ae"
         /* deferred */ aether_unwind_forget((const void*)&e); aether_heap_str_free(e); e = NULL;
-#line 324 "std/audio/module.ae"
+#line 327 "std/audio/module.ae"
         return _ae_builder_ret;
     }
     /* deferred */ aether_unwind_forget((const void*)&e); aether_heap_str_free(e); e = NULL;
 }
 
-#line 334 "std/audio/module.ae"
+#line 337 "std/audio/module.ae"
 static inline AETHER_MAYBE_UNUSED _tuple_ptr_string audio_stream_open(int sample_rate, int channels, int format, int capacity_frames) {
     const char* e = NULL;
     aether_unwind_track_str_place((const void*)&e, NULL);
-#line 335 "std/audio/module.ae"
+#line 338 "std/audio/module.ae"
 void* s = aether_audio_stream_open(sample_rate, channels, format, capacity_frames);
-#line 336 "std/audio/module.ae"
+#line 339 "std/audio/module.ae"
 if (s == NULL) {
         {
-#line 337 "std/audio/module.ae"
+#line 340 "std/audio/module.ae"
 { const char* _ae_new = aether_uniform_heap_str((const char*)(aether_audio_last_error()), 0); const char* _ae_tmp_old = e; e = _ae_new; aether_heap_str_free(_ae_tmp_old); }
-#line 338 "std/audio/module.ae"
+#line 341 "std/audio/module.ae"
 if (e == NULL) {
                 {
                     {
                         _tuple_ptr_string _ae_builder_ret = (_tuple_ptr_string){NULL, ((const char*)&_ae_slit_5729bf63a6216261)};
-#line 338 "std/audio/module.ae"
+#line 341 "std/audio/module.ae"
                         /* deferred */ aether_unwind_forget((const void*)&e); aether_heap_str_free(e); e = NULL;
-#line 338 "std/audio/module.ae"
+#line 341 "std/audio/module.ae"
                         return _ae_builder_ret;
                     }
                 }
             }
-#line 339 "std/audio/module.ae"
+#line 342 "std/audio/module.ae"
             {
                 _tuple_ptr_string _ae_builder_ret = (_tuple_ptr_string){NULL, aether_uniform_heap_str((const char*)(e), 0)};
-#line 339 "std/audio/module.ae"
+#line 342 "std/audio/module.ae"
                 /* deferred */ aether_unwind_forget((const void*)&e); aether_heap_str_free(e); e = NULL;
-#line 339 "std/audio/module.ae"
+#line 342 "std/audio/module.ae"
                 return _ae_builder_ret;
             }
         }
     }
-#line 341 "std/audio/module.ae"
+#line 344 "std/audio/module.ae"
     {
         _tuple_ptr_string _ae_builder_ret = (_tuple_ptr_string){ ._0 = s, ._1 = aether_uniform_heap_str((const char*)(""), 0) };
-#line 341 "std/audio/module.ae"
+#line 344 "std/audio/module.ae"
         /* deferred */ aether_unwind_forget((const void*)&e); aether_heap_str_free(e); e = NULL;
-#line 341 "std/audio/module.ae"
+#line 344 "std/audio/module.ae"
         return _ae_builder_ret;
     }
     /* deferred */ aether_unwind_forget((const void*)&e); aether_heap_str_free(e); e = NULL;
 }
 
-#line 348 "std/audio/module.ae"
+#line 351 "std/audio/module.ae"
 static inline AETHER_MAYBE_UNUSED _tuple_int_string audio_stream_push(void* src, const char* data, int length) {
     const char* e = NULL;
     aether_unwind_track_str_place((const void*)&e, NULL);
-#line 349 "std/audio/module.ae"
+#line 352 "std/audio/module.ae"
 int n = aether_audio_stream_push(src, aether_string_data(data), length);
-#line 350 "std/audio/module.ae"
+#line 353 "std/audio/module.ae"
 if (n < 0) {
         {
-#line 351 "std/audio/module.ae"
+#line 354 "std/audio/module.ae"
 { const char* _ae_new = aether_uniform_heap_str((const char*)(aether_audio_last_error()), 0); const char* _ae_tmp_old = e; e = _ae_new; aether_heap_str_free(_ae_tmp_old); }
-#line 352 "std/audio/module.ae"
+#line 355 "std/audio/module.ae"
 if (e == NULL) {
                 {
                     {
                         _tuple_int_string _ae_builder_ret = (_tuple_int_string){(-(1)), ((const char*)&_ae_slit_5af7b90dc9f0b4f5)};
-#line 352 "std/audio/module.ae"
+#line 355 "std/audio/module.ae"
                         /* deferred */ aether_unwind_forget((const void*)&e); aether_heap_str_free(e); e = NULL;
-#line 352 "std/audio/module.ae"
+#line 355 "std/audio/module.ae"
                         return _ae_builder_ret;
                     }
                 }
             }
-#line 353 "std/audio/module.ae"
+#line 356 "std/audio/module.ae"
             {
                 _tuple_int_string _ae_builder_ret = (_tuple_int_string){(-(1)), aether_uniform_heap_str((const char*)(e), 0)};
-#line 353 "std/audio/module.ae"
+#line 356 "std/audio/module.ae"
                 /* deferred */ aether_unwind_forget((const void*)&e); aether_heap_str_free(e); e = NULL;
-#line 353 "std/audio/module.ae"
+#line 356 "std/audio/module.ae"
                 return _ae_builder_ret;
             }
         }
     }
-#line 355 "std/audio/module.ae"
+#line 358 "std/audio/module.ae"
     {
         _tuple_int_string _ae_builder_ret = (_tuple_int_string){ ._0 = n, ._1 = aether_uniform_heap_str((const char*)(""), 0) };
-#line 355 "std/audio/module.ae"
+#line 358 "std/audio/module.ae"
         /* deferred */ aether_unwind_forget((const void*)&e); aether_heap_str_free(e); e = NULL;
-#line 355 "std/audio/module.ae"
+#line 358 "std/audio/module.ae"
         return _ae_builder_ret;
     }
     /* deferred */ aether_unwind_forget((const void*)&e); aether_heap_str_free(e); e = NULL;
 }
 
-#line 359 "std/audio/module.ae"
+#line 362 "std/audio/module.ae"
 static inline AETHER_MAYBE_UNUSED int audio_stream_queued(void* src) {
     {
         int _ae_builder_ret = aether_audio_stream_queued(src);
-#line 359 "std/audio/module.ae"
-#line 359 "std/audio/module.ae"
+#line 362 "std/audio/module.ae"
+#line 362 "std/audio/module.ae"
         return _ae_builder_ret;
     }
 }
 
-#line 363 "std/audio/module.ae"
+#line 366 "std/audio/module.ae"
 static inline AETHER_MAYBE_UNUSED int audio_stream_capacity(void* src) {
     {
         int _ae_builder_ret = aether_audio_stream_capacity(src);
-#line 363 "std/audio/module.ae"
-#line 363 "std/audio/module.ae"
+#line 366 "std/audio/module.ae"
+#line 366 "std/audio/module.ae"
         return _ae_builder_ret;
     }
 }
 
-#line 367 "std/audio/module.ae"
+#line 370 "std/audio/module.ae"
 static inline AETHER_MAYBE_UNUSED int64_t audio_stream_underruns(void* src) {
     {
         int64_t _ae_builder_ret = aether_audio_stream_underruns(src);
-#line 367 "std/audio/module.ae"
-#line 367 "std/audio/module.ae"
+#line 370 "std/audio/module.ae"
+#line 370 "std/audio/module.ae"
         return _ae_builder_ret;
     }
 }
 
-#line 372 "std/audio/module.ae"
+#line 375 "std/audio/module.ae"
 static inline AETHER_MAYBE_UNUSED int64_t audio_stream_heard_at(void* src, int64_t ns) {
     {
         int64_t _ae_builder_ret = aether_audio_stream_heard_at(src, ns);
-#line 372 "std/audio/module.ae"
-#line 372 "std/audio/module.ae"
+#line 375 "std/audio/module.ae"
+#line 375 "std/audio/module.ae"
         return _ae_builder_ret;
     }
 }
 
-#line 382 "std/audio/module.ae"
+#line 385 "std/audio/module.ae"
 static inline AETHER_MAYBE_UNUSED const char* audio_capture_devices(void) {
     const char* s = NULL;
     aether_unwind_track_str_place((const void*)&s, NULL);
-#line 383 "std/audio/module.ae"
+#line 386 "std/audio/module.ae"
 { const char* _ae_new = aether_uniform_heap_str((const char*)(aether_audio_capture_devices()), 0); const char* _ae_tmp_old = s; s = _ae_new; aether_heap_str_free(_ae_tmp_old); }
-#line 384 "std/audio/module.ae"
+#line 387 "std/audio/module.ae"
 if (s == NULL) {
         {
             {
                 const char* _ae_builder_ret = ((const char*)&_ae_slit_cbf29ce484222325);
-#line 384 "std/audio/module.ae"
+#line 387 "std/audio/module.ae"
                 /* deferred */ aether_unwind_forget((const void*)&s); aether_heap_str_free(s); s = NULL;
-#line 384 "std/audio/module.ae"
+#line 387 "std/audio/module.ae"
                 return _ae_builder_ret;
             }
         }
     }
-#line 385 "std/audio/module.ae"
+#line 388 "std/audio/module.ae"
     {
         const char* _ae_builder_ret = aether_uniform_heap_str((const char*)(s), 0);
-#line 385 "std/audio/module.ae"
+#line 388 "std/audio/module.ae"
         /* deferred */ aether_unwind_forget((const void*)&s); aether_heap_str_free(s); s = NULL;
-#line 385 "std/audio/module.ae"
+#line 388 "std/audio/module.ae"
         return _ae_builder_ret;
     }
     /* deferred */ aether_unwind_forget((const void*)&s); aether_heap_str_free(s); s = NULL;
 }
 
-#line 390 "std/audio/module.ae"
+#line 393 "std/audio/module.ae"
 static inline AETHER_MAYBE_UNUSED _tuple_ptr_string audio_capture_open(const char* id, int sample_rate, int capacity_frames) {
-#line 391 "std/audio/module.ae"
+#line 394 "std/audio/module.ae"
 void* c = aether_audio_capture_open(aether_string_data(id), sample_rate, capacity_frames);
-#line 392 "std/audio/module.ae"
+#line 395 "std/audio/module.ae"
 if (c == NULL) {
         {
             {
                 _tuple_ptr_string _ae_builder_ret = (_tuple_ptr_string){NULL, (const char*)(audio_last_error())};
-#line 392 "std/audio/module.ae"
-#line 392 "std/audio/module.ae"
+#line 395 "std/audio/module.ae"
+#line 395 "std/audio/module.ae"
                 return _ae_builder_ret;
             }
         }
     }
-#line 393 "std/audio/module.ae"
+#line 396 "std/audio/module.ae"
     {
         _tuple_ptr_string _ae_builder_ret = (_tuple_ptr_string){ ._0 = c, ._1 = aether_uniform_heap_str((const char*)(""), 0) };
-#line 393 "std/audio/module.ae"
-#line 393 "std/audio/module.ae"
+#line 396 "std/audio/module.ae"
+#line 396 "std/audio/module.ae"
         return _ae_builder_ret;
     }
 }
 
-#line 395 "std/audio/module.ae"
+#line 398 "std/audio/module.ae"
 static inline AETHER_MAYBE_UNUSED void audio_capture_close(void* c) {
 aether_audio_capture_close(c);
 }
 
-#line 396 "std/audio/module.ae"
+#line 399 "std/audio/module.ae"
 static inline AETHER_MAYBE_UNUSED int audio_capture_channels(void* c) {
     {
         int _ae_builder_ret = aether_audio_capture_channels(c);
-#line 396 "std/audio/module.ae"
-#line 396 "std/audio/module.ae"
+#line 399 "std/audio/module.ae"
+#line 399 "std/audio/module.ae"
         return _ae_builder_ret;
     }
 }
 
-#line 397 "std/audio/module.ae"
+#line 400 "std/audio/module.ae"
 static inline AETHER_MAYBE_UNUSED int audio_capture_available(void* c) {
     {
         int _ae_builder_ret = aether_audio_capture_available(c);
-#line 397 "std/audio/module.ae"
-#line 397 "std/audio/module.ae"
+#line 400 "std/audio/module.ae"
+#line 400 "std/audio/module.ae"
         return _ae_builder_ret;
     }
 }
 
-#line 401 "std/audio/module.ae"
+#line 404 "std/audio/module.ae"
 static inline AETHER_MAYBE_UNUSED int audio_capture_read(void* c, void* out, int frames) {
     {
         int _ae_builder_ret = aether_audio_capture_read(c, out, frames);
-#line 401 "std/audio/module.ae"
-#line 401 "std/audio/module.ae"
+#line 404 "std/audio/module.ae"
+#line 404 "std/audio/module.ae"
         return _ae_builder_ret;
     }
 }
 
-#line 406 "std/audio/module.ae"
+#line 409 "std/audio/module.ae"
 static inline AETHER_MAYBE_UNUSED int64_t audio_capture_taken_at(void* c, int64_t ns) {
     {
         int64_t _ae_builder_ret = aether_audio_capture_taken_at(c, ns);
-#line 406 "std/audio/module.ae"
-#line 406 "std/audio/module.ae"
+#line 409 "std/audio/module.ae"
+#line 409 "std/audio/module.ae"
         return _ae_builder_ret;
     }
 }
 
-#line 409 "std/audio/module.ae"
+#line 412 "std/audio/module.ae"
 static inline AETHER_MAYBE_UNUSED int64_t audio_capture_overruns(void* c) {
     {
         int64_t _ae_builder_ret = aether_audio_capture_overruns(c);
-#line 409 "std/audio/module.ae"
-#line 409 "std/audio/module.ae"
+#line 412 "std/audio/module.ae"
+#line 412 "std/audio/module.ae"
         return _ae_builder_ret;
     }
 }
 
-#line 432 "std/audio/module.ae"
+#line 435 "std/audio/module.ae"
 static inline AETHER_MAYBE_UNUSED _tuple_ptr_string audio_generator_open(int sample_rate, int channels, _AeClosure fill, void* state) {
     const char* e = NULL;
     aether_unwind_track_str_place((const void*)&e, NULL);
-#line 433 "std/audio/module.ae"
+#line 436 "std/audio/module.ae"
 void* s = aether_audio_generator_open(sample_rate, channels, _aether_closure_retain(fill), state);
-#line 434 "std/audio/module.ae"
+#line 437 "std/audio/module.ae"
 if (s == NULL) {
         {
-#line 435 "std/audio/module.ae"
+#line 438 "std/audio/module.ae"
 { const char* _ae_new = aether_uniform_heap_str((const char*)(aether_audio_last_error()), 0); const char* _ae_tmp_old = e; e = _ae_new; aether_heap_str_free(_ae_tmp_old); }
-#line 436 "std/audio/module.ae"
+#line 439 "std/audio/module.ae"
 if (e == NULL) {
                 {
                     {
                         _tuple_ptr_string _ae_builder_ret = (_tuple_ptr_string){NULL, ((const char*)&_ae_slit_216839a27ddd17ce)};
-#line 436 "std/audio/module.ae"
+#line 439 "std/audio/module.ae"
                         /* deferred */ aether_unwind_forget((const void*)&e); aether_heap_str_free(e); e = NULL;
-#line 436 "std/audio/module.ae"
+#line 439 "std/audio/module.ae"
                         return _ae_builder_ret;
                     }
                 }
             }
-#line 437 "std/audio/module.ae"
+#line 440 "std/audio/module.ae"
             {
                 _tuple_ptr_string _ae_builder_ret = (_tuple_ptr_string){NULL, aether_uniform_heap_str((const char*)(e), 0)};
-#line 437 "std/audio/module.ae"
+#line 440 "std/audio/module.ae"
                 /* deferred */ aether_unwind_forget((const void*)&e); aether_heap_str_free(e); e = NULL;
-#line 437 "std/audio/module.ae"
+#line 440 "std/audio/module.ae"
                 return _ae_builder_ret;
             }
         }
     }
-#line 439 "std/audio/module.ae"
+#line 442 "std/audio/module.ae"
     {
         _tuple_ptr_string _ae_builder_ret = (_tuple_ptr_string){ ._0 = s, ._1 = aether_uniform_heap_str((const char*)(""), 0) };
-#line 439 "std/audio/module.ae"
+#line 442 "std/audio/module.ae"
         /* deferred */ aether_unwind_forget((const void*)&e); aether_heap_str_free(e); e = NULL;
-#line 439 "std/audio/module.ae"
+#line 442 "std/audio/module.ae"
         return _ae_builder_ret;
     }
     /* deferred */ aether_unwind_forget((const void*)&e); aether_heap_str_free(e); e = NULL;
 }
 
-#line 443 "std/audio/module.ae"
+#line 446 "std/audio/module.ae"
 static inline AETHER_MAYBE_UNUSED int audio_is_generator(void* src) {
     {
         int _ae_builder_ret = (aether_audio_is_generator(src) == 1);
-#line 443 "std/audio/module.ae"
-#line 443 "std/audio/module.ae"
+#line 446 "std/audio/module.ae"
+#line 446 "std/audio/module.ae"
         return _ae_builder_ret;
     }
 }
 
-#line 446 "std/audio/module.ae"
+#line 474 "std/audio/module.ae"
+static inline AETHER_MAYBE_UNUSED _tuple_ptr_string audio_twin(void* src) {
+    const char* e = NULL;
+    aether_unwind_track_str_place((const void*)&e, NULL);
+#line 475 "std/audio/module.ae"
+void* s = aether_audio_twin(src);
+#line 476 "std/audio/module.ae"
+if (s == NULL) {
+        {
+#line 477 "std/audio/module.ae"
+{ const char* _ae_new = aether_uniform_heap_str((const char*)(aether_audio_last_error()), 0); const char* _ae_tmp_old = e; e = _ae_new; aether_heap_str_free(_ae_tmp_old); }
+#line 478 "std/audio/module.ae"
+if (e == NULL) {
+                {
+                    {
+                        _tuple_ptr_string _ae_builder_ret = (_tuple_ptr_string){NULL, ((const char*)&_ae_slit_091aff98fe9630ce)};
+#line 478 "std/audio/module.ae"
+                        /* deferred */ aether_unwind_forget((const void*)&e); aether_heap_str_free(e); e = NULL;
+#line 478 "std/audio/module.ae"
+                        return _ae_builder_ret;
+                    }
+                }
+            }
+#line 479 "std/audio/module.ae"
+            {
+                _tuple_ptr_string _ae_builder_ret = (_tuple_ptr_string){NULL, aether_uniform_heap_str((const char*)(e), 0)};
+#line 479 "std/audio/module.ae"
+                /* deferred */ aether_unwind_forget((const void*)&e); aether_heap_str_free(e); e = NULL;
+#line 479 "std/audio/module.ae"
+                return _ae_builder_ret;
+            }
+        }
+    }
+#line 481 "std/audio/module.ae"
+    {
+        _tuple_ptr_string _ae_builder_ret = (_tuple_ptr_string){ ._0 = s, ._1 = aether_uniform_heap_str((const char*)(""), 0) };
+#line 481 "std/audio/module.ae"
+        /* deferred */ aether_unwind_forget((const void*)&e); aether_heap_str_free(e); e = NULL;
+#line 481 "std/audio/module.ae"
+        return _ae_builder_ret;
+    }
+    /* deferred */ aether_unwind_forget((const void*)&e); aether_heap_str_free(e); e = NULL;
+}
+
+#line 485 "std/audio/module.ae"
 static inline AETHER_MAYBE_UNUSED void audio_unload(void* src) {
-#line 447 "std/audio/module.ae"
+#line 486 "std/audio/module.ae"
 aether_audio_unload(src);
 }
 
-#line 455 "std/audio/module.ae"
+#line 494 "std/audio/module.ae"
 static inline AETHER_MAYBE_UNUSED int audio_play(void* src) {
     {
         int _ae_builder_ret = (aether_audio_play(src) == 1);
-#line 455 "std/audio/module.ae"
-#line 455 "std/audio/module.ae"
+#line 494 "std/audio/module.ae"
+#line 494 "std/audio/module.ae"
         return _ae_builder_ret;
     }
 }
 
-#line 458 "std/audio/module.ae"
+#line 497 "std/audio/module.ae"
 static inline AETHER_MAYBE_UNUSED int audio_pause(void* src) {
     {
         int _ae_builder_ret = (aether_audio_pause(src) == 1);
-#line 458 "std/audio/module.ae"
-#line 458 "std/audio/module.ae"
+#line 497 "std/audio/module.ae"
+#line 497 "std/audio/module.ae"
         return _ae_builder_ret;
     }
 }
 
-#line 461 "std/audio/module.ae"
+#line 500 "std/audio/module.ae"
 static inline AETHER_MAYBE_UNUSED int audio_stop(void* src) {
     {
         int _ae_builder_ret = (aether_audio_stop(src) == 1);
-#line 461 "std/audio/module.ae"
-#line 461 "std/audio/module.ae"
+#line 500 "std/audio/module.ae"
+#line 500 "std/audio/module.ae"
         return _ae_builder_ret;
     }
 }
 
-#line 465 "std/audio/module.ae"
+#line 504 "std/audio/module.ae"
 static inline AETHER_MAYBE_UNUSED int audio_is_playing(void* src) {
     {
         int _ae_builder_ret = (aether_audio_is_playing(src) == 1);
-#line 465 "std/audio/module.ae"
-#line 465 "std/audio/module.ae"
+#line 504 "std/audio/module.ae"
+#line 504 "std/audio/module.ae"
         return _ae_builder_ret;
     }
 }
 
-#line 473 "std/audio/module.ae"
+#line 512 "std/audio/module.ae"
 static inline AETHER_MAYBE_UNUSED int audio_volume(void* src, double v) {
-#line 474 "std/audio/module.ae"
+#line 513 "std/audio/module.ae"
     {
         int _ae_builder_ret = (aether_audio_set_volume(src, v) == 1);
-#line 474 "std/audio/module.ae"
-#line 474 "std/audio/module.ae"
+#line 513 "std/audio/module.ae"
+#line 513 "std/audio/module.ae"
         return _ae_builder_ret;
     }
 }
 
-#line 478 "std/audio/module.ae"
+#line 517 "std/audio/module.ae"
 static inline AETHER_MAYBE_UNUSED double audio_get_volume(void* src) {
-#line 479 "std/audio/module.ae"
+#line 518 "std/audio/module.ae"
     {
         double _ae_builder_ret = aether_audio_get_volume(src);
-#line 479 "std/audio/module.ae"
-#line 479 "std/audio/module.ae"
+#line 518 "std/audio/module.ae"
+#line 518 "std/audio/module.ae"
         return _ae_builder_ret;
     }
 }
 
-#line 491 "std/audio/module.ae"
+#line 530 "std/audio/module.ae"
 static inline AETHER_MAYBE_UNUSED int audio_pan(void* src, double p) {
-#line 492 "std/audio/module.ae"
+#line 531 "std/audio/module.ae"
     {
         int _ae_builder_ret = (aether_audio_set_pan(src, p) == 1);
-#line 492 "std/audio/module.ae"
-#line 492 "std/audio/module.ae"
+#line 531 "std/audio/module.ae"
+#line 531 "std/audio/module.ae"
         return _ae_builder_ret;
     }
 }
 
-#line 496 "std/audio/module.ae"
+#line 535 "std/audio/module.ae"
 static inline AETHER_MAYBE_UNUSED double audio_get_pan(void* src) {
     {
         double _ae_builder_ret = aether_audio_get_pan(src);
-#line 496 "std/audio/module.ae"
-#line 496 "std/audio/module.ae"
+#line 535 "std/audio/module.ae"
+#line 535 "std/audio/module.ae"
         return _ae_builder_ret;
     }
 }
 
-#line 501 "std/audio/module.ae"
+#line 540 "std/audio/module.ae"
 static inline AETHER_MAYBE_UNUSED int audio_pitch(void* src, double ratio) {
-#line 502 "std/audio/module.ae"
+#line 541 "std/audio/module.ae"
     {
         int _ae_builder_ret = (aether_audio_set_pitch(src, ratio) == 1);
-#line 502 "std/audio/module.ae"
-#line 502 "std/audio/module.ae"
+#line 541 "std/audio/module.ae"
+#line 541 "std/audio/module.ae"
         return _ae_builder_ret;
     }
 }
 
-#line 506 "std/audio/module.ae"
+#line 545 "std/audio/module.ae"
 static inline AETHER_MAYBE_UNUSED double audio_get_pitch(void* src) {
     {
         double _ae_builder_ret = aether_audio_get_pitch(src);
-#line 506 "std/audio/module.ae"
-#line 506 "std/audio/module.ae"
+#line 545 "std/audio/module.ae"
+#line 545 "std/audio/module.ae"
         return _ae_builder_ret;
     }
 }
 
-#line 510 "std/audio/module.ae"
+#line 549 "std/audio/module.ae"
 static inline AETHER_MAYBE_UNUSED int audio_looping(void* src, int on) {
-#line 511 "std/audio/module.ae"
+#line 550 "std/audio/module.ae"
 int flag = 0;
-#line 512 "std/audio/module.ae"
+#line 551 "std/audio/module.ae"
 if (on) {
         {
 flag = 1;
         }
     }
-#line 513 "std/audio/module.ae"
+#line 552 "std/audio/module.ae"
     {
         int _ae_builder_ret = (aether_audio_set_looping(src, flag) == 1);
-#line 513 "std/audio/module.ae"
-#line 513 "std/audio/module.ae"
+#line 552 "std/audio/module.ae"
+#line 552 "std/audio/module.ae"
         return _ae_builder_ret;
     }
 }
 
-#line 517 "std/audio/module.ae"
+#line 556 "std/audio/module.ae"
 static inline AETHER_MAYBE_UNUSED int audio_is_looping(void* src) {
     {
         int _ae_builder_ret = (aether_audio_is_looping(src) == 1);
-#line 517 "std/audio/module.ae"
-#line 517 "std/audio/module.ae"
+#line 556 "std/audio/module.ae"
+#line 556 "std/audio/module.ae"
         return _ae_builder_ret;
     }
 }
 
-#line 524 "std/audio/module.ae"
+#line 563 "std/audio/module.ae"
 static inline AETHER_MAYBE_UNUSED int audio_fade_ms(void* src, double from, double to, int64_t ms) {
-#line 525 "std/audio/module.ae"
+#line 564 "std/audio/module.ae"
     {
         int _ae_builder_ret = (aether_audio_fade_ms(src, from, to, ms) == 1);
-#line 525 "std/audio/module.ae"
-#line 525 "std/audio/module.ae"
+#line 564 "std/audio/module.ae"
+#line 564 "std/audio/module.ae"
         return _ae_builder_ret;
     }
 }
 
-#line 531 "std/audio/module.ae"
+#line 570 "std/audio/module.ae"
 static inline AETHER_MAYBE_UNUSED int64_t audio_played_frames(void* src) {
     {
         int64_t _ae_builder_ret = aether_audio_played_frames(src);
-#line 531 "std/audio/module.ae"
-#line 531 "std/audio/module.ae"
+#line 570 "std/audio/module.ae"
+#line 570 "std/audio/module.ae"
         return _ae_builder_ret;
     }
 }
 
-#line 567 "std/audio/module.ae"
+#line 607 "std/audio/module.ae"
 static inline AETHER_MAYBE_UNUSED int audio_filter(void* src, int stage, int kind, double hz, double q, double gain_db) {
-#line 568 "std/audio/module.ae"
+#line 608 "std/audio/module.ae"
     {
         int _ae_builder_ret = (aether_audio_filter(src, stage, kind, hz, q, gain_db) == 1);
-#line 568 "std/audio/module.ae"
-#line 568 "std/audio/module.ae"
+#line 608 "std/audio/module.ae"
+#line 608 "std/audio/module.ae"
         return _ae_builder_ret;
     }
 }
 
-#line 576 "std/audio/module.ae"
+#line 616 "std/audio/module.ae"
 static inline AETHER_MAYBE_UNUSED int audio_tap(void* src, int index, double delay_ms, double gain, double pan) {
-#line 577 "std/audio/module.ae"
+#line 617 "std/audio/module.ae"
     {
         int _ae_builder_ret = (aether_audio_tap(src, index, delay_ms, gain, pan) == 1);
-#line 577 "std/audio/module.ae"
-#line 577 "std/audio/module.ae"
+#line 617 "std/audio/module.ae"
+#line 617 "std/audio/module.ae"
         return _ae_builder_ret;
     }
 }
 
-#line 582 "std/audio/module.ae"
+#line 622 "std/audio/module.ae"
 static inline AETHER_MAYBE_UNUSED int audio_tap_filter(void* src, int index, int kind, double hz, double q, double gain_db) {
-#line 583 "std/audio/module.ae"
+#line 623 "std/audio/module.ae"
     {
         int _ae_builder_ret = (aether_audio_tap_filter(src, index, kind, hz, q, gain_db) == 1);
-#line 583 "std/audio/module.ae"
-#line 583 "std/audio/module.ae"
+#line 623 "std/audio/module.ae"
+#line 623 "std/audio/module.ae"
         return _ae_builder_ret;
     }
 }
 
-#line 587 "std/audio/module.ae"
+#line 627 "std/audio/module.ae"
 static inline AETHER_MAYBE_UNUSED int audio_is_sounding(void* src) {
     {
         int _ae_builder_ret = (aether_audio_is_sounding(src) == 1);
-#line 587 "std/audio/module.ae"
-#line 587 "std/audio/module.ae"
+#line 627 "std/audio/module.ae"
+#line 627 "std/audio/module.ae"
         return _ae_builder_ret;
     }
 }
 
-#line 595 "std/audio/module.ae"
+#line 635 "std/audio/module.ae"
 static inline AETHER_MAYBE_UNUSED _tuple_ptr_string audio_group_new(void) {
     const char* e = NULL;
     aether_unwind_track_str_place((const void*)&e, NULL);
-#line 596 "std/audio/module.ae"
+#line 636 "std/audio/module.ae"
 void* g = aether_audio_group_new();
-#line 597 "std/audio/module.ae"
+#line 637 "std/audio/module.ae"
 if (g == NULL) {
         {
-#line 598 "std/audio/module.ae"
+#line 638 "std/audio/module.ae"
 { const char* _ae_new = aether_uniform_heap_str((const char*)(aether_audio_last_error()), 0); const char* _ae_tmp_old = e; e = _ae_new; aether_heap_str_free(_ae_tmp_old); }
-#line 599 "std/audio/module.ae"
+#line 639 "std/audio/module.ae"
 if (e == NULL) {
                 {
                     {
                         _tuple_ptr_string _ae_builder_ret = (_tuple_ptr_string){NULL, ((const char*)&_ae_slit_94b7c94c5fabba24)};
-#line 599 "std/audio/module.ae"
+#line 639 "std/audio/module.ae"
                         /* deferred */ aether_unwind_forget((const void*)&e); aether_heap_str_free(e); e = NULL;
-#line 599 "std/audio/module.ae"
+#line 639 "std/audio/module.ae"
                         return _ae_builder_ret;
                     }
                 }
             }
-#line 600 "std/audio/module.ae"
+#line 640 "std/audio/module.ae"
             {
                 _tuple_ptr_string _ae_builder_ret = (_tuple_ptr_string){NULL, aether_uniform_heap_str((const char*)(e), 0)};
-#line 600 "std/audio/module.ae"
+#line 640 "std/audio/module.ae"
                 /* deferred */ aether_unwind_forget((const void*)&e); aether_heap_str_free(e); e = NULL;
-#line 600 "std/audio/module.ae"
+#line 640 "std/audio/module.ae"
                 return _ae_builder_ret;
             }
         }
     }
-#line 602 "std/audio/module.ae"
+#line 642 "std/audio/module.ae"
     {
         _tuple_ptr_string _ae_builder_ret = (_tuple_ptr_string){ ._0 = g, ._1 = aether_uniform_heap_str((const char*)(""), 0) };
-#line 602 "std/audio/module.ae"
+#line 642 "std/audio/module.ae"
         /* deferred */ aether_unwind_forget((const void*)&e); aether_heap_str_free(e); e = NULL;
-#line 602 "std/audio/module.ae"
+#line 642 "std/audio/module.ae"
         return _ae_builder_ret;
     }
     /* deferred */ aether_unwind_forget((const void*)&e); aether_heap_str_free(e); e = NULL;
 }
 
-#line 607 "std/audio/module.ae"
+#line 647 "std/audio/module.ae"
 static inline AETHER_MAYBE_UNUSED void audio_group_free(void* group) {
 aether_audio_group_free(group);
 }
 
-#line 612 "std/audio/module.ae"
+#line 652 "std/audio/module.ae"
 static inline AETHER_MAYBE_UNUSED int audio_group_volume(void* group, double v) {
-#line 613 "std/audio/module.ae"
+#line 653 "std/audio/module.ae"
     {
         int _ae_builder_ret = (aether_audio_group_set_volume(group, v) == 1);
-#line 613 "std/audio/module.ae"
-#line 613 "std/audio/module.ae"
+#line 653 "std/audio/module.ae"
+#line 653 "std/audio/module.ae"
         return _ae_builder_ret;
     }
 }
 
-#line 617 "std/audio/module.ae"
+#line 662 "std/audio/module.ae"
+static inline AETHER_MAYBE_UNUSED int audio_group_filter(void* group, int stage, int kind, double hz, double q, double gain_db) {
+#line 663 "std/audio/module.ae"
+    {
+        int _ae_builder_ret = (aether_audio_group_filter(group, stage, kind, hz, q, gain_db) == 1);
+#line 663 "std/audio/module.ae"
+#line 663 "std/audio/module.ae"
+        return _ae_builder_ret;
+    }
+}
+
+#line 667 "std/audio/module.ae"
 static inline AETHER_MAYBE_UNUSED double audio_group_get_volume(void* group) {
     {
         double _ae_builder_ret = aether_audio_group_get_volume(group);
-#line 617 "std/audio/module.ae"
-#line 617 "std/audio/module.ae"
+#line 667 "std/audio/module.ae"
+#line 667 "std/audio/module.ae"
         return _ae_builder_ret;
     }
 }
 
-#line 621 "std/audio/module.ae"
+#line 671 "std/audio/module.ae"
 static inline AETHER_MAYBE_UNUSED int audio_set_group(void* src, void* group) {
-#line 622 "std/audio/module.ae"
+#line 672 "std/audio/module.ae"
     {
         int _ae_builder_ret = (aether_audio_set_group(src, group) == 1);
-#line 622 "std/audio/module.ae"
-#line 622 "std/audio/module.ae"
+#line 672 "std/audio/module.ae"
+#line 672 "std/audio/module.ae"
         return _ae_builder_ret;
     }
 }
 
-#line 629 "std/audio/module.ae"
+#line 679 "std/audio/module.ae"
 static inline AETHER_MAYBE_UNUSED int audio_seek_ms(void* src, int64_t ms) {
-#line 630 "std/audio/module.ae"
+#line 680 "std/audio/module.ae"
     {
         int _ae_builder_ret = (aether_audio_seek_ns(src, (ms * (int64_t)1000000)) == 1);
-#line 630 "std/audio/module.ae"
-#line 630 "std/audio/module.ae"
+#line 680 "std/audio/module.ae"
+#line 680 "std/audio/module.ae"
         return _ae_builder_ret;
     }
 }
 
-#line 637 "std/audio/module.ae"
+#line 687 "std/audio/module.ae"
 static inline AETHER_MAYBE_UNUSED int64_t audio_position_ms(void* src) {
-#line 638 "std/audio/module.ae"
+#line 688 "std/audio/module.ae"
     {
         int64_t _ae_builder_ret = (aether_audio_position_ns(src) / (int64_t)1000000);
-#line 638 "std/audio/module.ae"
-#line 638 "std/audio/module.ae"
+#line 688 "std/audio/module.ae"
+#line 688 "std/audio/module.ae"
         return _ae_builder_ret;
     }
 }
 
-#line 642 "std/audio/module.ae"
+#line 692 "std/audio/module.ae"
 static inline AETHER_MAYBE_UNUSED int64_t audio_duration_ms(void* src) {
-#line 643 "std/audio/module.ae"
+#line 693 "std/audio/module.ae"
     {
         int64_t _ae_builder_ret = (aether_audio_duration_ns(src) / (int64_t)1000000);
-#line 643 "std/audio/module.ae"
-#line 643 "std/audio/module.ae"
+#line 693 "std/audio/module.ae"
+#line 693 "std/audio/module.ae"
         return _ae_builder_ret;
     }
 }
 
-#line 648 "std/audio/module.ae"
+#line 698 "std/audio/module.ae"
 static inline AETHER_MAYBE_UNUSED int audio_channels(void* src) {
     {
         int _ae_builder_ret = aether_audio_channels(src);
-#line 648 "std/audio/module.ae"
-#line 648 "std/audio/module.ae"
+#line 698 "std/audio/module.ae"
+#line 698 "std/audio/module.ae"
         return _ae_builder_ret;
     }
 }
 
-#line 649 "std/audio/module.ae"
+#line 699 "std/audio/module.ae"
 static inline AETHER_MAYBE_UNUSED int audio_sample_rate(void* src) {
     {
         int _ae_builder_ret = aether_audio_sample_rate(src);
-#line 649 "std/audio/module.ae"
-#line 649 "std/audio/module.ae"
+#line 699 "std/audio/module.ae"
+#line 699 "std/audio/module.ae"
         return _ae_builder_ret;
     }
 }
@@ -224586,8 +224651,8 @@ AETHER_WEAK_DEF int aether_std_outcome(void) { return aether_last_outcome(); }
 AETHER_WEAK_DEF const char* aether_std_outcome_text(void) { return aether_last_outcome_text(); }
 
 #include "aether_abi.h"
-#if !defined(AETHER_RUNTIME_ABI_REV) || AETHER_VERSION_NUM != 1040000 || AETHER_RUNTIME_ABI_REV != 8
-#error "this C was generated by aetherc 0.1040.0 (runtime ABI 0.1040.0/abi8), and is compiled against the runtime headers of another Aether: generate it again with that Aether's aetherc"
+#if !defined(AETHER_RUNTIME_ABI_REV) || AETHER_VERSION_NUM != 1043000 || AETHER_RUNTIME_ABI_REV != 8
+#error "this C was generated by aetherc 0.1043.0 (runtime ABI 0.1043.0/abi8), and is compiled against the runtime headers of another Aether: generate it again with that Aether's aetherc"
 #endif
 extern void aether_exec_note_outcome(int outcome, const char* text);
 static _Atomic int _aether_lib_abi = 0;   /* 0 not yet asked, 1 the same, 2 another */
@@ -225071,6 +225136,16 @@ int32_t aether_std_audio__is_generator(AetherValue* src) {
     }
     return _aether_r;
 }
+_tuple_ptr_string aether_std_audio__twin(AetherValue* src) {
+    AETHER_LIB_ABI_GUARD(return (_tuple_ptr_string){0});
+    AETHER_EXEC_STUB_ENTER(return (_tuple_ptr_string){0});
+    _tuple_ptr_string _aether_r = audio_twin(src);
+    if (aether_exec_leave_outcome() != 0) {
+        _ae_drop__tuple_ptr_string(&_aether_r);
+        return (_tuple_ptr_string){0};
+    }
+    return _aether_r;
+}
 void aether_std_audio__unload(AetherValue* src) {
     AETHER_LIB_ABI_GUARD(return);
     AETHER_EXEC_STUB_ENTER(return);
@@ -225259,6 +225334,15 @@ int32_t aether_std_audio__group_volume(AetherValue* group, double v) {
     AETHER_LIB_ABI_GUARD(return (int32_t){0});
     AETHER_EXEC_STUB_ENTER(return (int32_t){0});
     int32_t _aether_r = audio_group_volume(group, v);
+    if (aether_exec_leave_outcome() != 0) {
+        return (int32_t){0};
+    }
+    return _aether_r;
+}
+int32_t aether_std_audio__group_filter(AetherValue* group, int32_t stage, int32_t kind, double hz, double q, double gain_db) {
+    AETHER_LIB_ABI_GUARD(return (int32_t){0});
+    AETHER_EXEC_STUB_ENTER(return (int32_t){0});
+    int32_t _aether_r = audio_group_filter(group, stage, kind, hz, q, gain_db);
     if (aether_exec_leave_outcome() != 0) {
         return (int32_t){0};
     }
@@ -246494,7 +246578,10 @@ struct _AetherLibMeta { const char* schema_version; const char* aether_version;
     int distinct_count; const char* const* distinct_names;
     const char* const* distinct_bases; const char* const* distinct_modules;
     int embedded_count; const char* const* embedded_modules;
-    const char* const* quote_trees; };
+    const char* const* quote_trees;
+    int enum_count; const char* const* enum_names;
+    const char* const* enum_modules; const char* const* enum_source_names;
+    const char* const* enum_members; };
 
 static const struct _AetherLibFn _aether_lib_fns[] = {
     { "aether_stdlib_probe", "aether_aether_stdlib_probe", "() -> int", "build/emitted-c/stdlib.ae", 163 },
@@ -246516,69 +246603,71 @@ static const struct _AetherLibFn _aether_lib_fns[] = {
     { "release_aligned", "aether_std_alloc__release_aligned", "(ptr, ptr, int, int) -> void", "std/alloc/module.ae", 51 },
     { "used", "aether_std_arena__used", "(ptr) -> long", "std/arena/module.ae", 77 },
     { "size", "aether_std_arena__size", "(ptr) -> long", "std/arena/module.ae", 82 },
-    { "open", "aether_std_audio__open", "() -> bool", "std/audio/module.ae", 126 },
-    { "open_headless", "aether_std_audio__open_headless", "(int, int) -> bool", "std/audio/module.ae", 137 },
-    { "close", "aether_std_audio__close", "() -> void", "std/audio/module.ae", 142 },
-    { "is_null_backend", "aether_std_audio__is_null_backend", "() -> bool", "std/audio/module.ae", 149 },
-    { "is_headless", "aether_std_audio__is_headless", "() -> bool", "std/audio/module.ae", 154 },
-    { "render", "aether_std_audio__render", "(int) -> int", "std/audio/module.ae", 162 },
-    { "rendered_peak", "aether_std_audio__rendered_peak", "(int) -> float", "std/audio/module.ae", 170 },
-    { "rendered_sample", "aether_std_audio__rendered_sample", "(int, int) -> float", "std/audio/module.ae", 175 },
-    { "set_limiter", "aether_std_audio__set_limiter", "(float, float) -> bool", "std/audio/module.ae", 193 },
-    { "limiter_off", "aether_std_audio__limiter_off", "() -> bool", "std/audio/module.ae", 199 },
-    { "limiter_latency_frames", "aether_std_audio__limiter_latency_frames", "() -> int", "std/audio/module.ae", 205 },
-    { "set_resampler", "aether_std_audio__set_resampler", "(int) -> bool", "std/audio/module.ae", 230 },
-    { "resampler", "aether_std_audio__resampler", "() -> int", "std/audio/module.ae", 235 },
-    { "set_period", "aether_std_audio__set_period", "(int) -> bool", "std/audio/module.ae", 243 },
-    { "period", "aether_std_audio__period", "() -> int", "std/audio/module.ae", 248 },
-    { "load_wav", "aether_std_audio__load_wav", "(string, int) -> (ptr, string)", "std/audio/module.ae", 258 },
-    { "load_pcm", "aether_std_audio__load_pcm", "(string, int, int, int, int) -> (ptr, string)", "std/audio/module.ae", 308 },
-    { "last_error", "aether_std_audio__last_error", "() -> string", "std/audio/module.ae", 321 },
-    { "stream_open", "aether_std_audio__stream_open", "(int, int, int, int) -> (ptr, string)", "std/audio/module.ae", 334 },
-    { "stream_push", "aether_std_audio__stream_push", "(ptr, string, int) -> (int, string)", "std/audio/module.ae", 348 },
-    { "stream_queued", "aether_std_audio__stream_queued", "(ptr) -> int", "std/audio/module.ae", 359 },
-    { "stream_capacity", "aether_std_audio__stream_capacity", "(ptr) -> int", "std/audio/module.ae", 363 },
-    { "stream_underruns", "aether_std_audio__stream_underruns", "(ptr) -> long", "std/audio/module.ae", 367 },
-    { "stream_heard_at", "aether_std_audio__stream_heard_at", "(ptr, long) -> long", "std/audio/module.ae", 372 },
-    { "capture_devices", "aether_std_audio__capture_devices", "() -> string", "std/audio/module.ae", 382 },
-    { "capture_open", "aether_std_audio__capture_open", "(string, int, int) -> (ptr, string)", "std/audio/module.ae", 390 },
-    { "capture_close", "aether_std_audio__capture_close", "(ptr) -> void", "std/audio/module.ae", 395 },
-    { "capture_channels", "aether_std_audio__capture_channels", "(ptr) -> int", "std/audio/module.ae", 396 },
-    { "capture_available", "aether_std_audio__capture_available", "(ptr) -> int", "std/audio/module.ae", 397 },
-    { "capture_read", "aether_std_audio__capture_read", "(ptr, ptr, int) -> int", "std/audio/module.ae", 401 },
-    { "capture_taken_at", "aether_std_audio__capture_taken_at", "(ptr, long) -> long", "std/audio/module.ae", 406 },
-    { "capture_overruns", "aether_std_audio__capture_overruns", "(ptr) -> long", "std/audio/module.ae", 409 },
-    { "generator_open", "aether_std_audio__generator_open", "(int, int, || -> void, ptr) -> (ptr, string)", "std/audio/module.ae", 432 },
-    { "is_generator", "aether_std_audio__is_generator", "(ptr) -> bool", "std/audio/module.ae", 443 },
-    { "unload", "aether_std_audio__unload", "(ptr) -> void", "std/audio/module.ae", 446 },
-    { "play", "aether_std_audio__play", "(ptr) -> bool", "std/audio/module.ae", 455 },
-    { "pause", "aether_std_audio__pause", "(ptr) -> bool", "std/audio/module.ae", 458 },
-    { "stop", "aether_std_audio__stop", "(ptr) -> bool", "std/audio/module.ae", 461 },
-    { "is_playing", "aether_std_audio__is_playing", "(ptr) -> bool", "std/audio/module.ae", 465 },
-    { "volume", "aether_std_audio__volume", "(ptr, float) -> bool", "std/audio/module.ae", 473 },
-    { "get_volume", "aether_std_audio__get_volume", "(ptr) -> float", "std/audio/module.ae", 478 },
-    { "pan", "aether_std_audio__pan", "(ptr, float) -> bool", "std/audio/module.ae", 491 },
-    { "get_pan", "aether_std_audio__get_pan", "(ptr) -> float", "std/audio/module.ae", 496 },
-    { "pitch", "aether_std_audio__pitch", "(ptr, float) -> bool", "std/audio/module.ae", 501 },
-    { "get_pitch", "aether_std_audio__get_pitch", "(ptr) -> float", "std/audio/module.ae", 506 },
-    { "looping", "aether_std_audio__looping", "(ptr, bool) -> bool", "std/audio/module.ae", 510 },
-    { "is_looping", "aether_std_audio__is_looping", "(ptr) -> bool", "std/audio/module.ae", 517 },
-    { "fade_ms", "aether_std_audio__fade_ms", "(ptr, float, float, long) -> bool", "std/audio/module.ae", 524 },
-    { "played_frames", "aether_std_audio__played_frames", "(ptr) -> long", "std/audio/module.ae", 531 },
-    { "filter", "aether_std_audio__filter", "(ptr, int, int, float, float, float) -> bool", "std/audio/module.ae", 567 },
-    { "tap", "aether_std_audio__tap", "(ptr, int, float, float, float) -> bool", "std/audio/module.ae", 576 },
-    { "tap_filter", "aether_std_audio__tap_filter", "(ptr, int, int, float, float, float) -> bool", "std/audio/module.ae", 582 },
-    { "is_sounding", "aether_std_audio__is_sounding", "(ptr) -> bool", "std/audio/module.ae", 587 },
-    { "group_new", "aether_std_audio__group_new", "() -> (ptr, string)", "std/audio/module.ae", 595 },
-    { "group_free", "aether_std_audio__group_free", "(ptr) -> void", "std/audio/module.ae", 607 },
-    { "group_volume", "aether_std_audio__group_volume", "(ptr, float) -> bool", "std/audio/module.ae", 612 },
-    { "group_get_volume", "aether_std_audio__group_get_volume", "(ptr) -> float", "std/audio/module.ae", 617 },
-    { "set_group", "aether_std_audio__set_group", "(ptr, ptr) -> bool", "std/audio/module.ae", 621 },
-    { "seek_ms", "aether_std_audio__seek_ms", "(ptr, long) -> bool", "std/audio/module.ae", 629 },
-    { "position_ms", "aether_std_audio__position_ms", "(ptr) -> long", "std/audio/module.ae", 637 },
-    { "duration_ms", "aether_std_audio__duration_ms", "(ptr) -> long", "std/audio/module.ae", 642 },
-    { "channels", "aether_std_audio__channels", "(ptr) -> int", "std/audio/module.ae", 648 },
-    { "sample_rate", "aether_std_audio__sample_rate", "(ptr) -> int", "std/audio/module.ae", 649 },
+    { "open", "aether_std_audio__open", "() -> bool", "std/audio/module.ae", 129 },
+    { "open_headless", "aether_std_audio__open_headless", "(int, int) -> bool", "std/audio/module.ae", 140 },
+    { "close", "aether_std_audio__close", "() -> void", "std/audio/module.ae", 145 },
+    { "is_null_backend", "aether_std_audio__is_null_backend", "() -> bool", "std/audio/module.ae", 152 },
+    { "is_headless", "aether_std_audio__is_headless", "() -> bool", "std/audio/module.ae", 157 },
+    { "render", "aether_std_audio__render", "(int) -> int", "std/audio/module.ae", 165 },
+    { "rendered_peak", "aether_std_audio__rendered_peak", "(int) -> float", "std/audio/module.ae", 173 },
+    { "rendered_sample", "aether_std_audio__rendered_sample", "(int, int) -> float", "std/audio/module.ae", 178 },
+    { "set_limiter", "aether_std_audio__set_limiter", "(float, float) -> bool", "std/audio/module.ae", 196 },
+    { "limiter_off", "aether_std_audio__limiter_off", "() -> bool", "std/audio/module.ae", 202 },
+    { "limiter_latency_frames", "aether_std_audio__limiter_latency_frames", "() -> int", "std/audio/module.ae", 208 },
+    { "set_resampler", "aether_std_audio__set_resampler", "(int) -> bool", "std/audio/module.ae", 233 },
+    { "resampler", "aether_std_audio__resampler", "() -> int", "std/audio/module.ae", 238 },
+    { "set_period", "aether_std_audio__set_period", "(int) -> bool", "std/audio/module.ae", 246 },
+    { "period", "aether_std_audio__period", "() -> int", "std/audio/module.ae", 251 },
+    { "load_wav", "aether_std_audio__load_wav", "(string, int) -> (ptr, string)", "std/audio/module.ae", 261 },
+    { "load_pcm", "aether_std_audio__load_pcm", "(string, int, int, int, int) -> (ptr, string)", "std/audio/module.ae", 311 },
+    { "last_error", "aether_std_audio__last_error", "() -> string", "std/audio/module.ae", 324 },
+    { "stream_open", "aether_std_audio__stream_open", "(int, int, int, int) -> (ptr, string)", "std/audio/module.ae", 337 },
+    { "stream_push", "aether_std_audio__stream_push", "(ptr, string, int) -> (int, string)", "std/audio/module.ae", 351 },
+    { "stream_queued", "aether_std_audio__stream_queued", "(ptr) -> int", "std/audio/module.ae", 362 },
+    { "stream_capacity", "aether_std_audio__stream_capacity", "(ptr) -> int", "std/audio/module.ae", 366 },
+    { "stream_underruns", "aether_std_audio__stream_underruns", "(ptr) -> long", "std/audio/module.ae", 370 },
+    { "stream_heard_at", "aether_std_audio__stream_heard_at", "(ptr, long) -> long", "std/audio/module.ae", 375 },
+    { "capture_devices", "aether_std_audio__capture_devices", "() -> string", "std/audio/module.ae", 385 },
+    { "capture_open", "aether_std_audio__capture_open", "(string, int, int) -> (ptr, string)", "std/audio/module.ae", 393 },
+    { "capture_close", "aether_std_audio__capture_close", "(ptr) -> void", "std/audio/module.ae", 398 },
+    { "capture_channels", "aether_std_audio__capture_channels", "(ptr) -> int", "std/audio/module.ae", 399 },
+    { "capture_available", "aether_std_audio__capture_available", "(ptr) -> int", "std/audio/module.ae", 400 },
+    { "capture_read", "aether_std_audio__capture_read", "(ptr, ptr, int) -> int", "std/audio/module.ae", 404 },
+    { "capture_taken_at", "aether_std_audio__capture_taken_at", "(ptr, long) -> long", "std/audio/module.ae", 409 },
+    { "capture_overruns", "aether_std_audio__capture_overruns", "(ptr) -> long", "std/audio/module.ae", 412 },
+    { "generator_open", "aether_std_audio__generator_open", "(int, int, || -> void, ptr) -> (ptr, string)", "std/audio/module.ae", 435 },
+    { "is_generator", "aether_std_audio__is_generator", "(ptr) -> bool", "std/audio/module.ae", 446 },
+    { "twin", "aether_std_audio__twin", "(ptr) -> (ptr, string)", "std/audio/module.ae", 474 },
+    { "unload", "aether_std_audio__unload", "(ptr) -> void", "std/audio/module.ae", 485 },
+    { "play", "aether_std_audio__play", "(ptr) -> bool", "std/audio/module.ae", 494 },
+    { "pause", "aether_std_audio__pause", "(ptr) -> bool", "std/audio/module.ae", 497 },
+    { "stop", "aether_std_audio__stop", "(ptr) -> bool", "std/audio/module.ae", 500 },
+    { "is_playing", "aether_std_audio__is_playing", "(ptr) -> bool", "std/audio/module.ae", 504 },
+    { "volume", "aether_std_audio__volume", "(ptr, float) -> bool", "std/audio/module.ae", 512 },
+    { "get_volume", "aether_std_audio__get_volume", "(ptr) -> float", "std/audio/module.ae", 517 },
+    { "pan", "aether_std_audio__pan", "(ptr, float) -> bool", "std/audio/module.ae", 530 },
+    { "get_pan", "aether_std_audio__get_pan", "(ptr) -> float", "std/audio/module.ae", 535 },
+    { "pitch", "aether_std_audio__pitch", "(ptr, float) -> bool", "std/audio/module.ae", 540 },
+    { "get_pitch", "aether_std_audio__get_pitch", "(ptr) -> float", "std/audio/module.ae", 545 },
+    { "looping", "aether_std_audio__looping", "(ptr, bool) -> bool", "std/audio/module.ae", 549 },
+    { "is_looping", "aether_std_audio__is_looping", "(ptr) -> bool", "std/audio/module.ae", 556 },
+    { "fade_ms", "aether_std_audio__fade_ms", "(ptr, float, float, long) -> bool", "std/audio/module.ae", 563 },
+    { "played_frames", "aether_std_audio__played_frames", "(ptr) -> long", "std/audio/module.ae", 570 },
+    { "filter", "aether_std_audio__filter", "(ptr, int, int, float, float, float) -> bool", "std/audio/module.ae", 607 },
+    { "tap", "aether_std_audio__tap", "(ptr, int, float, float, float) -> bool", "std/audio/module.ae", 616 },
+    { "tap_filter", "aether_std_audio__tap_filter", "(ptr, int, int, float, float, float) -> bool", "std/audio/module.ae", 622 },
+    { "is_sounding", "aether_std_audio__is_sounding", "(ptr) -> bool", "std/audio/module.ae", 627 },
+    { "group_new", "aether_std_audio__group_new", "() -> (ptr, string)", "std/audio/module.ae", 635 },
+    { "group_free", "aether_std_audio__group_free", "(ptr) -> void", "std/audio/module.ae", 647 },
+    { "group_volume", "aether_std_audio__group_volume", "(ptr, float) -> bool", "std/audio/module.ae", 652 },
+    { "group_filter", "aether_std_audio__group_filter", "(ptr, int, int, float, float, float) -> bool", "std/audio/module.ae", 662 },
+    { "group_get_volume", "aether_std_audio__group_get_volume", "(ptr) -> float", "std/audio/module.ae", 667 },
+    { "set_group", "aether_std_audio__set_group", "(ptr, ptr) -> bool", "std/audio/module.ae", 671 },
+    { "seek_ms", "aether_std_audio__seek_ms", "(ptr, long) -> bool", "std/audio/module.ae", 679 },
+    { "position_ms", "aether_std_audio__position_ms", "(ptr) -> long", "std/audio/module.ae", 687 },
+    { "duration_ms", "aether_std_audio__duration_ms", "(ptr) -> long", "std/audio/module.ae", 692 },
+    { "channels", "aether_std_audio__channels", "(ptr) -> int", "std/audio/module.ae", 698 },
+    { "sample_rate", "aether_std_audio__sample_rate", "(ptr) -> int", "std/audio/module.ae", 699 },
     { "count", "aether_std_audit__count", "() -> int", "std/audit/module.ae", 65 },
     { "entry", "aether_std_audit__entry", "(int) -> (string, string, int)", "std/audit/module.ae", 73 },
     { "clear", "aether_std_audit__clear", "() -> void", "std/audit/module.ae", 84 },
@@ -248984,6 +249073,7 @@ static const struct _AetherLibConst _aether_lib_consts[] = {
     { "FILTER_OFF", "int", "0" },
     { "FILTER_LOW_PASS", "int", "1" },
     { "FILTER_HIGH_SHELF", "int", "2" },
+    { "FILTER_HIGH_PASS", "int", "3" },
     { "MIN_QUALITY", "int", "0" },
     { "MAX_QUALITY", "int", "11" },
     { "DEFAULT_QUALITY", "int", "11" },
@@ -250900,6 +250990,7 @@ static const char* const _aether_lib_src_sigs[] = {
     "(c: ptr) -> long",
     "(sample_rate: int, channels: int, fill: @keep fn, state: ptr) -> ptr!",
     "(src: ptr) -> bool",
+    "(src: ptr) -> ptr!",
     "(src: ptr) -> void",
     "(src: ptr) -> bool",
     "(src: ptr) -> bool",
@@ -250922,6 +251013,7 @@ static const char* const _aether_lib_src_sigs[] = {
     "() -> ptr!",
     "(group: ptr) -> void",
     "(group: ptr, v: float) -> bool",
+    "(group: ptr, stage: int, kind: int, hz: float, q: float, gain_db: float) -> bool",
     "(group: ptr) -> float",
     "(src: ptr, group: ptr) -> bool",
     "(src: ptr, ms: long) -> bool",
@@ -253397,6 +253489,8 @@ static const char* const _aether_lib_fn_modules[] = {
     "std.audio",
     "std.audio",
     "std.audio",
+    "std.audio",
+    "std.audio",
     "std.audit",
     "std.audit",
     "std.audit",
@@ -255793,6 +255887,7 @@ static const char* const _aether_lib_const_modules[] = {
     "std.audio",
     "std.audio",
     "std.audio",
+    "std.audio",
     "std.brotli",
     "std.brotli",
     "std.brotli",
@@ -256523,7 +256618,7 @@ static const char* const _aether_lib_struct_names[] = {
 };
 
 static const struct _AetherLibMeta _aether_lib_meta = {
-    "1.14", "0.1040.0", "build/emitted-c/stdlib.ae", 2465, _aether_lib_fns, 4, _aether_lib_closures, 402, _aether_lib_consts, 147, _aether_lib_structs, _aether_lib_src_sigs, _aether_lib_fn_modules, _aether_lib_const_modules, NULL, _aether_lib_closure_modules, 1, NULL, "aether_std_string_release", "aether_std_outcome",
+    "1.14", "0.1043.0", "build/emitted-c/stdlib.ae", 2467, _aether_lib_fns, 4, _aether_lib_closures, 403, _aether_lib_consts, 147, _aether_lib_structs, _aether_lib_src_sigs, _aether_lib_fn_modules, _aether_lib_const_modules, NULL, _aether_lib_closure_modules, 1, NULL, "aether_std_string_release", "aether_std_outcome",
     1, AETHER_RUNTIME_ABI_ID, "outcome_check,string_release,actors,module_structs,builder_factory,distinct_types"
 #if defined(__ELF__)
     ",own_runtime"
@@ -256532,6 +256627,7 @@ static const struct _AetherLibMeta _aether_lib_meta = {
     , 5, _aether_lib_distinct_names, _aether_lib_distinct_bases, _aether_lib_distinct_modules
     , 0, NULL
     , NULL
+    , 0, NULL, NULL, NULL, NULL
 };
 
 /* Weak: N --emit=lib TUs may be linked into one artifact (#1590).

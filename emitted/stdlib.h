@@ -2,7 +2,9 @@
  * this Aether library: aether_<name> catalog exports. */
 #ifndef AETHER_EMIT_CSRC_H
 #define AETHER_EMIT_CSRC_H
+#include <stddef.h>
 #include <stdint.h>
+typedef struct AetherValue AetherValue;  /* opaque */
 #if defined(__GNUC__) || defined(__clang__)
 typedef float  AeF32x4 __attribute__((vector_size(16)));
 typedef double AeF64x2 __attribute__((vector_size(16)));
@@ -13,9 +15,13 @@ typedef int16_t AeI16x8 __attribute__((vector_size(16)));
     !defined(__clang__) && !defined(__OPTIMIZE__))
 typedef float   AeF32x8 __attribute__((vector_size(32), aligned(16)));
 typedef int32_t AeI32x8 __attribute__((vector_size(32), aligned(16)));
+typedef double  AeF64x4 __attribute__((vector_size(32), aligned(16)));
+typedef int64_t AeI64x4 __attribute__((vector_size(32), aligned(16)));
 #else
 typedef struct { AeF32x4 lo, hi; } AeF32x8;
 typedef struct { AeI32x4 lo, hi; } AeI32x8;
+typedef struct { AeF64x2 lo, hi; } AeF64x4;
+typedef struct { AeI64x2 lo, hi; } AeI64x4;
 #endif
 #endif
 #ifdef __cplusplus
@@ -99,6 +105,9 @@ int64_t aether_std_audio__capture_overruns(AetherValue* c);
  * Aether importer declares (struct layouts are in the catalog's
  * struct records); it is not in this header. */
 int32_t aether_std_audio__is_generator(AetherValue* src);
+/* aether_std_audio__twin passes a struct, closure, tuple or slice by value, which only an
+ * Aether importer declares (struct layouts are in the catalog's
+ * struct records); it is not in this header. */
 void aether_std_audio__unload(AetherValue* src);
 int32_t aether_std_audio__play(AetherValue* src);
 int32_t aether_std_audio__pause(AetherValue* src);
@@ -123,6 +132,7 @@ int32_t aether_std_audio__is_sounding(AetherValue* src);
  * struct records); it is not in this header. */
 void aether_std_audio__group_free(AetherValue* group);
 int32_t aether_std_audio__group_volume(AetherValue* group, double v);
+int32_t aether_std_audio__group_filter(AetherValue* group, int32_t stage, int32_t kind, double hz, double q, double gain_db);
 double aether_std_audio__group_get_volume(AetherValue* group);
 int32_t aether_std_audio__set_group(AetherValue* src, AetherValue* group);
 int32_t aether_std_audio__seek_ms(AetherValue* src, int64_t ms);
