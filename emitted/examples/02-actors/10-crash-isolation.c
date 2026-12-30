@@ -1122,6 +1122,7 @@ int main(int argc, char** argv) {
     #endif
     aether_args_init(argc, argv);
     aether_capsicum_autosandbox();
+    aether_panic_install_signal_handlers();
     int main_exit_ret = 0;
     
     // Initialize Aether runtime with auto-detected optimizations

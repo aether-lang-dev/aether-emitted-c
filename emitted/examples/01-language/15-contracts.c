@@ -857,6 +857,7 @@ int main(int argc, char** argv) {
     #endif
     aether_args_init(argc, argv);
     aether_capsicum_autosandbox();
+    aether_panic_install_signal_handlers();
     
     {
 #line 48 "examples/01-language/15-contracts.ae"

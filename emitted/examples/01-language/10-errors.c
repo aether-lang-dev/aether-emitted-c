@@ -1224,6 +1224,7 @@ int main(int argc, char** argv) {
     #endif
     aether_args_init(argc, argv);
     aether_capsicum_autosandbox();
+    aether_panic_install_signal_handlers();
     
     const char* err = NULL;
     const char* err2 = NULL;

@@ -942,6 +942,7 @@ int main(int argc, char** argv) {
     #endif
     aether_args_init(argc, argv);
     aether_capsicum_autosandbox();
+    aether_panic_install_signal_handlers();
     
 char* _ae_ad_8; int _ae_ad_8_j;     {
 #line 49 "examples/01-language/11-arrays-and-slices.ae"
