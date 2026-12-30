@@ -1235,7 +1235,7 @@ int main(int argc, char** argv) {
     aether_unwind_track_str_place((const void*)&ok, NULL);
     aether_unwind_track_str_place((const void*)&e1, NULL);
     aether_unwind_track_str_place((const void*)&e2, NULL);
-_tuple_int_string _ae_g_oe0; int _ae_oer0; _tuple_int_string _ae_g_oe1; int _ae_oer1;     {
+_tuple_int_string _ae_g_oe0; int _ae_oer0; _tuple_int_string _ae_g_oe1; int _ae_oer1; int _ae_fl0[3];     {
 #line 50 "examples/01-language/10-errors.ae"
         _tuple_int_string _ae_tup1 = parse_port(((const char*)&_ae_slit_ec8f463dd72c8c45));
         int port = _ae_tup1._0;
@@ -1282,7 +1282,7 @@ _aether_interp_print("[%s]\n", (const void*)(e2));
             if (AETHER_SIGSETJMP(_aether_try_1->buf, 1) == 0) {
                 {
 #line 71 "examples/01-language/10-errors.ae"
-printf("%d\n", (int)(average(aether_slice_borrowed(aether_slice_make((void*)((int[]){2, 4, 9}), 3)))));
+printf("%d\n", (int)(average(aether_slice_in_frame(aether_slice_make((void*)(memcpy(_ae_fl0, (int[3]){2, 4, 9}, sizeof(_ae_fl0))), 3)))));
 #line 72 "examples/01-language/10-errors.ae"
 printf("%d\n", (int)(average(aether_slice_make((void*)0, 0))));
 #line 73 "examples/01-language/10-errors.ae"

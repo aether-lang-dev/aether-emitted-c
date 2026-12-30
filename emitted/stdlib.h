@@ -116,6 +116,7 @@ int32_t aether_std_audio__is_playing(AetherValue* src);
 int32_t aether_std_audio__volume(AetherValue* src, double v);
 double aether_std_audio__get_volume(AetherValue* src);
 int32_t aether_std_audio__pan(AetherValue* src, double p);
+int32_t aether_std_audio__pan_ms(AetherValue* src, double p, int64_t ms);
 double aether_std_audio__get_pan(AetherValue* src);
 int32_t aether_std_audio__pitch(AetherValue* src, double ratio);
 double aether_std_audio__get_pitch(AetherValue* src);
@@ -126,6 +127,7 @@ int64_t aether_std_audio__played_frames(AetherValue* src);
 int32_t aether_std_audio__filter(AetherValue* src, int32_t stage, int32_t kind, double hz, double q, double gain_db);
 int32_t aether_std_audio__tap(AetherValue* src, int32_t index, double delay_ms, double gain, double pan);
 int32_t aether_std_audio__tap_filter(AetherValue* src, int32_t index, int32_t kind, double hz, double q, double gain_db);
+int32_t aether_std_audio__tap_diffusion(AetherValue* src, int32_t index, double amount);
 int32_t aether_std_audio__is_sounding(AetherValue* src);
 /* aether_std_audio__group_new passes a struct, closure, tuple or slice by value, which only an
  * Aether importer declares (struct layouts are in the catalog's

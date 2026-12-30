@@ -948,19 +948,19 @@ char* _ae_ad_8; int _ae_ad_8_j;     {
 int a[3] = {1, 2, 3};
         (void)a;
 #line 50 "examples/01-language/11-arrays-and-slices.ae"
-{ int _ae_ad_0 = (int)(bump_copy(a)); const char* _ae_ad_1 = (const char*)(show(aether_slice_borrowed(aether_slice_make((void*)(a), 3)))); _aether_interp_print("%d %s\n", (int)_ae_ad_0, (const void*)(_ae_ad_1)); aether_heap_str_free(_ae_ad_1); };
+{ int _ae_ad_0 = (int)(bump_copy(a)); const char* _ae_ad_1 = (const char*)(show(aether_slice_in_frame(aether_slice_make((void*)(a), 3)))); _aether_interp_print("%d %s\n", (int)_ae_ad_0, (const void*)(_ae_ad_1)); aether_heap_str_free(_ae_ad_1); };
 #line 52 "examples/01-language/11-arrays-and-slices.ae"
 int nums[5] = {10, 20, 30, 40, 50};
         (void)nums;
 #line 53 "examples/01-language/11-arrays-and-slices.ae"
-AetherSlice middle = aether_slice_copy(aether_slice_sub(aether_slice_borrowed(aether_slice_make((void*)(nums), 5)), (int64_t)(1), (int64_t)(4), sizeof(int), "examples/01-language/11-arrays-and-slices.ae", 53));
+AetherSlice middle = aether_slice_copy(aether_slice_sub(aether_slice_in_frame(aether_slice_make((void*)(nums), 5)), (int64_t)(1), (int64_t)(4), sizeof(int), "examples/01-language/11-arrays-and-slices.ae", 53));
         (void)middle;
 #line 54 "examples/01-language/11-arrays-and-slices.ae"
 double_all(middle);
 #line 55 "examples/01-language/11-arrays-and-slices.ae"
-{ const char* _ae_ad_2 = (const char*)(show(middle)); const char* _ae_ad_3 = (const char*)(show(aether_slice_borrowed(aether_slice_make((void*)(nums), 5)))); int _ae_ad_4 = (int)(sum(aether_slice_borrowed(aether_slice_make((void*)(nums), 5)))); _aether_interp_print("%s %s sum=%d\n", (const void*)(_ae_ad_2), (const void*)(_ae_ad_3), (int)_ae_ad_4); aether_heap_str_free(_ae_ad_2); aether_heap_str_free(_ae_ad_3); };
+{ const char* _ae_ad_2 = (const char*)(show(middle)); const char* _ae_ad_3 = (const char*)(show(aether_slice_in_frame(aether_slice_make((void*)(nums), 5)))); int _ae_ad_4 = (int)(sum(aether_slice_in_frame(aether_slice_make((void*)(nums), 5)))); _aether_interp_print("%s %s sum=%d\n", (const void*)(_ae_ad_2), (const void*)(_ae_ad_3), (int)_ae_ad_4); aether_heap_str_free(_ae_ad_2); aether_heap_str_free(_ae_ad_3); };
 #line 56 "examples/01-language/11-arrays-and-slices.ae"
-{ int _ae_ad_5 = (int)((aether_slice_len_int(aether_slice_sub(aether_slice_borrowed(aether_slice_make((void*)(nums), 5)), (int64_t)(0), (int64_t)(2), sizeof(int), "examples/01-language/11-arrays-and-slices.ae", 56)))); int _ae_ad_6 = (int)((aether_slice_len_int(aether_slice_from(aether_slice_borrowed(aether_slice_make((void*)(nums), 5)), (int64_t)(3), sizeof(int), "examples/01-language/11-arrays-and-slices.ae", 56)))); const char* _ae_ad_7 = (const char*)(show(aether_slice_from(aether_slice_borrowed(aether_slice_make((void*)(nums), 5)), (int64_t)(3), sizeof(int), "examples/01-language/11-arrays-and-slices.ae", 56))); _aether_interp_print("%d %d %s\n", (int)_ae_ad_5, (int)_ae_ad_6, (const void*)(_ae_ad_7)); aether_heap_str_free(_ae_ad_7); };
+{ int _ae_ad_5 = (int)((aether_slice_len_int(aether_slice_sub(aether_slice_in_frame(aether_slice_make((void*)(nums), 5)), (int64_t)(0), (int64_t)(2), sizeof(int), "examples/01-language/11-arrays-and-slices.ae", 56)))); int _ae_ad_6 = (int)((aether_slice_len_int(aether_slice_from(aether_slice_in_frame(aether_slice_make((void*)(nums), 5)), (int64_t)(3), sizeof(int), "examples/01-language/11-arrays-and-slices.ae", 56)))); const char* _ae_ad_7 = (const char*)(show(aether_slice_from(aether_slice_in_frame(aether_slice_make((void*)(nums), 5)), (int64_t)(3), sizeof(int), "examples/01-language/11-arrays-and-slices.ae", 56))); _aether_interp_print("%d %d %s\n", (int)_ae_ad_5, (int)_ae_ad_6, (const void*)(_ae_ad_7)); aether_heap_str_free(_ae_ad_7); };
 #line 58 "examples/01-language/11-arrays-and-slices.ae"
 const char* names[3] = {((const char*)&_ae_slit_e70bc0190530e13b), ((const char*)&_ae_slit_32ab7b2977c68a4b), ((const char*)&_ae_slit_5cacf9a9f1a5bdac)};
         (void)names;

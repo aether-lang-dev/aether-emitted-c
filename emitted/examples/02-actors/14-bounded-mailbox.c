@@ -750,17 +750,7 @@ static inline AETHER_MAYBE_UNUSED uint64_t rdtsc() {
     return 0;
 #endif
 }
-#if !AETHER_GCC_COMPAT
 #include <stddef.h>
-static void* _aether_ask_helper(ActorBase* target, void* msg, size_t msg_size, int timeout_ms, size_t field_offset, size_t field_size, void (*release)(void*), void* out, int* status) {
-    void* reply = scheduler_ask_message_status(target, msg, msg_size, timeout_ms, status);
-    if (!reply) return out;
-    memcpy(out, (char*)reply + field_offset, field_size);
-    if (release) { memset((char*)reply + field_offset, 0, field_size); release(reply); }
-    free(reply);
-    return out;
-}
-#endif
 static AETHER_MAYBE_UNUSED void _aether_release_closure_buf(void* p) { if (p) _aether_closure_env_release(((_AeClosure*)p)->env); }
 static AETHER_MAYBE_UNUSED void _aether_release_string_buf(void* p) { if (p && *(const char**)p) aether_heap_str_free(*(const char**)p); }
 #ifdef _WIN32
@@ -975,7 +965,7 @@ aether_state_store32(&self->handled, (AETHER_STATE_LOAD(self->handled) + 1));
 static AETHER_HOT void Ingest_handle_Count(Ingest* self, void* _ae_msg_data) {
     Count* _ae_pattern = (Count*)_ae_msg_data; (void)_ae_pattern;
 #line 46 "examples/02-actors/14-bounded-mailbox.ae"
-    { int _ae_reply_val = (int)(AETHER_STATE_LOAD(self->handled)); scheduler_reply((ActorBase*)self, &_ae_reply_val, sizeof(_ae_reply_val)); }
+    { int _ae_reply_val = (int)(AETHER_STATE_LOAD(self->handled)); scheduler_reply_value((ActorBase*)self, &_ae_reply_val, sizeof(_ae_reply_val), NULL, AETHER_REPLY_NUMBER(int), 0); }
 }
 
 typedef void (*Ingest_MessageHandler)(Ingest*, void*);
@@ -1185,9 +1175,9 @@ scheduler_wait();
 #line 55 "examples/02-actors/14-bounded-mailbox.ae"
 int after_burst = 
 #if AETHER_GCC_COMPAT
-({ void* _ae_ask_to = (void*)(ingest); Count _ae_msg = { ._message_id = 3 }; void* _ae_ask_r = scheduler_ask_message_status((ActorBase*)_aether_send_target(_ae_ask_to, "null_actor_ask: ask to a null actor reference at " "examples/02-actors/14-bounded-mailbox.ae" ":55:23"), &_ae_msg, sizeof(Count), 5000, NULL); int _ae_ask_val = _ae_ask_r ? *(int*)_ae_ask_r : (int){0}; free(_ae_ask_r); _ae_ask_val; })
+({ void* _ae_ask_to = (void*)(ingest); Count _ae_msg = { ._message_id = 3 }; int _ae_ask_val = {0}; (void)scheduler_ask_value((ActorBase*)_aether_send_target(_ae_ask_to, "null_actor_ask: ask to a null actor reference at " "examples/02-actors/14-bounded-mailbox.ae" ":55:23"), &_ae_msg, sizeof(Count), 5000, NULL, AETHER_REPLY_NUMBER(int), (void*)&_ae_ask_val, sizeof(_ae_ask_val)); _ae_ask_val; })
 #else
-_AE_SEQ_OPEN _AE_SEQ_LET(_ae_at0) (void*)(ingest) _AE_SEQ_NEXT (*(int*)_aether_ask_helper((ActorBase*)_aether_send_target(_ae_at0, "null_actor_ask: ask to a null actor reference at " "examples/02-actors/14-bounded-mailbox.ae" ":55:23"), &(Count){ ._message_id = 3 }, sizeof(Count), 5000, 0, sizeof(int), NULL, (void*)&(int){0}, NULL)) _AE_SEQ_CLOSE
+_AE_SEQ_OPEN _AE_SEQ_LET(_ae_at0) (void*)(ingest) _AE_SEQ_NEXT (*(int*)scheduler_ask_value((ActorBase*)_aether_send_target(_ae_at0, "null_actor_ask: ask to a null actor reference at " "examples/02-actors/14-bounded-mailbox.ae" ":55:23"), &(Count){ ._message_id = 3 }, sizeof(Count), 5000, NULL, AETHER_REPLY_NUMBER(int), (void*)&(int){0}, sizeof(int))) _AE_SEQ_CLOSE
 #endif
 ;
 _aether_interp_print("handled: %d\n", (int)after_burst);
@@ -1199,9 +1189,9 @@ scheduler_wait();
 #line 62 "examples/02-actors/14-bounded-mailbox.ae"
 int after_flood = 
 #if AETHER_GCC_COMPAT
-({ void* _ae_ask_to = (void*)(ingest); Count _ae_msg = { ._message_id = 3 }; void* _ae_ask_r = scheduler_ask_message_status((ActorBase*)_aether_send_target(_ae_ask_to, "null_actor_ask: ask to a null actor reference at " "examples/02-actors/14-bounded-mailbox.ae" ":62:23"), &_ae_msg, sizeof(Count), 5000, NULL); int _ae_ask_val = _ae_ask_r ? *(int*)_ae_ask_r : (int){0}; free(_ae_ask_r); _ae_ask_val; })
+({ void* _ae_ask_to = (void*)(ingest); Count _ae_msg = { ._message_id = 3 }; int _ae_ask_val = {0}; (void)scheduler_ask_value((ActorBase*)_aether_send_target(_ae_ask_to, "null_actor_ask: ask to a null actor reference at " "examples/02-actors/14-bounded-mailbox.ae" ":62:23"), &_ae_msg, sizeof(Count), 5000, NULL, AETHER_REPLY_NUMBER(int), (void*)&_ae_ask_val, sizeof(_ae_ask_val)); _ae_ask_val; })
 #else
-_AE_SEQ_OPEN _AE_SEQ_LET(_ae_at1) (void*)(ingest) _AE_SEQ_NEXT (*(int*)_aether_ask_helper((ActorBase*)_aether_send_target(_ae_at1, "null_actor_ask: ask to a null actor reference at " "examples/02-actors/14-bounded-mailbox.ae" ":62:23"), &(Count){ ._message_id = 3 }, sizeof(Count), 5000, 0, sizeof(int), NULL, (void*)&(int){0}, NULL)) _AE_SEQ_CLOSE
+_AE_SEQ_OPEN _AE_SEQ_LET(_ae_at1) (void*)(ingest) _AE_SEQ_NEXT (*(int*)scheduler_ask_value((ActorBase*)_aether_send_target(_ae_at1, "null_actor_ask: ask to a null actor reference at " "examples/02-actors/14-bounded-mailbox.ae" ":62:23"), &(Count){ ._message_id = 3 }, sizeof(Count), 5000, NULL, AETHER_REPLY_NUMBER(int), (void*)&(int){0}, sizeof(int))) _AE_SEQ_CLOSE
 #endif
 ;
 #line 63 "examples/02-actors/14-bounded-mailbox.ae"

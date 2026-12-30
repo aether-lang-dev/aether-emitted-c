@@ -750,17 +750,7 @@ static inline AETHER_MAYBE_UNUSED uint64_t rdtsc() {
     return 0;
 #endif
 }
-#if !AETHER_GCC_COMPAT
 #include <stddef.h>
-static void* _aether_ask_helper(ActorBase* target, void* msg, size_t msg_size, int timeout_ms, size_t field_offset, size_t field_size, void (*release)(void*), void* out, int* status) {
-    void* reply = scheduler_ask_message_status(target, msg, msg_size, timeout_ms, status);
-    if (!reply) return out;
-    memcpy(out, (char*)reply + field_offset, field_size);
-    if (release) { memset((char*)reply + field_offset, 0, field_size); release(reply); }
-    free(reply);
-    return out;
-}
-#endif
 static AETHER_MAYBE_UNUSED void _aether_release_closure_buf(void* p) { if (p) _aether_closure_env_release(((_AeClosure*)p)->env); }
 static AETHER_MAYBE_UNUSED void _aether_release_string_buf(void* p) { if (p && *(const char**)p) aether_heap_str_free(*(const char**)p); }
 #ifdef _WIN32

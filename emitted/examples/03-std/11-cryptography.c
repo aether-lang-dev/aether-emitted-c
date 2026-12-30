@@ -5208,7 +5208,7 @@ static AETHER_MAYBE_UNUSED void ecc_ed_mul_ct(ecc_EdCurve* c, ecc_Pt* r, ecc_Pt*
 ecc_Pt tbl[16] = {0};
     (void)tbl;
 #line 1592 "std/cryptography/ecc/module.ae"
-ecc_ed_table(c, aether_slice_borrowed(aether_slice_make((void*)(tbl), 16)), p);
+ecc_ed_table(c, aether_slice_in_frame(aether_slice_make((void*)(tbl), 16)), p);
 #line 1593 "std/cryptography/ecc/module.ae"
 ecc_Pt acc = (ecc_Pt){_AE_ZERO_INIT};
 #line 1594 "std/cryptography/ecc/module.ae"
@@ -5277,9 +5277,9 @@ ecc_Pt t1[16] = {0};
 ecc_Pt t2[16] = {0};
     (void)t2;
 #line 1625 "std/cryptography/ecc/module.ae"
-ecc_ed_table(c, aether_slice_borrowed(aether_slice_make((void*)(t1), 16)), p1);
+ecc_ed_table(c, aether_slice_in_frame(aether_slice_make((void*)(t1), 16)), p1);
 #line 1626 "std/cryptography/ecc/module.ae"
-ecc_ed_table(c, aether_slice_borrowed(aether_slice_make((void*)(t2), 16)), p2);
+ecc_ed_table(c, aether_slice_in_frame(aether_slice_make((void*)(t2), 16)), p2);
 #line 1627 "std/cryptography/ecc/module.ae"
 ecc_Pt acc = (ecc_Pt){_AE_ZERO_INIT};
 #line 1628 "std/cryptography/ecc/module.ae"

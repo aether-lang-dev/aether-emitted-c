@@ -6,14 +6,14 @@
 #ifndef AETHER_VERSION_H
 #define AETHER_VERSION_H
 
-#define AETHER_VERSION       "0.1049.0"
+#define AETHER_VERSION       "0.1051.0"
 #define AETHER_VERSION_MAJOR 0
-#define AETHER_VERSION_MINOR 1049
+#define AETHER_VERSION_MINOR 1051
 #define AETHER_VERSION_PATCH 0
 /* MAJOR*1000000 + MINOR*1000 + PATCH — monotonic, for #if gating:
  *   #if AETHER_VERSION_NUM < 390000
  *   #  error "requires Aether >= 0.390"
  *   #endif */
-#define AETHER_VERSION_NUM   1049000
+#define AETHER_VERSION_NUM   1051000
 
 #endif /* AETHER_VERSION_H */

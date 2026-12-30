@@ -1039,9 +1039,9 @@ ae_opt_int _ae_nc0; ae_opt_int _ae_nc1; char* _ae_ad_0; int _ae_ad_0_j; char* _a
 const char* names[3] = {((const char*)&_ae_slit_e70bc0190530e13b), ((const char*)&_ae_slit_32ab7b2977c68a4b), ((const char*)&_ae_slit_5cacf9a9f1a5bdac)};
         (void)names;
 #line 47 "examples/01-language/09-optionals.ae"
-        ae_opt_int found = find_index(aether_slice_borrowed(aether_slice_make((void*)(names), 3)), ((const char*)&_ae_slit_32ab7b2977c68a4b));
+        ae_opt_int found = find_index(aether_slice_in_frame(aether_slice_make((void*)(names), 3)), ((const char*)&_ae_slit_32ab7b2977c68a4b));
 #line 48 "examples/01-language/09-optionals.ae"
-        ae_opt_int missing = find_index(aether_slice_borrowed(aether_slice_make((void*)(names), 3)), ((const char*)&_ae_slit_3dc95919365b2a69));
+        ae_opt_int missing = find_index(aether_slice_in_frame(aether_slice_make((void*)(names), 3)), ((const char*)&_ae_slit_3dc95919365b2a69));
 #line 49 "examples/01-language/09-optionals.ae"
 _aether_interp_print("%d %d\n", (int)(_ae_nc0 = found, _ae_nc0.has ? _ae_nc0.val : ((-(1)))), (int)(_ae_nc1 = missing, _ae_nc1.has ? _ae_nc1.val : ((-(1)))));
 #line 51 "examples/01-language/09-optionals.ae"

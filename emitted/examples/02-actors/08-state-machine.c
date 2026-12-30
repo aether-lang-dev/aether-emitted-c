@@ -750,17 +750,7 @@ static inline AETHER_MAYBE_UNUSED uint64_t rdtsc() {
     return 0;
 #endif
 }
-#if !AETHER_GCC_COMPAT
 #include <stddef.h>
-static void* _aether_ask_helper(ActorBase* target, void* msg, size_t msg_size, int timeout_ms, size_t field_offset, size_t field_size, void (*release)(void*), void* out, int* status) {
-    void* reply = scheduler_ask_message_status(target, msg, msg_size, timeout_ms, status);
-    if (!reply) return out;
-    memcpy(out, (char*)reply + field_offset, field_size);
-    if (release) { memset((char*)reply + field_offset, 0, field_size); release(reply); }
-    free(reply);
-    return out;
-}
-#endif
 static AETHER_MAYBE_UNUSED void _aether_release_closure_buf(void* p) { if (p) _aether_closure_env_release(((_AeClosure*)p)->env); }
 static AETHER_MAYBE_UNUSED void _aether_release_string_buf(void* p) { if (p && *(const char**)p) aether_heap_str_free(*(const char**)p); }
 #ifdef _WIN32
@@ -973,7 +963,7 @@ self->door = to.val;
         }
     }
 #line 72 "examples/02-actors/08-state-machine.ae"
-    { const char* _ae_reply_val = answer; _ae_reply_val = _aether_msg_str(_ae_reply_val, 0); scheduler_reply_owned((ActorBase*)self, &_ae_reply_val, sizeof(const char*), _aether_release_string_buf); }
+    { const char* _ae_reply_val = answer; _ae_reply_val = _aether_msg_str(_ae_reply_val, 0); scheduler_reply_value((ActorBase*)self, &_ae_reply_val, sizeof(const char*), _aether_release_string_buf, 0x97c16539u, 0); }
     /* deferred */ aether_unwind_forget((const void*)&answer); aether_heap_str_free(answer); answer = NULL;
 }
 
@@ -1116,9 +1106,9 @@ int i = 0;
 #line 81 "examples/02-actors/08-state-machine.ae"
 (_ae_ad_5 = (char*)(
 #if AETHER_GCC_COMPAT
-({ void* _ae_ask_to = (void*)(d); Press _ae_msg = { ._message_id = 0, .event = events[i] }; void* _ae_ask_r = scheduler_ask_message_status((ActorBase*)_aether_send_target(_ae_ask_to, "null_actor_ask: ask to a null actor reference at " "examples/02-actors/08-state-machine.ae" ":81:17"), &_ae_msg, sizeof(Press), 5000, NULL); const char* _ae_ask_val = _ae_ask_r ? *(const char**)_ae_ask_r : (const char*){0}; free(_ae_ask_r); _ae_ask_val; })
+({ void* _ae_ask_to = (void*)(d); Press _ae_msg = { ._message_id = 0, .event = events[i] }; const char* _ae_ask_val = {0}; (void)scheduler_ask_value((ActorBase*)_aether_send_target(_ae_ask_to, "null_actor_ask: ask to a null actor reference at " "examples/02-actors/08-state-machine.ae" ":81:17"), &_ae_msg, sizeof(Press), 5000, NULL, 0x97c16539u, (void*)&_ae_ask_val, sizeof(_ae_ask_val)); _ae_ask_val; })
 #else
-_AE_SEQ_OPEN _AE_SEQ_LET(_ae_at4) (void*)(d) _AE_SEQ_NEXT (*(const char**)_aether_ask_helper((ActorBase*)_aether_send_target(_ae_at4, "null_actor_ask: ask to a null actor reference at " "examples/02-actors/08-state-machine.ae" ":81:17"), &(Press){ ._message_id = 0, .event = events[i] }, sizeof(Press), 5000, 0, sizeof(const char*), NULL, (void*)&(const char*){0}, NULL)) _AE_SEQ_CLOSE
+_AE_SEQ_OPEN _AE_SEQ_LET(_ae_at4) (void*)(d) _AE_SEQ_NEXT (*(const char**)scheduler_ask_value((ActorBase*)_aether_send_target(_ae_at4, "null_actor_ask: ask to a null actor reference at " "examples/02-actors/08-state-machine.ae" ":81:17"), &(Press){ ._message_id = 0, .event = events[i] }, sizeof(Press), 5000, NULL, 0x97c16539u, (void*)&(const char*){0}, sizeof(const char*))) _AE_SEQ_CLOSE
 #endif
 ), _ae_ad_5_j = aether_unwind_track_str_place((const void*)&_ae_ad_5, NULL), _aether_println_str(_ae_ad_5), aether_unwind_forget_tok(_ae_ad_5_j, (const void*)&_ae_ad_5), aether_heap_str_free(_ae_ad_5));
                 }

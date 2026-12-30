@@ -750,17 +750,7 @@ static inline AETHER_MAYBE_UNUSED uint64_t rdtsc() {
     return 0;
 #endif
 }
-#if !AETHER_GCC_COMPAT
 #include <stddef.h>
-static void* _aether_ask_helper(ActorBase* target, void* msg, size_t msg_size, int timeout_ms, size_t field_offset, size_t field_size, void (*release)(void*), void* out, int* status) {
-    void* reply = scheduler_ask_message_status(target, msg, msg_size, timeout_ms, status);
-    if (!reply) return out;
-    memcpy(out, (char*)reply + field_offset, field_size);
-    if (release) { memset((char*)reply + field_offset, 0, field_size); release(reply); }
-    free(reply);
-    return out;
-}
-#endif
 static AETHER_MAYBE_UNUSED void _aether_release_closure_buf(void* p) { if (p) _aether_closure_env_release(((_AeClosure*)p)->env); }
 static AETHER_MAYBE_UNUSED void _aether_release_string_buf(void* p) { if (p && *(const char**)p) aether_heap_str_free(*(const char**)p); }
 #ifdef _WIN32
@@ -976,7 +966,7 @@ static AETHER_HOT void Member_handle_Line(Member* self, void* _ae_msg_data) {
 static AETHER_HOT void Member_handle_Transcript(Member* self, void* _ae_msg_data) {
     Transcript* _ae_pattern = (Transcript*)_ae_msg_data; (void)_ae_pattern;
 #line 47 "examples/07-applications/02-chat-room.ae"
-    { const char* _ae_reply_val = self->heard; _ae_reply_val = _aether_msg_str(_ae_reply_val, 0); scheduler_reply_owned((ActorBase*)self, &_ae_reply_val, sizeof(const char*), _aether_release_string_buf); }
+    { const char* _ae_reply_val = self->heard; _ae_reply_val = _aether_msg_str(_ae_reply_val, 0); scheduler_reply_value((ActorBase*)self, &_ae_reply_val, sizeof(const char*), _aether_release_string_buf, 0x97c16539u, 0); }
 }
 
 typedef void (*Member_MessageHandler)(Member*, void*);
@@ -1438,9 +1428,9 @@ int i = 0;
 #line 118 "examples/07-applications/02-chat-room.ae"
 { const char* _ae_new = (const char*)(
 #if AETHER_GCC_COMPAT
-({ void* _ae_ask_to = (void*)(people[i]); Transcript _ae_msg = { ._message_id = 4 }; void* _ae_ask_r = scheduler_ask_message_status((ActorBase*)_aether_send_target(_ae_ask_to, "null_actor_ask: ask to a null actor reference at " "examples/07-applications/02-chat-room.ae" ":118:22"), &_ae_msg, sizeof(Transcript), 5000, NULL); const char* _ae_ask_val = _ae_ask_r ? *(const char**)_ae_ask_r : (const char*){0}; free(_ae_ask_r); _ae_ask_val; })
+({ void* _ae_ask_to = (void*)(people[i]); Transcript _ae_msg = { ._message_id = 4 }; const char* _ae_ask_val = {0}; (void)scheduler_ask_value((ActorBase*)_aether_send_target(_ae_ask_to, "null_actor_ask: ask to a null actor reference at " "examples/07-applications/02-chat-room.ae" ":118:22"), &_ae_msg, sizeof(Transcript), 5000, NULL, 0x97c16539u, (void*)&_ae_ask_val, sizeof(_ae_ask_val)); _ae_ask_val; })
 #else
-_AE_SEQ_OPEN _AE_SEQ_LET(_ae_at0) (void*)(people[i]) _AE_SEQ_NEXT (*(const char**)_aether_ask_helper((ActorBase*)_aether_send_target(_ae_at0, "null_actor_ask: ask to a null actor reference at " "examples/07-applications/02-chat-room.ae" ":118:22"), &(Transcript){ ._message_id = 4 }, sizeof(Transcript), 5000, 0, sizeof(const char*), NULL, (void*)&(const char*){0}, NULL)) _AE_SEQ_CLOSE
+_AE_SEQ_OPEN _AE_SEQ_LET(_ae_at0) (void*)(people[i]) _AE_SEQ_NEXT (*(const char**)scheduler_ask_value((ActorBase*)_aether_send_target(_ae_at0, "null_actor_ask: ask to a null actor reference at " "examples/07-applications/02-chat-room.ae" ":118:22"), &(Transcript){ ._message_id = 4 }, sizeof(Transcript), 5000, NULL, 0x97c16539u, (void*)&(const char*){0}, sizeof(const char*))) _AE_SEQ_CLOSE
 #endif
 ); const char* _ae_tmp_old = text; text = _ae_new; aether_heap_str_free(_ae_tmp_old); }
 #line 119 "examples/07-applications/02-chat-room.ae"

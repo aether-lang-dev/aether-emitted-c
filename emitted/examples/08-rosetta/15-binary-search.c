@@ -808,7 +808,7 @@ int64_t _fi_i_0 = 0;
                     {
 int value = _fi_xs_0[aether_array_index((int64_t)(_fi_i_0), 5, "examples/08-rosetta/15-binary-search.ae", 26)];
                         {
-                            ae_opt_int _ae_om0 = search(aether_slice_borrowed(aether_slice_make((void*)(xs), 10)), value, 0, ((10) - 1));
+                            ae_opt_int _ae_om0 = search(aether_slice_in_frame(aether_slice_make((void*)(xs), 10)), value, 0, ((10) - 1));
                             if (!_ae_om0.has) {
                                 (void)(_aether_interp_print("%d is not in the array\n", (int)value));
                             } else {

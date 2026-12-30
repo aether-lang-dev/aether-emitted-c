@@ -905,11 +905,11 @@ int main(int argc, char** argv) {
 int xs[9] = {65, 2, (-(31)), 0, 99, 2, 83, 782, 1};
         (void)xs;
 #line 46 "examples/08-rosetta/14-quicksort.ae"
-{ const char* _ae_ad_2 = (const char*)(show__aether_body(aether_slice_borrowed(aether_slice_make((void*)(xs), 9)))); _aether_interp_print("before: %s\n", (const void*)(_ae_ad_2)); aether_heap_str_free(_ae_ad_2); };
+{ const char* _ae_ad_2 = (const char*)(show__aether_body(aether_slice_in_frame(aether_slice_make((void*)(xs), 9)))); _aether_interp_print("before: %s\n", (const void*)(_ae_ad_2)); aether_heap_str_free(_ae_ad_2); };
 #line 47 "examples/08-rosetta/14-quicksort.ae"
-quicksort__aether_body(aether_slice_borrowed(aether_slice_make((void*)(xs), 9)));
+quicksort__aether_body(aether_slice_in_frame(aether_slice_make((void*)(xs), 9)));
 #line 48 "examples/08-rosetta/14-quicksort.ae"
-{ const char* _ae_ad_3 = (const char*)(show__aether_body(aether_slice_borrowed(aether_slice_make((void*)(xs), 9)))); _aether_interp_print("after:  %s\n", (const void*)(_ae_ad_3)); aether_heap_str_free(_ae_ad_3); };
+{ const char* _ae_ad_3 = (const char*)(show__aether_body(aether_slice_in_frame(aether_slice_make((void*)(xs), 9)))); _aether_interp_print("after:  %s\n", (const void*)(_ae_ad_3)); aether_heap_str_free(_ae_ad_3); };
     }
     return aether_main_status(0);
 }

@@ -752,17 +752,7 @@ static inline AETHER_MAYBE_UNUSED uint64_t rdtsc() {
     return 0;
 #endif
 }
-#if !AETHER_GCC_COMPAT
 #include <stddef.h>
-static void* _aether_ask_helper(ActorBase* target, void* msg, size_t msg_size, int timeout_ms, size_t field_offset, size_t field_size, void (*release)(void*), void* out, int* status) {
-    void* reply = scheduler_ask_message_status(target, msg, msg_size, timeout_ms, status);
-    if (!reply) return out;
-    memcpy(out, (char*)reply + field_offset, field_size);
-    if (release) { memset((char*)reply + field_offset, 0, field_size); release(reply); }
-    free(reply);
-    return out;
-}
-#endif
 static AETHER_MAYBE_UNUSED void _aether_release_closure_buf(void* p) { if (p) _aether_closure_env_release(((_AeClosure*)p)->env); }
 static AETHER_MAYBE_UNUSED void _aether_release_string_buf(void* p) { if (p && *(const char**)p) aether_heap_str_free(*(const char**)p); }
 #ifdef _WIN32
@@ -1302,7 +1292,7 @@ static AETHER_HOT void Shard_handle_Get(Shard* self, void* _ae_msg_data) {
     { const char* _ae_tmp_old = v; v = _ae_tup0._0; aether_heap_str_free(_ae_tmp_old); }
     if (_ae_tup0._1) aether_heap_str_free(_ae_tup0._1);
 #line 51 "examples/02-actors/16-sharded-map.ae"
-    { Found _ae_reply = { ._message_id = 3, .value = v }; _ae_reply.value = _aether_msg_str(_ae_reply.value, 0); scheduler_reply_owned((ActorBase*)self, &_ae_reply, sizeof(Found), (void (*)(void*))_aether_msg_release_Found); }
+    { Found _ae_reply = { ._message_id = 3, .value = v }; _ae_reply.value = _aether_msg_str(_ae_reply.value, 0); scheduler_reply_value((ActorBase*)self, &_ae_reply, sizeof(Found), (void (*)(void*))_aether_msg_release_Found, 0x97c16539u, offsetof(Found, value)); }
     /* deferred */ aether_unwind_forget((const void*)&v); aether_heap_str_free(v); v = NULL;
 }
 
@@ -1592,9 +1582,9 @@ int s = (_ae_ad_1 = (char*)aether_uniform_heap_str((const char*)(keys[i]), 0), _
 #line 81 "examples/02-actors/16-sharded-map.ae"
 { const char* _ae_ad_2 = (const char*)aether_uniform_heap_str((const char*)(keys[i]), 0); int _ae_ad_3 = (int)(s); const char* _ae_ad_4 = (const char*)(
 #if AETHER_GCC_COMPAT
-({ void* _ae_ask_to = (void*)(shards[aether_array_index((int64_t)(s), 4, "examples/02-actors/16-sharded-map.ae", 81)]); Get _ae_msg = { ._message_id = 1, .key = keys[i] }; _ae_msg.key = _aether_msg_str(_ae_msg.key, 0); if (!_ae_ask_to) (void)(_aether_msg_release_Get(&_ae_msg)); void* _ae_ask_r = scheduler_ask_message_status((ActorBase*)_aether_send_target(_ae_ask_to, "null_actor_ask: ask to a null actor reference at " "examples/02-actors/16-sharded-map.ae" ":81:52"), &_ae_msg, sizeof(Get), 5000, NULL); const char* _ae_ask_val = _ae_ask_r ? ((Found*)_ae_ask_r)->value : (const char*){0}; if (_ae_ask_r) { ((Found*)_ae_ask_r)->value = (const char*){0}; _aether_msg_release_Found((Found*)_ae_ask_r); } free(_ae_ask_r); _ae_ask_val; })
+({ void* _ae_ask_to = (void*)(shards[aether_array_index((int64_t)(s), 4, "examples/02-actors/16-sharded-map.ae", 81)]); Get _ae_msg = { ._message_id = 1, .key = keys[i] }; _ae_msg.key = _aether_msg_str(_ae_msg.key, 0); if (!_ae_ask_to) (void)(_aether_msg_release_Get(&_ae_msg)); const char* _ae_ask_val = {0}; (void)scheduler_ask_value((ActorBase*)_aether_send_target(_ae_ask_to, "null_actor_ask: ask to a null actor reference at " "examples/02-actors/16-sharded-map.ae" ":81:52"), &_ae_msg, sizeof(Get), 5000, NULL, 0x97c16539u, (void*)&_ae_ask_val, sizeof(_ae_ask_val)); _ae_ask_val; })
 #else
-_AE_SEQ_OPEN _AE_SEQ_LET(_ae_at5) (void*)(shards[aether_array_index((int64_t)(s), 4, "examples/02-actors/16-sharded-map.ae", 81)]) _AE_SEQ_NEXT _AE_SEQ_LET(_ae_am6) (Get){ ._message_id = 1, .key = _aether_msg_str(keys[i], 0) } _AE_SEQ_NEXT (_ae_at5 ? (void)0 : (void)(_aether_msg_release_Get(&_ae_am6))) _AE_SEQ_NEXT (*(const char**)_aether_ask_helper((ActorBase*)_aether_send_target(_ae_at5, "null_actor_ask: ask to a null actor reference at " "examples/02-actors/16-sharded-map.ae" ":81:52"), &_ae_am6, sizeof(Get), 5000, offsetof(Found, value), sizeof(const char*), (void (*)(void*))_aether_msg_release_Found, (void*)&(const char*){0}, NULL)) _AE_SEQ_CLOSE
+_AE_SEQ_OPEN _AE_SEQ_LET(_ae_at5) (void*)(shards[aether_array_index((int64_t)(s), 4, "examples/02-actors/16-sharded-map.ae", 81)]) _AE_SEQ_NEXT _AE_SEQ_LET(_ae_am6) (Get){ ._message_id = 1, .key = _aether_msg_str(keys[i], 0) } _AE_SEQ_NEXT (_ae_at5 ? (void)0 : (void)(_aether_msg_release_Get(&_ae_am6))) _AE_SEQ_NEXT (*(const char**)scheduler_ask_value((ActorBase*)_aether_send_target(_ae_at5, "null_actor_ask: ask to a null actor reference at " "examples/02-actors/16-sharded-map.ae" ":81:52"), &_ae_am6, sizeof(Get), 5000, NULL, 0x97c16539u, (void*)&(const char*){0}, sizeof(const char*))) _AE_SEQ_CLOSE
 #endif
 ); _aether_interp_print("%s -> shard %d: %s\n", (const void*)(_ae_ad_2), (int)_ae_ad_3, (const void*)(_ae_ad_4)); aether_heap_str_free(_ae_ad_2); aether_heap_str_free(_ae_ad_4); };
                 }
@@ -1607,9 +1597,9 @@ _AE_SEQ_OPEN _AE_SEQ_LET(_ae_at5) (void*)(shards[aether_array_index((int64_t)(s)
 #line 86 "examples/02-actors/16-sharded-map.ae"
 { const char* _ae_ad_5 = (const char*)(gone); const char* _ae_ad_6 = (const char*)(
 #if AETHER_GCC_COMPAT
-({ void* _ae_ask_to = (void*)(shards[aether_array_index((int64_t)(shard_of(gone)), 4, "examples/02-actors/16-sharded-map.ae", 86)]); Get _ae_msg = { ._message_id = 1, .key = gone }; _ae_msg.key = _aether_msg_str(_ae_msg.key, 0); if (!_ae_ask_to) (void)(_aether_msg_release_Get(&_ae_msg)); void* _ae_ask_r = scheduler_ask_message_status((ActorBase*)_aether_send_target(_ae_ask_to, "null_actor_ask: ask to a null actor reference at " "examples/02-actors/16-sharded-map.ae" ":86:45"), &_ae_msg, sizeof(Get), 5000, NULL); const char* _ae_ask_val = _ae_ask_r ? ((Found*)_ae_ask_r)->value : (const char*){0}; if (_ae_ask_r) { ((Found*)_ae_ask_r)->value = (const char*){0}; _aether_msg_release_Found((Found*)_ae_ask_r); } free(_ae_ask_r); _ae_ask_val; })
+({ void* _ae_ask_to = (void*)(shards[aether_array_index((int64_t)(shard_of(gone)), 4, "examples/02-actors/16-sharded-map.ae", 86)]); Get _ae_msg = { ._message_id = 1, .key = gone }; _ae_msg.key = _aether_msg_str(_ae_msg.key, 0); if (!_ae_ask_to) (void)(_aether_msg_release_Get(&_ae_msg)); const char* _ae_ask_val = {0}; (void)scheduler_ask_value((ActorBase*)_aether_send_target(_ae_ask_to, "null_actor_ask: ask to a null actor reference at " "examples/02-actors/16-sharded-map.ae" ":86:45"), &_ae_msg, sizeof(Get), 5000, NULL, 0x97c16539u, (void*)&_ae_ask_val, sizeof(_ae_ask_val)); _ae_ask_val; })
 #else
-_AE_SEQ_OPEN _AE_SEQ_LET(_ae_at7) (void*)(shards[aether_array_index((int64_t)(shard_of(gone)), 4, "examples/02-actors/16-sharded-map.ae", 86)]) _AE_SEQ_NEXT _AE_SEQ_LET(_ae_am8) (Get){ ._message_id = 1, .key = _aether_msg_str(gone, 0) } _AE_SEQ_NEXT (_ae_at7 ? (void)0 : (void)(_aether_msg_release_Get(&_ae_am8))) _AE_SEQ_NEXT (*(const char**)_aether_ask_helper((ActorBase*)_aether_send_target(_ae_at7, "null_actor_ask: ask to a null actor reference at " "examples/02-actors/16-sharded-map.ae" ":86:45"), &_ae_am8, sizeof(Get), 5000, offsetof(Found, value), sizeof(const char*), (void (*)(void*))_aether_msg_release_Found, (void*)&(const char*){0}, NULL)) _AE_SEQ_CLOSE
+_AE_SEQ_OPEN _AE_SEQ_LET(_ae_at7) (void*)(shards[aether_array_index((int64_t)(shard_of(gone)), 4, "examples/02-actors/16-sharded-map.ae", 86)]) _AE_SEQ_NEXT _AE_SEQ_LET(_ae_am8) (Get){ ._message_id = 1, .key = _aether_msg_str(gone, 0) } _AE_SEQ_NEXT (_ae_at7 ? (void)0 : (void)(_aether_msg_release_Get(&_ae_am8))) _AE_SEQ_NEXT (*(const char**)scheduler_ask_value((ActorBase*)_aether_send_target(_ae_at7, "null_actor_ask: ask to a null actor reference at " "examples/02-actors/16-sharded-map.ae" ":86:45"), &_ae_am8, sizeof(Get), 5000, NULL, 0x97c16539u, (void*)&(const char*){0}, sizeof(const char*))) _AE_SEQ_CLOSE
 #endif
 ); _aether_interp_print("%s after remove: [%s]\n", (const void*)(_ae_ad_5), (const void*)(_ae_ad_6)); aether_heap_str_free(_ae_ad_6); };
 #line 88 "examples/02-actors/16-sharded-map.ae"

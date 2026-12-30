@@ -752,17 +752,7 @@ static inline AETHER_MAYBE_UNUSED uint64_t rdtsc() {
     return 0;
 #endif
 }
-#if !AETHER_GCC_COMPAT
 #include <stddef.h>
-static void* _aether_ask_helper(ActorBase* target, void* msg, size_t msg_size, int timeout_ms, size_t field_offset, size_t field_size, void (*release)(void*), void* out, int* status) {
-    void* reply = scheduler_ask_message_status(target, msg, msg_size, timeout_ms, status);
-    if (!reply) return out;
-    memcpy(out, (char*)reply + field_offset, field_size);
-    if (release) { memset((char*)reply + field_offset, 0, field_size); release(reply); }
-    free(reply);
-    return out;
-}
-#endif
 static AETHER_MAYBE_UNUSED void _aether_release_closure_buf(void* p) { if (p) _aether_closure_env_release(((_AeClosure*)p)->env); }
 static AETHER_MAYBE_UNUSED void _aether_release_string_buf(void* p) { if (p && *(const char**)p) aether_heap_str_free(*(const char**)p); }
 #ifdef _WIN32
@@ -1584,11 +1574,11 @@ static const char* const _aether_trace_msg_names[3] = {
     
     const char* text = NULL;
     aether_unwind_track_str_place((const void*)&text, NULL);
-    {
+AetherSlice _ae_lit0 = {0}; int _ae_lit0_j = 0;     {
 #line 54 "examples/02-actors/05-messages.ae"
 Worker* w = spawn_Worker(-1);
 #line 55 "examples/02-actors/05-messages.ae"
-{ void* _ae_to = (void*)(w); static const char* _aether_arr_0[] = {((const char*)&_ae_slit_773f8ff41762cdee), ((const char*)&_ae_slit_e095993c9f953ee9), ((const char*)&_ae_slit_0f81055bc74e8d8b)}; static int _aether_arr_1[] = {512, 2048, 128}; Batch _ae_msg = { ._message_id = 0, .source = ((const char*)&_ae_slit_3d0bdc0c2139b84f), .lines = aether_slice_borrowed(aether_slice_make(_aether_arr_0, 3)), .sizes = aether_slice_borrowed(aether_slice_make(_aether_arr_1, 3)) }; _ae_msg.source = _aether_msg_str(_ae_msg.source, 0); aether_slice_publish(_ae_msg.lines); aether_slice_publish(_ae_msg.sizes); if (!_ae_to) (void)(_aether_msg_release_Batch(&_ae_msg)); aether_send_message((ActorBase*)_aether_send_target(_ae_to, "null_actor_send: send to a null actor reference at " "examples/02-actors/05-messages.ae" ":55:5"), &_ae_msg, sizeof(Batch)); };
+{ void* _ae_to = (void*)(w); Batch _ae_msg = { ._message_id = 0, .source = ((const char*)&_ae_slit_3d0bdc0c2139b84f), .lines = (aether_unwind_forget_tok(_ae_lit0_j, (const void*)&_ae_lit0), aether_slice_release(&_ae_lit0), _ae_lit0 = (aether_slice_alloc(3, sizeof(const char*), &_ae_sops_str)), _ae_lit0_j = aether_slice_journal((const void*)&_ae_lit0, _ae_lit0, aether_slice_release_at), _ae_lit0, (((const char**)_ae_lit0.ptr)[0] = ((const char*)&_ae_slit_773f8ff41762cdee), ((const char**)_ae_lit0.ptr)[1] = ((const char*)&_ae_slit_e095993c9f953ee9), ((const char**)_ae_lit0.ptr)[2] = ((const char*)&_ae_slit_0f81055bc74e8d8b)), aether_slice_take(&_ae_lit0)), .sizes = aether_slice_of(NULL, (const void*)(int[]){512, 2048, 128}, 3, sizeof(int)) }; _ae_msg.source = _aether_msg_str(_ae_msg.source, 0); aether_slice_publish(_ae_msg.lines); aether_slice_publish(_ae_msg.sizes); if (!_ae_to) (void)(_aether_msg_release_Batch(&_ae_msg)); aether_send_message((ActorBase*)_aether_send_target(_ae_to, "null_actor_send: send to a null actor reference at " "examples/02-actors/05-messages.ae" ":55:5"), &_ae_msg, sizeof(Batch)); };
 #line 61 "examples/02-actors/05-messages.ae"
 { const char* _ae_new = ((const char*)&_ae_slit_027b5fe3bd6d4869); const char* _ae_tmp_old = text; text = _ae_new; aether_heap_str_free(_ae_tmp_old); }
 #line 62 "examples/02-actors/05-messages.ae"
@@ -1603,6 +1593,7 @@ list_add((void*)(rows), (void*)((const char*)&_ae_slit_7627619b954620a7));
 { void* _ae_to = (void*)(w); Message _ae_imsg = {2, 0, (intptr_t)rows, NULL, {NULL, 0, 0}}; scheduler_send_remote((ActorBase*)_aether_send_target(_ae_to, "null_actor_send: send to a null actor reference at " "examples/02-actors/05-messages.ae" ":67:5"), _ae_imsg, aether_core_id_get()); };
 #line 68 "examples/02-actors/05-messages.ae"
 scheduler_wait();
+        /* deferred */ aether_unwind_forget_tok(_ae_lit0_j, (const void*)&_ae_lit0); _ae_lit0_j = 0; aether_slice_release(&_ae_lit0);
     }
     
     // Wait for quiescence, stop scheduler threads, and join them

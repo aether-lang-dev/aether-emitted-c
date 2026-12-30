@@ -853,11 +853,11 @@ int nums[6] = {42, 7, 19, 3, 88, 21};
 #line 47 "examples/04-interop/03-callbacks.ae"
 qsort(nums, (6), ((int)sizeof(int)), (void*)(intptr_t)(by_value));
 #line 48 "examples/04-interop/03-callbacks.ae"
-{ const char* _ae_ad_0 = (const char*)(show(aether_slice_borrowed(aether_slice_make((void*)(nums), 6)))); _aether_interp_print("ascending:%s\n", (const void*)(_ae_ad_0)); aether_heap_str_free(_ae_ad_0); };
+{ const char* _ae_ad_0 = (const char*)(show(aether_slice_in_frame(aether_slice_make((void*)(nums), 6)))); _aether_interp_print("ascending:%s\n", (const void*)(_ae_ad_0)); aether_heap_str_free(_ae_ad_0); };
 #line 49 "examples/04-interop/03-callbacks.ae"
 qsort(nums, (6), ((int)sizeof(int)), (void*)(intptr_t)(by_value_desc));
 #line 50 "examples/04-interop/03-callbacks.ae"
-{ const char* _ae_ad_1 = (const char*)(show(aether_slice_borrowed(aether_slice_make((void*)(nums), 6)))); _aether_interp_print("descending:%s\n", (const void*)(_ae_ad_1)); aether_heap_str_free(_ae_ad_1); };
+{ const char* _ae_ad_1 = (const char*)(show(aether_slice_in_frame(aether_slice_make((void*)(nums), 6)))); _aether_interp_print("descending:%s\n", (const void*)(_ae_ad_1)); aether_heap_str_free(_ae_ad_1); };
     }
     return aether_main_status(0);
 }

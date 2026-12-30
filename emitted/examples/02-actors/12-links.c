@@ -750,17 +750,7 @@ static inline AETHER_MAYBE_UNUSED uint64_t rdtsc() {
     return 0;
 #endif
 }
-#if !AETHER_GCC_COMPAT
 #include <stddef.h>
-static void* _aether_ask_helper(ActorBase* target, void* msg, size_t msg_size, int timeout_ms, size_t field_offset, size_t field_size, void (*release)(void*), void* out, int* status) {
-    void* reply = scheduler_ask_message_status(target, msg, msg_size, timeout_ms, status);
-    if (!reply) return out;
-    memcpy(out, (char*)reply + field_offset, field_size);
-    if (release) { memset((char*)reply + field_offset, 0, field_size); release(reply); }
-    free(reply);
-    return out;
-}
-#endif
 static AETHER_MAYBE_UNUSED void _aether_release_closure_buf(void* p) { if (p) _aether_closure_env_release(((_AeClosure*)p)->env); }
 static AETHER_MAYBE_UNUSED void _aether_release_string_buf(void* p) { if (p && *(const char**)p) aether_heap_str_free(*(const char**)p); }
 #ifdef _WIN32
@@ -1109,7 +1099,7 @@ actors_link(other);
 static AETHER_HOT void Session_handle_Ping(Session* self, void* _ae_msg_data) {
     Ping* _ae_pattern = (Ping*)_ae_msg_data; (void)_ae_pattern;
 #line 37 "examples/02-actors/12-links.ae"
-    { const char* _ae_reply_val = ((const char*)&_ae_slit_50d1febb65dbf0e6); _ae_reply_val = _aether_msg_str(_ae_reply_val, 0); scheduler_reply_owned((ActorBase*)self, &_ae_reply_val, sizeof(const char*), _aether_release_string_buf); }
+    { const char* _ae_reply_val = ((const char*)&_ae_slit_50d1febb65dbf0e6); _ae_reply_val = _aether_msg_str(_ae_reply_val, 0); scheduler_reply_value((ActorBase*)self, &_ae_reply_val, sizeof(const char*), _aether_release_string_buf, 0x97c16539u, 0); }
 }
 
 typedef void (*Session_MessageHandler)(Session*, void*);
@@ -1260,7 +1250,7 @@ _aether_interp_print("guard: its session ended: %s\n", (const void*)(reason));
 static AETHER_HOT void Guard_handle_Ping(Guard* self, void* _ae_msg_data) {
     Ping* _ae_pattern = (Ping*)_ae_msg_data; (void)_ae_pattern;
 #line 49 "examples/02-actors/12-links.ae"
-    { const char* _ae_reply_val = ((const char*)&_ae_slit_50d1febb65dbf0e6); _ae_reply_val = _aether_msg_str(_ae_reply_val, 0); scheduler_reply_owned((ActorBase*)self, &_ae_reply_val, sizeof(const char*), _aether_release_string_buf); }
+    { const char* _ae_reply_val = ((const char*)&_ae_slit_50d1febb65dbf0e6); _ae_reply_val = _aether_msg_str(_ae_reply_val, 0); scheduler_reply_value((ActorBase*)self, &_ae_reply_val, sizeof(const char*), _aether_release_string_buf, 0x97c16539u, 0); }
 }
 
 typedef void (*Guard_MessageHandler)(Guard*, void*);
@@ -1473,9 +1463,9 @@ scheduler_wait();
 #line 65 "examples/02-actors/12-links.ae"
 { const char* _ae_ad_0 = (const char*)(
 #if AETHER_GCC_COMPAT
-({ void* _ae_ask_to = (void*)(guard); Ping _ae_msg = { ._message_id = 3 }; void* _ae_ask_r = scheduler_ask_message_status((ActorBase*)_aether_send_target(_ae_ask_to, "null_actor_ask: ask to a null actor reference at " "examples/02-actors/12-links.ae" ":65:41"), &_ae_msg, sizeof(Ping), 5000, NULL); const char* _ae_ask_val = _ae_ask_r ? *(const char**)_ae_ask_r : (const char*){0}; free(_ae_ask_r); _ae_ask_val; })
+({ void* _ae_ask_to = (void*)(guard); Ping _ae_msg = { ._message_id = 3 }; const char* _ae_ask_val = {0}; (void)scheduler_ask_value((ActorBase*)_aether_send_target(_ae_ask_to, "null_actor_ask: ask to a null actor reference at " "examples/02-actors/12-links.ae" ":65:41"), &_ae_msg, sizeof(Ping), 5000, NULL, 0x97c16539u, (void*)&_ae_ask_val, sizeof(_ae_ask_val)); _ae_ask_val; })
 #else
-_AE_SEQ_OPEN _AE_SEQ_LET(_ae_at0) (void*)(guard) _AE_SEQ_NEXT (*(const char**)_aether_ask_helper((ActorBase*)_aether_send_target(_ae_at0, "null_actor_ask: ask to a null actor reference at " "examples/02-actors/12-links.ae" ":65:41"), &(Ping){ ._message_id = 3 }, sizeof(Ping), 5000, 0, sizeof(const char*), NULL, (void*)&(const char*){0}, NULL)) _AE_SEQ_CLOSE
+_AE_SEQ_OPEN _AE_SEQ_LET(_ae_at0) (void*)(guard) _AE_SEQ_NEXT (*(const char**)scheduler_ask_value((ActorBase*)_aether_send_target(_ae_at0, "null_actor_ask: ask to a null actor reference at " "examples/02-actors/12-links.ae" ":65:41"), &(Ping){ ._message_id = 3 }, sizeof(Ping), 5000, NULL, 0x97c16539u, (void*)&(const char*){0}, sizeof(const char*))) _AE_SEQ_CLOSE
 #endif
 ); _aether_interp_print("guard after the failure: %s\n", (const void*)(_ae_ad_0)); aether_heap_str_free(_ae_ad_0); };
 #line 68 "examples/02-actors/12-links.ae"
@@ -1493,9 +1483,9 @@ scheduler_wait();
 #line 74 "examples/02-actors/12-links.ae"
 { const char* _ae_ad_1 = (const char*)(
 #if AETHER_GCC_COMPAT
-({ void* _ae_ask_to = (void*)(session2); Ping _ae_msg = { ._message_id = 3 }; void* _ae_ask_r = scheduler_ask_message_status((ActorBase*)_aether_send_target(_ae_ask_to, "null_actor_ask: ask to a null actor reference at " "examples/02-actors/12-links.ae" ":74:52"), &_ae_msg, sizeof(Ping), 5000, NULL); const char* _ae_ask_val = _ae_ask_r ? *(const char**)_ae_ask_r : (const char*){0}; free(_ae_ask_r); _ae_ask_val; })
+({ void* _ae_ask_to = (void*)(session2); Ping _ae_msg = { ._message_id = 3 }; const char* _ae_ask_val = {0}; (void)scheduler_ask_value((ActorBase*)_aether_send_target(_ae_ask_to, "null_actor_ask: ask to a null actor reference at " "examples/02-actors/12-links.ae" ":74:52"), &_ae_msg, sizeof(Ping), 5000, NULL, 0x97c16539u, (void*)&_ae_ask_val, sizeof(_ae_ask_val)); _ae_ask_val; })
 #else
-_AE_SEQ_OPEN _AE_SEQ_LET(_ae_at1) (void*)(session2) _AE_SEQ_NEXT (*(const char**)_aether_ask_helper((ActorBase*)_aether_send_target(_ae_at1, "null_actor_ask: ask to a null actor reference at " "examples/02-actors/12-links.ae" ":74:52"), &(Ping){ ._message_id = 3 }, sizeof(Ping), 5000, 0, sizeof(const char*), NULL, (void*)&(const char*){0}, NULL)) _AE_SEQ_CLOSE
+_AE_SEQ_OPEN _AE_SEQ_LET(_ae_at1) (void*)(session2) _AE_SEQ_NEXT (*(const char**)scheduler_ask_value((ActorBase*)_aether_send_target(_ae_at1, "null_actor_ask: ask to a null actor reference at " "examples/02-actors/12-links.ae" ":74:52"), &(Ping){ ._message_id = 3 }, sizeof(Ping), 5000, NULL, 0x97c16539u, (void*)&(const char*){0}, sizeof(const char*))) _AE_SEQ_CLOSE
 #endif
 ); _aether_interp_print("session 2 after its parser stopped: %s\n", (const void*)(_ae_ad_1)); aether_heap_str_free(_ae_ad_1); };
     }

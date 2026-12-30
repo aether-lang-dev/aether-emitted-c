@@ -1479,7 +1479,7 @@ int vals[35] = {0x4E, 0x50, 0x49, 0x31, 0x03, 0x02, 0x00, 0x0F, 0x00, 0x00, 0x00
 #line 89 "examples/03-std/12-verify.ae"
 _aether_interp_print("an NPI1 node-pool image: %d bytes, 3 nodes, links as u32le offsets\n", (int)(35));
 #line 91 "examples/03-std/12-verify.ae"
-        _tuple_int_string _ae_tup2 = verify_npi(aether_slice_borrowed(aether_slice_make((void*)(vals), 35)));
+        _tuple_int_string _ae_tup2 = verify_npi(aether_slice_in_frame(aether_slice_make((void*)(vals), 35)));
         int ok = _ae_tup2._0;
         { const char* _ae_tmp_old = reason; reason = _ae_tup2._1; aether_heap_str_free(_ae_tmp_old); }
 #line 92 "examples/03-std/12-verify.ae"
@@ -1500,7 +1500,7 @@ _aether_interp_print("BUG: the well-formed image refused: %s\n", (const void*)(r
 #line 96 "examples/03-std/12-verify.ae"
 puts("verified: done() is true, so the values may be built");
 #line 100 "examples/03-std/12-verify.ae"
-void* b = to_bytes(aether_slice_borrowed(aether_slice_make((void*)(vals), 35)));
+void* b = to_bytes(aether_slice_in_frame(aether_slice_make((void*)(vals), 35)));
 #line 101 "examples/03-std/12-verify.ae"
         _tuple_ptr_string _ae_tup3 = verify_open_bytes(b);
         void* v = _ae_tup3._0;
