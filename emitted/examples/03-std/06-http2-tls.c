@@ -181,6 +181,10 @@ static inline AETHER_MAYBE_UNUSED int _ae_popcount64(unsigned long long x) {
 #  define _AE_CLZ64(x) _ae_clz64((unsigned long long)(x))
 #  define _AE_POPCOUNT64(x) _ae_popcount64((unsigned long long)(x))
 #endif
+static inline AETHER_MAYBE_UNUSED int _ae_cmp_su(int64_t s, uint64_t u) {
+    if (s < 0) return -1;
+    return (uint64_t)s < u ? -1 : (uint64_t)s > u ? 1 : 0;
+}
 #if defined(__x86_64__) && defined(__GNUC__) && !defined(__clang__)
 static inline AETHER_MAYBE_UNUSED int _ae_shift_add_i32(int x, int y, unsigned k) {
     return (int32_t)((uint32_t)((int64_t)y - x) + ((uint32_t)x << k));
@@ -914,6 +918,7 @@ typedef struct { int _0; int _1; int _2; const char* _3; } _tuple_int_int_int_st
 typedef struct { int _0; const char* _1; } _tuple_int_string;
 typedef struct { void* _0; const char* _1; } _tuple_ptr_string;
 typedef struct { const char* _0; const char* _1; int _2; const char* _3; } _tuple_string_string_int_string;
+typedef struct { const char* _0; const char* _1; } _tuple_string_string;
 static const int ae_const_PORT = (8443);
 // Forward declarations
 void handle_root(void*, void*, void*);
@@ -1457,6 +1462,9 @@ int os_signal_received_raw(void*);
 
 // Extern C function: os_signal_unwatch_raw
 void os_signal_unwatch_raw(void*);
+
+// Extern C function: os_executable_path_raw
+_tuple_string_string os_executable_path_raw(const char*);
 
 // Extern C function: os_now_utc_iso8601_raw
 const char* os_now_utc_iso8601_raw(void);
@@ -2035,7 +2043,7 @@ static void _closure_env_0_teardown(void* _ae_p) {
     free(_ae_p);
 }
 
-static void _closure_fn_0(_closure_env_0* _ae_env, const char* host, int port);
+static void _closure_fn_0(void* _ae_env_p, const char* host, int port);
 
 static void _ae_defer_0(const void* _ae_p);
 // Import: std.http
@@ -2389,7 +2397,9 @@ http_server_free(server);
     return aether_main_status(0);
 }
 // Closure definitions
-static void _closure_fn_0(_closure_env_0* _ae_env, const char* host, int port) {
+static void _closure_fn_0(void* _ae_env_p, const char* host, int port) {
+    _closure_env_0* _ae_env = (_closure_env_0*)_ae_env_p;
+    (void)_ae_env;
     const char* scheme = NULL;
     aether_unwind_track_str_place((const void*)&scheme, NULL);
 #line 616 "std/http/module.ae"

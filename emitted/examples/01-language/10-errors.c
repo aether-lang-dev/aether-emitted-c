@@ -174,6 +174,10 @@ static inline AETHER_MAYBE_UNUSED int _ae_popcount64(unsigned long long x) {
 #  define _AE_CLZ64(x) _ae_clz64((unsigned long long)(x))
 #  define _AE_POPCOUNT64(x) _ae_popcount64((unsigned long long)(x))
 #endif
+static inline AETHER_MAYBE_UNUSED int _ae_cmp_su(int64_t s, uint64_t u) {
+    if (s < 0) return -1;
+    return (uint64_t)s < u ? -1 : (uint64_t)s > u ? 1 : 0;
+}
 #if defined(__x86_64__) && defined(__GNUC__) && !defined(__clang__)
 static inline AETHER_MAYBE_UNUSED int _ae_shift_add_i32(int x, int y, unsigned k) {
     return (int32_t)((uint32_t)((int64_t)y - x) + ((uint32_t)x << k));
@@ -1283,7 +1287,7 @@ _aether_interp_print("[%s]\n", (const void*)(e2));
             if (AETHER_SIGSETJMP(_aether_try_1->buf, 1) == 0) {
                 {
 #line 71 "examples/01-language/10-errors.ae"
-printf("%d\n", (int)(average(aether_slice_in_frame(aether_slice_make((void*)(memcpy(_ae_fl0, (int[3]){2, 4, 9}, sizeof(_ae_fl0))), 3)))));
+printf("%d\n", (int)(average(aether_slice_in_frame(aether_slice_make((void*)(memcpy(_ae_fl0, ((int[3]){2, 4, 9}), sizeof(_ae_fl0))), 3)))));
 #line 72 "examples/01-language/10-errors.ae"
 printf("%d\n", (int)(average(aether_slice_make((void*)0, 0))));
 #line 73 "examples/01-language/10-errors.ae"

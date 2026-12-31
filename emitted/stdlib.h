@@ -281,20 +281,43 @@ void aether_std_bytes__wipe_free(AetherValue* b);
 /* aether_std_bytes_cursor__from_slice passes a struct, closure, tuple or slice by value, which only an
  * Aether importer declares (struct layouts are in the catalog's
  * struct records); it is not in this header. */
-int32_t aether_std_bytes_cursor__read_u8(AetherValue* c);
-int32_t aether_std_bytes_cursor__read_be_u16(AetherValue* c);
-int32_t aether_std_bytes_cursor__read_be_u32(AetherValue* c);
-int64_t aether_std_bytes_cursor__read_be_u64(AetherValue* c);
-int32_t aether_std_bytes_cursor__read_le_u16(AetherValue* c);
-int32_t aether_std_bytes_cursor__read_le_u32(AetherValue* c);
-int64_t aether_std_bytes_cursor__read_le_u64(AetherValue* c);
-AetherValue* aether_std_bytes_cursor__read_slice(AetherValue* c, int32_t n);
-int32_t aether_std_bytes_cursor__remaining(AetherValue* c);
-int32_t aether_std_bytes_cursor__peek(AetherValue* c);
-int32_t aether_std_bytes_cursor__eof(AetherValue* c);
-int32_t aether_std_bytes_cursor__pos(AetherValue* c);
-void aether_std_bytes_cursor__seek(AetherValue* c, int32_t pos);
-void aether_std_bytes_cursor__free(AetherValue* c);
+void aether_std_bytes_cursor__free(AetherValue* cp);
+AetherValue* aether_std_bytes_cursor__strict(AetherValue* cp);
+int32_t aether_std_bytes_cursor__failed(AetherValue* cp);
+const void* aether_std_bytes_cursor__error(AetherValue* cp);
+int32_t aether_std_bytes_cursor__reject(AetherValue* cp, const char* msg);
+int32_t aether_std_bytes_cursor__remaining(AetherValue* cp);
+int32_t aether_std_bytes_cursor__eof(AetherValue* cp);
+int32_t aether_std_bytes_cursor__pos(AetherValue* cp);
+int32_t aether_std_bytes_cursor__peek(AetherValue* cp);
+void aether_std_bytes_cursor__seek(AetherValue* cp, int32_t to);
+int32_t aether_std_bytes_cursor__skip(AetherValue* cp, int32_t n);
+int32_t aether_std_bytes_cursor__read_u8(AetherValue* cp);
+int32_t aether_std_bytes_cursor__read_be_u16(AetherValue* cp);
+int32_t aether_std_bytes_cursor__read_le_u16(AetherValue* cp);
+int32_t aether_std_bytes_cursor__read_be_u32(AetherValue* cp);
+int32_t aether_std_bytes_cursor__read_le_u32(AetherValue* cp);
+int64_t aether_std_bytes_cursor__read_be_u64(AetherValue* cp);
+int64_t aether_std_bytes_cursor__read_le_u64(AetherValue* cp);
+int64_t aether_std_bytes_cursor__read_uleb(AetherValue* cp);
+int64_t aether_std_bytes_cursor__read_sleb(AetherValue* cp);
+int64_t aether_std_bytes_cursor__read_uleb_lenient(AetherValue* cp);
+int64_t aether_std_bytes_cursor__read_sleb_lenient(AetherValue* cp);
+AetherValue* aether_std_bytes_cursor__read_slice(AetherValue* cp, int32_t n);
+int64_t aether_std_bytes_cursor__declared(AetherValue* cp, int64_t n, int64_t unit);
+int32_t aether_std_bytes_cursor__within(AetherValue* cp, int64_t off, int64_t n);
+int32_t aether_std_bytes_cursor__expect_u8(AetherValue* cp, int32_t want);
+int32_t aether_std_bytes_cursor__read_u8_range(AetherValue* cp, int32_t lo, int32_t hi);
+int32_t aether_std_bytes_cursor__expect_end(AetherValue* cp);
+/* aether_std_bytes_cursor__build passes a struct, closure, tuple or slice by value, which only an
+ * Aether importer declares (struct layouts are in the catalog's
+ * struct records); it is not in this header. */
+AetherValue* aether_std_bytes_cursor_links__new(void);
+void aether_std_bytes_cursor_links__free(AetherValue* lp);
+int32_t aether_std_bytes_cursor_links__mark(AetherValue* lp, AetherValue* c, int64_t off);
+int32_t aether_std_bytes_cursor_links__link(AetherValue* lp, AetherValue* c, int64_t off);
+int32_t aether_std_bytes_cursor_links__link_or_null(AetherValue* lp, AetherValue* c, int64_t off);
+int32_t aether_std_bytes_cursor_links__resolve(AetherValue* lp, AetherValue* c);
 int32_t aether_std_capsicum__available(void);
 int32_t aether_std_capsicum__enter(void);
 int32_t aether_std_capsicum__in_mode(void);
@@ -1851,6 +1874,12 @@ void aether_std_cryptography_xoodyak__free_ctx(AetherValue* ctx);
 /* aether_std_csv__write_safe_row_by passes a struct, closure, tuple or slice by value, which only an
  * Aether importer declares (struct layouts are in the catalog's
  * struct records); it is not in this header. */
+/* aether_std_deadline__within_ms passes a struct, closure, tuple or slice by value, which only an
+ * Aether importer declares (struct layouts are in the catalog's
+ * struct records); it is not in this header. */
+/* aether_std_deadline__within_cpu_ms passes a struct, closure, tuple or slice by value, which only an
+ * Aether importer declares (struct layouts are in the catalog's
+ * struct records); it is not in this header. */
 int32_t aether_std_decimal__division_precision(void);
 AetherValue* aether_std_decimal__new(int64_t coef, int32_t exp);
 AetherValue* aether_std_decimal__from_int(int64_t v);
@@ -3125,6 +3154,9 @@ AetherValue* aether_std_os__environ(void);
 int32_t aether_std_os__signal_received(AetherValue* watch);
 void aether_std_os__signal_unwatch(AetherValue* watch);
 const void* aether_std_os__argv0(void);
+/* aether_std_os__executable_path passes a struct, closure, tuple or slice by value, which only an
+ * Aether importer declares (struct layouts are in the catalog's
+ * struct records); it is not in this header. */
 const void* aether_std_os__now_utc_iso8601(void);
 AetherValue* aether_std_os__now_local(void);
 const void* aether_std_os__now_local_iso8601(void);
@@ -4074,40 +4106,6 @@ int32_t aether_std_url__default_port(const char* scheme);
 /* aether_std_uuid__v7 passes a struct, closure, tuple or slice by value, which only an
  * Aether importer declares (struct layouts are in the catalog's
  * struct records); it is not in this header. */
-/* aether_std_verify__open passes a struct, closure, tuple or slice by value, which only an
- * Aether importer declares (struct layouts are in the catalog's
- * struct records); it is not in this header. */
-/* aether_std_verify__open_bytes passes a struct, closure, tuple or slice by value, which only an
- * Aether importer declares (struct layouts are in the catalog's
- * struct records); it is not in this header. */
-void aether_std_verify__free(AetherValue* v);
-int32_t aether_std_verify__failed(AetherValue* v);
-int32_t aether_std_verify__done(AetherValue* v);
-const void* aether_std_verify__error(AetherValue* v);
-int64_t aether_std_verify__pos(AetherValue* v);
-int64_t aether_std_verify__remaining(AetherValue* v);
-int32_t aether_std_verify__at_end(AetherValue* v);
-int32_t aether_std_verify__read_u8(AetherValue* v);
-int32_t aether_std_verify__read_be_u16(AetherValue* v);
-int32_t aether_std_verify__read_be_u32(AetherValue* v);
-int64_t aether_std_verify__read_be_u64(AetherValue* v);
-int32_t aether_std_verify__read_le_u16(AetherValue* v);
-int32_t aether_std_verify__read_le_u32(AetherValue* v);
-int64_t aether_std_verify__read_le_u64(AetherValue* v);
-int64_t aether_std_verify__read_uleb(AetherValue* v);
-int64_t aether_std_verify__read_sleb(AetherValue* v);
-AetherValue* aether_std_verify__read_view(AetherValue* v, int64_t n);
-int32_t aether_std_verify__expect_u8(AetherValue* v, int32_t want);
-int32_t aether_std_verify__read_u8_range(AetherValue* v, int32_t lo, int32_t hi);
-int32_t aether_std_verify__reject(AetherValue* v, const char* msg);
-int64_t aether_std_verify__declared(AetherValue* v, int64_t n, int64_t unit);
-int32_t aether_std_verify__within(AetherValue* v, int64_t off, int64_t n);
-int32_t aether_std_verify__skip(AetherValue* v, int64_t n);
-int32_t aether_std_verify__seek(AetherValue* v, int64_t pos);
-int32_t aether_std_verify__expect_end(AetherValue* v);
-int32_t aether_std_verify__mark(AetherValue* v, int64_t off);
-int32_t aether_std_verify__link(AetherValue* v, int64_t off);
-int32_t aether_std_verify__link_or_null(AetherValue* v, int64_t off);
 /* aether_std_worker__run passes a struct, closure, tuple or slice by value, which only an
  * Aether importer declares (struct layouts are in the catalog's
  * struct records); it is not in this header. */

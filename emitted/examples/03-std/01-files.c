@@ -176,6 +176,10 @@ static inline AETHER_MAYBE_UNUSED int _ae_popcount64(unsigned long long x) {
 #  define _AE_CLZ64(x) _ae_clz64((unsigned long long)(x))
 #  define _AE_POPCOUNT64(x) _ae_popcount64((unsigned long long)(x))
 #endif
+static inline AETHER_MAYBE_UNUSED int _ae_cmp_su(int64_t s, uint64_t u) {
+    if (s < 0) return -1;
+    return (uint64_t)s < u ? -1 : (uint64_t)s > u ? 1 : 0;
+}
 #if defined(__x86_64__) && defined(__GNUC__) && !defined(__clang__)
 static inline AETHER_MAYBE_UNUSED int _ae_shift_add_i32(int x, int y, unsigned k) {
     return (int32_t)((uint32_t)((int64_t)y - x) + ((uint32_t)x << k));
@@ -1890,7 +1894,7 @@ static void _closure_env_0_teardown(void* _ae_p) {
     free(_ae_p);
 }
 
-static int _closure_fn_0(_closure_env_0* _ae_env, const char* path, int kind, int depth);
+static int _closure_fn_0(void* _ae_env_p, const char* path, int kind, int depth);
 #if !AETHER_GCC_COMPAT
 static void* _aether_make_env_0(const char* root, void* found);
 #endif
@@ -3024,7 +3028,9 @@ aether_heap_str_free((void*)(fs_remove_tree(root)));
     return aether_main_status(main_exit_ret);
 }
 // Closure definitions
-static int _closure_fn_0(_closure_env_0* _ae_env, const char* path, int kind, int depth) {
+static int _closure_fn_0(void* _ae_env_p, const char* path, int kind, int depth) {
+    _closure_env_0* _ae_env = (_closure_env_0*)_ae_env_p;
+    (void)_ae_env;
     const char* root = _ae_env->root;
     void* found = _ae_env->found;
     const char* name = NULL;

@@ -178,6 +178,10 @@ static inline AETHER_MAYBE_UNUSED int _ae_popcount64(unsigned long long x) {
 #  define _AE_CLZ64(x) _ae_clz64((unsigned long long)(x))
 #  define _AE_POPCOUNT64(x) _ae_popcount64((unsigned long long)(x))
 #endif
+static inline AETHER_MAYBE_UNUSED int _ae_cmp_su(int64_t s, uint64_t u) {
+    if (s < 0) return -1;
+    return (uint64_t)s < u ? -1 : (uint64_t)s > u ? 1 : 0;
+}
 #if defined(__x86_64__) && defined(__GNUC__) && !defined(__clang__)
 static inline AETHER_MAYBE_UNUSED int _ae_shift_add_i32(int x, int y, unsigned k) {
     return (int32_t)((uint32_t)((int64_t)y - x) + ((uint32_t)x << k));
@@ -808,8 +812,8 @@ typedef struct { int _0; int _1; int _2; const char* _3; } _tuple_int_int_int_st
 typedef struct { int _0; const char* _1; } _tuple_int_string;
 typedef struct { void* _0; const char* _1; } _tuple_ptr_string;
 typedef struct { const char* _0; const char* _1; int _2; const char* _3; } _tuple_string_string_int_string;
-typedef struct { void* _0; int _1; } _tuple_ptr_int;
 typedef struct { const char* _0; const char* _1; } _tuple_string_string;
+typedef struct { void* _0; int _1; } _tuple_ptr_int;
 typedef struct { int _0; int64_t _1; int64_t _2; const char* _3; } _tuple_int_int64_t_int64_t_string;
 typedef struct { const char* _0; int _1; } _tuple_string_int;
 
@@ -1385,6 +1389,9 @@ int os_signal_received_raw(void*);
 
 // Extern C function: os_signal_unwatch_raw
 void os_signal_unwatch_raw(void*);
+
+// Extern C function: os_executable_path_raw
+_tuple_string_string os_executable_path_raw(const char*);
 
 // Extern C function: os_now_utc_iso8601_raw
 const char* os_now_utc_iso8601_raw(void);
@@ -2453,136 +2460,136 @@ dir_list_free(lst);
     /* deferred */ aether_unwind_forget((const void*)&msg); aether_heap_str_free(msg); msg = NULL;
 }
 
-#line 317 "std/os/module.ae"
-static inline AETHER_MAYBE_UNUSED int os_args_count(void) {
 #line 318 "std/os/module.ae"
+static inline AETHER_MAYBE_UNUSED int os_args_count(void) {
+#line 319 "std/os/module.ae"
     {
         int _ae_builder_ret = aether_args_count();
-#line 318 "std/os/module.ae"
-#line 318 "std/os/module.ae"
+#line 319 "std/os/module.ae"
+#line 319 "std/os/module.ae"
         return _ae_builder_ret;
     }
 }
 
-#line 324 "std/os/module.ae"
+#line 325 "std/os/module.ae"
 static inline AETHER_MAYBE_UNUSED const char* os_args_get(int index) {
     const char* raw = NULL;
     aether_unwind_track_str_place((const void*)&raw, NULL);
-#line 325 "std/os/module.ae"
-{ const char* _ae_new = aether_uniform_heap_str((const char*)(aether_args_get(index)), 0); const char* _ae_tmp_old = raw; raw = _ae_new; aether_heap_str_free(_ae_tmp_old); }
 #line 326 "std/os/module.ae"
+{ const char* _ae_new = aether_uniform_heap_str((const char*)(aether_args_get(index)), 0); const char* _ae_tmp_old = raw; raw = _ae_new; aether_heap_str_free(_ae_tmp_old); }
+#line 327 "std/os/module.ae"
 if (raw == NULL) {
         {
-#line 327 "std/os/module.ae"
+#line 328 "std/os/module.ae"
             {
                 const char* _ae_builder_ret = ((const char*)&_ae_slit_cbf29ce484222325);
-#line 327 "std/os/module.ae"
+#line 328 "std/os/module.ae"
                 /* deferred */ aether_unwind_forget((const void*)&raw); aether_heap_str_free(raw); raw = NULL;
-#line 327 "std/os/module.ae"
+#line 328 "std/os/module.ae"
                 return _ae_builder_ret;
             }
         }
     }
-#line 329 "std/os/module.ae"
+#line 330 "std/os/module.ae"
     {
         const char* _ae_builder_ret = (const char*)(aether_string_adopt(string_concat(raw, ((const char*)&_ae_slit_cbf29ce484222325))));
-#line 329 "std/os/module.ae"
+#line 330 "std/os/module.ae"
         /* deferred */ aether_unwind_forget((const void*)&raw); aether_heap_str_free(raw); raw = NULL;
-#line 329 "std/os/module.ae"
+#line 330 "std/os/module.ae"
         return _ae_builder_ret;
     }
     /* deferred */ aether_unwind_forget((const void*)&raw); aether_heap_str_free(raw); raw = NULL;
 }
 
-#line 351 "std/os/module.ae"
+#line 352 "std/os/module.ae"
 static inline AETHER_MAYBE_UNUSED _tuple_string_string os_exec(const char* cmd) {
     const char* output = NULL;
     const char* output_copy = NULL;
     aether_unwind_track_str_place((const void*)&output, NULL);
     aether_unwind_track_str_place((const void*)&output_copy, NULL);
-#line 352 "std/os/module.ae"
-{ const char* _ae_new = (const char*)(aether_string_adopt(os_exec_raw(aether_string_data(cmd)))); const char* _ae_tmp_old = output; output = _ae_new; aether_heap_str_free(_ae_tmp_old); }
 #line 353 "std/os/module.ae"
+{ const char* _ae_new = (const char*)(aether_string_adopt(os_exec_raw(aether_string_data(cmd)))); const char* _ae_tmp_old = output; output = _ae_new; aether_heap_str_free(_ae_tmp_old); }
+#line 354 "std/os/module.ae"
 if (output == NULL) {
         {
-#line 354 "std/os/module.ae"
+#line 355 "std/os/module.ae"
             {
                 _tuple_string_string _ae_builder_ret = (_tuple_string_string){((const char*)&_ae_slit_cbf29ce484222325), ((const char*)&_ae_slit_740039edbce5c6d7)};
-#line 354 "std/os/module.ae"
+#line 355 "std/os/module.ae"
                 /* deferred */ aether_unwind_forget((const void*)&output_copy); aether_heap_str_free(output_copy); output_copy = NULL;
                 /* deferred */ aether_unwind_forget((const void*)&output); aether_heap_str_free(output); output = NULL;
-#line 354 "std/os/module.ae"
+#line 355 "std/os/module.ae"
                 return _ae_builder_ret;
             }
         }
     }
-#line 356 "std/os/module.ae"
+#line 357 "std/os/module.ae"
 { const char* _ae_new = (const char*)(aether_string_adopt(string_concat(output, ((const char*)&_ae_slit_cbf29ce484222325)))); const char* _ae_tmp_old = output_copy; output_copy = _ae_new; aether_heap_str_free(_ae_tmp_old); }
 const char* _ae_mv7; 
-#line 357 "std/os/module.ae"
+#line 358 "std/os/module.ae"
     {
         _tuple_string_string _ae_builder_ret = (_tuple_string_string){(_ae_mv7 = output_copy, output_copy = NULL, _ae_mv7), ((const char*)&_ae_slit_cbf29ce484222325)};
-#line 357 "std/os/module.ae"
+#line 358 "std/os/module.ae"
         /* deferred */ aether_unwind_forget((const void*)&output_copy); aether_heap_str_free(output_copy); output_copy = NULL;
         /* deferred */ aether_unwind_forget((const void*)&output); aether_heap_str_free(output); output = NULL;
-#line 357 "std/os/module.ae"
+#line 358 "std/os/module.ae"
         return _ae_builder_ret;
     }
     /* deferred */ aether_unwind_forget((const void*)&output_copy); aether_heap_str_free(output_copy); output_copy = NULL;
     /* deferred */ aether_unwind_forget((const void*)&output); aether_heap_str_free(output); output = NULL;
 }
 
-#line 852 "std/os/module.ae"
+#line 853 "std/os/module.ae"
 static inline AETHER_MAYBE_UNUSED const char* os_argv0(void) {
     const char* raw = NULL;
     aether_unwind_track_str_place((const void*)&raw, NULL);
-#line 853 "std/os/module.ae"
-{ const char* _ae_new = aether_uniform_heap_str((const char*)(aether_argv0()), 0); const char* _ae_tmp_old = raw; raw = _ae_new; aether_heap_str_free(_ae_tmp_old); }
 #line 854 "std/os/module.ae"
+{ const char* _ae_new = aether_uniform_heap_str((const char*)(aether_argv0()), 0); const char* _ae_tmp_old = raw; raw = _ae_new; aether_heap_str_free(_ae_tmp_old); }
+#line 855 "std/os/module.ae"
 if (raw == NULL) {
         {
-#line 855 "std/os/module.ae"
+#line 856 "std/os/module.ae"
             {
                 const char* _ae_builder_ret = ((const char*)&_ae_slit_cbf29ce484222325);
-#line 855 "std/os/module.ae"
+#line 856 "std/os/module.ae"
                 /* deferred */ aether_unwind_forget((const void*)&raw); aether_heap_str_free(raw); raw = NULL;
-#line 855 "std/os/module.ae"
+#line 856 "std/os/module.ae"
                 return _ae_builder_ret;
             }
         }
     }
-#line 857 "std/os/module.ae"
+#line 858 "std/os/module.ae"
     {
         const char* _ae_builder_ret = (const char*)(aether_string_adopt(string_concat(raw, ((const char*)&_ae_slit_cbf29ce484222325))));
-#line 857 "std/os/module.ae"
+#line 858 "std/os/module.ae"
         /* deferred */ aether_unwind_forget((const void*)&raw); aether_heap_str_free(raw); raw = NULL;
-#line 857 "std/os/module.ae"
+#line 858 "std/os/module.ae"
         return _ae_builder_ret;
     }
     /* deferred */ aether_unwind_forget((const void*)&raw); aether_heap_str_free(raw); raw = NULL;
 }
 
-#line 1144 "std/os/module.ae"
+#line 1165 "std/os/module.ae"
 static inline AETHER_MAYBE_UNUSED const char* os_setenv(const char* name, const char* value) {
-#line 1145 "std/os/module.ae"
+#line 1166 "std/os/module.ae"
 int ok = io_setenv_raw(aether_string_data(name), aether_string_data(value));
-#line 1146 "std/os/module.ae"
+#line 1167 "std/os/module.ae"
 if (ok == 0) {
         {
-#line 1147 "std/os/module.ae"
+#line 1168 "std/os/module.ae"
             {
                 const char* _ae_builder_ret = ((const char*)&_ae_slit_eb818f5722690794);
-#line 1147 "std/os/module.ae"
-#line 1147 "std/os/module.ae"
+#line 1168 "std/os/module.ae"
+#line 1168 "std/os/module.ae"
                 return _ae_builder_ret;
             }
         }
     }
-#line 1149 "std/os/module.ae"
+#line 1170 "std/os/module.ae"
     {
         const char* _ae_builder_ret = ((const char*)&_ae_slit_cbf29ce484222325);
-#line 1149 "std/os/module.ae"
-#line 1149 "std/os/module.ae"
+#line 1170 "std/os/module.ae"
+#line 1170 "std/os/module.ae"
         return _ae_builder_ret;
     }
 }

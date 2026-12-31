@@ -178,6 +178,10 @@ static inline AETHER_MAYBE_UNUSED int _ae_popcount64(unsigned long long x) {
 #  define _AE_CLZ64(x) _ae_clz64((unsigned long long)(x))
 #  define _AE_POPCOUNT64(x) _ae_popcount64((unsigned long long)(x))
 #endif
+static inline AETHER_MAYBE_UNUSED int _ae_cmp_su(int64_t s, uint64_t u) {
+    if (s < 0) return -1;
+    return (uint64_t)s < u ? -1 : (uint64_t)s > u ? 1 : 0;
+}
 #if defined(__x86_64__) && defined(__GNUC__) && !defined(__clang__)
 static inline AETHER_MAYBE_UNUSED int _ae_shift_add_i32(int x, int y, unsigned k) {
     return (int32_t)((uint32_t)((int64_t)y - x) + ((uint32_t)x << k));
@@ -1521,6 +1525,9 @@ int os_signal_received_raw(void*);
 // Extern C function: os_signal_unwatch_raw
 void os_signal_unwatch_raw(void*);
 
+// Extern C function: os_executable_path_raw
+_tuple_string_string os_executable_path_raw(const char*);
+
 // Extern C function: os_now_utc_iso8601_raw
 const char* os_now_utc_iso8601_raw(void);
 
@@ -1727,7 +1734,7 @@ static void _closure_env_0_teardown(void* _ae_p) {
     free(_ae_p);
 }
 
-static void _closure_fn_0(_closure_env_0* _ae_env);
+static void _closure_fn_0(void* _ae_env_p);
 typedef struct {
     _AE_ENV_HEAD_FIELDS
     int _dummy;
@@ -1748,7 +1755,7 @@ static void _closure_env_1_teardown(void* _ae_p) {
     free(_ae_p);
 }
 
-static void _closure_fn_1(_closure_env_1* _ae_env);
+static void _closure_fn_1(void* _ae_env_p);
 typedef struct {
     _AE_ENV_HEAD_FIELDS
     int _dummy;
@@ -1769,7 +1776,7 @@ static void _closure_env_2_teardown(void* _ae_p) {
     free(_ae_p);
 }
 
-static void _closure_fn_2(_closure_env_2* _ae_env);
+static void _closure_fn_2(void* _ae_env_p);
 typedef struct {
     _AE_ENV_HEAD_FIELDS
     int _dummy;
@@ -1790,7 +1797,7 @@ static void _closure_env_3_teardown(void* _ae_p) {
     free(_ae_p);
 }
 
-static void _closure_fn_3(_closure_env_3* _ae_env);
+static void _closure_fn_3(void* _ae_env_p);
 typedef struct {
     _AE_ENV_HEAD_FIELDS
     int _dummy;
@@ -1811,7 +1818,7 @@ static void _closure_env_4_teardown(void* _ae_p) {
     free(_ae_p);
 }
 
-static void _closure_fn_4(_closure_env_4* _ae_env);
+static void _closure_fn_4(void* _ae_env_p);
 typedef struct {
     _AE_ENV_HEAD_FIELDS
     int _dummy;
@@ -1832,7 +1839,7 @@ static void _closure_env_5_teardown(void* _ae_p) {
     free(_ae_p);
 }
 
-static void _closure_fn_5(_closure_env_5* _ae_env);
+static void _closure_fn_5(void* _ae_env_p);
 
 // Import: std.spec
 // Import: discount
@@ -3028,13 +3035,13 @@ static inline AETHER_MAYBE_UNUSED const char* strbuilder_finish(void* b) {
     }
 }
 
-#line 1129 "std/os/module.ae"
+#line 1150 "std/os/module.ae"
 static inline AETHER_MAYBE_UNUSED int64_t os_now_monotonic_ns(void) {
-#line 1130 "std/os/module.ae"
+#line 1151 "std/os/module.ae"
     {
         int64_t _ae_builder_ret = os_now_monotonic_ns_raw();
-#line 1130 "std/os/module.ae"
-#line 1130 "std/os/module.ae"
+#line 1151 "std/os/module.ae"
+#line 1151 "std/os/module.ae"
         return _ae_builder_ret;
     }
 }
@@ -3164,32 +3171,44 @@ void* fw = spec_init();
     return aether_main_status(main_exit_ret);
 }
 // Closure definitions
-static void _closure_fn_0(_closure_env_0* _ae_env) {
+static void _closure_fn_0(void* _ae_env_p) {
+    _closure_env_0* _ae_env = (_closure_env_0*)_ae_env_p;
+    (void)_ae_env;
 #line 28 "examples/06-tooling/01-testing/discount_test.ae"
 spec_assert_eq(discount_clamp_percent(40), 40, ((const char*)&_ae_slit_07ee8007b4b19589));
 }
 
-static void _closure_fn_1(_closure_env_1* _ae_env) {
+static void _closure_fn_1(void* _ae_env_p) {
+    _closure_env_1* _ae_env = (_closure_env_1*)_ae_env_p;
+    (void)_ae_env;
 #line 31 "examples/06-tooling/01-testing/discount_test.ae"
 spec_assert_eq(discount_clamp_percent((-(5))), 0, ((const char*)&_ae_slit_07d00f07b497d7f7));
 }
 
-static void _closure_fn_2(_closure_env_2* _ae_env) {
+static void _closure_fn_2(void* _ae_env_p) {
+    _closure_env_2* _ae_env = (_closure_env_2*)_ae_env_p;
+    (void)_ae_env;
 #line 34 "examples/06-tooling/01-testing/discount_test.ae"
 spec_assert_eq(discount_clamp_percent(150), 100, ((const char*)&_ae_slit_455ec518181456c1));
 }
 
-static void _closure_fn_3(_closure_env_3* _ae_env) {
+static void _closure_fn_3(void* _ae_env_p) {
+    _closure_env_3* _ae_env = (_closure_env_3*)_ae_env_p;
+    (void)_ae_env;
 #line 40 "examples/06-tooling/01-testing/discount_test.ae"
 spec_assert_eq(discount_apply(1000, 25), 750, ((const char*)&_ae_slit_052d1ac7fd3a26d1));
 }
 
-static void _closure_fn_4(_closure_env_4* _ae_env) {
+static void _closure_fn_4(void* _ae_env_p) {
+    _closure_env_4* _ae_env = (_closure_env_4*)_ae_env_p;
+    (void)_ae_env;
 #line 43 "examples/06-tooling/01-testing/discount_test.ae"
 spec_assert_eq(discount_apply(999, 10), 900, ((const char*)&_ae_slit_9c8847d54a5faf09));
 }
 
-static void _closure_fn_5(_closure_env_5* _ae_env) {
+static void _closure_fn_5(void* _ae_env_p) {
+    _closure_env_5* _ae_env = (_closure_env_5*)_ae_env_p;
+    (void)_ae_env;
 #line 46 "examples/06-tooling/01-testing/discount_test.ae"
 spec_assert_eq(discount_apply(500, 120), 0, ((const char*)&_ae_slit_2455176fb50dd48d));
 }

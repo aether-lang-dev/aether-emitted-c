@@ -172,6 +172,10 @@ static inline AETHER_MAYBE_UNUSED int _ae_popcount64(unsigned long long x) {
 #  define _AE_CLZ64(x) _ae_clz64((unsigned long long)(x))
 #  define _AE_POPCOUNT64(x) _ae_popcount64((unsigned long long)(x))
 #endif
+static inline AETHER_MAYBE_UNUSED int _ae_cmp_su(int64_t s, uint64_t u) {
+    if (s < 0) return -1;
+    return (uint64_t)s < u ? -1 : (uint64_t)s > u ? 1 : 0;
+}
 #if defined(__x86_64__) && defined(__GNUC__) && !defined(__clang__)
 static inline AETHER_MAYBE_UNUSED int _ae_shift_add_i32(int x, int y, unsigned k) {
     return (int32_t)((uint32_t)((int64_t)y - x) + ((uint32_t)x << k));
@@ -747,7 +751,7 @@ static void _closure_env_0_teardown(void* _ae_p) {
     free(_ae_p);
 }
 
-static int _closure_fn_0(_closure_env_0* _ae_env);
+static int _closure_fn_0(void* _ae_env_p);
 #if !AETHER_GCC_COMPAT
 static void* _aether_make_env_0(int* count, int step);
 #endif
@@ -771,7 +775,7 @@ static void _closure_env_1_teardown(void* _ae_p) {
     free(_ae_p);
 }
 
-static int _closure_fn_1(_closure_env_1* _ae_env, int x);
+static int _closure_fn_1(void* _ae_env_p, int x);
 typedef struct {
     _AE_ENV_HEAD_FIELDS
     int _dummy;
@@ -792,7 +796,7 @@ static void _closure_env_2_teardown(void* _ae_p) {
     free(_ae_p);
 }
 
-static int _closure_fn_2(_closure_env_2* _ae_env, int n);
+static int _closure_fn_2(void* _ae_env_p, int n);
 typedef struct {
     _AE_ENV_HEAD_FIELDS
     int* total;
@@ -813,7 +817,7 @@ static void _closure_env_3_teardown(void* _ae_p) {
     free(_ae_p);
 }
 
-static void _closure_fn_3(_closure_env_3* _ae_env, int n);
+static void _closure_fn_3(void* _ae_env_p, int n);
 #if !AETHER_GCC_COMPAT
 static void* _aether_make_env_3(int* total);
 #endif
@@ -837,7 +841,7 @@ static void _closure_env_4_teardown(void* _ae_p) {
     free(_ae_p);
 }
 
-static void _closure_fn_4(_closure_env_4* _ae_env, int i);
+static void _closure_fn_4(void* _ae_env_p, int i);
 #if !AETHER_GCC_COMPAT
 static void* _aether_make_env_4(const char** line);
 #endif
@@ -977,7 +981,9 @@ _aether_println_str((*line));
     return aether_main_status(main_exit_ret);
 }
 // Closure definitions
-static int _closure_fn_0(_closure_env_0* _ae_env) {
+static int _closure_fn_0(void* _ae_env_p) {
+    _closure_env_0* _ae_env = (_closure_env_0*)_ae_env_p;
+    (void)_ae_env;
     int* count = _ae_env->count;
     int step = _ae_env->step;
 #line 23 "examples/01-language/13-closures.ae"
@@ -1002,7 +1008,9 @@ static void* _aether_make_env_0(int* count, int step) {
 }
 #endif
 
-static int _closure_fn_1(_closure_env_1* _ae_env, int x) {
+static int _closure_fn_1(void* _ae_env_p, int x) {
+    _closure_env_1* _ae_env = (_closure_env_1*)_ae_env_p;
+    (void)_ae_env;
 #line 36 "examples/01-language/13-closures.ae"
     {
         int _ae_builder_ret = (x * 2);
@@ -1012,7 +1020,9 @@ static int _closure_fn_1(_closure_env_1* _ae_env, int x) {
     }
 }
 
-static int _closure_fn_2(_closure_env_2* _ae_env, int n) {
+static int _closure_fn_2(void* _ae_env_p, int n) {
+    _closure_env_2* _ae_env = (_closure_env_2*)_ae_env_p;
+    (void)_ae_env;
 #line 38 "examples/01-language/13-closures.ae"
     {
         int _ae_builder_ret = (n + 10);
@@ -1022,7 +1032,9 @@ static int _closure_fn_2(_closure_env_2* _ae_env, int n) {
     }
 }
 
-static void _closure_fn_3(_closure_env_3* _ae_env, int n) {
+static void _closure_fn_3(void* _ae_env_p, int n) {
+    _closure_env_3* _ae_env = (_closure_env_3*)_ae_env_p;
+    (void)_ae_env;
     int* total = _ae_env->total;
 #line 42 "examples/01-language/13-closures.ae"
 *total = ((*total) + n);
@@ -1038,7 +1050,9 @@ static void* _aether_make_env_3(int* total) {
 }
 #endif
 
-static void _closure_fn_4(_closure_env_4* _ae_env, int i) {
+static void _closure_fn_4(void* _ae_env_p, int i) {
+    _closure_env_4* _ae_env = (_closure_env_4*)_ae_env_p;
+    (void)_ae_env;
     const char** line = _ae_env->line;
 #line 54 "examples/01-language/13-closures.ae"
 _aether_str_cell_set_shared(line, _aether_str_cell_own((const char*)(_aether_interp("%s<%d>", (const void*)((*line)), (int)i)), 1));

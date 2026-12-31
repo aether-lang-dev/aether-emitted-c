@@ -172,6 +172,10 @@ static inline AETHER_MAYBE_UNUSED int _ae_popcount64(unsigned long long x) {
 #  define _AE_CLZ64(x) _ae_clz64((unsigned long long)(x))
 #  define _AE_POPCOUNT64(x) _ae_popcount64((unsigned long long)(x))
 #endif
+static inline AETHER_MAYBE_UNUSED int _ae_cmp_su(int64_t s, uint64_t u) {
+    if (s < 0) return -1;
+    return (uint64_t)s < u ? -1 : (uint64_t)s > u ? 1 : 0;
+}
 #if defined(__x86_64__) && defined(__GNUC__) && !defined(__clang__)
 static inline AETHER_MAYBE_UNUSED int _ae_shift_add_i32(int x, int y, unsigned k) {
     return (int32_t)((uint32_t)((int64_t)y - x) + ((uint32_t)x << k));
@@ -1040,7 +1044,7 @@ static void _closure_env_0_teardown(void* _ae_p) {
     free(_ae_p);
 }
 
-static Calculator* _closure_fn_0(_closure_env_0* _ae_env);
+static Calculator* _closure_fn_0(void* _ae_env_p);
 
 static void _aether_release_message(int type, void* payload);
 // Message: Down (2 fields)
@@ -2447,7 +2451,9 @@ scheduler_wait();
     return aether_main_status(main_exit_ret);
 }
 // Closure definitions
-static Calculator* _closure_fn_0(_closure_env_0* _ae_env) {
+static Calculator* _closure_fn_0(void* _ae_env_p) {
+    _closure_env_0* _ae_env = (_closure_env_0*)_ae_env_p;
+    (void)_ae_env;
 #line 50 "examples/02-actors/13-supervisor.ae"
     {
         Calculator* _ae_builder_ret = spawn_Calculator(-1);

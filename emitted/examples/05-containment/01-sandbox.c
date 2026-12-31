@@ -178,6 +178,10 @@ static inline AETHER_MAYBE_UNUSED int _ae_popcount64(unsigned long long x) {
 #  define _AE_CLZ64(x) _ae_clz64((unsigned long long)(x))
 #  define _AE_POPCOUNT64(x) _ae_popcount64((unsigned long long)(x))
 #endif
+static inline AETHER_MAYBE_UNUSED int _ae_cmp_su(int64_t s, uint64_t u) {
+    if (s < 0) return -1;
+    return (uint64_t)s < u ? -1 : (uint64_t)s > u ? 1 : 0;
+}
 #if defined(__x86_64__) && defined(__GNUC__) && !defined(__clang__)
 static inline AETHER_MAYBE_UNUSED int _ae_shift_add_i32(int x, int y, unsigned k) {
     return (int32_t)((uint32_t)((int64_t)y - x) + ((uint32_t)x << k));
@@ -810,8 +814,8 @@ typedef struct { int _0; int _1; int _2; const char* _3; } _tuple_int_int_int_st
 typedef struct { int _0; const char* _1; } _tuple_int_string;
 typedef struct { void* _0; const char* _1; } _tuple_ptr_string;
 typedef struct { const char* _0; const char* _1; int _2; const char* _3; } _tuple_string_string_int_string;
-typedef struct { void* _0; int _1; } _tuple_ptr_int;
 typedef struct { const char* _0; const char* _1; } _tuple_string_string;
+typedef struct { void* _0; int _1; } _tuple_ptr_int;
 typedef struct { int _0; int64_t _1; int64_t _2; const char* _3; } _tuple_int_int64_t_int64_t_string;
 
 /* Ownership of composite values (#2921): retain and drop every part. */
@@ -1367,6 +1371,9 @@ int os_signal_received_raw(void*);
 // Extern C function: os_signal_unwatch_raw
 void os_signal_unwatch_raw(void*);
 
+// Extern C function: os_executable_path_raw
+_tuple_string_string os_executable_path_raw(const char*);
+
 // Extern C function: os_now_utc_iso8601_raw
 const char* os_now_utc_iso8601_raw(void);
 
@@ -1829,7 +1836,7 @@ static void _closure_env_0_teardown(void* _ae_p) {
     free(_ae_p);
 }
 
-static void _closure_fn_0(_closure_env_0* _ae_env);
+static void _closure_fn_0(void* _ae_env_p);
 #if !AETHER_GCC_COMPAT
 static void* _aether_make_env_0(const char* dir);
 #endif
@@ -2496,27 +2503,27 @@ dir_list_free(lst);
     /* deferred */ aether_unwind_forget((const void*)&msg); aether_heap_str_free(msg); msg = NULL;
 }
 
-#line 1144 "std/os/module.ae"
+#line 1165 "std/os/module.ae"
 static inline AETHER_MAYBE_UNUSED const char* os_setenv(const char* name, const char* value) {
-#line 1145 "std/os/module.ae"
+#line 1166 "std/os/module.ae"
 int ok = io_setenv_raw(aether_string_data(name), aether_string_data(value));
-#line 1146 "std/os/module.ae"
+#line 1167 "std/os/module.ae"
 if (ok == 0) {
         {
-#line 1147 "std/os/module.ae"
+#line 1168 "std/os/module.ae"
             {
                 const char* _ae_builder_ret = ((const char*)&_ae_slit_eb818f5722690794);
-#line 1147 "std/os/module.ae"
-#line 1147 "std/os/module.ae"
+#line 1168 "std/os/module.ae"
+#line 1168 "std/os/module.ae"
                 return _ae_builder_ret;
             }
         }
     }
-#line 1149 "std/os/module.ae"
+#line 1170 "std/os/module.ae"
     {
         const char* _ae_builder_ret = ((const char*)&_ae_slit_cbf29ce484222325);
-#line 1149 "std/os/module.ae"
-#line 1149 "std/os/module.ae"
+#line 1170 "std/os/module.ae"
+#line 1170 "std/os/module.ae"
         return _ae_builder_ret;
     }
 }
@@ -2798,7 +2805,9 @@ aether_heap_str_free((void*)(fs_remove_tree(dir)));
     return aether_main_status(0);
 }
 // Closure definitions
-static void _closure_fn_0(_closure_env_0* _ae_env) {
+static void _closure_fn_0(void* _ae_env_p) {
+    _closure_env_0* _ae_env = (_closure_env_0*)_ae_env_p;
+    (void)_ae_env;
     const char* dir = _ae_env->dir;
 #line 82 "examples/05-containment/01-sandbox.ae"
 try_read(dir, ((const char*)&_ae_slit_17eef0b98a53acc1));

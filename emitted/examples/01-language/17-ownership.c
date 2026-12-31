@@ -174,6 +174,10 @@ static inline AETHER_MAYBE_UNUSED int _ae_popcount64(unsigned long long x) {
 #  define _AE_CLZ64(x) _ae_clz64((unsigned long long)(x))
 #  define _AE_POPCOUNT64(x) _ae_popcount64((unsigned long long)(x))
 #endif
+static inline AETHER_MAYBE_UNUSED int _ae_cmp_su(int64_t s, uint64_t u) {
+    if (s < 0) return -1;
+    return (uint64_t)s < u ? -1 : (uint64_t)s > u ? 1 : 0;
+}
 #if defined(__x86_64__) && defined(__GNUC__) && !defined(__clang__)
 static inline AETHER_MAYBE_UNUSED int _ae_shift_add_i32(int x, int y, unsigned k) {
     return (int32_t)((uint32_t)((int64_t)y - x) + ((uint32_t)x << k));
@@ -1185,7 +1189,7 @@ static void _closure_env_0_teardown(void* _ae_p) {
     free(_ae_p);
 }
 
-static const char* _closure_fn_0(_closure_env_0* _ae_env, const char* who);
+static const char* _closure_fn_0(void* _ae_env_p, const char* who);
 
 static void _ae_defer_0(const void* _ae_p);
 static void _ae_defer_1(const void* _ae_p);
@@ -1540,7 +1544,9 @@ list_free(items);
     return aether_main_status(main_exit_ret);
 }
 // Closure definitions
-static const char* _closure_fn_0(_closure_env_0* _ae_env, const char* who) {
+static const char* _closure_fn_0(void* _ae_env_p, const char* who) {
+    _closure_env_0* _ae_env = (_closure_env_0*)_ae_env_p;
+    (void)_ae_env;
 #line 81 "examples/01-language/17-ownership.ae"
     {
         const char* _ae_builder_ret = (const char*)(_aether_interp("hello, %s", (const void*)(who)));

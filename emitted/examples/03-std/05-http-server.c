@@ -181,6 +181,10 @@ static inline AETHER_MAYBE_UNUSED int _ae_popcount64(unsigned long long x) {
 #  define _AE_CLZ64(x) _ae_clz64((unsigned long long)(x))
 #  define _AE_POPCOUNT64(x) _ae_popcount64((unsigned long long)(x))
 #endif
+static inline AETHER_MAYBE_UNUSED int _ae_cmp_su(int64_t s, uint64_t u) {
+    if (s < 0) return -1;
+    return (uint64_t)s < u ? -1 : (uint64_t)s > u ? 1 : 0;
+}
 #if defined(__x86_64__) && defined(__GNUC__) && !defined(__clang__)
 static inline AETHER_MAYBE_UNUSED int _ae_shift_add_i32(int x, int y, unsigned k) {
     return (int32_t)((uint32_t)((int64_t)y - x) + ((uint32_t)x << k));
@@ -1985,7 +1989,7 @@ static void _closure_env_0_teardown(void* _ae_p) {
     free(_ae_p);
 }
 
-static void _closure_fn_0(_closure_env_0* _ae_env, const char* host, int port);
+static void _closure_fn_0(void* _ae_env_p, const char* host, int port);
 
 static void _ae_defer_0(const void* _ae_p);
 // Import: std.http
@@ -2424,7 +2428,9 @@ http_server_free(server);
     return aether_main_status(0);
 }
 // Closure definitions
-static void _closure_fn_0(_closure_env_0* _ae_env, const char* host, int port) {
+static void _closure_fn_0(void* _ae_env_p, const char* host, int port) {
+    _closure_env_0* _ae_env = (_closure_env_0*)_ae_env_p;
+    (void)_ae_env;
     const char* scheme = NULL;
     aether_unwind_track_str_place((const void*)&scheme, NULL);
 #line 616 "std/http/module.ae"

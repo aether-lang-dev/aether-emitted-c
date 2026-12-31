@@ -172,6 +172,10 @@ static inline AETHER_MAYBE_UNUSED int _ae_popcount64(unsigned long long x) {
 #  define _AE_CLZ64(x) _ae_clz64((unsigned long long)(x))
 #  define _AE_POPCOUNT64(x) _ae_popcount64((unsigned long long)(x))
 #endif
+static inline AETHER_MAYBE_UNUSED int _ae_cmp_su(int64_t s, uint64_t u) {
+    if (s < 0) return -1;
+    return (uint64_t)s < u ? -1 : (uint64_t)s > u ? 1 : 0;
+}
 #if defined(__x86_64__) && defined(__GNUC__) && !defined(__clang__)
 static inline AETHER_MAYBE_UNUSED int _ae_shift_add_i32(int x, int y, unsigned k) {
     return (int32_t)((uint32_t)((int64_t)y - x) + ((uint32_t)x << k));
@@ -866,7 +870,7 @@ static void _closure_env_0_teardown(void* _ae_p) {
     free(_ae_p);
 }
 
-static void _closure_fn_0(_closure_env_0* _ae_env, void* n, int d);
+static void _closure_fn_0(void* _ae_env_p, void* n, int d);
 typedef struct {
     _AE_ENV_HEAD_FIELDS
     int _dummy;
@@ -887,7 +891,7 @@ static void _closure_env_1_teardown(void* _ae_p) {
     free(_ae_p);
 }
 
-static void _closure_fn_1(_closure_env_1* _ae_env, void* n, void* p, void* o, int v);
+static void _closure_fn_1(void* _ae_env_p, void* n, void* p, void* o, int v);
 typedef struct {
     _AE_ENV_HEAD_FIELDS
     _AeClosure digit;
@@ -909,7 +913,7 @@ static void _closure_env_2_teardown(void* _ae_p) {
     free(_ae_p);
 }
 
-static void _closure_fn_2(_closure_env_2* _ae_env);
+static void _closure_fn_2(void* _ae_env_p);
 #if !AETHER_GCC_COMPAT
 static void* _aether_make_env_2(_AeClosure digit, void* num);
 #endif
@@ -934,7 +938,7 @@ static void _closure_env_3_teardown(void* _ae_p) {
     free(_ae_p);
 }
 
-static void _closure_fn_3(_closure_env_3* _ae_env);
+static void _closure_fn_3(void* _ae_env_p);
 #if !AETHER_GCC_COMPAT
 static void* _aether_make_env_3(_AeClosure digit, void* num);
 #endif
@@ -959,7 +963,7 @@ static void _closure_env_4_teardown(void* _ae_p) {
     free(_ae_p);
 }
 
-static void _closure_fn_4(_closure_env_4* _ae_env);
+static void _closure_fn_4(void* _ae_env_p);
 #if !AETHER_GCC_COMPAT
 static void* _aether_make_env_4(_AeClosure digit, void* num);
 #endif
@@ -986,7 +990,7 @@ static void _closure_env_5_teardown(void* _ae_p) {
     free(_ae_p);
 }
 
-static void _closure_fn_5(_closure_env_5* _ae_env);
+static void _closure_fn_5(void* _ae_env_p);
 #if !AETHER_GCC_COMPAT
 static void* _aether_make_env_5(_AeClosure set_op, void* num, void* prev, void* op);
 #endif
@@ -1011,7 +1015,7 @@ static void _closure_env_6_teardown(void* _ae_p) {
     free(_ae_p);
 }
 
-static void _closure_fn_6(_closure_env_6* _ae_env);
+static void _closure_fn_6(void* _ae_env_p);
 #if !AETHER_GCC_COMPAT
 static void* _aether_make_env_6(_AeClosure digit, void* num);
 #endif
@@ -1036,7 +1040,7 @@ static void _closure_env_7_teardown(void* _ae_p) {
     free(_ae_p);
 }
 
-static void _closure_fn_7(_closure_env_7* _ae_env);
+static void _closure_fn_7(void* _ae_env_p);
 #if !AETHER_GCC_COMPAT
 static void* _aether_make_env_7(_AeClosure digit, void* num);
 #endif
@@ -1061,7 +1065,7 @@ static void _closure_env_8_teardown(void* _ae_p) {
     free(_ae_p);
 }
 
-static void _closure_fn_8(_closure_env_8* _ae_env);
+static void _closure_fn_8(void* _ae_env_p);
 #if !AETHER_GCC_COMPAT
 static void* _aether_make_env_8(_AeClosure digit, void* num);
 #endif
@@ -1088,7 +1092,7 @@ static void _closure_env_9_teardown(void* _ae_p) {
     free(_ae_p);
 }
 
-static void _closure_fn_9(_closure_env_9* _ae_env);
+static void _closure_fn_9(void* _ae_env_p);
 #if !AETHER_GCC_COMPAT
 static void* _aether_make_env_9(_AeClosure set_op, void* num, void* prev, void* op);
 #endif
@@ -1113,7 +1117,7 @@ static void _closure_env_10_teardown(void* _ae_p) {
     free(_ae_p);
 }
 
-static void _closure_fn_10(_closure_env_10* _ae_env);
+static void _closure_fn_10(void* _ae_env_p);
 #if !AETHER_GCC_COMPAT
 static void* _aether_make_env_10(_AeClosure digit, void* num);
 #endif
@@ -1138,7 +1142,7 @@ static void _closure_env_11_teardown(void* _ae_p) {
     free(_ae_p);
 }
 
-static void _closure_fn_11(_closure_env_11* _ae_env);
+static void _closure_fn_11(void* _ae_env_p);
 #if !AETHER_GCC_COMPAT
 static void* _aether_make_env_11(_AeClosure digit, void* num);
 #endif
@@ -1163,7 +1167,7 @@ static void _closure_env_12_teardown(void* _ae_p) {
     free(_ae_p);
 }
 
-static void _closure_fn_12(_closure_env_12* _ae_env);
+static void _closure_fn_12(void* _ae_env_p);
 #if !AETHER_GCC_COMPAT
 static void* _aether_make_env_12(_AeClosure digit, void* num);
 #endif
@@ -1190,7 +1194,7 @@ static void _closure_env_13_teardown(void* _ae_p) {
     free(_ae_p);
 }
 
-static void _closure_fn_13(_closure_env_13* _ae_env);
+static void _closure_fn_13(void* _ae_env_p);
 #if !AETHER_GCC_COMPAT
 static void* _aether_make_env_13(_AeClosure set_op, void* num, void* prev, void* op);
 #endif
@@ -1215,7 +1219,7 @@ static void _closure_env_14_teardown(void* _ae_p) {
     free(_ae_p);
 }
 
-static void _closure_fn_14(_closure_env_14* _ae_env);
+static void _closure_fn_14(void* _ae_env_p);
 #if !AETHER_GCC_COMPAT
 static void* _aether_make_env_14(_AeClosure digit, void* num);
 #endif
@@ -1241,7 +1245,7 @@ static void _closure_env_15_teardown(void* _ae_p) {
     free(_ae_p);
 }
 
-static void _closure_fn_15(_closure_env_15* _ae_env);
+static void _closure_fn_15(void* _ae_env_p);
 #if !AETHER_GCC_COMPAT
 static void* _aether_make_env_15(void* num, void* prev, void* op);
 #endif
@@ -1267,7 +1271,7 @@ static void _closure_env_16_teardown(void* _ae_p) {
     free(_ae_p);
 }
 
-static void _closure_fn_16(_closure_env_16* _ae_env);
+static void _closure_fn_16(void* _ae_env_p);
 #if !AETHER_GCC_COMPAT
 static void* _aether_make_env_16(void* num, void* prev, void* op);
 #endif
@@ -1294,7 +1298,7 @@ static void _closure_env_17_teardown(void* _ae_p) {
     free(_ae_p);
 }
 
-static void _closure_fn_17(_closure_env_17* _ae_env);
+static void _closure_fn_17(void* _ae_env_p);
 #if !AETHER_GCC_COMPAT
 static void* _aether_make_env_17(_AeClosure set_op, void* num, void* prev, void* op);
 #endif
@@ -1978,12 +1982,16 @@ free(num);
     return aether_main_status(0);
 }
 // Closure definitions
-static void _closure_fn_0(_closure_env_0* _ae_env, void* n, int d) {
+static void _closure_fn_0(void* _ae_env_p, void* n, int d) {
+    _closure_env_0* _ae_env = (_closure_env_0*)_ae_env_p;
+    (void)_ae_env;
 #line 116 "examples/07-applications/04-calculator.ae"
 (*(intptr_t*)n = (intptr_t)((((*(intptr_t*)n) * (int64_t)10) + (int64_t)d)));
 }
 
-static void _closure_fn_1(_closure_env_1* _ae_env, void* n, void* p, void* o, int v) {
+static void _closure_fn_1(void* _ae_env_p, void* n, void* p, void* o, int v) {
+    _closure_env_1* _ae_env = (_closure_env_1*)_ae_env_p;
+    (void)_ae_env;
 #line 119 "examples/07-applications/04-calculator.ae"
 (*(intptr_t*)p = (intptr_t)((*(intptr_t*)n)));
 #line 120 "examples/07-applications/04-calculator.ae"
@@ -1992,7 +2000,9 @@ static void _closure_fn_1(_closure_env_1* _ae_env, void* n, void* p, void* o, in
 (*(intptr_t*)o = (intptr_t)(v));
 }
 
-static void _closure_fn_2(_closure_env_2* _ae_env) {
+static void _closure_fn_2(void* _ae_env_p) {
+    _closure_env_2* _ae_env = (_closure_env_2*)_ae_env_p;
+    (void)_ae_env;
     _AeClosure digit = _ae_env->digit;
     void* num = _ae_env->num;
 #line 126 "examples/07-applications/04-calculator.ae"
@@ -2010,7 +2020,9 @@ static void* _aether_make_env_2(_AeClosure digit, void* num) {
 }
 #endif
 
-static void _closure_fn_3(_closure_env_3* _ae_env) {
+static void _closure_fn_3(void* _ae_env_p) {
+    _closure_env_3* _ae_env = (_closure_env_3*)_ae_env_p;
+    (void)_ae_env;
     _AeClosure digit = _ae_env->digit;
     void* num = _ae_env->num;
 #line 127 "examples/07-applications/04-calculator.ae"
@@ -2028,7 +2040,9 @@ static void* _aether_make_env_3(_AeClosure digit, void* num) {
 }
 #endif
 
-static void _closure_fn_4(_closure_env_4* _ae_env) {
+static void _closure_fn_4(void* _ae_env_p) {
+    _closure_env_4* _ae_env = (_closure_env_4*)_ae_env_p;
+    (void)_ae_env;
     _AeClosure digit = _ae_env->digit;
     void* num = _ae_env->num;
 #line 128 "examples/07-applications/04-calculator.ae"
@@ -2046,7 +2060,9 @@ static void* _aether_make_env_4(_AeClosure digit, void* num) {
 }
 #endif
 
-static void _closure_fn_5(_closure_env_5* _ae_env) {
+static void _closure_fn_5(void* _ae_env_p) {
+    _closure_env_5* _ae_env = (_closure_env_5*)_ae_env_p;
+    (void)_ae_env;
     _AeClosure set_op = _ae_env->set_op;
     void* num = _ae_env->num;
     void* prev = _ae_env->prev;
@@ -2068,7 +2084,9 @@ static void* _aether_make_env_5(_AeClosure set_op, void* num, void* prev, void* 
 }
 #endif
 
-static void _closure_fn_6(_closure_env_6* _ae_env) {
+static void _closure_fn_6(void* _ae_env_p) {
+    _closure_env_6* _ae_env = (_closure_env_6*)_ae_env_p;
+    (void)_ae_env;
     _AeClosure digit = _ae_env->digit;
     void* num = _ae_env->num;
 #line 131 "examples/07-applications/04-calculator.ae"
@@ -2086,7 +2104,9 @@ static void* _aether_make_env_6(_AeClosure digit, void* num) {
 }
 #endif
 
-static void _closure_fn_7(_closure_env_7* _ae_env) {
+static void _closure_fn_7(void* _ae_env_p) {
+    _closure_env_7* _ae_env = (_closure_env_7*)_ae_env_p;
+    (void)_ae_env;
     _AeClosure digit = _ae_env->digit;
     void* num = _ae_env->num;
 #line 132 "examples/07-applications/04-calculator.ae"
@@ -2104,7 +2124,9 @@ static void* _aether_make_env_7(_AeClosure digit, void* num) {
 }
 #endif
 
-static void _closure_fn_8(_closure_env_8* _ae_env) {
+static void _closure_fn_8(void* _ae_env_p) {
+    _closure_env_8* _ae_env = (_closure_env_8*)_ae_env_p;
+    (void)_ae_env;
     _AeClosure digit = _ae_env->digit;
     void* num = _ae_env->num;
 #line 133 "examples/07-applications/04-calculator.ae"
@@ -2122,7 +2144,9 @@ static void* _aether_make_env_8(_AeClosure digit, void* num) {
 }
 #endif
 
-static void _closure_fn_9(_closure_env_9* _ae_env) {
+static void _closure_fn_9(void* _ae_env_p) {
+    _closure_env_9* _ae_env = (_closure_env_9*)_ae_env_p;
+    (void)_ae_env;
     _AeClosure set_op = _ae_env->set_op;
     void* num = _ae_env->num;
     void* prev = _ae_env->prev;
@@ -2144,7 +2168,9 @@ static void* _aether_make_env_9(_AeClosure set_op, void* num, void* prev, void* 
 }
 #endif
 
-static void _closure_fn_10(_closure_env_10* _ae_env) {
+static void _closure_fn_10(void* _ae_env_p) {
+    _closure_env_10* _ae_env = (_closure_env_10*)_ae_env_p;
+    (void)_ae_env;
     _AeClosure digit = _ae_env->digit;
     void* num = _ae_env->num;
 #line 136 "examples/07-applications/04-calculator.ae"
@@ -2162,7 +2188,9 @@ static void* _aether_make_env_10(_AeClosure digit, void* num) {
 }
 #endif
 
-static void _closure_fn_11(_closure_env_11* _ae_env) {
+static void _closure_fn_11(void* _ae_env_p) {
+    _closure_env_11* _ae_env = (_closure_env_11*)_ae_env_p;
+    (void)_ae_env;
     _AeClosure digit = _ae_env->digit;
     void* num = _ae_env->num;
 #line 137 "examples/07-applications/04-calculator.ae"
@@ -2180,7 +2208,9 @@ static void* _aether_make_env_11(_AeClosure digit, void* num) {
 }
 #endif
 
-static void _closure_fn_12(_closure_env_12* _ae_env) {
+static void _closure_fn_12(void* _ae_env_p) {
+    _closure_env_12* _ae_env = (_closure_env_12*)_ae_env_p;
+    (void)_ae_env;
     _AeClosure digit = _ae_env->digit;
     void* num = _ae_env->num;
 #line 138 "examples/07-applications/04-calculator.ae"
@@ -2198,7 +2228,9 @@ static void* _aether_make_env_12(_AeClosure digit, void* num) {
 }
 #endif
 
-static void _closure_fn_13(_closure_env_13* _ae_env) {
+static void _closure_fn_13(void* _ae_env_p) {
+    _closure_env_13* _ae_env = (_closure_env_13*)_ae_env_p;
+    (void)_ae_env;
     _AeClosure set_op = _ae_env->set_op;
     void* num = _ae_env->num;
     void* prev = _ae_env->prev;
@@ -2220,7 +2252,9 @@ static void* _aether_make_env_13(_AeClosure set_op, void* num, void* prev, void*
 }
 #endif
 
-static void _closure_fn_14(_closure_env_14* _ae_env) {
+static void _closure_fn_14(void* _ae_env_p) {
+    _closure_env_14* _ae_env = (_closure_env_14*)_ae_env_p;
+    (void)_ae_env;
     _AeClosure digit = _ae_env->digit;
     void* num = _ae_env->num;
 #line 141 "examples/07-applications/04-calculator.ae"
@@ -2238,7 +2272,9 @@ static void* _aether_make_env_14(_AeClosure digit, void* num) {
 }
 #endif
 
-static void _closure_fn_15(_closure_env_15* _ae_env) {
+static void _closure_fn_15(void* _ae_env_p) {
+    _closure_env_15* _ae_env = (_closure_env_15*)_ae_env_p;
+    (void)_ae_env;
     void* num = _ae_env->num;
     void* prev = _ae_env->prev;
     void* op = _ae_env->op;
@@ -2262,7 +2298,9 @@ static void* _aether_make_env_15(void* num, void* prev, void* op) {
 }
 #endif
 
-static void _closure_fn_16(_closure_env_16* _ae_env) {
+static void _closure_fn_16(void* _ae_env_p) {
+    _closure_env_16* _ae_env = (_closure_env_16*)_ae_env_p;
+    (void)_ae_env;
     void* num = _ae_env->num;
     void* prev = _ae_env->prev;
     void* op = _ae_env->op;
@@ -2287,7 +2325,9 @@ static void* _aether_make_env_16(void* num, void* prev, void* op) {
 }
 #endif
 
-static void _closure_fn_17(_closure_env_17* _ae_env) {
+static void _closure_fn_17(void* _ae_env_p) {
+    _closure_env_17* _ae_env = (_closure_env_17*)_ae_env_p;
+    (void)_ae_env;
     _AeClosure set_op = _ae_env->set_op;
     void* num = _ae_env->num;
     void* prev = _ae_env->prev;
