@@ -2111,7 +2111,7 @@ int i = 0;
 #line 301 "std/spec/module.ae"
 void* bh = list_get_raw(befores, i);
 #line 302 "std/spec/module.ae"
-(_ae_ad_2 = _aether_unbox_closure_owned(bh), _ae_ad_2_j = aether_unwind_track((const void*)&_ae_ad_2, _aether_closure_drop_unwind), ((int(*)(void*))_aether_callee_fn(_ae_ad_2.fn, "empty_closure_call: call through an empty closure at " "std/spec/module.ae" ":302:9"))(_ae_ad_2.env), aether_unwind_forget_tok(_ae_ad_2_j, (const void*)&_ae_ad_2), _aether_closure_env_release(_ae_ad_2.env));
+(_ae_ad_2 = _aether_unbox_closure_owned(bh), _ae_ad_2_j = aether_unwind_track((const void*)&_ae_ad_2, _aether_closure_drop_unwind), ((_ae_ad_2.fn == (void(*)(void))_closure_fn_0) ? (void)((void(*)(void*))_ae_ad_2.fn)(_ae_ad_2.env) : ((_ae_ad_2.fn == (void(*)(void))_closure_fn_1) ? (void)((void(*)(void*))_ae_ad_2.fn)(_ae_ad_2.env) : ((_ae_ad_2.fn == (void(*)(void))_closure_fn_2) ? (void)((void(*)(void*))_ae_ad_2.fn)(_ae_ad_2.env) : ((_ae_ad_2.fn == (void(*)(void))_closure_fn_3) ? (void)((void(*)(void*))_ae_ad_2.fn)(_ae_ad_2.env) : ((_ae_ad_2.fn == (void(*)(void))_closure_fn_4) ? (void)((void(*)(void*))_ae_ad_2.fn)(_ae_ad_2.env) : ((_ae_ad_2.fn == (void(*)(void))_closure_fn_5) ? (void)((void(*)(void*))_ae_ad_2.fn)(_ae_ad_2.env) : (void)((int(*)(void*))_aether_callee_fn(_ae_ad_2.fn, "empty_closure_call: call through an empty closure at " "std/spec/module.ae" ":302:9"))(_ae_ad_2.env))))))), aether_unwind_forget_tok(_ae_ad_2_j, (const void*)&_ae_ad_2), _aether_closure_env_release(_ae_ad_2.env));
             }
         }
     }
@@ -2131,7 +2131,7 @@ int i = 0;
 #line 312 "std/spec/module.ae"
 void* ah = list_get_raw(afters, i);
 #line 313 "std/spec/module.ae"
-(_ae_ad_3 = _aether_unbox_closure_owned(ah), _ae_ad_3_j = aether_unwind_track((const void*)&_ae_ad_3, _aether_closure_drop_unwind), ((int(*)(void*))_aether_callee_fn(_ae_ad_3.fn, "empty_closure_call: call through an empty closure at " "std/spec/module.ae" ":313:9"))(_ae_ad_3.env), aether_unwind_forget_tok(_ae_ad_3_j, (const void*)&_ae_ad_3), _aether_closure_env_release(_ae_ad_3.env));
+(_ae_ad_3 = _aether_unbox_closure_owned(ah), _ae_ad_3_j = aether_unwind_track((const void*)&_ae_ad_3, _aether_closure_drop_unwind), ((_ae_ad_3.fn == (void(*)(void))_closure_fn_0) ? (void)((void(*)(void*))_ae_ad_3.fn)(_ae_ad_3.env) : ((_ae_ad_3.fn == (void(*)(void))_closure_fn_1) ? (void)((void(*)(void*))_ae_ad_3.fn)(_ae_ad_3.env) : ((_ae_ad_3.fn == (void(*)(void))_closure_fn_2) ? (void)((void(*)(void*))_ae_ad_3.fn)(_ae_ad_3.env) : ((_ae_ad_3.fn == (void(*)(void))_closure_fn_3) ? (void)((void(*)(void*))_ae_ad_3.fn)(_ae_ad_3.env) : ((_ae_ad_3.fn == (void(*)(void))_closure_fn_4) ? (void)((void(*)(void*))_ae_ad_3.fn)(_ae_ad_3.env) : ((_ae_ad_3.fn == (void(*)(void))_closure_fn_5) ? (void)((void(*)(void*))_ae_ad_3.fn)(_ae_ad_3.env) : (void)((int(*)(void*))_aether_callee_fn(_ae_ad_3.fn, "empty_closure_call: call through an empty closure at " "std/spec/module.ae" ":313:9"))(_ae_ad_3.env))))))), aether_unwind_forget_tok(_ae_ad_3_j, (const void*)&_ae_ad_3), _aether_closure_env_release(_ae_ad_3.env));
             }
         }
     }
@@ -2154,7 +2154,7 @@ static inline AETHER_MAYBE_UNUSED void spec_it(void* _ctx, const char* descripti
     int old_failed = _ae_tup0._1;
     int64_t t0 = _ae_tup0._2;
 #line 335 "std/spec/module.ae"
-((int(*)(void*))_aether_callee_fn(test_fn.fn, "empty_closure_call: call through an empty closure at " "std/spec/module.ae" ":335:5"))(test_fn.env);
+((test_fn.fn == (void(*)(void))_closure_fn_0) ? (void)((void(*)(void*))test_fn.fn)(test_fn.env) : ((test_fn.fn == (void(*)(void))_closure_fn_1) ? (void)((void(*)(void*))test_fn.fn)(test_fn.env) : ((test_fn.fn == (void(*)(void))_closure_fn_2) ? (void)((void(*)(void*))test_fn.fn)(test_fn.env) : ((test_fn.fn == (void(*)(void))_closure_fn_3) ? (void)((void(*)(void*))test_fn.fn)(test_fn.env) : ((test_fn.fn == (void(*)(void))_closure_fn_4) ? (void)((void(*)(void*))test_fn.fn)(test_fn.env) : ((test_fn.fn == (void(*)(void))_closure_fn_5) ? (void)((void(*)(void*))test_fn.fn)(test_fn.env) : (void)((int(*)(void*))_aether_callee_fn(test_fn.fn, "empty_closure_call: call through an empty closure at " "std/spec/module.ae" ":335:5"))(test_fn.env)))))));
 #line 336 "std/spec/module.ae"
 spec__it_end(_ctx, description, rec, old_failed, t0, 0);
 }

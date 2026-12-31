@@ -1816,7 +1816,7 @@ aether_actor_capture_begin();
                                         if (AETHER_SIGSETJMP(_aether_try_1->buf, 1) == 0) {
                                             {
 #line 197 "std/supervise/module.ae"
-((int(*)(void*))_aether_callee_fn(f.fn, "empty_closure_call: call through an empty closure at " "std/supervise/module.ae" ":197:29"))(f.env);
+((f.fn == (void(*)(void))_closure_fn_0) ? (void)((Calculator*(*)(void*))f.fn)(f.env) : (void)((int(*)(void*))_aether_callee_fn(f.fn, "empty_closure_call: call through an empty closure at " "std/supervise/module.ae" ":197:29"))(f.env));
                                             }
                                             aether_try_pop();
                                         } else {
@@ -2201,7 +2201,7 @@ aether_actor_capture_begin();
                 if (AETHER_SIGSETJMP(_aether_try_2->buf, 1) == 0) {
                     {
 #line 291 "std/supervise/module.ae"
-((int(*)(void*))_aether_callee_fn(f.fn, "empty_closure_call: call through an empty closure at " "std/supervise/module.ae" ":291:13"))(f.env);
+((f.fn == (void(*)(void))_closure_fn_0) ? (void)((Calculator*(*)(void*))f.fn)(f.env) : (void)((int(*)(void*))_aether_callee_fn(f.fn, "empty_closure_call: call through an empty closure at " "std/supervise/module.ae" ":291:13"))(f.env));
                     }
                     aether_try_pop();
                 } else {

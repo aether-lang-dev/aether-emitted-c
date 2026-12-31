@@ -892,7 +892,7 @@ int i = 0;
         for (; (i < times); (++(i))) {
             {
 #line 31 "examples/01-language/13-closures.ae"
-((int(*)(void*, int))_aether_callee_fn(body.fn, "empty_closure_call: call through an empty closure at " "examples/01-language/13-closures.ae" ":31:9"))(body.env, i);
+((body.fn == (void(*)(void))_closure_fn_3) ? (void)((void(*)(void*, int))body.fn)(body.env, i) : ((body.fn == (void(*)(void))_closure_fn_4) ? (void)((void(*)(void*, int))body.fn)(body.env, i) : (void)((int(*)(void*, int))_aether_callee_fn(body.fn, "empty_closure_call: call through an empty closure at " "examples/01-language/13-closures.ae" ":31:9"))(body.env, i)));
             }
         }
     }

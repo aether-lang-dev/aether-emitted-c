@@ -4891,9 +4891,9 @@ int i = 0;
 while (i < ae_const_ecc_NMAX) {
         {
 #line 1443 "std/cryptography/ecc/module.ae"
-s = (((uint64_t)(e->v[aether_array_index((int64_t)(i), 18, "std/cryptography/ecc/module.ae", 1443)])) + c);
+s = (((uint64_t)(e->v[i])) + c);
 #line 1444 "std/cryptography/ecc/module.ae"
-(e->v[aether_array_index((int64_t)(i), 18, "std/cryptography/ecc/module.ae", 1444)] = ((uint32_t)(s)));
+(e->v[i] = ((uint32_t)(s)));
 #line 1445 "std/cryptography/ecc/module.ae"
 c = (s >> (uint64_t)32);
 #line 1446 "std/cryptography/ecc/module.ae"
@@ -5253,7 +5253,7 @@ while (j < 16) {
 #line 1609 "std/cryptography/ecc/module.ae"
 mask = (0 - ((uint32_t)(ct_eq(j, digit))));
 #line 1610 "std/cryptography/ecc/module.ae"
-ecc_ed_cmov(c, (&(sel)), (&(tbl[aether_array_index((int64_t)(j), 16, "std/cryptography/ecc/module.ae", 1610)])), mask);
+ecc_ed_cmov(c, (&(sel)), (&(tbl[j])), mask);
 #line 1611 "std/cryptography/ecc/module.ae"
 j = (j + 1);
                         }
