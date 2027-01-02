@@ -15889,6 +15889,7 @@ static inline AETHER_MAYBE_UNUSED const char* unicode_nfd(const char*);
 static inline AETHER_MAYBE_UNUSED const char* unicode_fold_accents(const char*);
 static inline AETHER_MAYBE_UNUSED const char* unicode_casefold(const char*);
 static inline AETHER_MAYBE_UNUSED const char* unicode_lower(const char*);
+static inline AETHER_MAYBE_UNUSED const char* unicode_upper(const char*);
 static inline AETHER_MAYBE_UNUSED int unicode_grapheme_len(const char*);
 static inline AETHER_MAYBE_UNUSED const char* unicode_grapheme_substring(const char*, int, int);
 static inline AETHER_MAYBE_UNUSED int unicode_equals_ignore_case(const char*, const char*);
@@ -21124,6 +21125,9 @@ const char* aether_unicode_casefold(const char*);
 
 // Extern C function: aether_unicode_lower
 const char* aether_unicode_lower(const char*);
+
+// Extern C function: aether_unicode_upper
+const char* aether_unicode_upper(const char*);
 
 // Extern C function: aether_unicode_grapheme_len
 int aether_unicode_grapheme_len(const char*);
@@ -212127,107 +212131,117 @@ bytes_free(buf);
     /* deferred */ aether_unwind_forget((const void*)&raw); aether_heap_str_free(raw); raw = NULL;
 }
 
-#line 40 "std/unicode/module.ae"
+#line 42 "std/unicode/module.ae"
 static inline AETHER_MAYBE_UNUSED const char* unicode_nfc(const char* s) {
     {
         const char* _ae_builder_ret = (const char*)(aether_string_adopt(aether_unicode_nfc(aether_string_data(s))));
-#line 40 "std/unicode/module.ae"
-#line 40 "std/unicode/module.ae"
+#line 42 "std/unicode/module.ae"
+#line 42 "std/unicode/module.ae"
         return _ae_builder_ret;
     }
 }
 
-#line 41 "std/unicode/module.ae"
+#line 43 "std/unicode/module.ae"
 static inline AETHER_MAYBE_UNUSED const char* unicode_nfd(const char* s) {
     {
         const char* _ae_builder_ret = (const char*)(aether_string_adopt(aether_unicode_nfd(aether_string_data(s))));
-#line 41 "std/unicode/module.ae"
-#line 41 "std/unicode/module.ae"
+#line 43 "std/unicode/module.ae"
+#line 43 "std/unicode/module.ae"
         return _ae_builder_ret;
     }
 }
 
-#line 44 "std/unicode/module.ae"
+#line 46 "std/unicode/module.ae"
 static inline AETHER_MAYBE_UNUSED const char* unicode_fold_accents(const char* s) {
     {
         const char* _ae_builder_ret = (const char*)(aether_string_adopt(aether_unicode_fold_accents(aether_string_data(s))));
-#line 44 "std/unicode/module.ae"
-#line 44 "std/unicode/module.ae"
+#line 46 "std/unicode/module.ae"
+#line 46 "std/unicode/module.ae"
         return _ae_builder_ret;
     }
 }
 
-#line 48 "std/unicode/module.ae"
+#line 50 "std/unicode/module.ae"
 static inline AETHER_MAYBE_UNUSED const char* unicode_casefold(const char* s) {
     {
         const char* _ae_builder_ret = (const char*)(aether_string_adopt(aether_unicode_casefold(aether_string_data(s))));
-#line 48 "std/unicode/module.ae"
-#line 48 "std/unicode/module.ae"
+#line 50 "std/unicode/module.ae"
+#line 50 "std/unicode/module.ae"
         return _ae_builder_ret;
     }
 }
 
-#line 54 "std/unicode/module.ae"
+#line 56 "std/unicode/module.ae"
 static inline AETHER_MAYBE_UNUSED const char* unicode_lower(const char* s) {
     {
         const char* _ae_builder_ret = (const char*)(aether_string_adopt(aether_unicode_lower(aether_string_data(s))));
-#line 54 "std/unicode/module.ae"
-#line 54 "std/unicode/module.ae"
+#line 56 "std/unicode/module.ae"
+#line 56 "std/unicode/module.ae"
         return _ae_builder_ret;
     }
 }
 
-#line 58 "std/unicode/module.ae"
+#line 61 "std/unicode/module.ae"
+static inline AETHER_MAYBE_UNUSED const char* unicode_upper(const char* s) {
+    {
+        const char* _ae_builder_ret = (const char*)(aether_string_adopt(aether_unicode_upper(aether_string_data(s))));
+#line 61 "std/unicode/module.ae"
+#line 61 "std/unicode/module.ae"
+        return _ae_builder_ret;
+    }
+}
+
+#line 65 "std/unicode/module.ae"
 static inline AETHER_MAYBE_UNUSED int unicode_grapheme_len(const char* s) {
     {
         int _ae_builder_ret = aether_unicode_grapheme_len(aether_string_data(s));
-#line 58 "std/unicode/module.ae"
-#line 58 "std/unicode/module.ae"
+#line 65 "std/unicode/module.ae"
+#line 65 "std/unicode/module.ae"
         return _ae_builder_ret;
     }
 }
 
-#line 63 "std/unicode/module.ae"
+#line 70 "std/unicode/module.ae"
 static inline AETHER_MAYBE_UNUSED const char* unicode_grapheme_substring(const char* s, int start, int count) {
-#line 64 "std/unicode/module.ae"
+#line 71 "std/unicode/module.ae"
     {
         const char* _ae_builder_ret = (const char*)(aether_string_adopt(aether_unicode_grapheme_substring(aether_string_data(s), start, count)));
-#line 64 "std/unicode/module.ae"
-#line 64 "std/unicode/module.ae"
+#line 71 "std/unicode/module.ae"
+#line 71 "std/unicode/module.ae"
         return _ae_builder_ret;
     }
 }
 
-#line 68 "std/unicode/module.ae"
+#line 75 "std/unicode/module.ae"
 static inline AETHER_MAYBE_UNUSED int unicode_equals_ignore_case(const char* a, const char* b) {
     const char* fa = NULL;
     const char* fb = NULL;
     aether_unwind_track_str_place((const void*)&fa, NULL);
     aether_unwind_track_str_place((const void*)&fb, NULL);
-#line 69 "std/unicode/module.ae"
+#line 76 "std/unicode/module.ae"
 { const char* _ae_new = (const char*)(aether_string_adopt(aether_unicode_casefold(aether_string_data(a)))); const char* _ae_tmp_old = fa; fa = _ae_new; aether_heap_str_free(_ae_tmp_old); }
-#line 70 "std/unicode/module.ae"
+#line 77 "std/unicode/module.ae"
 { const char* _ae_new = (const char*)(aether_string_adopt(aether_unicode_casefold(aether_string_data(b)))); const char* _ae_tmp_old = fb; fb = _ae_new; aether_heap_str_free(_ae_tmp_old); }
-#line 71 "std/unicode/module.ae"
+#line 78 "std/unicode/module.ae"
 int r = string_equals(fa, fb);
-#line 72 "std/unicode/module.ae"
+#line 79 "std/unicode/module.ae"
 (aether_heap_str_free((void*)fa), fa = NULL, (void)0);
-#line 73 "std/unicode/module.ae"
+#line 80 "std/unicode/module.ae"
 (aether_heap_str_free((void*)fb), fb = NULL, (void)0);
-#line 74 "std/unicode/module.ae"
+#line 81 "std/unicode/module.ae"
     {
         int _ae_builder_ret = r;
-#line 74 "std/unicode/module.ae"
+#line 81 "std/unicode/module.ae"
         /* deferred */ aether_unwind_forget((const void*)&fb); aether_heap_str_free(fb); fb = NULL;
         /* deferred */ aether_unwind_forget((const void*)&fa); aether_heap_str_free(fa); fa = NULL;
-#line 74 "std/unicode/module.ae"
+#line 81 "std/unicode/module.ae"
         return _ae_builder_ret;
     }
     /* deferred */ aether_unwind_forget((const void*)&fb); aether_heap_str_free(fb); fb = NULL;
     /* deferred */ aether_unwind_forget((const void*)&fa); aether_heap_str_free(fa); fa = NULL;
 }
 
-#line 79 "std/unicode/module.ae"
+#line 86 "std/unicode/module.ae"
 static inline AETHER_MAYBE_UNUSED int unicode_equals_fold_accents(const char* a, const char* b) {
     const char* aa = NULL;
     const char* bb = NULL;
@@ -212237,33 +212251,33 @@ static inline AETHER_MAYBE_UNUSED int unicode_equals_fold_accents(const char* a,
     aether_unwind_track_str_place((const void*)&bb, NULL);
     aether_unwind_track_str_place((const void*)&ca, NULL);
     aether_unwind_track_str_place((const void*)&cb, NULL);
-#line 80 "std/unicode/module.ae"
-{ const char* _ae_new = (const char*)(aether_string_adopt(aether_unicode_fold_accents(aether_string_data(a)))); const char* _ae_tmp_old = aa; aa = _ae_new; aether_heap_str_free(_ae_tmp_old); }
-#line 81 "std/unicode/module.ae"
-{ const char* _ae_new = (const char*)(aether_string_adopt(aether_unicode_fold_accents(aether_string_data(b)))); const char* _ae_tmp_old = bb; bb = _ae_new; aether_heap_str_free(_ae_tmp_old); }
-#line 82 "std/unicode/module.ae"
-{ const char* _ae_new = (const char*)(aether_string_adopt(aether_unicode_casefold(aether_string_data(aa)))); const char* _ae_tmp_old = ca; ca = _ae_new; aether_heap_str_free(_ae_tmp_old); }
-#line 83 "std/unicode/module.ae"
-{ const char* _ae_new = (const char*)(aether_string_adopt(aether_unicode_casefold(aether_string_data(bb)))); const char* _ae_tmp_old = cb; cb = _ae_new; aether_heap_str_free(_ae_tmp_old); }
-#line 84 "std/unicode/module.ae"
-int r = string_equals(ca, cb);
-#line 85 "std/unicode/module.ae"
-(aether_heap_str_free((void*)aa), aa = NULL, (void)0);
-#line 86 "std/unicode/module.ae"
-(aether_heap_str_free((void*)bb), bb = NULL, (void)0);
 #line 87 "std/unicode/module.ae"
-(aether_heap_str_free((void*)ca), ca = NULL, (void)0);
+{ const char* _ae_new = (const char*)(aether_string_adopt(aether_unicode_fold_accents(aether_string_data(a)))); const char* _ae_tmp_old = aa; aa = _ae_new; aether_heap_str_free(_ae_tmp_old); }
 #line 88 "std/unicode/module.ae"
-(aether_heap_str_free((void*)cb), cb = NULL, (void)0);
+{ const char* _ae_new = (const char*)(aether_string_adopt(aether_unicode_fold_accents(aether_string_data(b)))); const char* _ae_tmp_old = bb; bb = _ae_new; aether_heap_str_free(_ae_tmp_old); }
 #line 89 "std/unicode/module.ae"
+{ const char* _ae_new = (const char*)(aether_string_adopt(aether_unicode_casefold(aether_string_data(aa)))); const char* _ae_tmp_old = ca; ca = _ae_new; aether_heap_str_free(_ae_tmp_old); }
+#line 90 "std/unicode/module.ae"
+{ const char* _ae_new = (const char*)(aether_string_adopt(aether_unicode_casefold(aether_string_data(bb)))); const char* _ae_tmp_old = cb; cb = _ae_new; aether_heap_str_free(_ae_tmp_old); }
+#line 91 "std/unicode/module.ae"
+int r = string_equals(ca, cb);
+#line 92 "std/unicode/module.ae"
+(aether_heap_str_free((void*)aa), aa = NULL, (void)0);
+#line 93 "std/unicode/module.ae"
+(aether_heap_str_free((void*)bb), bb = NULL, (void)0);
+#line 94 "std/unicode/module.ae"
+(aether_heap_str_free((void*)ca), ca = NULL, (void)0);
+#line 95 "std/unicode/module.ae"
+(aether_heap_str_free((void*)cb), cb = NULL, (void)0);
+#line 96 "std/unicode/module.ae"
     {
         int _ae_builder_ret = r;
-#line 89 "std/unicode/module.ae"
+#line 96 "std/unicode/module.ae"
         /* deferred */ aether_unwind_forget((const void*)&cb); aether_heap_str_free(cb); cb = NULL;
         /* deferred */ aether_unwind_forget((const void*)&ca); aether_heap_str_free(ca); ca = NULL;
         /* deferred */ aether_unwind_forget((const void*)&bb); aether_heap_str_free(bb); bb = NULL;
         /* deferred */ aether_unwind_forget((const void*)&aa); aether_heap_str_free(aa); aa = NULL;
-#line 89 "std/unicode/module.ae"
+#line 96 "std/unicode/module.ae"
         return _ae_builder_ret;
     }
     /* deferred */ aether_unwind_forget((const void*)&cb); aether_heap_str_free(cb); cb = NULL;
@@ -227279,8 +227293,8 @@ AETHER_WEAK_DEF int aether_std_outcome(void) { return aether_last_outcome(); }
 AETHER_WEAK_DEF const char* aether_std_outcome_text(void) { return aether_last_outcome_text(); }
 
 #include "aether_abi.h"
-#if !defined(AETHER_RUNTIME_ABI_REV) || AETHER_VERSION_NUM != 1060000 || AETHER_RUNTIME_ABI_REV != 10
-#error "this C was generated by aetherc 0.1060.0 (runtime ABI 0.1060.0/abi10), and is compiled against the runtime headers of another Aether: generate it again with that Aether's aetherc"
+#if !defined(AETHER_RUNTIME_ABI_REV) || AETHER_VERSION_NUM != 1061000 || AETHER_RUNTIME_ABI_REV != 10
+#error "this C was generated by aetherc 0.1061.0 (runtime ABI 0.1061.0/abi10), and is compiled against the runtime headers of another Aether: generate it again with that Aether's aetherc"
 #endif
 extern void aether_exec_note_outcome(int outcome, const char* text);
 static _Atomic int _aether_lib_abi = 0;   /* 0 not yet asked, 1 the same, 2 another */
@@ -247899,6 +247913,16 @@ const void* aether_std_unicode__lower(const char* s) {
     }
     return _aether_r;
 }
+const void* aether_std_unicode__upper(const char* s) {
+    AETHER_LIB_ABI_GUARD(return (const void*){0});
+    AETHER_EXEC_STUB_ENTER(return (const void*){0});
+    const void* _aether_r = unicode_upper(s);
+    if (aether_exec_leave_outcome() != 0) {
+        string_release((const char*)_aether_r);
+        return (const void*){0};
+    }
+    return _aether_r;
+}
 int32_t aether_std_unicode__grapheme_len(const char* s) {
     AETHER_LIB_ABI_GUARD(return (int32_t){0});
     AETHER_EXEC_STUB_ENTER(return (int32_t){0});
@@ -251501,15 +251525,16 @@ static const struct _AetherLibFn _aether_lib_fns[] = {
     { "recv_slice_from", "aether_std_udp__recv_slice_from", "(ptr, byte[-1]) -> (int, ptr, string)", "std/udp/module.ae", 305 },
     { "recv_slice_from_into", "aether_std_udp__recv_slice_from_into", "(ptr, byte[-1], ptr) -> (int, string)", "std/udp/module.ae", 319 },
     { "generate", "aether_std_ulid__generate", "() -> (string, string)", "std/ulid/module.ae", 29 },
-    { "nfc", "aether_std_unicode__nfc", "(string) -> string", "std/unicode/module.ae", 40 },
-    { "nfd", "aether_std_unicode__nfd", "(string) -> string", "std/unicode/module.ae", 41 },
-    { "fold_accents", "aether_std_unicode__fold_accents", "(string) -> string", "std/unicode/module.ae", 44 },
-    { "casefold", "aether_std_unicode__casefold", "(string) -> string", "std/unicode/module.ae", 48 },
-    { "lower", "aether_std_unicode__lower", "(string) -> string", "std/unicode/module.ae", 54 },
-    { "grapheme_len", "aether_std_unicode__grapheme_len", "(string) -> int", "std/unicode/module.ae", 58 },
-    { "grapheme_substring", "aether_std_unicode__grapheme_substring", "(string, int, int) -> string", "std/unicode/module.ae", 63 },
-    { "equals_ignore_case", "aether_std_unicode__equals_ignore_case", "(string, string) -> int", "std/unicode/module.ae", 68 },
-    { "equals_fold_accents", "aether_std_unicode__equals_fold_accents", "(string, string) -> int", "std/unicode/module.ae", 79 },
+    { "nfc", "aether_std_unicode__nfc", "(string) -> string", "std/unicode/module.ae", 42 },
+    { "nfd", "aether_std_unicode__nfd", "(string) -> string", "std/unicode/module.ae", 43 },
+    { "fold_accents", "aether_std_unicode__fold_accents", "(string) -> string", "std/unicode/module.ae", 46 },
+    { "casefold", "aether_std_unicode__casefold", "(string) -> string", "std/unicode/module.ae", 50 },
+    { "lower", "aether_std_unicode__lower", "(string) -> string", "std/unicode/module.ae", 56 },
+    { "upper", "aether_std_unicode__upper", "(string) -> string", "std/unicode/module.ae", 61 },
+    { "grapheme_len", "aether_std_unicode__grapheme_len", "(string) -> int", "std/unicode/module.ae", 65 },
+    { "grapheme_substring", "aether_std_unicode__grapheme_substring", "(string, int, int) -> string", "std/unicode/module.ae", 70 },
+    { "equals_ignore_case", "aether_std_unicode__equals_ignore_case", "(string, string) -> int", "std/unicode/module.ae", 75 },
+    { "equals_fold_accents", "aether_std_unicode__equals_fold_accents", "(string, string) -> int", "std/unicode/module.ae", 86 },
     { "encode", "aether_std_url__encode", "(string) -> string", "std/url/module.ae", 111 },
     { "encode_path", "aether_std_url__encode_path", "(string) -> string", "std/url/module.ae", 118 },
     { "encode_strict", "aether_std_url__encode_strict", "(string) -> string", "std/url/module.ae", 125 },
@@ -255885,6 +255910,7 @@ static const char* const _aether_lib_src_sigs[] = {
     "(s: string) -> string",
     "(s: string) -> string",
     "(s: string) -> string",
+    "(s: string) -> string",
     "(s: string) -> int",
     "(s: string, start: int, count: int) -> string",
     "(a: string, b: string) -> int",
@@ -258356,6 +258382,7 @@ static const char* const _aether_lib_fn_modules[] = {
     "std.unicode",
     "std.unicode",
     "std.unicode",
+    "std.unicode",
     "std.url",
     "std.url",
     "std.url",
@@ -259242,7 +259269,7 @@ static const char* const _aether_lib_struct_names[] = {
 };
 
 static const struct _AetherLibMeta _aether_lib_meta = {
-    "1.14", "0.1060.0", "build/emitted-c/stdlib.ae", 2464, _aether_lib_fns, 4, _aether_lib_closures, 405, _aether_lib_consts, 150, _aether_lib_structs, _aether_lib_src_sigs, _aether_lib_fn_modules, _aether_lib_const_modules, NULL, _aether_lib_closure_modules, 1, NULL, "aether_std_string_release", "aether_std_outcome",
+    "1.14", "0.1061.0", "build/emitted-c/stdlib.ae", 2465, _aether_lib_fns, 4, _aether_lib_closures, 405, _aether_lib_consts, 150, _aether_lib_structs, _aether_lib_src_sigs, _aether_lib_fn_modules, _aether_lib_const_modules, NULL, _aether_lib_closure_modules, 1, NULL, "aether_std_string_release", "aether_std_outcome",
     1, AETHER_RUNTIME_ABI_ID, "outcome_check,string_release,actors,module_structs,builder_factory,distinct_types"
 #if defined(__ELF__)
     ",own_runtime"

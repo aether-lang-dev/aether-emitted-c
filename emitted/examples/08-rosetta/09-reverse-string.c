@@ -794,6 +794,9 @@ const char* aether_unicode_casefold(const char*);
 // Extern C function: aether_unicode_lower
 const char* aether_unicode_lower(const char*);
 
+// Extern C function: aether_unicode_upper
+const char* aether_unicode_upper(const char*);
+
 // Extern C function: aether_unicode_grapheme_len
 int aether_unicode_grapheme_len(const char*);
 
@@ -1098,23 +1101,23 @@ int i = 0;
 }
 
 // Import: std.string
-#line 58 "std/unicode/module.ae"
+#line 65 "std/unicode/module.ae"
 static inline AETHER_MAYBE_UNUSED int unicode_grapheme_len(const char* s) {
     {
         int _ae_builder_ret = aether_unicode_grapheme_len(aether_string_data(s));
-#line 58 "std/unicode/module.ae"
-#line 58 "std/unicode/module.ae"
+#line 65 "std/unicode/module.ae"
+#line 65 "std/unicode/module.ae"
         return _ae_builder_ret;
     }
 }
 
-#line 63 "std/unicode/module.ae"
+#line 70 "std/unicode/module.ae"
 static inline AETHER_MAYBE_UNUSED const char* unicode_grapheme_substring(const char* s, int start, int count) {
-#line 64 "std/unicode/module.ae"
+#line 71 "std/unicode/module.ae"
     {
         const char* _ae_builder_ret = (const char*)(aether_string_adopt(aether_unicode_grapheme_substring(aether_string_data(s), start, count)));
-#line 64 "std/unicode/module.ae"
-#line 64 "std/unicode/module.ae"
+#line 71 "std/unicode/module.ae"
+#line 71 "std/unicode/module.ae"
         return _ae_builder_ret;
     }
 }

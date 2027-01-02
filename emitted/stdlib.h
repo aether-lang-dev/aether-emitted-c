@@ -4078,6 +4078,7 @@ const void* aether_std_unicode__nfd(const char* s);
 const void* aether_std_unicode__fold_accents(const char* s);
 const void* aether_std_unicode__casefold(const char* s);
 const void* aether_std_unicode__lower(const char* s);
+const void* aether_std_unicode__upper(const char* s);
 int32_t aether_std_unicode__grapheme_len(const char* s);
 const void* aether_std_unicode__grapheme_substring(const char* s, int32_t start, int32_t count);
 int32_t aether_std_unicode__equals_ignore_case(const char* a, const char* b);
