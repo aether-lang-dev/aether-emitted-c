@@ -248,6 +248,21 @@ _AE_F2I(_ae_ld2u64, long double, uint64_t, 0.0, 0, 18446744073709551616.0, UINT6
 #else
 #  define AETHER_LANE_TARGET_AVX2 0
 #endif
+#ifndef _AE_ON_WINDOWS
+#  ifdef _WIN32
+#    define _AE_ON_WINDOWS 1
+#    define _AE_ON_APPLE 0
+#    define _AE_ON_OTHER 0
+#  elif defined(__APPLE__)
+#    define _AE_ON_WINDOWS 0
+#    define _AE_ON_APPLE 1
+#    define _AE_ON_OTHER 0
+#  else
+#    define _AE_ON_WINDOWS 0
+#    define _AE_ON_APPLE 0
+#    define _AE_ON_OTHER 1
+#  endif
+#endif
 #ifndef _AE_SEQ_OPEN
 #  if AETHER_GCC_COMPAT
 #    define _AE_SEQ_OPEN ({
@@ -819,7 +834,7 @@ typedef struct Press {
 #line 24 "examples/02-actors/08-state-machine.ae"
 ae_opt_Door next(Door d, Event e) {
 #line 25 "examples/02-actors/08-state-machine.ae"
-    ae_opt_Door _ae_ret_match0;
+    ae_opt_Door _ae_ret_match0 = {0};
     {
         int _ae_match_val = d;
         if (_ae_match_val == Door_Closed) {

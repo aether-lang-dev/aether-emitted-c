@@ -250,6 +250,21 @@ _AE_F2I(_ae_ld2u64, long double, uint64_t, 0.0, 0, 18446744073709551616.0, UINT6
 #else
 #  define AETHER_LANE_TARGET_AVX2 0
 #endif
+#ifndef _AE_ON_WINDOWS
+#  ifdef _WIN32
+#    define _AE_ON_WINDOWS 1
+#    define _AE_ON_APPLE 0
+#    define _AE_ON_OTHER 0
+#  elif defined(__APPLE__)
+#    define _AE_ON_WINDOWS 0
+#    define _AE_ON_APPLE 1
+#    define _AE_ON_OTHER 0
+#  else
+#    define _AE_ON_WINDOWS 0
+#    define _AE_ON_APPLE 0
+#    define _AE_ON_OTHER 1
+#  endif
+#endif
 #ifndef _AE_SEQ_OPEN
 #  if AETHER_GCC_COMPAT
 #    define _AE_SEQ_OPEN ({
@@ -1570,7 +1585,8 @@ int i = 0;
             for (; (i < (6)); (++(i))) {
                 {
 #line 75 "examples/02-actors/16-sharded-map.ae"
-{ _AE_AUTO(Shard*) _ae_eo3 = (shards[aether_array_index((int64_t)((_ae_ad_0 = (char*)aether_uniform_heap_str((const char*)(keys[i]), 0), _ae_ad_0_j = aether_unwind_track_str_place((const void*)&_ae_ad_0, NULL), _ae_ad_r3 = shard_of(_ae_ad_0), aether_unwind_forget_tok(_ae_ad_0_j, (const void*)&_ae_ad_0), aether_heap_str_free(_ae_ad_0), _ae_ad_r3)), 4, "examples/02-actors/16-sharded-map.ae", 75)]); { void* _ae_to = (void*)(_ae_eo3); Put _ae_msg = { ._message_id = 0, .key = keys[i], .value = _aether_interp("v%d", (int)i) }; _ae_msg.key = _aether_msg_str(_ae_msg.key, 0); _ae_msg.value = _aether_msg_str(_ae_msg.value, 1); if (!_ae_to) (void)(_aether_msg_release_Put(&_ae_msg)); aether_send_message((ActorBase*)_aether_send_target(_ae_to, "null_actor_send: send to a null actor reference at " "examples/02-actors/16-sharded-map.ae" ":75:15"), &_ae_msg, sizeof(Put)); } };
+{ _AE_AUTO(Shard*) _ae_eo3 = (shards[aether_array_index((int64_t)((_ae_ad_0 = (char*)aether_uniform_heap_str((const char*)(keys[i]), 0), _ae_ad_0_j = aether_unwind_track_str_place((const void*)&_ae_ad_0, NULL), _ae_ad_r3 = shard_of(_ae_ad_0), aether_unwind_forget_tok(_ae_ad_0_j, (const void*)&_ae_ad_0), aether_heap_str_free(_ae_ad_0), _ae_ad_r3)), 4, "examples/02-actors/16-sharded-map.ae", 75)]); { void* _ae_to = (void*)(_ae_eo3); Put _ae_msg = { ._message_id = 0, .key = keys[i], .value = _aether_interp("v%d", (int)i) }; _ae_msg.key = _aether_msg_str(_ae_msg.key, 0); _ae_msg.value = _aether_msg_str(_ae_msg.value, 1); if (!_ae_to) (void)(_aether_msg_release_Put(&_ae_msg)); aether_send_message((ActorBase*)_aether_send_target(_ae_to, "null_actor_send: send to a null actor reference at " "examples/02-actors/16-sharded-map.ae" ":75:15"), &_ae_msg, sizeof(Put)); } }
+;
                 }
             }
         }

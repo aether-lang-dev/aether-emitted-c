@@ -250,6 +250,21 @@ _AE_F2I(_ae_ld2u64, long double, uint64_t, 0.0, 0, 18446744073709551616.0, UINT6
 #else
 #  define AETHER_LANE_TARGET_AVX2 0
 #endif
+#ifndef _AE_ON_WINDOWS
+#  ifdef _WIN32
+#    define _AE_ON_WINDOWS 1
+#    define _AE_ON_APPLE 0
+#    define _AE_ON_OTHER 0
+#  elif defined(__APPLE__)
+#    define _AE_ON_WINDOWS 0
+#    define _AE_ON_APPLE 1
+#    define _AE_ON_OTHER 0
+#  else
+#    define _AE_ON_WINDOWS 0
+#    define _AE_ON_APPLE 0
+#    define _AE_ON_OTHER 1
+#  endif
+#endif
 #ifndef _AE_SEQ_OPEN
 #  if AETHER_GCC_COMPAT
 #    define _AE_SEQ_OPEN ({
@@ -1014,7 +1029,7 @@ int i = 0;
 #line 16 "examples/08-rosetta/18-caesar-cipher.ae"
 int c = _aether_str_at(text, (int64_t)(i), "examples/08-rosetta/18-caesar-cipher.ae", 16);
 #line 17 "examples/08-rosetta/18-caesar-cipher.ae"
-                int moved;
+                int moved = 0;
                 {
                     int _ae_match_val = c;
                     if ((_ae_match_val >= 65 && _ae_match_val <= 90)) {

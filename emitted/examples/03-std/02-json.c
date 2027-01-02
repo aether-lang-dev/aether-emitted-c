@@ -248,6 +248,21 @@ _AE_F2I(_ae_ld2u64, long double, uint64_t, 0.0, 0, 18446744073709551616.0, UINT6
 #else
 #  define AETHER_LANE_TARGET_AVX2 0
 #endif
+#ifndef _AE_ON_WINDOWS
+#  ifdef _WIN32
+#    define _AE_ON_WINDOWS 1
+#    define _AE_ON_APPLE 0
+#    define _AE_ON_OTHER 0
+#  elif defined(__APPLE__)
+#    define _AE_ON_WINDOWS 0
+#    define _AE_ON_APPLE 1
+#    define _AE_ON_OTHER 0
+#  else
+#    define _AE_ON_WINDOWS 0
+#    define _AE_ON_APPLE 0
+#    define _AE_ON_OTHER 1
+#  endif
+#endif
 #ifndef _AE_SEQ_OPEN
 #  if AETHER_GCC_COMPAT
 #    define _AE_SEQ_OPEN ({
@@ -1058,6 +1073,10 @@ void aether_bytes_wipe(void*);
 void aether_bytes_wipe_free(void*);
 
 
+typedef struct { void* to; const void* from; size_t size; } _AeBack;
+static void _ae_write_back(const void* _ae_p) {
+    for (const _AeBack* b = (const _AeBack*)_ae_p; b->to; b++) memcpy(b->to, b->from, b->size);
+}
 static void _ae_defer_0(const void* _ae_p);
 static void _ae_defer_1(const void* _ae_p);
 // Import: std.json
@@ -1599,14 +1618,20 @@ json_free(doc);
 static void _ae_defer_0(const void* _ae_p) {
     void* const* _ae_c = (void* const*)_ae_p; (void)_ae_c;
     void* doc; memcpy(&doc, _ae_c[0], sizeof(doc));
+    const _AeBack _ae_back[] = { { _ae_c[0], (const void*)&doc, sizeof(doc) }, { NULL, NULL, 0 } };
+    (void)aether_unwind_track((const void*)_ae_back, _ae_write_back);
 #line 64 "examples/03-std/02-json.ae"
 json_free(doc);
-    memcpy(_ae_c[0], &doc, sizeof(doc));
+    aether_unwind_forget((const void*)_ae_back);
+    _ae_write_back((const void*)_ae_back);
 }
 static void _ae_defer_1(const void* _ae_p) {
     void* const* _ae_c = (void* const*)_ae_p; (void)_ae_c;
     void* response; memcpy(&response, _ae_c[0], sizeof(response));
+    const _AeBack _ae_back[] = { { _ae_c[0], (const void*)&response, sizeof(response) }, { NULL, NULL, 0 } };
+    (void)aether_unwind_track((const void*)_ae_back, _ae_write_back);
 #line 73 "examples/03-std/02-json.ae"
 json_free(response);
-    memcpy(_ae_c[0], &response, sizeof(response));
+    aether_unwind_forget((const void*)_ae_back);
+    _ae_write_back((const void*)_ae_back);
 }

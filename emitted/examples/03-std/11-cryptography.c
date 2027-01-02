@@ -251,6 +251,21 @@ _AE_F2I(_ae_ld2u64, long double, uint64_t, 0.0, 0, 18446744073709551616.0, UINT6
 #else
 #  define AETHER_LANE_TARGET_AVX2 0
 #endif
+#ifndef _AE_ON_WINDOWS
+#  ifdef _WIN32
+#    define _AE_ON_WINDOWS 1
+#    define _AE_ON_APPLE 0
+#    define _AE_ON_OTHER 0
+#  elif defined(__APPLE__)
+#    define _AE_ON_WINDOWS 0
+#    define _AE_ON_APPLE 1
+#    define _AE_ON_OTHER 0
+#  else
+#    define _AE_ON_WINDOWS 0
+#    define _AE_ON_APPLE 0
+#    define _AE_ON_OTHER 1
+#  endif
+#endif
 #ifndef _AE_SEQ_OPEN
 #  if AETHER_GCC_COMPAT
 #    define _AE_SEQ_OPEN ({
@@ -1807,9 +1822,10 @@ if (b == NULL) {
             }
         }
     }
+_AE_C11_ONLY(AetherSlice _ae_eo2;) 
 #line 109 "std/bytes/module.ae"
     {
-        AetherSlice _ae_builder_ret = aether_slice_copy(aether_slice_sub(aether_slice_view((void*)(aether_bytes_data(b))), (int64_t)(0), (int64_t)(aether_bytes_length(b)), sizeof(unsigned char), "std/bytes/module.ae", 109));
+        AetherSlice _ae_builder_ret = aether_slice_copy(_AE_SEQ_OPEN _AE_SEQ_LET(_ae_eo2) (aether_slice_view((void*)(aether_bytes_data(b)))) _AE_SEQ_NEXT aether_slice_sub(_ae_eo2, (int64_t)(0), (int64_t)(aether_bytes_length(b)), sizeof(unsigned char), "std/bytes/module.ae", 109) _AE_SEQ_CLOSE);
 #line 109 "std/bytes/module.ae"
 #line 109 "std/bytes/module.ae"
         return _ae_builder_ret;
@@ -2920,9 +2936,9 @@ free((void*)ctx);
             }
         }
     }
-AetherSlice _ae_ad_10; int _ae_ad_10_j; 
+AetherSlice _ae_ad_10; _AE_C11_ONLY(AetherSlice _ae_eo3;) int _ae_ad_10_j; 
 #line 195 "std/cryptography/hmac/module.ae"
-(_ae_ad_10 = aether_slice_sub(bytes_view(c->opad), (int64_t)(0), (int64_t)(c->block_size), sizeof(unsigned char), "std/cryptography/hmac/module.ae", 195), _ae_ad_10_j = aether_slice_journal((const void*)&_ae_ad_10, _ae_ad_10, aether_slice_release_at), sha2_update(outer, _ae_ad_10), aether_unwind_forget_tok(_ae_ad_10_j, (const void*)&_ae_ad_10), aether_slice_release_at((const void*)&_ae_ad_10));
+(_ae_ad_10 = _AE_SEQ_OPEN _AE_SEQ_LET(_ae_eo3) (bytes_view(c->opad)) _AE_SEQ_NEXT aether_slice_sub(_ae_eo3, (int64_t)(0), (int64_t)(c->block_size), sizeof(unsigned char), "std/cryptography/hmac/module.ae", 195) _AE_SEQ_CLOSE, _ae_ad_10_j = aether_slice_journal((const void*)&_ae_ad_10, _ae_ad_10, aether_slice_release_at), sha2_update(outer, _ae_ad_10), aether_unwind_forget_tok(_ae_ad_10_j, (const void*)&_ae_ad_10), aether_slice_release_at((const void*)&_ae_ad_10));
 AetherSlice _ae_ad_11; int _ae_ad_11_j; 
 #line 196 "std/cryptography/hmac/module.ae"
 (_ae_ad_11 = aether_slice_sub(bytes_view(inner_digest), (int64_t)(0), (int64_t)(idl), sizeof(unsigned char), "std/cryptography/hmac/module.ae", 196), _ae_ad_11_j = aether_slice_journal((const void*)&_ae_ad_11, _ae_ad_11, aether_slice_release_at), sha2_update(outer, _ae_ad_11), aether_unwind_forget_tok(_ae_ad_11_j, (const void*)&_ae_ad_11), aether_slice_release_at((const void*)&_ae_ad_11));
@@ -3009,10 +3025,10 @@ static inline AETHER_MAYBE_UNUSED int64_t sha2_m32(int64_t x) {
 
 #line 127 "std/cryptography/sha2/module.ae"
 static inline AETHER_MAYBE_UNUSED int64_t sha2_theta0_256(int64_t x) {
-_AE_C11_ONLY(int _ae_eo2;) _AE_C11_ONLY(int64_t _ae_eo3;) 
+_AE_C11_ONLY(int _ae_eo4;) _AE_C11_ONLY(int64_t _ae_eo5;) 
 #line 128 "std/cryptography/sha2/module.ae"
     {
-        int64_t _ae_builder_ret = (_AE_SEQ_OPEN _AE_SEQ_LET(_ae_eo2) (bits_rotr32(x, 7)) _AE_SEQ_NEXT _AE_SEQ_LET(_ae_eo3) (((int64_t)_ae_eo2 ^ (int64_t)bits_rotr32(x, 18))) _AE_SEQ_NEXT (_ae_eo3 ^ (int64_t)bits_lsr32(x, 3)) _AE_SEQ_CLOSE & 0xFFFFFFFF);
+        int64_t _ae_builder_ret = (_AE_SEQ_OPEN _AE_SEQ_LET(_ae_eo4) (bits_rotr32(x, 7)) _AE_SEQ_NEXT _AE_SEQ_LET(_ae_eo5) (((int64_t)_ae_eo4 ^ (int64_t)bits_rotr32(x, 18))) _AE_SEQ_NEXT (_ae_eo5 ^ (int64_t)bits_lsr32(x, 3)) _AE_SEQ_CLOSE & 0xFFFFFFFF);
 #line 128 "std/cryptography/sha2/module.ae"
 #line 128 "std/cryptography/sha2/module.ae"
         return _ae_builder_ret;
@@ -3021,10 +3037,10 @@ _AE_C11_ONLY(int _ae_eo2;) _AE_C11_ONLY(int64_t _ae_eo3;)
 
 #line 130 "std/cryptography/sha2/module.ae"
 static inline AETHER_MAYBE_UNUSED int64_t sha2_theta1_256(int64_t x) {
-_AE_C11_ONLY(int _ae_eo4;) _AE_C11_ONLY(int64_t _ae_eo5;) 
+_AE_C11_ONLY(int _ae_eo6;) _AE_C11_ONLY(int64_t _ae_eo7;) 
 #line 131 "std/cryptography/sha2/module.ae"
     {
-        int64_t _ae_builder_ret = (_AE_SEQ_OPEN _AE_SEQ_LET(_ae_eo4) (bits_rotr32(x, 17)) _AE_SEQ_NEXT _AE_SEQ_LET(_ae_eo5) (((int64_t)_ae_eo4 ^ (int64_t)bits_rotr32(x, 19))) _AE_SEQ_NEXT (_ae_eo5 ^ (int64_t)bits_lsr32(x, 10)) _AE_SEQ_CLOSE & 0xFFFFFFFF);
+        int64_t _ae_builder_ret = (_AE_SEQ_OPEN _AE_SEQ_LET(_ae_eo6) (bits_rotr32(x, 17)) _AE_SEQ_NEXT _AE_SEQ_LET(_ae_eo7) (((int64_t)_ae_eo6 ^ (int64_t)bits_rotr32(x, 19))) _AE_SEQ_NEXT (_ae_eo7 ^ (int64_t)bits_lsr32(x, 10)) _AE_SEQ_CLOSE & 0xFFFFFFFF);
 #line 131 "std/cryptography/sha2/module.ae"
 #line 131 "std/cryptography/sha2/module.ae"
         return _ae_builder_ret;
@@ -3033,10 +3049,10 @@ _AE_C11_ONLY(int _ae_eo4;) _AE_C11_ONLY(int64_t _ae_eo5;)
 
 #line 133 "std/cryptography/sha2/module.ae"
 static inline AETHER_MAYBE_UNUSED int64_t sha2_sum0_256(int64_t x) {
-_AE_C11_ONLY(int _ae_eo6;) _AE_C11_ONLY(int64_t _ae_eo7;) 
+_AE_C11_ONLY(int _ae_eo8;) _AE_C11_ONLY(int64_t _ae_eo9;) 
 #line 134 "std/cryptography/sha2/module.ae"
     {
-        int64_t _ae_builder_ret = (_AE_SEQ_OPEN _AE_SEQ_LET(_ae_eo6) (bits_rotr32(x, 2)) _AE_SEQ_NEXT _AE_SEQ_LET(_ae_eo7) (((int64_t)_ae_eo6 ^ (int64_t)bits_rotr32(x, 13))) _AE_SEQ_NEXT (_ae_eo7 ^ (int64_t)bits_rotr32(x, 22)) _AE_SEQ_CLOSE & 0xFFFFFFFF);
+        int64_t _ae_builder_ret = (_AE_SEQ_OPEN _AE_SEQ_LET(_ae_eo8) (bits_rotr32(x, 2)) _AE_SEQ_NEXT _AE_SEQ_LET(_ae_eo9) (((int64_t)_ae_eo8 ^ (int64_t)bits_rotr32(x, 13))) _AE_SEQ_NEXT (_ae_eo9 ^ (int64_t)bits_rotr32(x, 22)) _AE_SEQ_CLOSE & 0xFFFFFFFF);
 #line 134 "std/cryptography/sha2/module.ae"
 #line 134 "std/cryptography/sha2/module.ae"
         return _ae_builder_ret;
@@ -3045,10 +3061,10 @@ _AE_C11_ONLY(int _ae_eo6;) _AE_C11_ONLY(int64_t _ae_eo7;)
 
 #line 136 "std/cryptography/sha2/module.ae"
 static inline AETHER_MAYBE_UNUSED int64_t sha2_sum1_256(int64_t x) {
-_AE_C11_ONLY(int _ae_eo8;) _AE_C11_ONLY(int64_t _ae_eo9;) 
+_AE_C11_ONLY(int _ae_eo10;) _AE_C11_ONLY(int64_t _ae_eo11;) 
 #line 137 "std/cryptography/sha2/module.ae"
     {
-        int64_t _ae_builder_ret = (_AE_SEQ_OPEN _AE_SEQ_LET(_ae_eo8) (bits_rotr32(x, 6)) _AE_SEQ_NEXT _AE_SEQ_LET(_ae_eo9) (((int64_t)_ae_eo8 ^ (int64_t)bits_rotr32(x, 11))) _AE_SEQ_NEXT (_ae_eo9 ^ (int64_t)bits_rotr32(x, 25)) _AE_SEQ_CLOSE & 0xFFFFFFFF);
+        int64_t _ae_builder_ret = (_AE_SEQ_OPEN _AE_SEQ_LET(_ae_eo10) (bits_rotr32(x, 6)) _AE_SEQ_NEXT _AE_SEQ_LET(_ae_eo11) (((int64_t)_ae_eo10 ^ (int64_t)bits_rotr32(x, 11))) _AE_SEQ_NEXT (_ae_eo11 ^ (int64_t)bits_rotr32(x, 25)) _AE_SEQ_CLOSE & 0xFFFFFFFF);
 #line 137 "std/cryptography/sha2/module.ae"
 #line 137 "std/cryptography/sha2/module.ae"
         return _ae_builder_ret;
@@ -3079,10 +3095,10 @@ static inline AETHER_MAYBE_UNUSED int64_t sha2_maj32(int64_t x, int64_t y, int64
 
 #line 147 "std/cryptography/sha2/module.ae"
 static inline AETHER_MAYBE_UNUSED int64_t sha2_sigma0_512(int64_t x) {
-_AE_C11_ONLY(int64_t _ae_eo10;) _AE_C11_ONLY(int64_t _ae_eo11;) 
+_AE_C11_ONLY(int64_t _ae_eo12;) _AE_C11_ONLY(int64_t _ae_eo13;) 
 #line 148 "std/cryptography/sha2/module.ae"
     {
-        int64_t _ae_builder_ret = _AE_SEQ_OPEN _AE_SEQ_LET(_ae_eo10) (bits_rotr64(x, 1)) _AE_SEQ_NEXT _AE_SEQ_LET(_ae_eo11) ((_ae_eo10 ^ bits_rotr64(x, 8))) _AE_SEQ_NEXT (_ae_eo11 ^ bits_lsr64(x, 7)) _AE_SEQ_CLOSE;
+        int64_t _ae_builder_ret = _AE_SEQ_OPEN _AE_SEQ_LET(_ae_eo12) (bits_rotr64(x, 1)) _AE_SEQ_NEXT _AE_SEQ_LET(_ae_eo13) ((_ae_eo12 ^ bits_rotr64(x, 8))) _AE_SEQ_NEXT (_ae_eo13 ^ bits_lsr64(x, 7)) _AE_SEQ_CLOSE;
 #line 148 "std/cryptography/sha2/module.ae"
 #line 148 "std/cryptography/sha2/module.ae"
         return _ae_builder_ret;
@@ -3091,10 +3107,10 @@ _AE_C11_ONLY(int64_t _ae_eo10;) _AE_C11_ONLY(int64_t _ae_eo11;)
 
 #line 150 "std/cryptography/sha2/module.ae"
 static inline AETHER_MAYBE_UNUSED int64_t sha2_sigma1_512(int64_t x) {
-_AE_C11_ONLY(int64_t _ae_eo12;) _AE_C11_ONLY(int64_t _ae_eo13;) 
+_AE_C11_ONLY(int64_t _ae_eo14;) _AE_C11_ONLY(int64_t _ae_eo15;) 
 #line 151 "std/cryptography/sha2/module.ae"
     {
-        int64_t _ae_builder_ret = _AE_SEQ_OPEN _AE_SEQ_LET(_ae_eo12) (bits_rotr64(x, 19)) _AE_SEQ_NEXT _AE_SEQ_LET(_ae_eo13) ((_ae_eo12 ^ bits_rotr64(x, 61))) _AE_SEQ_NEXT (_ae_eo13 ^ bits_lsr64(x, 6)) _AE_SEQ_CLOSE;
+        int64_t _ae_builder_ret = _AE_SEQ_OPEN _AE_SEQ_LET(_ae_eo14) (bits_rotr64(x, 19)) _AE_SEQ_NEXT _AE_SEQ_LET(_ae_eo15) ((_ae_eo14 ^ bits_rotr64(x, 61))) _AE_SEQ_NEXT (_ae_eo15 ^ bits_lsr64(x, 6)) _AE_SEQ_CLOSE;
 #line 151 "std/cryptography/sha2/module.ae"
 #line 151 "std/cryptography/sha2/module.ae"
         return _ae_builder_ret;
@@ -3103,10 +3119,10 @@ _AE_C11_ONLY(int64_t _ae_eo12;) _AE_C11_ONLY(int64_t _ae_eo13;)
 
 #line 153 "std/cryptography/sha2/module.ae"
 static inline AETHER_MAYBE_UNUSED int64_t sha2_sum0_512(int64_t x) {
-_AE_C11_ONLY(int64_t _ae_eo14;) _AE_C11_ONLY(int64_t _ae_eo15;) 
+_AE_C11_ONLY(int64_t _ae_eo16;) _AE_C11_ONLY(int64_t _ae_eo17;) 
 #line 154 "std/cryptography/sha2/module.ae"
     {
-        int64_t _ae_builder_ret = _AE_SEQ_OPEN _AE_SEQ_LET(_ae_eo14) (bits_rotr64(x, 28)) _AE_SEQ_NEXT _AE_SEQ_LET(_ae_eo15) ((_ae_eo14 ^ bits_rotr64(x, 34))) _AE_SEQ_NEXT (_ae_eo15 ^ bits_rotr64(x, 39)) _AE_SEQ_CLOSE;
+        int64_t _ae_builder_ret = _AE_SEQ_OPEN _AE_SEQ_LET(_ae_eo16) (bits_rotr64(x, 28)) _AE_SEQ_NEXT _AE_SEQ_LET(_ae_eo17) ((_ae_eo16 ^ bits_rotr64(x, 34))) _AE_SEQ_NEXT (_ae_eo17 ^ bits_rotr64(x, 39)) _AE_SEQ_CLOSE;
 #line 154 "std/cryptography/sha2/module.ae"
 #line 154 "std/cryptography/sha2/module.ae"
         return _ae_builder_ret;
@@ -3115,10 +3131,10 @@ _AE_C11_ONLY(int64_t _ae_eo14;) _AE_C11_ONLY(int64_t _ae_eo15;)
 
 #line 156 "std/cryptography/sha2/module.ae"
 static inline AETHER_MAYBE_UNUSED int64_t sha2_sum1_512(int64_t x) {
-_AE_C11_ONLY(int64_t _ae_eo16;) _AE_C11_ONLY(int64_t _ae_eo17;) 
+_AE_C11_ONLY(int64_t _ae_eo18;) _AE_C11_ONLY(int64_t _ae_eo19;) 
 #line 157 "std/cryptography/sha2/module.ae"
     {
-        int64_t _ae_builder_ret = _AE_SEQ_OPEN _AE_SEQ_LET(_ae_eo16) (bits_rotr64(x, 14)) _AE_SEQ_NEXT _AE_SEQ_LET(_ae_eo17) ((_ae_eo16 ^ bits_rotr64(x, 18))) _AE_SEQ_NEXT (_ae_eo17 ^ bits_rotr64(x, 41)) _AE_SEQ_CLOSE;
+        int64_t _ae_builder_ret = _AE_SEQ_OPEN _AE_SEQ_LET(_ae_eo18) (bits_rotr64(x, 14)) _AE_SEQ_NEXT _AE_SEQ_LET(_ae_eo19) ((_ae_eo18 ^ bits_rotr64(x, 18))) _AE_SEQ_NEXT (_ae_eo19 ^ bits_rotr64(x, 41)) _AE_SEQ_CLOSE;
 #line 157 "std/cryptography/sha2/module.ae"
 #line 157 "std/cryptography/sha2/module.ae"
         return _ae_builder_ret;
@@ -3291,7 +3307,7 @@ i = (i + 1);
     }
 #line 246 "std/cryptography/sha2/module.ae"
 i = 16;
-_AE_C11_ONLY(int64_t _ae_eo18;)     int64_t w2 = 0;
+_AE_C11_ONLY(int64_t _ae_eo20;)     int64_t w2 = 0;
     int64_t w7 = 0;
     int64_t w15 = 0;
     int64_t w16 = 0;
@@ -3307,7 +3323,7 @@ w15 = ctx->w[(i - 15)];
 #line 251 "std/cryptography/sha2/module.ae"
 w16 = ctx->w[(i - 16)];
 #line 252 "std/cryptography/sha2/module.ae"
-v = (_AE_SEQ_OPEN _AE_SEQ_LET(_ae_eo18) (sha2_sigma1_512(w2) + w7) _AE_SEQ_NEXT (_ae_eo18 + sha2_sigma0_512(w15)) _AE_SEQ_CLOSE + w16);
+v = (_AE_SEQ_OPEN _AE_SEQ_LET(_ae_eo20) (sha2_sigma1_512(w2) + w7) _AE_SEQ_NEXT (_ae_eo20 + sha2_sigma0_512(w15)) _AE_SEQ_CLOSE + w16);
 #line 253 "std/cryptography/sha2/module.ae"
 (ctx->w[i] = v);
 #line 254 "std/cryptography/sha2/module.ae"
@@ -3332,7 +3348,7 @@ int64_t g = ctx->h6;
 int64_t h = ctx->h7;
 #line 266 "std/cryptography/sha2/module.ae"
 i = 0;
-_AE_C11_ONLY(int64_t _ae_eo19;) _AE_C11_ONLY(int64_t _ae_eo20;)     int64_t kv = 0;
+_AE_C11_ONLY(int64_t _ae_eo21;) _AE_C11_ONLY(int64_t _ae_eo22;)     int64_t kv = 0;
     int64_t wv = 0;
     int64_t t1 = 0;
     int64_t t2 = 0;
@@ -3343,9 +3359,9 @@ kv = ae_const_sha2_K512[i];
 #line 269 "std/cryptography/sha2/module.ae"
 wv = ctx->w[i];
 #line 270 "std/cryptography/sha2/module.ae"
-t1 = (_AE_SEQ_OPEN _AE_SEQ_LET(_ae_eo19) (h + sha2_sum1_512(e)) _AE_SEQ_NEXT (_ae_eo19 + sha2_ch64(e, f, g)) _AE_SEQ_CLOSE + kv + wv);
+t1 = (_AE_SEQ_OPEN _AE_SEQ_LET(_ae_eo21) (h + sha2_sum1_512(e)) _AE_SEQ_NEXT (_ae_eo21 + sha2_ch64(e, f, g)) _AE_SEQ_CLOSE + kv + wv);
 #line 271 "std/cryptography/sha2/module.ae"
-t2 = _AE_SEQ_OPEN _AE_SEQ_LET(_ae_eo20) (sha2_sum0_512(a)) _AE_SEQ_NEXT (_ae_eo20 + sha2_maj64(a, b, c)) _AE_SEQ_CLOSE;
+t2 = _AE_SEQ_OPEN _AE_SEQ_LET(_ae_eo22) (sha2_sum0_512(a)) _AE_SEQ_NEXT (_ae_eo22 + sha2_maj64(a, b, c)) _AE_SEQ_CLOSE;
 #line 272 "std/cryptography/sha2/module.ae"
 h = g;
 #line 273 "std/cryptography/sha2/module.ae"
@@ -3767,9 +3783,9 @@ sha2_process_block(c);
 static AETHER_MAYBE_UNUSED void* sha2_finalize_to_bytes(sha2_Sha2Ctx* c) {
 #line 456 "std/cryptography/sha2/module.ae"
 int64_t bit_lo = ((int64_t)(((uint64_t)(c->count_lo)) << 3));
-_AE_C11_ONLY(int64_t _ae_eo21;) 
+_AE_C11_ONLY(int64_t _ae_eo23;) 
 #line 457 "std/cryptography/sha2/module.ae"
-int64_t bit_hi = _AE_SEQ_OPEN _AE_SEQ_LET(_ae_eo21) (((int64_t)(((uint64_t)(c->count_hi)) << 3))) _AE_SEQ_NEXT (_ae_eo21 | bits_lsr64(c->count_lo, 61)) _AE_SEQ_CLOSE;
+int64_t bit_hi = _AE_SEQ_OPEN _AE_SEQ_LET(_ae_eo23) (((int64_t)(((uint64_t)(c->count_hi)) << 3))) _AE_SEQ_NEXT (_ae_eo23 | bits_lsr64(c->count_lo, 61)) _AE_SEQ_CLOSE;
 #line 460 "std/cryptography/sha2/module.ae"
 sha2_push_pad_byte(c, 0x80);
 #line 464 "std/cryptography/sha2/module.ae"
@@ -5383,9 +5399,9 @@ int nb = c->nb;
 void* out = bytes_new(nb);
 #line 1674 "std/cryptography/ecc/module.ae"
 ecc_fe_to_le((&(y)), out, 0, nb);
-_AE_C11_ONLY(int _ae_eo22;) 
+_AE_C11_ONLY(int _ae_eo24;) 
 #line 1675 "std/cryptography/ecc/module.ae"
-int top = _AE_SEQ_OPEN _AE_SEQ_LET(_ae_eo22) (bytes_get(out, (nb - 1))) _AE_SEQ_NEXT (_ae_eo22 | ((int)(((unsigned int)(((int)((x.v[0] & 1))))) << 7))) _AE_SEQ_CLOSE;
+int top = _AE_SEQ_OPEN _AE_SEQ_LET(_ae_eo24) (bytes_get(out, (nb - 1))) _AE_SEQ_NEXT (_ae_eo24 | ((int)(((unsigned int)(((int)((x.v[0] & 1))))) << 7))) _AE_SEQ_CLOSE;
 #line 1676 "std/cryptography/ecc/module.ae"
 bytes_set(out, (nb - 1), top);
 #line 1677 "std/cryptography/ecc/module.ae"
@@ -5587,9 +5603,9 @@ ecc_fe_copy((&(r->z)), (&(F->one)));
 static inline AETHER_MAYBE_UNUSED void* ecc_ed_scalar_mult_base(int curve, void* k) {
 #line 1753 "std/cryptography/ecc/module.ae"
 ecc_EdCurve c = (ecc_EdCurve){_AE_ZERO_INIT};
-_AE_C11_ONLY(int _ae_eo23;) 
+_AE_C11_ONLY(int _ae_eo25;) 
 #line 1754 "std/cryptography/ecc/module.ae"
-if ((ecc_ed_init((&(c)), curve) == 0) || (k == NULL) || _AE_SEQ_OPEN _AE_SEQ_LET(_ae_eo23) (bytes_length(k)) _AE_SEQ_NEXT (_ae_eo23 > c.nb) _AE_SEQ_CLOSE) {
+if ((ecc_ed_init((&(c)), curve) == 0) || (k == NULL) || _AE_SEQ_OPEN _AE_SEQ_LET(_ae_eo25) (bytes_length(k)) _AE_SEQ_NEXT (_ae_eo25 > c.nb) _AE_SEQ_CLOSE) {
         {
 #line 1755 "std/cryptography/ecc/module.ae"
             {
@@ -5639,9 +5655,9 @@ if ((ecc_ed_init((&(c)), curve) == 0) || (h == NULL)) {
     }
 #line 1772 "std/cryptography/ecc/module.ae"
 ecc_Fe s = (ecc_Fe){_AE_ZERO_INIT};
-_AE_C11_ONLY(ecc_Field* _ae_eo24;) 
+_AE_C11_ONLY(ecc_Field* _ae_eo26;) 
 #line 1773 "std/cryptography/ecc/module.ae"
-_AE_SEQ_OPEN _AE_SEQ_LET(_ae_eo24) ((&(c.q))) _AE_SEQ_NEXT ecc_fe_reduce_le(_ae_eo24, (&(s)), h, 0, bytes_length(h)) _AE_SEQ_CLOSE;
+_AE_SEQ_OPEN _AE_SEQ_LET(_ae_eo26) ((&(c.q))) _AE_SEQ_NEXT ecc_fe_reduce_le(_ae_eo26, (&(s)), h, 0, bytes_length(h)) _AE_SEQ_CLOSE;
 #line 1774 "std/cryptography/ecc/module.ae"
 void* out = bytes_new(c.nb);
 #line 1775 "std/cryptography/ecc/module.ae"
@@ -5816,10 +5832,10 @@ void* enc = ecc_ed_encode((&(c)), (&(q)));
 int ok = 1;
 #line 1843 "std/cryptography/ecc/module.ae"
 i = 0;
-_AE_C11_ONLY(int _ae_eo25;) while (i < nb) {
+_AE_C11_ONLY(int _ae_eo27;) while (i < nb) {
         {
 #line 1845 "std/cryptography/ecc/module.ae"
-if (_AE_SEQ_OPEN _AE_SEQ_LET(_ae_eo25) (bytes_get(enc, i)) _AE_SEQ_NEXT _ae_eo25 != bytes_get(r_enc, i) _AE_SEQ_CLOSE) {
+if (_AE_SEQ_OPEN _AE_SEQ_LET(_ae_eo27) (bytes_get(enc, i)) _AE_SEQ_NEXT _ae_eo27 != bytes_get(r_enc, i) _AE_SEQ_CLOSE) {
                 {
 #line 1846 "std/cryptography/ecc/module.ae"
 ok = 0;
@@ -5915,13 +5931,13 @@ int main(int argc, char** argv) {
     const char* forged = NULL;
     aether_unwind_track_str_place((const void*)&msg, NULL);
     aether_unwind_track_str_place((const void*)&forged, NULL);
-AetherSlice _ae_ad_13; int _ae_ad_13_j; const char* _ae_ad_r8; _AE_C11_ONLY(AetherSlice _ae_eo26;) AetherSlice _ae_ad_14; int _ae_ad_14_j; AetherSlice _ae_ad_15; int _ae_ad_15_j; void* _ae_ad_r9; AetherSlice _ae_ad_18; int _ae_ad_18_j; void* _ae_ad_r10; AetherSlice _ae_ad_19; int _ae_ad_19_j; void* _ae_ad_r11; AetherSlice _ae_ad_21; int _ae_ad_21_j; const char* _ae_ad_r12; _AE_C11_ONLY(AetherSlice _ae_eo27;) AetherSlice _ae_ad_22; int _ae_ad_22_j; AetherSlice _ae_ad_23; int _ae_ad_23_j; int _ae_ad_r13; _AE_C11_ONLY(AetherSlice _ae_eo28;) AetherSlice _ae_ad_24; int _ae_ad_24_j; AetherSlice _ae_ad_25; int _ae_ad_25_j; int _ae_ad_r14;     {
+AetherSlice _ae_ad_13; int _ae_ad_13_j; const char* _ae_ad_r8; _AE_C11_ONLY(AetherSlice _ae_eo28;) AetherSlice _ae_ad_14; int _ae_ad_14_j; AetherSlice _ae_ad_15; int _ae_ad_15_j; void* _ae_ad_r9; AetherSlice _ae_ad_18; int _ae_ad_18_j; void* _ae_ad_r10; AetherSlice _ae_ad_19; int _ae_ad_19_j; void* _ae_ad_r11; AetherSlice _ae_ad_21; int _ae_ad_21_j; const char* _ae_ad_r12; _AE_C11_ONLY(AetherSlice _ae_eo29;) AetherSlice _ae_ad_22; int _ae_ad_22_j; AetherSlice _ae_ad_23; int _ae_ad_23_j; int _ae_ad_r13; _AE_C11_ONLY(AetherSlice _ae_eo30;) AetherSlice _ae_ad_24; int _ae_ad_24_j; AetherSlice _ae_ad_25; int _ae_ad_25_j; int _ae_ad_r14;     {
 #line 37 "examples/03-std/11-cryptography.ae"
 { const char* _ae_ad_12 = (const char*)((_ae_ad_13 = string_bytes(((const char*)&_ae_slit_e71fa2190541574b)), _ae_ad_13_j = aether_slice_journal((const void*)&_ae_ad_13, _ae_ad_13, aether_slice_release_at), _ae_ad_r8 = sha2_sha256_hex(_ae_ad_13), aether_unwind_forget_tok(_ae_ad_13_j, (const void*)&_ae_ad_13), aether_slice_release_at((const void*)&_ae_ad_13), _ae_ad_r8)); _aether_interp_print("sha256(abc) = %s\n", (const void*)(_ae_ad_12)); aether_heap_str_free(_ae_ad_12); };
 #line 40 "examples/03-std/11-cryptography.ae"
 { const char* _ae_new = ((const char*)&_ae_slit_1344c053f5ffd653); const char* _ae_tmp_old = msg; msg = _ae_new; aether_heap_str_free(_ae_tmp_old); }
 #line 41 "examples/03-std/11-cryptography.ae"
-void* tag = _AE_SEQ_OPEN _AE_SEQ_LET(_ae_eo26) (string_bytes(((const char*)&_ae_slit_d4067fcc16f8936b))) _AE_SEQ_NEXT (_ae_ad_14 = _ae_eo26, _ae_ad_14_j = aether_slice_journal((const void*)&_ae_ad_14, _ae_ad_14, aether_slice_release_at), _ae_ad_15 = string_bytes(msg), _ae_ad_15_j = aether_slice_journal((const void*)&_ae_ad_15, _ae_ad_15, aether_slice_release_at), _ae_ad_r9 = hmac_hmac_sha256(_ae_eo26, _ae_ad_15), aether_unwind_forget_tok(_ae_ad_14_j, (const void*)&_ae_ad_14), aether_slice_release_at((const void*)&_ae_ad_14), aether_unwind_forget_tok(_ae_ad_15_j, (const void*)&_ae_ad_15), aether_slice_release_at((const void*)&_ae_ad_15), _ae_ad_r9) _AE_SEQ_CLOSE;
+void* tag = _AE_SEQ_OPEN _AE_SEQ_LET(_ae_eo28) (string_bytes(((const char*)&_ae_slit_d4067fcc16f8936b))) _AE_SEQ_NEXT (_ae_ad_14 = _ae_eo28, _ae_ad_14_j = aether_slice_journal((const void*)&_ae_ad_14, _ae_ad_14, aether_slice_release_at), _ae_ad_15 = string_bytes(msg), _ae_ad_15_j = aether_slice_journal((const void*)&_ae_ad_15, _ae_ad_15, aether_slice_release_at), _ae_ad_r9 = hmac_hmac_sha256(_ae_eo28, _ae_ad_15), aether_unwind_forget_tok(_ae_ad_14_j, (const void*)&_ae_ad_14), aether_slice_release_at((const void*)&_ae_ad_14), aether_unwind_forget_tok(_ae_ad_15_j, (const void*)&_ae_ad_15), aether_slice_release_at((const void*)&_ae_ad_15), _ae_ad_r9) _AE_SEQ_CLOSE;
 #line 42 "examples/03-std/11-cryptography.ae"
 { int _ae_ad_16 = (int)(tag_ok(((const char*)&_ae_slit_d4067fcc16f8936b), msg, tag)); int _ae_ad_17 = (int)(tag_ok(((const char*)&_ae_slit_70c86e2eb7bbdee9), msg, tag)); _aether_interp_print("hmac checks with the key: %s, with another key: %s\n", _ae_ad_16 ? "true" : "false", _ae_ad_17 ? "true" : "false"); };
 #line 43 "examples/03-std/11-cryptography.ae"
@@ -5935,11 +5951,11 @@ void* sig = (_ae_ad_19 = string_bytes(msg), _ae_ad_19_j = aether_slice_journal((
 #line 51 "examples/03-std/11-cryptography.ae"
 { const char* _ae_ad_20 = (const char*)((_ae_ad_21 = bytes_view(public), _ae_ad_21_j = aether_slice_journal((const void*)&_ae_ad_21, _ae_ad_21, aether_slice_release_at), _ae_ad_r12 = encoding_hex_encode(_ae_ad_21), aether_unwind_forget_tok(_ae_ad_21_j, (const void*)&_ae_ad_21), aether_slice_release_at((const void*)&_ae_ad_21), _ae_ad_r12)); _aether_interp_print("public key: %s\n", (const void*)(_ae_ad_20)); aether_heap_str_free(_ae_ad_20); };
 #line 52 "examples/03-std/11-cryptography.ae"
-_aether_interp_print("signature verifies: %s\n", (_AE_SEQ_OPEN _AE_SEQ_LET(_ae_eo27) (string_bytes(msg)) _AE_SEQ_NEXT (_ae_ad_22 = _ae_eo27, _ae_ad_22_j = aether_slice_journal((const void*)&_ae_ad_22, _ae_ad_22, aether_slice_release_at), _ae_ad_23 = bytes_view(sig), _ae_ad_23_j = aether_slice_journal((const void*)&_ae_ad_23, _ae_ad_23, aether_slice_release_at), _ae_ad_r13 = ed25519_verify(public, _ae_eo27, _ae_ad_23), aether_unwind_forget_tok(_ae_ad_22_j, (const void*)&_ae_ad_22), aether_slice_release_at((const void*)&_ae_ad_22), aether_unwind_forget_tok(_ae_ad_23_j, (const void*)&_ae_ad_23), aether_slice_release_at((const void*)&_ae_ad_23), _ae_ad_r13) _AE_SEQ_CLOSE == 1) ? "true" : "false");
+_aether_interp_print("signature verifies: %s\n", (_AE_SEQ_OPEN _AE_SEQ_LET(_ae_eo29) (string_bytes(msg)) _AE_SEQ_NEXT (_ae_ad_22 = _ae_eo29, _ae_ad_22_j = aether_slice_journal((const void*)&_ae_ad_22, _ae_ad_22, aether_slice_release_at), _ae_ad_23 = bytes_view(sig), _ae_ad_23_j = aether_slice_journal((const void*)&_ae_ad_23, _ae_ad_23, aether_slice_release_at), _ae_ad_r13 = ed25519_verify(public, _ae_eo29, _ae_ad_23), aether_unwind_forget_tok(_ae_ad_22_j, (const void*)&_ae_ad_22), aether_slice_release_at((const void*)&_ae_ad_22), aether_unwind_forget_tok(_ae_ad_23_j, (const void*)&_ae_ad_23), aether_slice_release_at((const void*)&_ae_ad_23), _ae_ad_r13) _AE_SEQ_CLOSE == 1) ? "true" : "false");
 #line 53 "examples/03-std/11-cryptography.ae"
 { const char* _ae_new = ((const char*)&_ae_slit_e8bd8c6122eee41e); const char* _ae_tmp_old = forged; forged = _ae_new; aether_heap_str_free(_ae_tmp_old); }
 #line 54 "examples/03-std/11-cryptography.ae"
-_aether_interp_print("on a changed message: %s\n", (_AE_SEQ_OPEN _AE_SEQ_LET(_ae_eo28) (string_bytes(forged)) _AE_SEQ_NEXT (_ae_ad_24 = _ae_eo28, _ae_ad_24_j = aether_slice_journal((const void*)&_ae_ad_24, _ae_ad_24, aether_slice_release_at), _ae_ad_25 = bytes_view(sig), _ae_ad_25_j = aether_slice_journal((const void*)&_ae_ad_25, _ae_ad_25, aether_slice_release_at), _ae_ad_r14 = ed25519_verify(public, _ae_eo28, _ae_ad_25), aether_unwind_forget_tok(_ae_ad_24_j, (const void*)&_ae_ad_24), aether_slice_release_at((const void*)&_ae_ad_24), aether_unwind_forget_tok(_ae_ad_25_j, (const void*)&_ae_ad_25), aether_slice_release_at((const void*)&_ae_ad_25), _ae_ad_r14) _AE_SEQ_CLOSE == 1) ? "true" : "false");
+_aether_interp_print("on a changed message: %s\n", (_AE_SEQ_OPEN _AE_SEQ_LET(_ae_eo30) (string_bytes(forged)) _AE_SEQ_NEXT (_ae_ad_24 = _ae_eo30, _ae_ad_24_j = aether_slice_journal((const void*)&_ae_ad_24, _ae_ad_24, aether_slice_release_at), _ae_ad_25 = bytes_view(sig), _ae_ad_25_j = aether_slice_journal((const void*)&_ae_ad_25, _ae_ad_25, aether_slice_release_at), _ae_ad_r14 = ed25519_verify(public, _ae_eo30, _ae_ad_25), aether_unwind_forget_tok(_ae_ad_24_j, (const void*)&_ae_ad_24), aether_slice_release_at((const void*)&_ae_ad_24), aether_unwind_forget_tok(_ae_ad_25_j, (const void*)&_ae_ad_25), aether_slice_release_at((const void*)&_ae_ad_25), _ae_ad_r14) _AE_SEQ_CLOSE == 1) ? "true" : "false");
 #line 56 "examples/03-std/11-cryptography.ae"
 bytes_wipe_free(seed);
 #line 57 "examples/03-std/11-cryptography.ae"

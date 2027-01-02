@@ -248,6 +248,21 @@ _AE_F2I(_ae_ld2u64, long double, uint64_t, 0.0, 0, 18446744073709551616.0, UINT6
 #else
 #  define AETHER_LANE_TARGET_AVX2 0
 #endif
+#ifndef _AE_ON_WINDOWS
+#  ifdef _WIN32
+#    define _AE_ON_WINDOWS 1
+#    define _AE_ON_APPLE 0
+#    define _AE_ON_OTHER 0
+#  elif defined(__APPLE__)
+#    define _AE_ON_WINDOWS 0
+#    define _AE_ON_APPLE 1
+#    define _AE_ON_OTHER 0
+#  else
+#    define _AE_ON_WINDOWS 0
+#    define _AE_ON_APPLE 0
+#    define _AE_ON_OTHER 1
+#  endif
+#endif
 #ifndef _AE_SEQ_OPEN
 #  if AETHER_GCC_COMPAT
 #    define _AE_SEQ_OPEN ({
@@ -1303,6 +1318,10 @@ static void _closure_fn_17(void* _ae_env_p);
 static void* _aether_make_env_17(_AeClosure set_op, void* num, void* prev, void* op);
 #endif
 
+typedef struct { void* to; const void* from; size_t size; } _AeBack;
+static void _ae_write_back(const void* _ae_p) {
+    for (const _AeBack* b = (const _AeBack*)_ae_p; b->to; b++) memcpy(b->to, b->from, b->size);
+}
 static void _ae_defer_0(const void* _ae_p);
 static void _ae_defer_1(const void* _ae_p);
 static void _ae_defer_2(const void* _ae_p);
@@ -2354,28 +2373,40 @@ static void* _aether_make_env_17(_AeClosure set_op, void* num, void* prev, void*
 static void _ae_defer_0(const void* _ae_p) {
     void* const* _ae_c = (void* const*)_ae_p; (void)_ae_c;
     void* num; memcpy(&num, _ae_c[0], sizeof(num));
+    const _AeBack _ae_back[] = { { _ae_c[0], (const void*)&num, sizeof(num) }, { NULL, NULL, 0 } };
+    (void)aether_unwind_track((const void*)_ae_back, _ae_write_back);
 #line 111 "examples/07-applications/04-calculator.ae"
 free(num);
-    memcpy(_ae_c[0], &num, sizeof(num));
+    aether_unwind_forget((const void*)_ae_back);
+    _ae_write_back((const void*)_ae_back);
 }
 static void _ae_defer_1(const void* _ae_p) {
     void* const* _ae_c = (void* const*)_ae_p; (void)_ae_c;
     void* prev; memcpy(&prev, _ae_c[0], sizeof(prev));
+    const _AeBack _ae_back[] = { { _ae_c[0], (const void*)&prev, sizeof(prev) }, { NULL, NULL, 0 } };
+    (void)aether_unwind_track((const void*)_ae_back, _ae_write_back);
 #line 112 "examples/07-applications/04-calculator.ae"
 free(prev);
-    memcpy(_ae_c[0], &prev, sizeof(prev));
+    aether_unwind_forget((const void*)_ae_back);
+    _ae_write_back((const void*)_ae_back);
 }
 static void _ae_defer_2(const void* _ae_p) {
     void* const* _ae_c = (void* const*)_ae_p; (void)_ae_c;
     void* op; memcpy(&op, _ae_c[0], sizeof(op));
+    const _AeBack _ae_back[] = { { _ae_c[0], (const void*)&op, sizeof(op) }, { NULL, NULL, 0 } };
+    (void)aether_unwind_track((const void*)_ae_back, _ae_write_back);
 #line 113 "examples/07-applications/04-calculator.ae"
 free(op);
-    memcpy(_ae_c[0], &op, sizeof(op));
+    aether_unwind_forget((const void*)_ae_back);
+    _ae_write_back((const void*)_ae_back);
 }
 static void _ae_defer_3(const void* _ae_p) {
     void* const* _ae_c = (void* const*)_ae_p; (void)_ae_c;
     void* g; memcpy(&g, _ae_c[0], sizeof(g));
+    const _AeBack _ae_back[] = { { _ae_c[0], (const void*)&g, sizeof(g) }, { NULL, NULL, 0 } };
+    (void)aether_unwind_track((const void*)_ae_back, _ae_write_back);
 #line 154 "examples/07-applications/04-calculator.ae"
 free_grid(g);
-    memcpy(_ae_c[0], &g, sizeof(g));
+    aether_unwind_forget((const void*)_ae_back);
+    _ae_write_back((const void*)_ae_back);
 }

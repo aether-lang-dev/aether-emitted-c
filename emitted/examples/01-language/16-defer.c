@@ -248,6 +248,21 @@ _AE_F2I(_ae_ld2u64, long double, uint64_t, 0.0, 0, 18446744073709551616.0, UINT6
 #else
 #  define AETHER_LANE_TARGET_AVX2 0
 #endif
+#ifndef _AE_ON_WINDOWS
+#  ifdef _WIN32
+#    define _AE_ON_WINDOWS 1
+#    define _AE_ON_APPLE 0
+#    define _AE_ON_OTHER 0
+#  elif defined(__APPLE__)
+#    define _AE_ON_WINDOWS 0
+#    define _AE_ON_APPLE 1
+#    define _AE_ON_OTHER 0
+#  else
+#    define _AE_ON_WINDOWS 0
+#    define _AE_ON_APPLE 0
+#    define _AE_ON_OTHER 1
+#  endif
+#endif
 #ifndef _AE_SEQ_OPEN
 #  if AETHER_GCC_COMPAT
 #    define _AE_SEQ_OPEN ({
@@ -799,6 +814,10 @@ void list_free(void*);
 int aether_string_is_string(void*);
 
 
+typedef struct { void* to; const void* from; size_t size; } _AeBack;
+static void _ae_write_back(const void* _ae_p) {
+    for (const _AeBack* b = (const _AeBack*)_ae_p; b->to; b++) memcpy(b->to, b->from, b->size);
+}
 static void _ae_defer_0(const void* _ae_p);
 static void _ae_defer_1(const void* _ae_p);
 static void _ae_defer_2(const void* _ae_p);
@@ -1018,28 +1037,40 @@ list_free(names);
 static void _ae_defer_0(const void* _ae_p) {
     void* const* _ae_c = (void* const*)_ae_p; (void)_ae_c;
     const char* a; memcpy(&a, _ae_c[0], sizeof(a));
+    const _AeBack _ae_back[] = { { _ae_c[0], (const void*)&a, sizeof(a) }, { NULL, NULL, 0 } };
+    (void)aether_unwind_track((const void*)_ae_back, _ae_write_back);
 #line 27 "examples/01-language/16-defer.ae"
 close_door(a);
-    memcpy(_ae_c[0], &a, sizeof(a));
+    aether_unwind_forget((const void*)_ae_back);
+    _ae_write_back((const void*)_ae_back);
 }
 static void _ae_defer_1(const void* _ae_p) {
     void* const* _ae_c = (void* const*)_ae_p; (void)_ae_c;
     const char* b; memcpy(&b, _ae_c[0], sizeof(b));
+    const _AeBack _ae_back[] = { { _ae_c[0], (const void*)&b, sizeof(b) }, { NULL, NULL, 0 } };
+    (void)aether_unwind_track((const void*)_ae_back, _ae_write_back);
 #line 32 "examples/01-language/16-defer.ae"
 close_door(b);
-    memcpy(_ae_c[0], &b, sizeof(b));
+    aether_unwind_forget((const void*)_ae_back);
+    _ae_write_back((const void*)_ae_back);
 }
 static void _ae_defer_2(const void* _ae_p) {
     void* const* _ae_c = (void* const*)_ae_p; (void)_ae_c;
     void* names; memcpy(&names, _ae_c[0], sizeof(names));
+    const _AeBack _ae_back[] = { { _ae_c[0], (const void*)&names, sizeof(names) }, { NULL, NULL, 0 } };
+    (void)aether_unwind_track((const void*)_ae_back, _ae_write_back);
 #line 54 "examples/01-language/16-defer.ae"
 list_free(names);
-    memcpy(_ae_c[0], &names, sizeof(names));
+    aether_unwind_forget((const void*)_ae_back);
+    _ae_write_back((const void*)_ae_back);
 }
 static void _ae_defer_3(const void* _ae_p) {
     void* const* _ae_c = (void* const*)_ae_p; (void)_ae_c;
     int i; memcpy(&i, _ae_c[0], sizeof(i));
+    const _AeBack _ae_back[] = { { _ae_c[0], (const void*)&i, sizeof(i) }, { NULL, NULL, 0 } };
+    (void)aether_unwind_track((const void*)_ae_back, _ae_write_back);
 #line 59 "examples/01-language/16-defer.ae"
 _aether_interp_print("  end of pass %d\n", (int)i);
-    memcpy(_ae_c[0], &i, sizeof(i));
+    aether_unwind_forget((const void*)_ae_back);
+    _ae_write_back((const void*)_ae_back);
 }

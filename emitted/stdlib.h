@@ -2814,6 +2814,7 @@ const void* aether_std_language__language(const char* tag);
 const void* aether_std_language__script(const char* tag);
 const void* aether_std_language__region(const char* tag);
 const void* aether_std_language__base(const char* tag);
+const void* aether_std_language__direction(const char* tag);
 AetherValue* aether_std_language__matcher_create(AetherValue* supported);
 void aether_std_language__matcher_free(AetherValue* m);
 const void* aether_std_language__match_tags(AetherValue* m, AetherValue* preferred);

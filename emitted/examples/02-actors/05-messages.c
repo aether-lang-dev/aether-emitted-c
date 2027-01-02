@@ -250,6 +250,21 @@ _AE_F2I(_ae_ld2u64, long double, uint64_t, 0.0, 0, 18446744073709551616.0, UINT6
 #else
 #  define AETHER_LANE_TARGET_AVX2 0
 #endif
+#ifndef _AE_ON_WINDOWS
+#  ifdef _WIN32
+#    define _AE_ON_WINDOWS 1
+#    define _AE_ON_APPLE 0
+#    define _AE_ON_OTHER 0
+#  elif defined(__APPLE__)
+#    define _AE_ON_WINDOWS 0
+#    define _AE_ON_APPLE 1
+#    define _AE_ON_OTHER 0
+#  else
+#    define _AE_ON_WINDOWS 0
+#    define _AE_ON_APPLE 0
+#    define _AE_ON_OTHER 1
+#  endif
+#endif
 #ifndef _AE_SEQ_OPEN
 #  if AETHER_GCC_COMPAT
 #    define _AE_SEQ_OPEN ({
@@ -1582,7 +1597,7 @@ AetherSlice _ae_lit0 = {0}; int _ae_lit0_j = 0;     {
 #line 54 "examples/02-actors/05-messages.ae"
 Worker* w = spawn_Worker(-1);
 #line 55 "examples/02-actors/05-messages.ae"
-{ void* _ae_to = (void*)(w); Batch _ae_msg = { ._message_id = 0, .source = ((const char*)&_ae_slit_3d0bdc0c2139b84f), .lines = (aether_unwind_forget_tok(_ae_lit0_j, (const void*)&_ae_lit0), aether_slice_release(&_ae_lit0), _ae_lit0 = (aether_slice_alloc(3, sizeof(const char*), &_ae_sops_str)), _ae_lit0_j = aether_slice_journal((const void*)&_ae_lit0, _ae_lit0, aether_slice_release_at), _ae_lit0, (((const char**)_ae_lit0.ptr)[0] = ((const char*)&_ae_slit_773f8ff41762cdee), ((const char**)_ae_lit0.ptr)[1] = ((const char*)&_ae_slit_e095993c9f953ee9), ((const char**)_ae_lit0.ptr)[2] = ((const char*)&_ae_slit_0f81055bc74e8d8b)), aether_slice_take(&_ae_lit0)), .sizes = aether_slice_of(NULL, (const void*)(int[]){512, 2048, 128}, 3, sizeof(int)) }; _ae_msg.source = _aether_msg_str(_ae_msg.source, 0); aether_slice_publish(_ae_msg.lines); aether_slice_publish(_ae_msg.sizes); if (!_ae_to) (void)(_aether_msg_release_Batch(&_ae_msg)); aether_send_message((ActorBase*)_aether_send_target(_ae_to, "null_actor_send: send to a null actor reference at " "examples/02-actors/05-messages.ae" ":55:5"), &_ae_msg, sizeof(Batch)); };
+{ void* _ae_to = (void*)(w); Batch _ae_msg = { ._message_id = 0, .source = ((const char*)&_ae_slit_3d0bdc0c2139b84f), .lines = ((void)(aether_unwind_forget_tok(_ae_lit0_j, (const void*)&_ae_lit0), aether_slice_release(&_ae_lit0), _ae_lit0 = (aether_slice_alloc(3, sizeof(const char*), &_ae_sops_str)), _ae_lit0_j = aether_slice_journal((const void*)&_ae_lit0, _ae_lit0, aether_slice_release_at), _ae_lit0), (((const char**)_ae_lit0.ptr)[0] = ((const char*)&_ae_slit_773f8ff41762cdee), ((const char**)_ae_lit0.ptr)[1] = ((const char*)&_ae_slit_e095993c9f953ee9), ((const char**)_ae_lit0.ptr)[2] = ((const char*)&_ae_slit_0f81055bc74e8d8b)), aether_slice_take(&_ae_lit0)), .sizes = aether_slice_of(NULL, (const void*)(int[]){512, 2048, 128}, 3, sizeof(int)) }; _ae_msg.source = _aether_msg_str(_ae_msg.source, 0); aether_slice_publish(_ae_msg.lines); aether_slice_publish(_ae_msg.sizes); if (!_ae_to) (void)(_aether_msg_release_Batch(&_ae_msg)); aether_send_message((ActorBase*)_aether_send_target(_ae_to, "null_actor_send: send to a null actor reference at " "examples/02-actors/05-messages.ae" ":55:5"), &_ae_msg, sizeof(Batch)); };
 #line 61 "examples/02-actors/05-messages.ae"
 { const char* _ae_new = ((const char*)&_ae_slit_027b5fe3bd6d4869); const char* _ae_tmp_old = text; text = _ae_new; aether_heap_str_free(_ae_tmp_old); }
 #line 62 "examples/02-actors/05-messages.ae"

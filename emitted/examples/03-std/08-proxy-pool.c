@@ -255,6 +255,21 @@ _AE_F2I(_ae_ld2u64, long double, uint64_t, 0.0, 0, 18446744073709551616.0, UINT6
 #else
 #  define AETHER_LANE_TARGET_AVX2 0
 #endif
+#ifndef _AE_ON_WINDOWS
+#  ifdef _WIN32
+#    define _AE_ON_WINDOWS 1
+#    define _AE_ON_APPLE 0
+#    define _AE_ON_OTHER 0
+#  elif defined(__APPLE__)
+#    define _AE_ON_WINDOWS 0
+#    define _AE_ON_APPLE 1
+#    define _AE_ON_OTHER 0
+#  else
+#    define _AE_ON_WINDOWS 0
+#    define _AE_ON_APPLE 0
+#    define _AE_ON_OTHER 1
+#  endif
+#endif
 #ifndef _AE_SEQ_OPEN
 #  if AETHER_GCC_COMPAT
 #    define _AE_SEQ_OPEN ({
@@ -2012,6 +2027,10 @@ void intarr_fill(void*, int);
 void intarr_free(void*);
 
 
+typedef struct { void* to; const void* from; size_t size; } _AeBack;
+static void _ae_write_back(const void* _ae_p) {
+    for (const _AeBack* b = (const _AeBack*)_ae_p; b->to; b++) memcpy(b->to, b->from, b->size);
+}
 static void _ae_defer_0(const void* _ae_p);
 static void _ae_defer_1(const void* _ae_p);
 static void _ae_defer_2(const void* _ae_p);
@@ -2780,49 +2799,70 @@ http_server_free(a);
 static void _ae_defer_0(const void* _ae_p) {
     void* const* _ae_c = (void* const*)_ae_p; (void)_ae_c;
     void* a; memcpy(&a, _ae_c[0], sizeof(a));
+    const _AeBack _ae_back[] = { { _ae_c[0], (const void*)&a, sizeof(a) }, { NULL, NULL, 0 } };
+    (void)aether_unwind_track((const void*)_ae_back, _ae_write_back);
 #line 60 "examples/03-std/08-proxy-pool.ae"
 http_server_free(a);
-    memcpy(_ae_c[0], &a, sizeof(a));
+    aether_unwind_forget((const void*)_ae_back);
+    _ae_write_back((const void*)_ae_back);
 }
 static void _ae_defer_1(const void* _ae_p) {
     void* const* _ae_c = (void* const*)_ae_p; (void)_ae_c;
     void* b; memcpy(&b, _ae_c[0], sizeof(b));
+    const _AeBack _ae_back[] = { { _ae_c[0], (const void*)&b, sizeof(b) }, { NULL, NULL, 0 } };
+    (void)aether_unwind_track((const void*)_ae_back, _ae_write_back);
 #line 61 "examples/03-std/08-proxy-pool.ae"
 http_server_free(b);
-    memcpy(_ae_c[0], &b, sizeof(b));
+    aether_unwind_forget((const void*)_ae_back);
+    _ae_write_back((const void*)_ae_back);
 }
 static void _ae_defer_2(const void* _ae_p) {
     void* const* _ae_c = (void* const*)_ae_p; (void)_ae_c;
     void* c; memcpy(&c, _ae_c[0], sizeof(c));
+    const _AeBack _ae_back[] = { { _ae_c[0], (const void*)&c, sizeof(c) }, { NULL, NULL, 0 } };
+    (void)aether_unwind_track((const void*)_ae_back, _ae_write_back);
 #line 62 "examples/03-std/08-proxy-pool.ae"
 http_server_free(c);
-    memcpy(_ae_c[0], &c, sizeof(c));
+    aether_unwind_forget((const void*)_ae_back);
+    _ae_write_back((const void*)_ae_back);
 }
 static void _ae_defer_3(const void* _ae_p) {
     void* const* _ae_c = (void* const*)_ae_p; (void)_ae_c;
     void* pool; memcpy(&pool, _ae_c[0], sizeof(pool));
+    const _AeBack _ae_back[] = { { _ae_c[0], (const void*)&pool, sizeof(pool) }, { NULL, NULL, 0 } };
+    (void)aether_unwind_track((const void*)_ae_back, _ae_write_back);
 #line 76 "examples/03-std/08-proxy-pool.ae"
 proxy_upstream_pool_free(pool);
-    memcpy(_ae_c[0], &pool, sizeof(pool));
+    aether_unwind_forget((const void*)_ae_back);
+    _ae_write_back((const void*)_ae_back);
 }
 static void _ae_defer_4(const void* _ae_p) {
     void* const* _ae_c = (void* const*)_ae_p; (void)_ae_c;
     void* opts; memcpy(&opts, _ae_c[0], sizeof(opts));
+    const _AeBack _ae_back[] = { { _ae_c[0], (const void*)&opts, sizeof(opts) }, { NULL, NULL, 0 } };
+    (void)aether_unwind_track((const void*)_ae_back, _ae_write_back);
 #line 78 "examples/03-std/08-proxy-pool.ae"
 proxy_opts_free(opts);
-    memcpy(_ae_c[0], &opts, sizeof(opts));
+    aether_unwind_forget((const void*)_ae_back);
+    _ae_write_back((const void*)_ae_back);
 }
 static void _ae_defer_5(const void* _ae_p) {
     void* const* _ae_c = (void* const*)_ae_p; (void)_ae_c;
     void* gateway; memcpy(&gateway, _ae_c[0], sizeof(gateway));
+    const _AeBack _ae_back[] = { { _ae_c[0], (const void*)&gateway, sizeof(gateway) }, { NULL, NULL, 0 } };
+    (void)aether_unwind_track((const void*)_ae_back, _ae_write_back);
 #line 86 "examples/03-std/08-proxy-pool.ae"
 http_server_free(gateway);
-    memcpy(_ae_c[0], &gateway, sizeof(gateway));
+    aether_unwind_forget((const void*)_ae_back);
+    _ae_write_back((const void*)_ae_back);
 }
 static void _ae_defer_6(const void* _ae_p) {
     void* const* _ae_c = (void* const*)_ae_p; (void)_ae_c;
     void* counts; memcpy(&counts, _ae_c[0], sizeof(counts));
+    const _AeBack _ae_back[] = { { _ae_c[0], (const void*)&counts, sizeof(counts) }, { NULL, NULL, 0 } };
+    (void)aether_unwind_track((const void*)_ae_back, _ae_write_back);
 #line 98 "examples/03-std/08-proxy-pool.ae"
 map_free(counts);
-    memcpy(_ae_c[0], &counts, sizeof(counts));
+    aether_unwind_forget((const void*)_ae_back);
+    _ae_write_back((const void*)_ae_back);
 }

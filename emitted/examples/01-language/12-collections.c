@@ -250,6 +250,21 @@ _AE_F2I(_ae_ld2u64, long double, uint64_t, 0.0, 0, 18446744073709551616.0, UINT6
 #else
 #  define AETHER_LANE_TARGET_AVX2 0
 #endif
+#ifndef _AE_ON_WINDOWS
+#  ifdef _WIN32
+#    define _AE_ON_WINDOWS 1
+#    define _AE_ON_APPLE 0
+#    define _AE_ON_OTHER 0
+#  elif defined(__APPLE__)
+#    define _AE_ON_WINDOWS 0
+#    define _AE_ON_APPLE 1
+#    define _AE_ON_OTHER 0
+#  else
+#    define _AE_ON_WINDOWS 0
+#    define _AE_ON_APPLE 0
+#    define _AE_ON_OTHER 1
+#  endif
+#endif
 #ifndef _AE_SEQ_OPEN
 #  if AETHER_GCC_COMPAT
 #    define _AE_SEQ_OPEN ({
@@ -1492,6 +1507,10 @@ int aether_mem_set_float64_unchecked(void*, int, double);
 StringSeq* string_seq_cons_adopt(const char*, StringSeq*);
 
 
+typedef struct { void* to; const void* from; size_t size; } _AeBack;
+static void _ae_write_back(const void* _ae_p) {
+    for (const _AeBack* b = (const _AeBack*)_ae_p; b->to; b++) memcpy(b->to, b->from, b->size);
+}
 static void _ae_defer_0(const void* _ae_p);
 static void _ae_defer_1(const void* _ae_p);
 static void _ae_defer_2(const void* _ae_p);
@@ -2093,16 +2112,22 @@ list_free(tasks);
 static void _ae_defer_0(const void* _ae_p) {
     void* const* _ae_c = (void* const*)_ae_p; (void)_ae_c;
     void* tasks; memcpy(&tasks, _ae_c[0], sizeof(tasks));
+    const _AeBack _ae_back[] = { { _ae_c[0], (const void*)&tasks, sizeof(tasks) }, { NULL, NULL, 0 } };
+    (void)aether_unwind_track((const void*)_ae_back, _ae_write_back);
 #line 24 "examples/01-language/12-collections.ae"
 list_free(tasks);
-    memcpy(_ae_c[0], &tasks, sizeof(tasks));
+    aether_unwind_forget((const void*)_ae_back);
+    _ae_write_back((const void*)_ae_back);
 }
 static void _ae_defer_1(const void* _ae_p) {
     void* const* _ae_c = (void* const*)_ae_p; (void)_ae_c;
     void* capitals; memcpy(&capitals, _ae_c[0], sizeof(capitals));
+    const _AeBack _ae_back[] = { { _ae_c[0], (const void*)&capitals, sizeof(capitals) }, { NULL, NULL, 0 } };
+    (void)aether_unwind_track((const void*)_ae_back, _ae_write_back);
 #line 36 "examples/01-language/12-collections.ae"
 map_free(capitals);
-    memcpy(_ae_c[0], &capitals, sizeof(capitals));
+    aether_unwind_forget((const void*)_ae_back);
+    _ae_write_back((const void*)_ae_back);
 }
 static void _ae_defer_2(const void* _ae_p) {
     void* const* _ae_c = (void* const*)_ae_p; (void)_ae_c;
@@ -2114,7 +2139,10 @@ aether_slice_release((AetherSlice*)&(countries));
 static void _ae_defer_3(const void* _ae_p) {
     void* const* _ae_c = (void* const*)_ae_p; (void)_ae_c;
     void* seen; memcpy(&seen, _ae_c[0], sizeof(seen));
+    const _AeBack _ae_back[] = { { _ae_c[0], (const void*)&seen, sizeof(seen) }, { NULL, NULL, 0 } };
+    (void)aether_unwind_track((const void*)_ae_back, _ae_write_back);
 #line 57 "examples/01-language/12-collections.ae"
 set_free(seen);
-    memcpy(_ae_c[0], &seen, sizeof(seen));
+    aether_unwind_forget((const void*)_ae_back);
+    _ae_write_back((const void*)_ae_back);
 }
